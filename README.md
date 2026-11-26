@@ -5,8 +5,8 @@ retrieval agent. It interviews the requester, checks which topics the documents 
 support, generates a declarative agent definition and an eval set, then judges and
 optimizes the agent (max 3 iterations) and writes an honest quality report.
 
-> Status: **Step 5 of 11**. Foundation, document processing + retrieval index, tool registry,
-> intake interviewer + groundability guard, agent generator.
+> Status: **Step 6 of 11**. Foundation, document processing + retrieval index, tool registry,
+> intake interviewer + groundability guard, agent generator, generic runtime + chat runner.
 
 ## Setup (Windows / PowerShell)
 
@@ -63,6 +63,16 @@ Reads the intake artifacts of a run and writes `agent_config.json` (the declarat
 `agent_config.md` (readable: tool decisions with reasons, parameters with rationale, full system
 prompt) and `generation_log.json`, then indexes the documents with the chosen chunking
 (`--no-index` to skip).
+
+## Chat with a generated agent
+
+```powershell
+.venv\Scripts\python -m forgeai.runtime.chat --config runs\<run_id>\agent_config.json
+```
+The same runtime loads any agent config. Add `--debug` to see retrieved chunks with scores, tool
+calls and the decision path; `-q "question"` (repeatable) asks non-interactively. In the chat,
+`/reset` clears the conversation and `/quit` exits. Example configs that work without running the
+factory: `tests\fixtures\agents\station_agent.json`, `tests\fixtures\agents\library_agent.json`.
 
 ## Layout
 See `CLAUDE.md` for the architecture, conventions and progress log.

@@ -26,3 +26,7 @@ embeds prompt text inline: it loads it from here.
 | `groundability_check.v1.md` | Groundability guard: does retrieved evidence support a topic? (quote required) | `intake.groundability.GroundabilityCheck` |
 | `tool_selection.v1.md` | Generator (Step 5), layer 1: advisory tool proposal (layer 2 rules decide) | `generator.tool_selection.ToolProposal` |
 | `system_prompt_writer.v1.md` | Generator: persona part of the system prompt (rules are fixed templates) | `generator.system_prompt.PersonaDraft` |
+| `runtime_user_turn.v1.md` | Runtime (Step 6): retrieved context + question for each turn | `schemas.agent_config.AgentAnswer` (or a tool call) |
+| `runtime_tool_result.v1.md` | Runtime: feeds a tool result back, with calls remaining | AgentAnswer or tool call |
+| `runtime_tool_limit.v1.md` | Runtime: tool-call limit (3) reached, answer now | AgentAnswer |
+| `runtime_repair.v1.md` | Runtime: rewrite an unparseable reply as an answer object (via `generate_json`) | AgentAnswer |

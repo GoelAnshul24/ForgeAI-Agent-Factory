@@ -47,11 +47,15 @@ forgeai/
   tools/             Tool base + 4 tools + ToolRegistry (see "Tool registry" below)
   intake/            interviewer, groundability guard, artifacts, pipeline (see "Intake" below)
   generator/         heuristics, tool selection, system prompt, validator, pipeline (see "Generator")
+  runtime/           generic Agent (any AgentConfig) + chat CLI (see "Runtime")
   prompts/           every LLM prompt as <name>.v<N>.md + loader (load_prompt, {{placeholders}})
 runs/                per-run artifacts runs/<run_id>/ (+ forgeai.sqlite3, chroma/ — gitignored)
 tests/               pytest, no LLM/network calls (except indexer tests: local embedding model)
   fixtures/docs      tiny neutral fixture folder (2 md + 1 csv, fictional research station)
   fixtures/intake    brief_gap.txt (asks for salaries/payroll the docs lack), answers.json
+  fixtures/docs_library  second neutral doc set (fictional community library, 2 md, no CSV)
+  fixtures/agents    two hand-made AgentConfigs: station_agent.json (csv_lookup+calculator),
+                     library_agent.json (current_date); relative docs_dir
 scripts/             CLI utilities (check_setup, index_folder, try_tools, run_intake, run_generate)
 docs/                assignment PDF + design overview
 ```
@@ -76,9 +80,38 @@ docs/                assignment PDF + design overview
 
 ## Development plan (11 steps)
 Step 1 foundation → 2 document ingestion & indexing → 3 tool registry → 4 intake interviewer +
-groundability guard → 5 agent generator → 6+ (set by the user per step; expected: generic runtime /
-chat runner, eval generator, judge, critic–optimizer loop, reporting + API, demos & unseen-brief
+groundability guard → 5 agent generator → 6 generic runtime + chat runner → 7+ (set by the user per
+step; expected: eval generator, judge, critic–optimizer loop, reporting + API, demos & unseen-brief
 hardening). Record the actual step content in the progress log.
+
+## Runtime (`forgeai/runtime/`, core req. 8)
+`Agent.from_config(path, llm=, retriever=, client=, embedder=, strict=False)` loads ANY AgentConfig:
+resolves relative `knowledge.docs_dir` against the config file; fatal checks (unknown tool, csv_lookup
+without CSV, floor > min_top_score, leftover placeholders, missing docs) raise `AgentLoadError`; the
+full generator validator only warns unless `strict`. Index: reuse `knowledge.collection_name` if its
+stored chunking/embedder match, else rebuild (`load_warnings` says why). Tools: `build_registry(cfg.tools)`
+instantiates ONLY the listed tools; `execute(allowed=cfg.tools)` refuses others.
+`answer(question, history)` → `AgentResponse {answer, sources, confidence, refused, refusal_reason,
+refusal_kind, citations_verified, trace}`; `contract_view()` = output-contract fields only.
+- Order: retrieve top_k (min_score 0; context = chunks ≥ similarity floor) → absolute refuse topic
+  (`topic_hits`, stemmed content words) → policy refuse topic unless an answer topic/carve-out also
+  matches (precedence) → best score < min_top_score refuses, unless a tool trigger applies (csv_lookup:
+  ≥ 2 question words match table columns/values; weather/date/compute regexes from tool_selection) →
+  LLM (system prompt + tool protocol with the AgentAnswer final format; JSON schema mode when no tools)
+  → tool loop (MAX_TOOL_CALLS = 3, then `runtime_tool_limit`, further tool requests ignored) → parse
+  AgentAnswer (bare `{"answer": ...}` accepted with defaults, `fallback="incomplete_object"`) → else
+  `generate_json` repair (`runtime_repair`) → else plain text flagged UNVERIFIED (if prose) or safe
+  refusal. LLM errors → safe refusal. Never raises on model output.
+- Citations: claimed sources must be in-context chunk sources (case/basename/brackets normalised) or
+  `tool:<name>` of a successful call; others dropped → confidence low, `citations_verified=False`.
+- Trace (Judge evidence): retrieval query, every retrieved chunk with score + in_context, best score,
+  ordered `steps`, tool calls (args/output/error/latency), LLM calls, tokens, latency, raw outputs,
+  claimed vs dropped sources, warnings, fallback kind.
+- History: last 6 messages sent to the LLM; retrieval query is expanded with the previous user turn
+  only for short questions with a follow-up cue ("and…", "what about", "it/those/there"…).
+- Chat: `python -m forgeai.runtime.chat --config <agent_config.json> [--debug] [-q "..."]...
+  [--strict]`; `/quit`, `/reset`, `/help`. `run_chat(agent, read, write, debug, questions)` is testable.
+- Prompts: `runtime_user_turn`, `runtime_tool_result`, `runtime_tool_limit`, `runtime_repair` (v1).
 
 ## Generator (`forgeai/generator/`, core req. 3)
 `run_generate(run_dir, llm, index=True)` reads requirements.json, inventory.json,
@@ -239,3 +272,21 @@ at 6000 chars.
     and 'payroll schedule' stay absolute, no false conflicts for personal/legal matters; docs-only run
     → no tools, no conflicts. Both validated.
   - 252 tests passing (37 in tests/test_generator.py, 6 of them for refuse/answer conflicts).
+- **Step 6 (2026-11-27): Generic runtime + chat runner. Done.** See "Runtime" section.
+  - New: `forgeai/runtime/` (models, agent, chat), prompts `runtime_user_turn.v1`,
+    `runtime_tool_result.v1`, `runtime_tool_limit.v1`, `runtime_repair.v1`; `tools.registry.build_registry`
+    (only listed tools) and `build_tool_call_instructions(final_format=...)` (reconciles the tool
+    protocol's final reply with `AgentAnswer`); fixtures `tests/fixtures/agents/*.json` +
+    `tests/fixtures/docs_library/` (fixture configs written by hand; system prompts assembled with
+    `assemble_system_prompt` so they follow the generator's section contract).
+  - Live (qwen2.5:3b) on runs/sanity-gap-v2/agent_config.json: grounded answers with verified
+    citations (water recycling; follow-up "drinking water" → tank A; probe stock + 410 EUR from the
+    CSV), 'staff salaries' refused pre-LLM (absolute topic), 'capital of France' refused pre-LLM
+    (0.10 < 0.30). ~13–15 s per answer warm, ~1.6–1.8k prompt tokens. Library fixture: 3/3 correct
+    with loans.md citations (incl. "30 days late before 6.00").
+  - Live fixes: follow-up expansion polluted unrelated short questions (now needs a follow-up cue);
+    one table word ("water") bypassed the low-score refusal (now ≥ 2 distinct table words).
+  - Observed: the model computed 2 × 410 itself instead of calling the calculator (correct, but
+    unaudited arithmetic); tool use is optional by design. The Judge should flag numeric claims
+    not traceable to context or a tool result.
+  - 283 tests passing (31 in tests/test_runtime.py).

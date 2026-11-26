@@ -106,11 +106,14 @@ class ToolRegistry:
             blocks.append(block)
         return "\n".join(blocks)
 
-    def build_tool_call_instructions(self, names: list[str]) -> str:
+    def build_tool_call_instructions(
+        self, names: list[str], final_format: str = '{"answer": "<your final answer>"}'
+    ) -> str:
         """Instructions teaching a model the JSON tool-call protocol for the given tools.
 
         Returns an empty string when `names` is empty (an agent without tools never sees
-        the protocol).
+        the protocol). `final_format` describes the final reply (the runtime passes the
+        agent's full answer-object shape).
         """
         selected = self.validate_selection(names)
         if not selected:
@@ -120,7 +123,7 @@ class ToolRegistry:
             '{"tool": "<tool name>", "args": {<arguments>}}',
             "You will then receive the tool result and may call another tool or answer.",
             "When you are ready to answer the user, reply with ONLY:",
-            '{"answer": "<your final answer>"}',
+            final_format,
             "Rules: call one tool at a time; use only the tools listed below; use the exact "
             "argument names shown; never invent tool results; if a tool returns ok=false, fix the "
             "arguments or answer without it.",
@@ -169,6 +172,29 @@ class ToolRegistry:
         except UnknownToolError as exc:
             return ToolResult(tool=call.tool, ok=False, error=str(exc))
         return tool.run(**call.args)
+
+
+def build_registry(
+    names: list[str],
+    tables: list[TableData] | None = None,
+    timezone: str = "UTC",
+    csv_key_columns: dict[str, str] | None = None,
+) -> ToolRegistry:
+    """A registry containing ONLY the named tools (what a generated agent is allowed to use).
+
+    Raises:
+        UnknownToolError: if a name is not one of `TOOL_NAMES`.
+    """
+    factories = {
+        "csv_lookup": lambda: CsvLookupTool(tables, key_columns=csv_key_columns),
+        "calculator": CalculatorTool,
+        "weather": WeatherTool,
+        "current_date": lambda: CurrentDateTool(default_timezone=timezone),
+    }
+    unknown = [n for n in names if n not in factories]
+    if unknown:
+        raise UnknownToolError(f"unknown tool(s) {unknown}; available: {list(TOOL_NAMES)}")
+    return ToolRegistry([factories[n]() for n in dict.fromkeys(names)])
 
 
 def default_registry(
