@@ -48,7 +48,8 @@ forgeai/
 runs/                per-run artifacts (requirements, definitions, evals, logs, scorecards)
 tests/               pytest, no network required
   tests/fixtures/docs  tiny neutral fixture folder (2 md + 1 csv, fictional research station)
-scripts/             CLI utilities (check_setup.py, index_folder.py)
+  tools/             Tool base + 4 tools + ToolRegistry (see "Tool registry" below)
+scripts/             CLI utilities (check_setup.py, index_folder.py, try_tools.py)
 docs/                assignment PDF + design overview
 ```
 
@@ -71,10 +72,27 @@ docs/                assignment PDF + design overview
 - Run tests: `.venv\Scripts\python -m pytest -q`.
 
 ## Development plan (11 steps)
-Step 1 foundation → 2 document ingestion & indexing → 3 intake interviewer → 4 groundability guard →
-5 tool registry & agent generator → 6 generic runtime / chat runner → 7 eval generator →
-8 judge → 9 critic–optimizer loop → 10 reporting + API → 11 demos & unseen-brief hardening.
-(Order after Step 2 may be adjusted; record changes here.)
+Step 1 foundation → 2 document ingestion & indexing → 3 tool registry → 4+ (set by the user per
+step; expected: intake interviewer, groundability guard, agent generator, generic runtime / chat
+runner, eval generator, judge, critic–optimizer loop, reporting + API, demos & unseen-brief hardening).
+Record the actual step content in the progress log.
+
+## Tool registry (`forgeai/tools/`)
+Exactly four tools; each has `name`, `description`, `when_to_use`, `when_not_to_use`, a Pydantic
+`input_model` (`extra=forbid`), `safe_timeout`, `example_args`. `Tool.run(**kwargs)` → `ToolResult
+{tool, ok, output, error, latency_ms}`: validates input, enforces timeout, never raises, caps output
+at 6000 chars.
+| name | args (`?` = optional) | notes |
+|---|---|---|
+| `csv_lookup` | `table?, key_column?, key_value?, match?: exact\|contains\|fuzzy (default fuzzy), filters?: {col: value}, columns?: [col], limit?: 1-50 (10)` | any CSV (`LoadResult.tables`); columns resolved case-insensitively; refuses to dump a whole table; char budget → `truncated` |
+| `calculator` | `expression: str (≤300)` | AST whitelist: + - * / // % ** (), round/min/max/sum/abs; caps on exponent, int size, depth |
+| `weather` | `location? \| latitude?+longitude?, days?: 1-7` | Open-Meteo geocoding + forecast, keyless; injectable `httpx.Client`; offline → ok=false |
+| `current_date` | `timezone?: IANA` | default zone from `FORGEAI_TOOL_TIMEZONE`; injectable clock |
+
+`ToolRegistry` (`default_registry(tables, timezone, csv_key_columns)`): `list_tools()`, `get()`,
+`validate_selection(names)` (raises `UnknownToolError`), `describe_for_llm(names?)` (for the generator),
+`build_tool_call_instructions(names)` (runtime protocol: reply `{"tool": ..., "args": {...}}` or
+`{"answer": ...}`), `parse_tool_call(text)`, `execute(call, allowed=...)` (refuses tools not attached).
 
 ## Progress log
 - **Step 1 (2026-11-27): Foundation. Done.**
@@ -103,4 +121,13 @@ Step 1 foundation → 2 document ingestion & indexing → 3 intake interviewer �
   - Observations for later steps: relevant hits score ~0.5–0.75 and unrelated ~0.02–0.3 with MiniLM,
     so the 0.3 default threshold is borderline for CSV row text (0.33). Exact CSV questions should go
     to the CSV lookup tool (Step 5). The first torch import costs ~18s per process on this machine.
-  - Next: Step 3, intake interviewer.
+- **Step 3 (2026-11-27): Tool registry. Done.** See "Tool registry" section above.
+  - `forgeai/tools/`: `base.py` (Tool, ToolInput, ToolResult, ToolSpec, ToolError), `calculator.py`,
+    `csv_lookup.py`, `weather.py`, `current_date.py`, `registry.py`. `scripts/try_tools.py` CLI.
+  - Config: `FORGEAI_TOOL_TIMEZONE`; `tzdata` added to requirements.
+  - 188 tests passing (100 new: calculator correctness + 27 injection + 12 resource-bomb cases,
+    csv_lookup, weather via `httpx.MockTransport`, current_date with fixed clock, registry protocol,
+    timeout/crash containment). Live checks: Open-Meteo weather OK (~2.8s), all tools via CLI.
+  - Known limits: a timed-out tool's worker thread is abandoned, not killed (fine for these tools);
+    `AgentConfig.tools` is not yet cross-checked against the registry (generator step will call
+    `validate_selection`).

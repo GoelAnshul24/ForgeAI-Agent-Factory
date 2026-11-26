@@ -5,7 +5,7 @@ retrieval agent. It interviews the requester, checks which topics the documents 
 support, generates a declarative agent definition and an eval set, then judges and
 optimizes the agent (max 3 iterations) and writes an honest quality report.
 
-> Status: **Step 2 of 11**. Foundation + document processing and retrieval index.
+> Status: **Step 3 of 11**. Foundation, document processing + retrieval index, tool registry.
 
 ## Setup (Windows / PowerShell)
 

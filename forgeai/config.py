@@ -44,6 +44,9 @@ class Settings(BaseSettings):
     runs_dir: Path = PROJECT_ROOT / "runs"
     db_path: Path = PROJECT_ROOT / "runs" / "forgeai.sqlite3"
 
+    # Tools
+    tool_timezone: str = Field(default="UTC", description="Default IANA zone for current_date")
+
     # Document processing & retrieval
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     chroma_dir: Path = PROJECT_ROOT / "runs" / "chroma"
