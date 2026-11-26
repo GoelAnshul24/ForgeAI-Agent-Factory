@@ -11,11 +11,23 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
+ChunkingStrategy = Literal["fixed", "paragraph", "sentence_window"]
+
+
 class ChunkingParams(BaseModel):
-    """How documents are split before indexing."""
+    """How documents are split before indexing.
+
+    Strategies:
+      - ``fixed``: character windows of ``chunk_size`` advancing by ``chunk_size - chunk_overlap``.
+      - ``paragraph``: packs whole paragraphs up to ``chunk_size``; starts a new chunk at each
+        heading; oversize paragraphs fall back to ``fixed``.
+      - ``sentence_window``: packs whole sentences up to ``chunk_size``; consecutive chunks
+        share trailing sentences totalling at most ``chunk_overlap`` characters.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
+    strategy: ChunkingStrategy = "paragraph"
     chunk_size: int = Field(default=800, ge=100, le=4000, description="Characters per chunk")
     chunk_overlap: int = Field(default=120, ge=0, le=1000)
 
@@ -24,6 +36,9 @@ class ChunkingParams(BaseModel):
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("chunk_overlap must be smaller than chunk_size")
         return self
+
+
+ChunkingConfig = ChunkingParams  # alias used by the document-processing stage
 
 
 class RetrievalParams(BaseModel):

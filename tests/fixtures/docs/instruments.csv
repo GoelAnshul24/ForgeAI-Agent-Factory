@@ -1,0 +1,6 @@
+item_id,name,category,unit_cost_eur,in_stock
+INS-001,Digital barometer,weather,240,3
+INS-002,Anemometer cup set,weather,185,2
+INS-003,Water salinity probe,ocean,410,1
+INS-004,Field microscope,lab,960,1
+INS-005,Rain gauge,weather,45,6

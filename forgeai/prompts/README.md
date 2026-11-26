@@ -9,11 +9,14 @@ embeds prompt text inline: it loads it from here.
   `eval_generate_answerable.v1.md`, `judge_facts.v1.md`.
 - Never edit a published version in place. Bump to `.v2.md` and keep the old file, so
   committed run artifacts stay reproducible. Each run records the prompt versions it used.
-- Placeholders use `{{double_braces}}` and are filled by a small loader (added in Step 3).
+- Placeholders use `{{double_braces}}`, filled by `forgeai.prompts.load_prompt(name, **values)`
+  (latest version unless `version=` is given; a missing value raises `PromptError`).
 - Prompts must be **domain-agnostic**: no HR, procurement or other demo-specific wording.
   Examples inside prompts must use neutral, invented domains.
 - Output format instructions belong in the prompt, but the schema itself is injected by
   `LLMClient.generate_json`, so it stays in sync with the Pydantic model.
 
 ## Index
-_(empty: prompts are added from Step 3 onward)_
+| Prompt | Stage | Output schema |
+|---|---|---|
+| `doc_summary.v1.md` | Document inventory (Step 2): per-file summary + topics from sampled chunks | `docproc.inventory.TopicSummary` |

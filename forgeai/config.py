@@ -44,8 +44,14 @@ class Settings(BaseSettings):
     runs_dir: Path = PROJECT_ROOT / "runs"
     db_path: Path = PROJECT_ROOT / "runs" / "forgeai.sqlite3"
 
-    # Embeddings (used from Step 2)
+    # Document processing & retrieval
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    chroma_dir: Path = PROJECT_ROOT / "runs" / "chroma"
+    max_file_mb: float = Field(default=50.0, gt=0, description="Larger files are skipped")
+    max_pdf_pages: int = Field(default=2000, ge=1, description="PDF pages beyond this are ignored")
+    csv_rows_per_group: int = Field(default=20, ge=1, description="CSV rows per text document")
+    summary_max_files: int = Field(default=30, ge=0, description="Files given an LLM topic summary")
+    summary_sample_chunks: int = Field(default=4, ge=1, le=20)
 
 
 @lru_cache(maxsize=1)

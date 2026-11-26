@@ -5,7 +5,7 @@ retrieval agent. It interviews the requester, checks which topics the documents 
 support, generates a declarative agent definition and an eval set, then judges and
 optimizes the agent (max 3 iterations) and writes an honest quality report.
 
-> Status: **Step 1 of 11 (foundation)**. Config, LLM layer, schemas and run tracking only.
+> Status: **Step 2 of 11**. Foundation + document processing and retrieval index.
 
 ## Setup (Windows / PowerShell)
 
@@ -30,6 +30,17 @@ optimizes the agent (max 3 iterations) and writes an honest quality report.
 To use a cloud model instead, set `FORGEAI_LLM_PROVIDER=cloud` plus
 `FORGEAI_CLOUD_BASE_URL`, `FORGEAI_CLOUD_API_KEY` and `FORGEAI_CLOUD_MODEL` in `.env`.
 Failed cloud calls fall back to Ollama automatically.
+
+## Inspect and query a document folder
+
+```powershell
+.venv\Scripts\python scripts\index_folder.py "C:\path\to\your\docs"
+```
+Prints an inventory (file types, pages, chunks, CSV columns, LLM topic summaries), indexes
+the folder into ChromaDB, then opens a `query>` prompt that returns the top-k chunks with
+similarity scores. Useful options: `--no-llm`, `--strategy fixed|paragraph|sentence_window`,
+`--chunk-size 800`, `--overlap 120`, `--top-k 5`, `--min-score 0.3`, `-q "question"` (repeatable,
+non-interactive). Supported files: .pdf, .md, .txt, .csv, .docx (others are listed as skipped).
 
 ## Layout
 See `CLAUDE.md` for the architecture, conventions and progress log.
