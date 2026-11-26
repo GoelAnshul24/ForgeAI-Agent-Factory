@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Secrets
+.env
+
+# Local state (run artifacts for demos are committed explicitly)
+runs/*.sqlite3
+runs/*.sqlite3-journal
+chroma/
+**/chroma_db/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
