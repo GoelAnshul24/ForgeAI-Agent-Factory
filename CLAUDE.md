@@ -46,12 +46,13 @@ forgeai/
   docproc/           models, loaders (pdf/md/txt/csv/docx), chunking, indexer (Chroma), inventory
   tools/             Tool base + 4 tools + ToolRegistry (see "Tool registry" below)
   intake/            interviewer, groundability guard, artifacts, pipeline (see "Intake" below)
+  generator/         heuristics, tool selection, system prompt, validator, pipeline (see "Generator")
   prompts/           every LLM prompt as <name>.v<N>.md + loader (load_prompt, {{placeholders}})
 runs/                per-run artifacts runs/<run_id>/ (+ forgeai.sqlite3, chroma/ — gitignored)
 tests/               pytest, no LLM/network calls (except indexer tests: local embedding model)
   fixtures/docs      tiny neutral fixture folder (2 md + 1 csv, fictional research station)
   fixtures/intake    brief_gap.txt (asks for salaries/payroll the docs lack), answers.json
-scripts/             CLI utilities (check_setup, index_folder, try_tools, run_intake)
+scripts/             CLI utilities (check_setup, index_folder, try_tools, run_intake, run_generate)
 docs/                assignment PDF + design overview
 ```
 
@@ -75,9 +76,50 @@ docs/                assignment PDF + design overview
 
 ## Development plan (11 steps)
 Step 1 foundation → 2 document ingestion & indexing → 3 tool registry → 4 intake interviewer +
-groundability guard → 5+ (set by the user per step; expected: agent generator, generic runtime /
+groundability guard → 5 agent generator → 6+ (set by the user per step; expected: generic runtime /
 chat runner, eval generator, judge, critic–optimizer loop, reporting + API, demos & unseen-brief
 hardening). Record the actual step content in the progress log.
+
+## Generator (`forgeai/generator/`, core req. 3)
+`run_generate(run_dir, llm, index=True)` reads requirements.json, inventory.json,
+groundability_report.json → `generate_agent_config(...)` → `validate_agent_config` → writes
+agent_config.json, agent_config.md, generation_log.json; builds Chroma collection
+`forge_<run_id>_agent` with the chosen chunking. DB: generating → generated | failed; iteration 0
+recorded. CLI: `scripts/run_generate.py runs/<run_id> [--no-index]`.
+- `heuristics.py` (no LLM): strategy by dominant prose type (md/docx → paragraph, pdf/txt →
+  sentence_window); chunk_size by mean prose length (<3k: 600, <30k: 800, else 1000); overlap 10%
+  (paragraph) / 15%; top_k by chunk count (<20: 4, <300: 5, else 6); similarity floor 0.25;
+  `refusal_policy.min_top_score` = guard partial threshold (0.30). Rationale strings stored.
+- `tool_selection.py`: layer 1 LLM proposal (`tool_selection.v1`) is advisory; layer 2 decides from
+  evidence text = brief + must_answer topics + non-`auto` answers, with must-refuse phrases removed.
+  csv_lookup: CSV exists (hard veto otherwise) AND (guard evidence for a kept topic came from a CSV, or
+  brief/topic words match column names/values). weather: explicit weather terms only (place names
+  are not evidence). calculator: compute verbs, or money/quantity words + a numeric CSV column.
+  current_date: deadline/expiry/today/days-until wording. LLM proposal alone never attaches anything.
+  One `ToolDecision` per registry tool, reason starts "attached because"/"rejected because".
+- `system_prompt.py` (hybrid): LLM writes persona only (`system_prompt_writer.v1`; sees the brief with
+  must-refuse phrases stripped); a persona mentioning a refused topic is rejected (1 retry, then a
+  deterministic persona). Fixed sections: `## Role`, `## Topics you answer`, `## Grounding rule`,
+  `## Refusal rules`, `## Citation rule`, `## Tools`, `## Output format`. Refusal reasons in the
+  prompt are short ("the documents do not cover this topic"); diagnostics stay in requirements.json.
+- `validator.py`: tools ⊆ registry and == attached decisions; one decision per tool; csv_lookup ⇒
+  csv_tables; similarity floor ≤ min_top_score; all sections present; no placeholders (`{{x}}`,
+  `{name}`, `[INSERT…]`, TODO); refusal section names every refused topic + the message; tools
+  section lists exactly the attached tools; contract fields shown; requirements' refuse topics covered.
+- `conflicts.py` (refuse vs answer precedence): refuse topics are split into **absolute** (moved by the
+  guard: unsupported flag or guard `refuse_reasons`; always refused, never carved out) and **policy**
+  (broad writer/`--auto` categories). Post-groundability `must_answer_topics` win over policy topics:
+  the prompt always states `PRECEDENCE_RULE`, and detected overlaps (shared stemmed terms, or MiniLM
+  cosine ≥ 0.25) become explicit carve-outs `refusal_policy.refuse_topic_exceptions` + `design_notes.
+  topic_conflicts`. False positives are harmless (they only permit an already-supported topic);
+  detection failure falls back to shared terms. Calibration: real overlaps 0.26–0.33, unrelated ≤ 0.25.
+- Schema (`schemas/agent_config.py`): `AgentAnswer {answer, sources, confidence: high|medium|low,
+  refused, refusal_reason}` is the runtime reply contract (`OutputContract.validate_answer`);
+  `RefusalPolicy {conditions, min_top_score, refuse_topics, refuse_topic_reasons, refusal_message}`;
+  `AgentConfig` adds `answer_topics`, `partial_topics`, `knowledge`, `design_notes`, `provenance`.
+- For Step 6 (runtime): the tool protocol's final `{"answer": "..."}` (`FinalAnswer`, extra=forbid)
+  must be reconciled with `AgentAnswer` (parse the final reply as AgentAnswer); enforce
+  `min_top_score` in code, not only in the prompt.
 
 ## Intake (`forgeai/intake/`, core req. 1 + 2)
 `run_intake(brief, folder, mode, answers_file, policy, run_id, llm, ...)` → `IntakeOutcome`:
@@ -173,3 +215,27 @@ at 6000 chars.
   - Full unattended run (`--auto`) on `tests/fixtures/intake/brief_gap.txt` flags and moves
     "staff salaries" and "payroll schedule" to must_refuse. ~18 LLM calls, ~15k tokens, ~5 min on CPU.
   - 215 tests passing.
+- **Step 5 (2026-11-27): Agent generator. Done.** See "Generator" section. Planned in plan mode;
+  decisions confirmed by the user: weather needs explicit weather terms (location alone never counts);
+  hybrid system prompt (LLM persona + fixed rule sections).
+  - New: `forgeai/generator/` (heuristics, tool_selection, system_prompt, validator, generator,
+    artifacts, pipeline), `scripts/run_generate.py`, prompts `tool_selection.v1`,
+    `system_prompt_writer.v1`. Schema: `AgentAnswer`, JSON `OutputContract`, richer `RefusalPolicy`,
+    `KnowledgeBase`, `ToolDecision`, `DesignNotes`, `Provenance`. DB status `generated`.
+  - Deviation from plan: an LLM proposal alone never attaches csv_lookup either; it needs guard
+    evidence from a CSV or brief words matching column names/values (`table_term_matches`).
+  - Live (qwen2.5:3b) on runs/sanity-gap-v2: csv_lookup + calculator attached (calculator added by the
+    validator: "cost" + numeric `unit_cost_eur`), weather/current_date rejected, validation passed,
+    9 chunks indexed, 3 LLM calls ~1.8k tokens. Docs-only copy (md only): no tools; the LLM's
+    csv_lookup proposal was vetoed (no CSV).
+  - Live fixes: guard diagnostics leaked into refusal reasons (now short reasons); persona invented
+    a "museum" (now sees the brief); persona echoed refused topics from the brief (now stripped).
+  - Fixed before commit: broad assumed refuse topics ("financial matters") could override supported
+    answer topics ("instruments in stock and their costs"). Now resolved by `conflicts.py` (see
+    Generator section): absolute (unsupported) vs policy refusals, answer-topic precedence, explicit
+    carve-outs. `RefusalPolicy` gained `absolute_refuse_topics`, `answer_topics_take_precedence`,
+    `refuse_topic_exceptions` (schema forbids exceptions on absolute topics); validator checks them.
+  - Live re-run: gap run → 'financial matters' carves out the costs topic (semantic), 'staff salaries'
+    and 'payroll schedule' stay absolute, no false conflicts for personal/legal matters; docs-only run
+    → no tools, no conflicts. Both validated.
+  - 252 tests passing (37 in tests/test_generator.py, 6 of them for refuse/answer conflicts).

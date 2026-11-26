@@ -5,8 +5,8 @@ retrieval agent. It interviews the requester, checks which topics the documents 
 support, generates a declarative agent definition and an eval set, then judges and
 optimizes the agent (max 3 iterations) and writes an honest quality report.
 
-> Status: **Step 4 of 11**. Foundation, document processing + retrieval index, tool registry,
-> intake interviewer + groundability guard.
+> Status: **Step 5 of 11**. Foundation, document processing + retrieval index, tool registry,
+> intake interviewer + groundability guard, agent generator.
 
 ## Setup (Windows / PowerShell)
 
@@ -53,6 +53,16 @@ them as assumptions). Use `--answers-file answers.json` for pre-written answers,
 an interactive dialogue. `--policy block|downgrade_to_refuse|warn` controls what happens to topics
 the documents cannot support (default: move them to must-refuse). Artifacts land in
 `runs/<run_id>/` (`requirements.md`, `groundability_report.md`, ...). Exit code 3 = blocked.
+
+## Generate the agent
+
+```powershell
+.venv\Scripts\python scripts\run_generate.py runs\<run_id>
+```
+Reads the intake artifacts of a run and writes `agent_config.json` (the declarative agent),
+`agent_config.md` (readable: tool decisions with reasons, parameters with rationale, full system
+prompt) and `generation_log.json`, then indexes the documents with the chosen chunking
+(`--no-index` to skip).
 
 ## Layout
 See `CLAUDE.md` for the architecture, conventions and progress log.

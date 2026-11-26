@@ -24,3 +24,5 @@ embeds prompt text inline: it loads it from here.
 | `intake_auto_answers.v1.md` | Intake, unattended mode: default answers recorded as assumptions | `intake.interviewer.AutoAnswers` |
 | `requirements_writer.v1.md` | Intake: brief + Q&A + inventory → requirements draft | `intake.interviewer.RequirementsDraft` |
 | `groundability_check.v1.md` | Groundability guard: does retrieved evidence support a topic? (quote required) | `intake.groundability.GroundabilityCheck` |
+| `tool_selection.v1.md` | Generator (Step 5), layer 1: advisory tool proposal (layer 2 rules decide) | `generator.tool_selection.ToolProposal` |
+| `system_prompt_writer.v1.md` | Generator: persona part of the system prompt (rules are fixed templates) | `generator.system_prompt.PersonaDraft` |

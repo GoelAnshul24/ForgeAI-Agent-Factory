@@ -49,7 +49,8 @@ CREATE TABLE IF NOT EXISTS scores (
 """
 
 RUN_STATUSES = frozenset({
-    "created", "intake", "intake_done", "blocked", "generating", "evaluating", "optimizing",
+    "created", "intake", "intake_done", "blocked", "generating", "generated", "evaluating",
+    "optimizing",
     "completed", "failed",
 })
 
