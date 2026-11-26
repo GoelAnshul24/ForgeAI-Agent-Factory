@@ -42,14 +42,16 @@ forgeai/
   config.py          settings from .env (pydantic-settings)
   db.py              SQLite run tracking (runs, iterations, scores)
   llm/               LLMClient interface, Ollama + cloud clients, factory w/ fallback
-  schemas/           Pydantic models: requirements, agent_config, evals, optimization
+  schemas/           Pydantic models: requirements, agent_config, evals, optimization, groundability
   docproc/           models, loaders (pdf/md/txt/csv/docx), chunking, indexer (Chroma), inventory
-  prompts/           every LLM prompt as <name>.v<N>.md + loader (load_prompt, {{placeholders}})
-runs/                per-run artifacts (requirements, definitions, evals, logs, scorecards)
-tests/               pytest, no network required
-  tests/fixtures/docs  tiny neutral fixture folder (2 md + 1 csv, fictional research station)
   tools/             Tool base + 4 tools + ToolRegistry (see "Tool registry" below)
-scripts/             CLI utilities (check_setup.py, index_folder.py, try_tools.py)
+  intake/            interviewer, groundability guard, artifacts, pipeline (see "Intake" below)
+  prompts/           every LLM prompt as <name>.v<N>.md + loader (load_prompt, {{placeholders}})
+runs/                per-run artifacts runs/<run_id>/ (+ forgeai.sqlite3, chroma/ — gitignored)
+tests/               pytest, no LLM/network calls (except indexer tests: local embedding model)
+  fixtures/docs      tiny neutral fixture folder (2 md + 1 csv, fictional research station)
+  fixtures/intake    brief_gap.txt (asks for salaries/payroll the docs lack), answers.json
+scripts/             CLI utilities (check_setup, index_folder, try_tools, run_intake)
 docs/                assignment PDF + design overview
 ```
 
@@ -72,10 +74,32 @@ docs/                assignment PDF + design overview
 - Run tests: `.venv\Scripts\python -m pytest -q`.
 
 ## Development plan (11 steps)
-Step 1 foundation → 2 document ingestion & indexing → 3 tool registry → 4+ (set by the user per
-step; expected: intake interviewer, groundability guard, agent generator, generic runtime / chat
-runner, eval generator, judge, critic–optimizer loop, reporting + API, demos & unseen-brief hardening).
-Record the actual step content in the progress log.
+Step 1 foundation → 2 document ingestion & indexing → 3 tool registry → 4 intake interviewer +
+groundability guard → 5+ (set by the user per step; expected: agent generator, generic runtime /
+chat runner, eval generator, judge, critic–optimizer loop, reporting + API, demos & unseen-brief
+hardening). Record the actual step content in the progress log.
+
+## Intake (`forgeai/intake/`, core req. 1 + 2)
+`run_intake(brief, folder, mode, answers_file, policy, run_id, llm, ...)` → `IntakeOutcome`:
+load → inventory → interview → index (Chroma collection `collection_name_for(run_id, "docs")`,
+reusable later) → groundability → artifacts in `runs/<run_id>/`: brief.txt, inventory.{json,md},
+clarifying_questions.json, requirements.{json,md}, groundability_report.{json,md}, intake_log.json.
+DB status: intake → intake_done | blocked | failed.
+- Interviewer: ≤5 questions (cap enforced in code, duplicates dropped); modes `interactive`
+  (blank reply → assumed default), `answers_file` (JSON list or `{"1": ...}`/`{question: ...}`,
+  optionally wrapped in `{"answers": ...}`), `auto` (LLM defaults recorded as `assumptions`).
+  Every LLM failure degrades to a recorded fallback; `auto` never reads stdin. Topics that are
+  only CSV column names are dropped.
+- Guard, per must-answer topic: retrieval verdict = max cosine (supported ≥ 0.45, partial ≥ 0.30)
+  AND lexical coverage of the topic's content words in the evidence (≥ 0.67 / ≥ 0.5; light stemmer,
+  filler words like "rules"/"policy" ignored). LLM check (`groundability_check.v1`) must quote the
+  supporting sentence; a quote not found in the evidence downgrades its verdict. Final = most
+  conservative; the LLM is skipped when retrieval already says unsupported.
+- Policies (`FORGEAI_GROUNDABILITY_POLICY`): `downgrade_to_refuse` (default: unsupported →
+  must_refuse_topics + `refuse_reasons`), `block` (report.blocked, CLI exit 3), `warn` (kept, flagged).
+  Partial topics stay in must_answer, flagged "answer only covered aspects".
+- CSV tables get a schema chunk (`csv_schema_document`: columns in plain words + sample values) so
+  table topics are retrievable.
 
 ## Tool registry (`forgeai/tools/`)
 Exactly four tools; each has `name`, `description`, `when_to_use`, `when_not_to_use`, a Pydantic
@@ -131,3 +155,21 @@ at 6000 chars.
   - Known limits: a timed-out tool's worker thread is abandoned, not killed (fine for these tools);
     `AgentConfig.tools` is not yet cross-checked against the registry (generator step will call
     `validate_selection`).
+- **Step 4 (2026-11-27): Intake interviewer + groundability guard. Done.** See "Intake" section.
+  - New: `forgeai/intake/` (interviewer, groundability, artifacts, pipeline), `schemas/groundability.py`,
+    `scripts/run_intake.py`, prompts `intake_questions.v1`, `intake_auto_answers.v1`,
+    `requirements_writer.v1`, `groundability_check.v1`. Requirements gained `brief`, `assumptions`,
+    `refuse_reasons`; `must_answer_topics` may now be empty; refuse wins over answer.
+    `ClarifyingQA` gained `purpose`, `source`. DB: `create_run(run_id=...)`, statuses intake_done/blocked.
+  - Calibration on fixtures (MiniLM, short topic phrases): covered topics 0.41–0.66, uncovered/near-miss
+    0.10–0.50 → similarity alone cannot separate them; lexical coverage does (covered 1.0 except
+    synonym cases ~0.5; near-misses ≤ 0.5). qwen2.5:3b as judge was wrong in both directions
+    (rejected "water recycling" when asked about completeness; accepted irrelevant quotes when
+    lenient) → it can only downgrade, and must quote verifiable evidence.
+  - Live probe, 15 topics: 8 covered → 5 supported + 3 partial (0 wrongly refused); 7 near-miss/uncovered
+    → 5 unsupported + 2 partial ("wind turbine maintenance schedule", "drinking water quality test
+    results": kept but flagged). Known limit: synonyms absent from the docs (e.g. "prices" vs "cost")
+    cap a topic at partial.
+  - Full unattended run (`--auto`) on `tests/fixtures/intake/brief_gap.txt` flags and moves
+    "staff salaries" and "payroll schedule" to must_refuse. ~18 LLM calls, ~15k tokens, ~5 min on CPU.
+  - 215 tests passing.

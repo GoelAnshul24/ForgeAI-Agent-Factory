@@ -48,9 +48,10 @@ CREATE TABLE IF NOT EXISTS scores (
 );
 """
 
-RUN_STATUSES = frozenset(
-    {"created", "intake", "generating", "evaluating", "optimizing", "completed", "failed"}
-)
+RUN_STATUSES = frozenset({
+    "created", "intake", "intake_done", "blocked", "generating", "evaluating", "optimizing",
+    "completed", "failed",
+})
 
 
 def _now() -> str:
@@ -79,11 +80,23 @@ def transaction(conn: sqlite3.Connection) -> Iterator[sqlite3.Connection]:
         raise
 
 
+def new_run_id() -> str:
+    """A sortable, unique run id like `20261127-101500-a1b2c3`."""
+    return datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+
+
 def create_run(
-    conn: sqlite3.Connection, brief: str, docs_dir: str, meta: dict[str, Any] | None = None
+    conn: sqlite3.Connection,
+    brief: str,
+    docs_dir: str,
+    meta: dict[str, Any] | None = None,
+    run_id: str | None = None,
 ) -> str:
-    """Insert a new run and return its id."""
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+    """Insert a new run and return its id (generated unless `run_id` is given).
+
+    Raises `sqlite3.IntegrityError` if `run_id` already exists.
+    """
+    run_id = run_id or new_run_id()
     ts = _now()
     with transaction(conn):
         conn.execute(

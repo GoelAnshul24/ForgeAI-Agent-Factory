@@ -78,9 +78,16 @@ def test_top_k_and_min_score(fixture_index: str, client: Any, embedder: Any) -> 
 
 
 def test_csv_metadata_roundtrip(fixture_index: str, client: Any, embedder: Any) -> None:
-    hit = _ask("barometer stock", fixture_index, client, embedder, top_k=1)[0]
-    assert hit.chunk.file_type == "csv"
-    assert hit.chunk.meta["row_start"] == 1
+    hits = _ask("barometer stock", fixture_index, client, embedder, top_k=3)
+    assert hits[0].chunk.file_type == "csv"
+    metas = [h.chunk.meta for h in hits if h.chunk.source == "instruments.csv"]
+    assert {"row_start": 1, "row_end": 5} in metas or {"table_schema": True} in metas
+
+
+def test_csv_schema_chunk_makes_tables_findable(fixture_index: str, client: Any,
+                                                embedder: Any) -> None:
+    hit = _ask("instrument prices", fixture_index, client, embedder, top_k=1)[0]
+    assert hit.chunk.source == "instruments.csv" and hit.score >= 0.45
 
 
 def test_collection_metadata(fixture_index: str, client: Any) -> None:

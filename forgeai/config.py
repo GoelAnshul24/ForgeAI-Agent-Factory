@@ -44,6 +44,12 @@ class Settings(BaseSettings):
     runs_dir: Path = PROJECT_ROOT / "runs"
     db_path: Path = PROJECT_ROOT / "runs" / "forgeai.sqlite3"
 
+    # Intake & groundability guard
+    groundability_policy: Literal["block", "downgrade_to_refuse", "warn"] = "downgrade_to_refuse"
+    groundability_supported_min: float = Field(default=0.45, ge=0, le=1)
+    groundability_partial_min: float = Field(default=0.30, ge=0, le=1)
+    groundability_top_k: int = Field(default=5, ge=1, le=20)
+
     # Tools
     tool_timezone: str = Field(default="UTC", description="Default IANA zone for current_date")
 

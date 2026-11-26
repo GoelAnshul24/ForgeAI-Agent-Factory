@@ -51,7 +51,13 @@ def test_requirements_rejects_more_than_five_questions() -> None:
         _req(clarifying_qa=qa)
 
 
-@pytest.mark.parametrize("bad", [{"must_answer_topics": []}, {"scope": ""}, {"extra_field": 1}])
+def test_requirements_refuse_wins_over_answer() -> None:
+    r = _req(must_answer_topics=["setup", "pricing"], must_refuse_topics=["Pricing"])
+    assert r.must_answer_topics == ["setup"]
+
+
+@pytest.mark.parametrize("bad", [{"audience": ""}, {"scope": ""}, {"extra_field": 1},
+                                 {"clarifying_qa": [{"question": "Q?", "source": "guess"}]}])
 def test_requirements_invalid(bad: dict) -> None:
     with pytest.raises(ValidationError):
         _req(**bad)

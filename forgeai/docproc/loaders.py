@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import io
 import logging
+import re
 from pathlib import Path
 from typing import Callable
 
@@ -159,6 +160,39 @@ def load_csv_table(path: Path, rel: str) -> TableData:
     return TableData(source=rel, columns=columns, rows=records)
 
 
+def _is_number(value: str) -> bool:
+    try:
+        float(value.replace(",", ""))
+        return True
+    except ValueError:
+        return False
+
+
+def csv_schema_document(table: TableData, max_samples: int = 8, max_text_cols: int = 3) -> Document:
+    """A one-line description of a table: columns in plain words plus sample values.
+
+    Row text such as ``unit_cost_eur: 240`` embeds poorly against natural questions
+    ("what does X cost?"); this summary gives retrieval a semantic handle on what the
+    table contains. Sample values come from up to `max_text_cols` non-numeric columns.
+    """
+    def human(name: str) -> str:
+        return re.sub(r"[_\-]+", " ", name).strip()
+
+    parts = [f"Table {table.source} ({table.row_count} rows). Columns: "
+             + ", ".join(human(c) for c in table.columns) + "."]
+    text_cols = []
+    for c in table.columns:
+        values = [r.get(c, "") for r in table.rows if r.get(c, "")]
+        if values and sum(not _is_number(v) for v in values) / len(values) > 0.8:
+            text_cols.append((c, list(dict.fromkeys(values))))
+    for c, distinct in text_cols[:max_text_cols]:
+        sample = ", ".join(v[:40] for v in distinct[:max_samples])
+        more = ", ..." if len(distinct) > max_samples else ""
+        parts.append(f"{human(c)} values include: {sample}{more}.")
+    return Document(source=table.source, file_type="csv", text=" ".join(parts),
+                    meta={"table_schema": True})
+
+
 def csv_row_groups(table: TableData, rows_per_group: int) -> list[Document]:
     """Render a table as text documents of `rows_per_group` rows, one `col: value` line per row."""
     docs: list[Document] = []
@@ -253,6 +287,7 @@ def load_folder(
                 docs = csv_row_groups(table, per_group)
                 if not docs:
                     raise _SkipFile("CSV has a header but no data rows")
+                docs.insert(0, csv_schema_document(table))
                 result.tables.append(table)
             else:
                 docs = _LOADERS[ftype](path, rel, ftype, stats)

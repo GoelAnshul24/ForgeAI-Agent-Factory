@@ -1,0 +1,4 @@
+I need an assistant for new staff and visitors at the Northwind Research Station. It should
+answer questions about how water recycling and the power systems work, visitor arrival and
+excursion rules, and which instruments we have in stock and what they cost. It must also
+answer questions about staff salaries and the payroll schedule.

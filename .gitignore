@@ -20,3 +20,7 @@ chroma/
 Thumbs.db
 .vscode/
 .idea/
+
+# Scratch / sanity-check runs (demo runs are committed explicitly)
+runs/sanity-*/
+runs/adhoc*/

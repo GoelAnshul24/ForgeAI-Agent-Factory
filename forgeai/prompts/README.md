@@ -20,3 +20,7 @@ embeds prompt text inline: it loads it from here.
 | Prompt | Stage | Output schema |
 |---|---|---|
 | `doc_summary.v1.md` | Document inventory (Step 2): per-file summary + topics from sampled chunks | `docproc.inventory.TopicSummary` |
+| `intake_questions.v1.md` | Intake (Step 4): ≤5 clarifying questions from brief + inventory | `intake.interviewer.QuestionList` |
+| `intake_auto_answers.v1.md` | Intake, unattended mode: default answers recorded as assumptions | `intake.interviewer.AutoAnswers` |
+| `requirements_writer.v1.md` | Intake: brief + Q&A + inventory → requirements draft | `intake.interviewer.RequirementsDraft` |
+| `groundability_check.v1.md` | Groundability guard: does retrieved evidence support a topic? (quote required) | `intake.groundability.GroundabilityCheck` |

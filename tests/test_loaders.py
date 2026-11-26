@@ -26,7 +26,13 @@ def test_csv_kept_as_table_and_row_groups() -> None:
     (table,) = res.tables
     assert table.columns == ["item_id", "name", "category", "unit_cost_eur", "in_stock"]
     assert table.row_count == 5 and table.rows[0]["name"] == "Digital barometer"
-    groups = [d for d in res.documents if d.file_type == "csv"]
+    csv_docs = [d for d in res.documents if d.file_type == "csv"]
+    schema, groups = csv_docs[0], csv_docs[1:]
+    assert schema.meta == {"table_schema": True}
+    assert schema.text.startswith("Table instruments.csv (5 rows). Columns: item id, name, "
+                                  "category, unit cost eur, in stock.")
+    assert "name values include: Digital barometer, Anemometer cup set" in schema.text
+    assert "unit cost eur values" not in schema.text  # numeric columns are not sampled
     assert [(g.meta["row_start"], g.meta["row_end"]) for g in groups] == [(1, 2), (3, 4), (5, 5)]
     assert "name: Digital barometer" in groups[0].text
 

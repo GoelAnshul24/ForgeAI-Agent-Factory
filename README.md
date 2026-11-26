@@ -5,7 +5,8 @@ retrieval agent. It interviews the requester, checks which topics the documents 
 support, generates a declarative agent definition and an eval set, then judges and
 optimizes the agent (max 3 iterations) and writes an honest quality report.
 
-> Status: **Step 3 of 11**. Foundation, document processing + retrieval index, tool registry.
+> Status: **Step 4 of 11**. Foundation, document processing + retrieval index, tool registry,
+> intake interviewer + groundability guard.
 
 ## Setup (Windows / PowerShell)
 
@@ -41,6 +42,17 @@ the folder into ChromaDB, then opens a `query>` prompt that returns the top-k ch
 similarity scores. Useful options: `--no-llm`, `--strategy fixed|paragraph|sentence_window`,
 `--chunk-size 800`, `--overlap 120`, `--top-k 5`, `--min-score 0.3`, `-q "question"` (repeatable,
 non-interactive). Supported files: .pdf, .md, .txt, .csv, .docx (others are listed as skipped).
+
+## Run intake (requirements + groundability guard)
+
+```powershell
+.venv\Scripts\python scripts\run_intake.py "C:\path\to\docs" --brief-file brief.txt --auto
+```
+`--auto` runs unattended (the LLM proposes answers to its own clarifying questions and records
+them as assumptions). Use `--answers-file answers.json` for pre-written answers, or omit both for
+an interactive dialogue. `--policy block|downgrade_to_refuse|warn` controls what happens to topics
+the documents cannot support (default: move them to must-refuse). Artifacts land in
+`runs/<run_id>/` (`requirements.md`, `groundability_report.md`, ...). Exit code 3 = blocked.
 
 ## Layout
 See `CLAUDE.md` for the architecture, conventions and progress log.
