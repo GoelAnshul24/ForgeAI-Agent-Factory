@@ -50,6 +50,14 @@ class Settings(BaseSettings):
     groundability_partial_min: float = Field(default=0.30, ge=0, le=1)
     groundability_top_k: int = Field(default=5, ge=1, le=20)
 
+    # Judge
+    judge_provider: Literal["ollama", "cloud", "same"] = Field(
+        default="same", description="'same' = the agent's LLM client")
+    judge_model: str = Field(default="", description="e.g. a different Ollama model to reduce "
+                                                     "self-preference; empty = agent model")
+    judge_pass_threshold: float = Field(default=0.6, ge=0, le=1)
+    judge_votes: int = Field(default=3, ge=1, le=7, description="LLM runs per gray-zone criterion")
+
     # Tools
     tool_timezone: str = Field(default="UTC", description="Default IANA zone for current_date")
 

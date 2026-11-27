@@ -37,3 +37,5 @@ embeds prompt text inline: it loads it from here.
 | `eval_out_of_scope.v1.md` | Eval generator: batch of must-refuse questions | `evals.generator.OOSDraft` |
 | `eval_oos_refuse_topic.v1.md`, `eval_oos_in_domain.v1.md` | Task blocks: refuse-topic vs in-domain unanswerable questions | (inserted into `eval_out_of_scope`) |
 | `eval_oos_verify.v1.md` | Eval generator: veto check for relaxed-band out-of-scope candidates (answerable → dropped) | `evals.generator.AnswerabilityCheck` |
+| `judge_rubric.v1.md` | Judge (Step 8): one criterion, one answer, reference facts/context; ignore length | `schemas.judge.JudgeVerdict` |
+| `judge_criterion_{correct,grounded,refusal}.v1.md` | Criterion blocks inserted into the rubric | (inserted) |

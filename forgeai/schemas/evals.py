@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -183,6 +183,17 @@ class Scorecard(BaseModel):
         default_factory=dict, description='e.g. {"answerable": {"total": 12, "passed": 9}}'
     )
     failures_by_category: dict[str, int] = Field(default_factory=dict)
+    # Step 8 (judge) fields, all optional so older scorecards still validate
+    mean_score: float | None = None
+    pass_threshold: float | None = None
+    by_subtype: dict[str, dict[str, int]] = Field(default_factory=dict)
+    failure_flags: dict[str, int] = Field(default_factory=dict)
+    llm_judged_cases: int = 0
+    disagreements: int = 0
+    judge_model: str = ""
+    agent_model: str = ""
+    same_model: bool = False
+    judge_reliability: dict[str, Any] | None = None
 
     @property
     def pass_rate(self) -> float:

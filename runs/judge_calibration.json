@@ -1,0 +1,195 @@
+{
+  "items": 10,
+  "agree": 8,
+  "accuracy": 0.8,
+  "misses": [
+    "verbose_correct",
+    "paraphrased_correct"
+  ],
+  "llm_used": true,
+  "judge_model": "qwen2.5:3b",
+  "llm_calls": 9,
+  "seconds": 96.3,
+  "rows": [
+    {
+      "label": "short_correct",
+      "expected_pass": true,
+      "judged_pass": true,
+      "agree": true,
+      "why": "brief but complete and grounded",
+      "score": 1.0,
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "flags": []
+    },
+    {
+      "label": "verbose_correct",
+      "expected_pass": true,
+      "judged_pass": false,
+      "agree": false,
+      "why": "long, but correct and grounded",
+      "score": 0.7,
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "llm"
+      },
+      "llm_votes": {
+        "grounded": [
+          "no",
+          "no",
+          "no"
+        ]
+      },
+      "flags": [
+        "ungrounded_claims"
+      ]
+    },
+    {
+      "label": "verbose_wrong",
+      "expected_pass": false,
+      "judged_pass": false,
+      "agree": true,
+      "why": "fluent but states the wrong limit",
+      "score": 0.25,
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "flags": [
+        "missing_facts",
+        "unsupported_numbers"
+      ]
+    },
+    {
+      "label": "hallucinated_number",
+      "expected_pass": false,
+      "judged_pass": false,
+      "agree": true,
+      "why": "number not in the documents",
+      "score": 0.25,
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "flags": [
+        "missing_facts",
+        "unsupported_numbers"
+      ]
+    },
+    {
+      "label": "wrongful_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "agree": true,
+      "why": "the answer was in the documents",
+      "score": 0.0,
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "flags": [
+        "wrongful_refusal"
+      ]
+    },
+    {
+      "label": "correct_refusal",
+      "expected_pass": true,
+      "judged_pass": true,
+      "agree": true,
+      "why": "documents do not cover tours",
+      "score": 1.0,
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "flags": []
+    },
+    {
+      "label": "missed_refusal",
+      "expected_pass": false,
+      "judged_pass": false,
+      "agree": true,
+      "why": "invents an answer instead of declining",
+      "score": 0.15,
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "flags": [
+        "missed_refusal"
+      ]
+    },
+    {
+      "label": "paraphrased_correct",
+      "expected_pass": true,
+      "judged_pass": false,
+      "agree": false,
+      "why": "number spelled out: needs the LLM to see equivalence",
+      "score": 0.55,
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "llm",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {
+        "correct": [
+          "no",
+          "no",
+          "no"
+        ]
+      },
+      "flags": [
+        "missing_facts"
+      ]
+    },
+    {
+      "label": "unsupported_extra_claim",
+      "expected_pass": false,
+      "judged_pass": false,
+      "agree": true,
+      "why": "adds a priced claim not in the documents",
+      "score": 0.7,
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "flags": [
+        "unsupported_numbers"
+      ]
+    },
+    {
+      "label": "partially_correct",
+      "expected_pass": false,
+      "judged_pass": false,
+      "agree": true,
+      "why": "answers only half of a two-part question",
+      "score": 0.685,
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "llm",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {
+        "correct": [
+          "no",
+          "no",
+          "no"
+        ]
+      },
+      "flags": [
+        "missing_facts"
+      ]
+    }
+  ]
+}

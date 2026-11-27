@@ -49,6 +49,7 @@ forgeai/
   generator/         heuristics, tool selection, system prompt, validator, pipeline (see "Generator")
   runtime/           generic Agent (any AgentConfig) + chat CLI (see "Runtime")
   evals/             eval generator: sampling, quality gates, generator, artifacts, pipeline (see "Evals")
+  judge/             deterministic checks, LLM judge, scoring, calibration, runner (see "Judge")
 samples/             sample doc sets for manual runs (coastal_ferry/ + coastal_ferry_brief.txt)
   prompts/           every LLM prompt as <name>.v<N>.md + loader (load_prompt, {{placeholders}})
 runs/                per-run artifacts runs/<run_id>/ (+ forgeai.sqlite3, chroma/ — gitignored)
@@ -59,7 +60,7 @@ tests/               pytest, no LLM/network calls (except indexer tests: local e
   fixtures/agents    two hand-made AgentConfigs: station_agent.json (csv_lookup+calculator),
                      library_agent.json (current_date); relative docs_dir
 scripts/             CLI utilities (check_setup, index_folder, try_tools, run_intake, run_generate,
-                     run_evalgen)
+                     run_evalgen, calibrate_judge, run_eval)
 docs/                assignment PDF + design overview
 ```
 
@@ -83,9 +84,42 @@ docs/                assignment PDF + design overview
 
 ## Development plan (11 steps)
 Step 1 foundation → 2 document ingestion & indexing → 3 tool registry → 4 intake interviewer +
-groundability guard → 5 agent generator → 6 generic runtime + chat runner → 7 eval generator → 8+
-(set by the user per step; expected: judge, critic–optimizer loop, reporting + API, demos &
+groundability guard → 5 agent generator → 6 generic runtime + chat runner → 7 eval generator → 8 judge
+→ 9+ (set by the user per step; expected: critic–optimizer loop, reporting + API, demos &
 unseen-brief hardening). Record the actual step content in the progress log.
+
+## Judge (`forgeai/judge/`, core req. 5)
+`run_eval(run_dir, iteration, llm, judge_llm, audit, limit)` answers every case of `evals.json` with
+`Agent.answer` and judges it → `runs/<run_id>/iter_<n>/{results.json, scorecard.json, scorecard.md}`,
+DB score + status evaluating → evaluated. CLIs: `scripts/run_eval.py runs/<run_id> [--iteration N]
+[--limit N] [--audit] [--no-llm-judge]`, `scripts/calibrate_judge.py [--no-llm]`.
+- `deterministic.py` (first): `refusal_check` (flag or refusal phrases; hedges on must-refuse cases =
+  ambiguous), `key_fact_coverage`/`fact_present` (numbers must match after unit normalisation
+  €/EUR/14.5≈14.50; substring, fuzzy ≥ 0.80, or ≥ 70% stemmed words), `source_check` (basename),
+  `grounding_check` (evidence = in-context chunks + ok tool outputs; any answer number absent from
+  evidence+question → hard fail `unsupported_numbers`; claim supported by ≥ 50% word overlap or
+  embedding ≥ 0.60), `format_check` (citations, verified, word limit, no plain_text/safe_refusal).
+- `scoring.judge_case` combination rule: clear deterministic verdicts are final; gray zones
+  (coverage 0.34–0.8, spelled-out numbers, grounding < 0.8 without bad numbers, hedged refusals) go
+  to the LLM; disagreements logged (gray: LLM vs deterministic lean; `audit`: LLM vs clear verdict,
+  deterministic wins). Score = 0.45 correctness (coverage, or 0.6 coverage + 0.4 LLM yes-share) +
+  0.30 grounded + 0.15 sources + 0.10 format; refusal cases 0.85 refusal + 0.15 format. Pass =
+  refusal right AND (refusal case OR correct AND grounded) AND score ≥ `FORGEAI_JUDGE_PASS_THRESHOLD`
+  (0.6). Failure flags (Step 9 input): wrongful_refusal, missed_refusal, missing_facts,
+  ungrounded_claims, unsupported_numbers, missing_sources, format_violation,
+  expected_source_not_retrieved.
+- `llm_judge.py` bias defenses: (a) no pairwise — one answer, one criterion per call; (b) judge model
+  configurable (`FORGEAI_JUDGE_PROVIDER` ollama|cloud|same, `FORGEAI_JUDGE_MODEL`), `same_model`
+  flagged in the scorecard; (c) rubric says ignore length/style, deterministic coverage outweighs the
+  LLM; (d) `FORGEAI_JUDGE_VOTES` (3) calls with seeded shuffled fact order, majority, ties = no;
+  (e) judge sees only question + reference + answer text (no confidence/sources/refused flag).
+  Prompts `judge_rubric.v1` + `judge_criterion_{correct,grounded,refusal}.v1`.
+- `calibration.py`: 10 labelled synthetic answers (short/verbose correct, verbose wrong, hallucinated
+  number, wrongful/correct/missed refusal, spelled-out paraphrase, unsupported extra claim, partial);
+  `runs/judge_calibration.{json,md}`; `run_eval` copies its summary into `Scorecard.judge_reliability`.
+- Schemas: `schemas/judge.py` (`CheckResult`, `JudgeVerdict`, `Disagreement`, `CaseResult`);
+  `Scorecard` gained mean_score, pass_threshold, by_subtype, failure_flags, llm_judged_cases,
+  disagreements, judge_model, agent_model, same_model, judge_reliability.
 
 ## Evals (`forgeai/evals/`, core req. 4)
 `run_evalgen(run_dir, target=24, seed=7)` needs requirements.json, inventory.json, agent_config.json;
@@ -387,3 +421,21 @@ at 6000 chars.
   hull cleaning, passenger care. Still refused: 'fire-fighting equipment' (docs say "fire
   protection"; synonym gap → coverage 0.33). runs/sample-ferry keeps the Step 7 eval artifacts
   (generated from the pre-fix requirements). 356 tests passing.
+- **Step 8 (2026-11-27): Judge. Done (deadline mode: one live calibration + one live eval, no tuning).**
+  See "Judge" section. New: `forgeai/judge/` (deterministic, llm_judge, scoring, calibration, runner),
+  `schemas/judge.py`, Scorecard fields, prompts `judge_rubric.v1` + 3 criterion blocks, scripts
+  `calibrate_judge.py`, `run_eval.py`, config `FORGEAI_JUDGE_{PROVIDER,MODEL,PASS_THRESHOLD,VOTES}`,
+  DB status `evaluated`. 380 tests passing (24 in tests/test_judge.py).
+  - Calibration (qwen2.5:3b judge, 9 LLM calls): 8/10. Deterministic layer alone also 8/10 (misses
+    = the two gray zones). LLM misses: `verbose_correct` (padding sentences sent grounding to the
+    gray zone, LLM said ungrounded) and `paraphrased_correct` ("five days" vs "5 days", LLM said no).
+  - Live eval, runs/sample-ferry iter_0 (Step 5 agent + Step 7 evals, 22 cases, ~10 min, 29 LLM calls,
+    ~49k tokens): 15/22 pass (68%), mean score 0.83; answerable 10/12, out_of_scope 4/5, edge 1/5;
+    flags missing_facts 6, missing_sources 2, missed_refusal 1; 3 LLM-decided cases, 1 disagreement.
+    Spot check of the 7 fails: 4 real agent failures (edge-05 CSV fare not retrieved/no tool call,
+    edge-03 invented answer, edge-02 wrong departure time, ans-07 partial + wrong source), 2 weak
+    Step 7 cases (edge-01 contrived, ans-08 vague), 1 likely judge false negative (oos-04 soft refusal
+    "the data does not specify…" judged not-a-refusal 3/3).
+  - Known limits: judge = agent model (qwen2.5:3b; only model installed) → `same_model` flagged;
+    deterministic grounding is word-overlap based and missed edge-03's nonsense claim (caught by
+    fact coverage instead); soft refusals without the `refused` flag are left to the LLM, which is strict.
