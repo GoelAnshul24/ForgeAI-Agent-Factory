@@ -5,8 +5,9 @@ retrieval agent. It interviews the requester, checks which topics the documents 
 support, generates a declarative agent definition and an eval set, then judges and
 optimizes the agent (max 3 iterations) and writes an honest quality report.
 
-> Status: **Step 6 of 11**. Foundation, document processing + retrieval index, tool registry,
-> intake interviewer + groundability guard, agent generator, generic runtime + chat runner.
+> Status: **Step 7 of 11**. Foundation, document processing + retrieval index, tool registry,
+> intake interviewer + groundability guard, agent generator, generic runtime + chat runner,
+> eval generator.
 
 ## Setup (Windows / PowerShell)
 
@@ -63,6 +64,17 @@ Reads the intake artifacts of a run and writes `agent_config.json` (the declarat
 `agent_config.md` (readable: tool decisions with reasons, parameters with rationale, full system
 prompt) and `generation_log.json`, then indexes the documents with the chosen chunking
 (`--no-index` to skip).
+
+## Generate the eval set
+
+```powershell
+.venv\Scripts\python scripts\run_evalgen.py runs\<run_id> --target 24
+```
+Writes `evals.json`, `evals.md` and `eval_generation_log.json`. Cases are generated from the
+documents (answerable facts, must-refuse questions, ambiguous / two-document / false-premise /
+numeric edge cases) and must pass deterministic gates (key facts found in the source chunk, no
+answer leaks, no near-duplicates, out-of-scope questions really unanswerable). Dropped cases are
+logged with a reason; a shortfall is reported, never padded.
 
 ## Chat with a generated agent
 

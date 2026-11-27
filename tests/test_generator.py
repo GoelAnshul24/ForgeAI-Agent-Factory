@@ -458,3 +458,21 @@ def test_schema_and_validator_guard_the_precedence_rules(scripted) -> None:
         PRECEDENCE_RULE, "")})
     assert "lacks the answer-topic precedence rule" in " ".join(
         validate_agent_config(stripped, reg, req).errors)
+
+
+# --- weather needs live-data wording (ferry sample: "weather cancellation rules") -------------
+
+@pytest.mark.parametrize("brief, attached", [
+    ("New crew ask about safety drills, weather cancellation rules and maintenance.", False),
+    ("Explain the bad-weather refund policy and storm procedures.", False),
+    ("Tell staff whether today's weather allows outdoor work.", True),
+    ("Give passengers the forecast for tomorrow's crossing.", True),
+    ("Help field crews plan work around rain and wind speed this week.", True),
+])
+def test_weather_requires_live_data_wording(brief: str, attached: bool) -> None:
+    sel = decide_tools(_req(brief, ["procedures"]), default_registry(), [],
+                       proposal=_proposal("weather"))
+    d = next(x for x in sel.decisions if x.tool == "weather")
+    assert d.attached is attached
+    if not attached and "weather" in brief.lower():
+        assert "documented content" in d.reason

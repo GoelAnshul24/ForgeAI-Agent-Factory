@@ -1,0 +1,44 @@
+{
+  "run_id": "sample-ferry-v3",
+  "mode": "auto",
+  "policy": "downgrade_to_refuse",
+  "folder": "samples\\coastal_ferry",
+  "collection": "forge_sample-ferry-v3_docs",
+  "prompts": [
+    "intake_questions.v1",
+    "intake_auto_answers.v1",
+    "requirements_writer.v1",
+    "requirements_coverage.v1",
+    "groundability_check.v1",
+    "doc_summary.v1"
+  ],
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b"
+  },
+  "usage": {
+    "calls": 20,
+    "failed_calls": 0,
+    "prompt_tokens": 19726,
+    "completion_tokens": 2426,
+    "total_tokens": 22152,
+    "total_latency_s": 439.743
+  },
+  "timings_s": {
+    "load": 0.02,
+    "inventory": 36.14,
+    "interview": 108.38,
+    "index": 30.25,
+    "groundability": 292.42
+  },
+  "warnings": [
+    "Restored subject(s) the brief asks for but the requirements writer dropped: 'travelling with pets'",
+    "2 requested topic(s) are NOT supported by the documents: crew pay rates, overtime rules"
+  ],
+  "blocked": false,
+  "verdicts": {
+    "supported": 8,
+    "partial": 3,
+    "unsupported": 2
+  }
+}

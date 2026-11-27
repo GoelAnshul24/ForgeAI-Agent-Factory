@@ -1,0 +1,78 @@
+{
+  "run_id": "sample-ferry-v3",
+  "ok": true,
+  "tools": [
+    "csv_lookup"
+  ],
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "attached": true,
+      "reason": "attached because requested topic(s) 'routes', 'departure times', 'fares' are answered from CSV data (routes_timetable.csv); the LLM also proposed it",
+      "evidence": [
+        "topic 'routes'",
+        "topic 'departure times'",
+        "topic 'fares'",
+        "departure~routes_timetable.csv:departure_time"
+      ],
+      "llm_proposed": true
+    },
+    {
+      "tool": "calculator",
+      "attached": false,
+      "reason": "rejected because no computation or numeric amounts are requested",
+      "evidence": [],
+      "llm_proposed": false
+    },
+    {
+      "tool": "weather",
+      "attached": false,
+      "reason": "rejected because weather is mentioned ('weather') only as documented content (e.g. rules), not as a need for live or forecast data",
+      "evidence": [
+        "weather"
+      ],
+      "llm_proposed": false
+    },
+    {
+      "tool": "current_date",
+      "attached": false,
+      "reason": "rejected because no requested answer depends on today's date (no deadlines, expiry, 'today' or days-until wording)",
+      "evidence": [],
+      "llm_proposed": false
+    }
+  ],
+  "llm_tool_proposal": [
+    {
+      "name": "csv_lookup",
+      "reason": "To find specific rows in the routes_timetable.csv table, which is essential for answering questions about routes, departure times, fares, luggage limits, boarding procedures, accessibility, rules for changing or refunding tickets, and weather cancellation rules."
+    }
+  ],
+  "persona_source": "llm_retry",
+  "warnings": [
+    "persona attempt 1 mentioned must-refuse topic(s) ['medical information', 'financial advice', 'crew pay rates', 'overtime rules']; rejected"
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "indexed_chunks": 47,
+  "collection": "forge_sample-ferry-v3_agent",
+  "prompts": [
+    "system_prompt_writer.v1",
+    "tool_selection.v1"
+  ],
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b"
+  },
+  "usage": {
+    "calls": 4,
+    "failed_calls": 0,
+    "prompt_tokens": 2637,
+    "completion_tokens": 344,
+    "total_tokens": 2981,
+    "total_latency_s": 48.673
+  },
+  "seconds": 72.52
+}

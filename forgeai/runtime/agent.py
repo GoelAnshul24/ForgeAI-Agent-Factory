@@ -130,6 +130,7 @@ class Agent:
             self.tables, documents = loaded.tables, loaded.documents
         elif retriever is None or "csv_lookup" in config.tools:
             raise AgentLoadError(f"document folder not found: {config.knowledge.docs_dir!r}")
+        self.documents = documents
 
         self._check_runnable(strict)
         try:
@@ -218,6 +219,11 @@ class Agent:
         return ('the JSON answer object from "' + SECTION_OUTPUT.lstrip("# ") +
                 '": {"answer": ..., "sources": [...], "confidence": ..., "refused": ..., '
                 '"refusal_reason": ...}')
+
+    def retrieve(self, query: str, k: int | None = None) -> list[RetrievedChunk]:
+        """Retrieve exactly as `answer` does (best first), e.g. for eval gates."""
+        hits = self._retrieve(query, k or self.config.retrieval.top_k)
+        return sorted(hits, key=lambda h: -h.score)
 
     def describe(self) -> str:
         """One-paragraph description for the chat banner."""

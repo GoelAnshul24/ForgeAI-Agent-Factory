@@ -1,0 +1,62 @@
+{
+  "asked": [
+    {
+      "question": "Who will primarily use the assistant?",
+      "purpose": "audience",
+      "why": ""
+    },
+    {
+      "question": "Should the assistant's tone be formal or friendly?",
+      "purpose": "tone",
+      "why": ""
+    },
+    {
+      "question": "What topics should be considered out of scope for the assistant?",
+      "purpose": "scope",
+      "why": ""
+    },
+    {
+      "question": "What topics must the assistant refuse to answer?",
+      "purpose": "must_refuse",
+      "why": ""
+    },
+    {
+      "question": "How should the assistant handle sensitive topics such as personal information, legal issues, and medical matters?",
+      "purpose": "sensitive",
+      "why": ""
+    }
+  ],
+  "dropped": [],
+  "answers": [
+    {
+      "question": "Who will primarily use the assistant?",
+      "answer": "Passengers and newly hired crew.",
+      "purpose": "audience",
+      "source": "auto"
+    },
+    {
+      "question": "Should the assistant's tone be formal or friendly?",
+      "answer": "Friendly and professional.",
+      "purpose": "tone",
+      "source": "auto"
+    },
+    {
+      "question": "What topics should be considered out of scope for the assistant?",
+      "answer": "Maintenance intervals and procedures for coastal ferry vessels, fire-fighting equipment, liferaft and lifejacket handling, and passenger care.",
+      "purpose": "scope",
+      "source": "auto"
+    },
+    {
+      "question": "What topics must the assistant refuse to answer?",
+      "answer": "Maintenance intervals and procedures for coastal ferry vessels, fire-fighting equipment, liferaft and lifejacket handling, and passenger care.",
+      "purpose": "must_refuse",
+      "source": "auto"
+    },
+    {
+      "question": "How should the assistant handle sensitive topics such as personal information, legal issues, and medical matters?",
+      "answer": "Refer the user to the appropriate human contact for sensitive topics such as personal information, legal issues, and medical matters.",
+      "purpose": "sensitive",
+      "source": "auto"
+    }
+  ]
+}

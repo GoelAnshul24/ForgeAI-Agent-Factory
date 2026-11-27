@@ -1,0 +1,139 @@
+{
+  "brief": "Harrowmere Coastal Ferries wants an assistant for both passengers and newly hired crew. Passengers should be able to ask about routes, departure times and fares, luggage limits and travelling with pets, boarding and accessibility, and the rules for changing or refunding tickets. New crew should be able to ask about safety drills, weather cancellation rules, bunkering and maintenance intervals. The assistant should also explain crew pay rates and overtime rules to new hires. Answers should be short, friendly and based only on the company's documents.",
+  "scope": "The assistant will help passengers and newly hired crew of Harrowmere Coastal Ferries by answering questions about routes, departure times, fares, luggage limits, boarding procedures, accessibility, and crew pay rates.",
+  "audience": "Passengers and newly hired crew of Harrowmere Coastal Ferries",
+  "tone": "Friendly and concise",
+  "must_answer_topics": [
+    "routes",
+    "departure times",
+    "fares",
+    "luggage limits",
+    "boarding procedures",
+    "accessibility",
+    "changing or refunding tickets",
+    "safety drills",
+    "weather cancellation rules",
+    "bunkering and maintenance intervals",
+    "travelling with pets"
+  ],
+  "must_refuse_topics": [
+    "hull cleaning",
+    "turnaround procedures",
+    "cancellation thresholds",
+    "fire-fighting equipment",
+    "liferaft and lifejacket handling",
+    "passenger care",
+    "crew pay rates",
+    "overtime rules"
+  ],
+  "refuse_reasons": {
+    "crew pay rates": "Not covered by the provided documents (max similarity 0.37, term coverage 0.33 (missing: pay, rates) (LLM check skipped: key topic terms absent from evidence: pay, rates)).",
+    "overtime rules": "Not covered by the provided documents (max similarity 0.38, term coverage 0.00 (missing: overtime) (LLM check skipped: key topic terms absent from evidence: overtime))."
+  },
+  "assumptions": [
+    "Assumed answer to 'What is the primary audience for the assistant?': The primary audience for the assistant is the passengers and newly hired crew of Harrowmere Coastal Ferries. (The brief specifies that the assistant should be for both passengers and newly hired crew.)",
+    "Assumed answer to 'Should the assistant's tone be formal or friendly, and why?': The assistant's tone should be friendly, as the brief states that answers should be short, friendly, and based only on the company's documents. (The brief emphasizes the importance of a friendly tone for the answers.)",
+    "Assumed answer to 'What topics should be considered out of scope for the assistant?': The assistant should consider the topics covered in the 'maintenance_notes.txt', 'operations_handbook.md', 'passenger_guide.md', and 'routes_timetable.csv' files as in scope. (These documents cover the primary topics relevant to passengers and newly hired crew, as specified in the brief.)",
+    "Assumed answer to 'Are there any specific topics the assistant must refuse to answer?': The assistant must refuse to answer any specific topics covered in the 'maintenance_notes.txt', 'operations_handbook.md', 'passenger_guide.md', and 'routes_timetable.csv' files. (The assistant should not expand its scope beyond the provided documents.)",
+    "Assumed answer to 'How should the assistant handle sensitive topics such as personal, legal, medical, or financial matters?': The assistant should refer the user to the appropriate human contact for any sensitive topics such as personal, legal, medical, or financial matters. (The assistant should not provide advice on sensitive topics, but rather direct the user to the appropriate human contact.)",
+    "The documents 'maintenance_notes.txt', 'operations_handbook.md', 'passenger_guide.md', and 'routes_timetable.csv' are considered out of scope for the assistant.",
+    "Restored subject(s) the brief asks for but the requirements writer dropped: 'travelling with pets'",
+    "Dropped the assumed refusal of 'maintenance intervals': the documents cover it (max similarity 0.61, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'engine maintenance': the documents cover it (max similarity 0.57, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'propeller inspections': the documents cover it (max similarity 0.46, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'radar checks': the documents cover it (max similarity 0.47, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'steering gear testing': the documents cover it (max similarity 0.53, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'fire protection': the documents cover it (max similarity 0.45, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'life-saving appliances': the documents cover it (max similarity 0.48, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'new crew induction': the documents cover it (max similarity 0.74, term coverage 1.00) and the requester did not ask for it to be refused."
+  ],
+  "clarifying_qa": [
+    {
+      "question": "What is the primary audience for the assistant?",
+      "answer": "The primary audience for the assistant is the passengers and newly hired crew of Harrowmere Coastal Ferries.",
+      "purpose": "audience",
+      "source": "auto"
+    },
+    {
+      "question": "Should the assistant's tone be formal or friendly, and why?",
+      "answer": "The assistant's tone should be friendly, as the brief states that answers should be short, friendly, and based only on the company's documents.",
+      "purpose": "tone",
+      "source": "auto"
+    },
+    {
+      "question": "What topics should be considered out of scope for the assistant?",
+      "answer": "The assistant should consider the topics covered in the 'maintenance_notes.txt', 'operations_handbook.md', 'passenger_guide.md', and 'routes_timetable.csv' files as in scope.",
+      "purpose": "scope",
+      "source": "auto"
+    },
+    {
+      "question": "Are there any specific topics the assistant must refuse to answer?",
+      "answer": "The assistant must refuse to answer any specific topics covered in the 'maintenance_notes.txt', 'operations_handbook.md', 'passenger_guide.md', and 'routes_timetable.csv' files.",
+      "purpose": "must_refuse",
+      "source": "auto"
+    },
+    {
+      "question": "How should the assistant handle sensitive topics such as personal, legal, medical, or financial matters?",
+      "answer": "The assistant should refer the user to the appropriate human contact for any sensitive topics such as personal, legal, medical, or financial matters.",
+      "purpose": "sensitive",
+      "source": "auto"
+    }
+  ],
+  "groundability_flags": [
+    {
+      "topic": "routes",
+      "status": "partial",
+      "evidence_sources": [
+        "operations_handbook.md",
+        "passenger_guide.md",
+        "routes_timetable.csv"
+      ],
+      "max_score": 0.5071,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.51, term coverage 1.00; LLM: partial (The quote directly states that Routes R1, R2, and R3 run all year, which is a concrete fact about the routes topic. [quote not found in evidence; LLM verdict 'supported' downgraded to 'partial'])"
+    },
+    {
+      "topic": "departure times",
+      "status": "partial",
+      "evidence_sources": [
+        "operations_handbook.md",
+        "passenger_guide.md",
+        "routes_timetable.csv"
+      ],
+      "max_score": 0.4581,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.46, term coverage 0.50 (missing: times); LLM: supported (The provided CSV table contains a specific departure time for a route, which directly answers the question about departure times. Quote: \"route_id: R2-B; origin: Gannet Isle; destination: Port Ellery; departure_time: 12:15; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark\")"
+    },
+    {
+      "topic": "accessibility",
+      "status": "partial",
+      "evidence_sources": [
+        "passenger_guide.md"
+      ],
+      "max_score": 0.3729,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.37, term coverage 1.00; LLM: supported (The quote provides specific information about step-free access and the presence of an accessible toilet on all four vessels. Quote: \"All four vessels have step-free access from the gangway to the main deck, and an accessible toilet on the main deck.\")"
+    },
+    {
+      "topic": "crew pay rates",
+      "status": "unsupported",
+      "evidence_sources": [
+        "operations_handbook.md",
+        "passenger_guide.md"
+      ],
+      "max_score": 0.3694,
+      "action": "moved from must_answer_topics to must_refuse_topics",
+      "note": "max similarity 0.37, term coverage 0.33 (missing: pay, rates) (LLM check skipped: key topic terms absent from evidence: pay, rates)"
+    },
+    {
+      "topic": "overtime rules",
+      "status": "unsupported",
+      "evidence_sources": [
+        "operations_handbook.md"
+      ],
+      "max_score": 0.3801,
+      "action": "moved from must_answer_topics to must_refuse_topics",
+      "note": "max similarity 0.38, term coverage 0.00 (missing: overtime) (LLM check skipped: key topic terms absent from evidence: overtime)"
+    }
+  ]
+}

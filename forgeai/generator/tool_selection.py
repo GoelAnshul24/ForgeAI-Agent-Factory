@@ -40,6 +40,34 @@ WEATHER_TERMS = _rx(
     r"sea states?", r"wave heights?", r"humidity", r"precipitation", r"meteorolog\w*",
     r"heat ?waves?", r"frost",
 )
+# Weather words alone describe documented content just as often ("weather cancellation rules"):
+# the tool fetches LIVE data, so it needs live wording or a weather word next to a time /
+# trip-planning cue in the same sentence.
+LIVE_WEATHER = _rx(
+    r"forecasts?", r"forecasting", r"(?:current|live|latest|today'?s|tomorrow'?s|real[- ]time)"
+    r" (?:weather|conditions|temperatures?|wind)", r"weather (?:today|tomorrow|tonight|now|"
+    r"this week(?:end)?|update|report|outlook)", r"weather conditions (?:at|for|in|on|now)",
+    r"will it (?:rain|snow|storm|be windy|be sunny)", r"check (?:the )?weather",
+)
+LIVE_CUES = _rx(
+    r"today", r"tomorrow", r"tonight", r"now", r"currently", r"current", r"live", r"latest",
+    r"upcoming", r"this week(?:end)?", r"next (?:few )?(?:hours|days)", r"expected", r"predicted",
+    r"before (?:departure|departing|sailing|leaving|setting (?:out|off)|travel(?:l?ing)?|the trip)",
+    r"plan(?:ning)? (?:trips?|travel|outings?|work|routes?|activities)",
+)
+
+
+def live_weather_evidence(text: str) -> list[str]:
+    """Evidence that answers need LIVE weather data (not documented weather rules)."""
+    hits = _matches(LIVE_WEATHER, text)
+    for sentence in re.split(r"(?<=[.!?;])\s+|\n", text):
+        w = _matches(WEATHER_TERMS, sentence)
+        cue = _matches(LIVE_CUES, sentence)
+        if w and cue:
+            hits += [f"{w[0]} + '{cue[0]}'"]
+    return sorted(set(hits))
+
+
 DATE_TERMS = _rx(
     r"today'?s?", r"current date", r"what day", r"deadlines?", r"due dates?", r"due by",
     r"expir\w*", r"days? (?:until|left|remaining|before|since|ago)", r"notice periods?",
@@ -214,10 +242,18 @@ def decide_tools(
                                 "and the request never refers to their columns or values")
 
     # weather
-    w = _matches(WEATHER_TERMS, text)
-    checks["weather"] = (bool(w), w, f"the request explicitly involves weather ({_quote(w)})" if w
-                         else "nothing in the brief, the requested topics or the requester's "
-                              "answers mentions weather (a place name alone is not evidence)")
+    live = live_weather_evidence(text)
+    mentioned = _matches(WEATHER_TERMS, text)
+    if live:
+        checks["weather"] = (True, live, f"answers need live weather data ({_quote(live)})")
+    elif mentioned:
+        checks["weather"] = (False, mentioned, f"weather is mentioned ({_quote(mentioned)}) only "
+                             "as documented content (e.g. rules), not as a need for live or "
+                             "forecast data")
+    else:
+        checks["weather"] = (False, [], "nothing in the brief, the requested topics or the "
+                             "requester's answers mentions weather (a place name alone is not "
+                             "evidence)")
 
     # calculator
     comp = _matches(COMPUTE_TERMS, text)

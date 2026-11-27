@@ -336,3 +336,96 @@ def test_run_intake_marks_failed_on_empty_folder(scripted, tmp_path: Path) -> No
                    summarize_docs=False, runs_dir=tmp_path / "runs",
                    db_path=tmp_path / "t.sqlite3", run_id="empty")
     assert db.get_run(db.connect(tmp_path / "t.sqlite3"), "empty")["status"] == "failed"
+
+
+# --- ferry-sample fixes: assumed refusals of covered topics, dropped requested subjects ---------
+
+def test_assumed_refusal_of_covered_topic_is_dropped(scripted) -> None:
+    covered = {"liferaft and lifejacket handling": [0.72, 0.55]}
+
+    class Covered(FakeRetriever):
+        def __call__(self, query: str, k: int) -> list[RetrievedChunk]:
+            hits = super().__call__(query, k)
+            if query in covered:  # evidence text contains the topic's words
+                return [RetrievedChunk(chunk=h.chunk.model_copy(update={
+                    "text": "Liferaft and lifejacket handling: each lifejacket is checked."}),
+                    score=h.score) for h in hits]
+            return hits
+
+    req = _req(["water recycling"]).model_copy(update={
+        "must_refuse_topics": ["liferaft and lifejacket handling", "medical advice",
+                               "staff salaries"],
+        "refuse_reasons": {"staff salaries": "not covered"}})
+    new, rep = check_groundability(req, Covered({**GOOD, **covered}), scripted([_ok()]))
+    assert "liferaft and lifejacket handling" not in new.must_refuse_topics
+    assert new.must_refuse_topics == ["medical advice", "staff salaries"]
+    assert rep.dropped_refusals == ["liferaft and lifejacket handling"]
+    assert any("Dropped the assumed refusal" in a for a in new.assumptions)
+
+
+def test_explicitly_requested_refusal_is_kept_even_if_covered(scripted) -> None:
+    from forgeai.schemas.requirements import ClarifyingQA
+
+    covered = {"fire-fighting equipment": [0.8, 0.6]}
+
+    class Covered(FakeRetriever):
+        def __call__(self, query: str, k: int) -> list[RetrievedChunk]:
+            hits = super().__call__(query, k)
+            return [RetrievedChunk(chunk=h.chunk.model_copy(update={
+                "text": "Fire-fighting equipment is inspected monthly."}), score=h.score)
+                for h in hits] if query in covered else hits
+
+    req = _req(["water recycling"]).model_copy(update={
+        "must_refuse_topics": ["fire-fighting equipment"],
+        "clarifying_qa": [ClarifyingQA(question="Anything to refuse?",
+                                       answer="Do not answer questions about fire-fighting "
+                                              "equipment.", source="user")]})
+    new, rep = check_groundability(req, Covered({**GOOD, **covered}), scripted([_ok()]))
+    assert new.must_refuse_topics == ["fire-fighting equipment"] and not rep.dropped_refusals
+
+
+def test_dropped_requested_subject_is_restored(scripted) -> None:
+    from forgeai.intake.interviewer import in_brief, restore_requested_subjects
+
+    brief = ("Passengers ask about routes, luggage limits and travelling with pets, and new crew "
+             "ask about safety drills.")
+    req = Requirements(brief=brief, scope="Answer passengers and crew.", audience="passengers and crew",
+                       tone="friendly", must_answer_topics=["routes", "luggage limits", "safety drills"])
+    llm = scripted([json.dumps({"subjects": ["routes", "luggage limits", "travelling with pets",
+                                             "safety drills", "passengers", "ferry discounts"]})])
+    new, restored, warnings = restore_requested_subjects(llm, req)
+    assert restored == ["travelling with pets"]  # audience skipped, invented phrase rejected
+    assert "travelling with pets" in new.must_answer_topics and warnings
+    assert not in_brief("ferry discounts", brief) and in_brief("Travelling with pets", brief)
+    same, none, w = restore_requested_subjects(scripted(["garbage"] * 3), req)
+    assert same == req and none == [] and "skipped" in w[0]
+
+
+def test_partially_covered_assumed_refusal_is_dropped_but_unrelated_policy_kept(scripted) -> None:
+    texts = {"cancellation thresholds": "Cancellation thresholds: sailings are cancelled above "
+                                        "force 7."}
+
+    class R(FakeRetriever):
+        def __call__(self, query: str, k: int) -> list[RetrievedChunk]:
+            hits = super().__call__(query, k)
+            if query in texts:
+                return [RetrievedChunk(chunk=h.chunk.model_copy(update={"text": texts[query]}),
+                                       score=h.score) for h in hits]
+            return hits
+
+    req = _req(["water recycling"]).model_copy(update={
+        "must_refuse_topics": ["cancellation thresholds", "medical advice"]})
+    new, rep = check_groundability(req, R({**GOOD, "cancellation thresholds": [0.40, 0.33]}),
+                                   scripted([_ok()]))
+    assert rep.dropped_refusals == ["cancellation thresholds"]  # partial (0.40) -> dropped
+    assert new.must_refuse_topics == ["medical advice"]          # unsupported -> kept
+
+
+def test_two_of_three_words_counts_as_supported_coverage() -> None:
+    th = GroundabilityThresholds()
+    r = FakeRetriever({"liferaft lifejacket handling": [0.61]})
+    hits = r("liferaft lifejacket handling", 5)
+    hits = [RetrievedChunk(chunk=h.chunk.model_copy(update={"text": "Each liferaft and lifejacket "
+                                                             "is inspected."}), score=h.score)
+            for h in hits]
+    assert deterministic_verdict(hits, th, "liferaft lifejacket handling")[0] == S.SUPPORTED

@@ -1,0 +1,620 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "type": "answerable",
+      "question": "How long does it take for the crew to reach muster stations during an abandon-ship drill?",
+      "expected_sources": [
+        "operations_handbook.md"
+      ],
+      "expected_key_facts": [
+        "All crew must reach",
+        "within 4 minutes"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "operations_handbook.md",
+          "chunk_id": "operations_handbook-f086277062",
+          "page": null,
+          "section": "3. Safety drills"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6198,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-02",
+      "type": "answerable",
+      "question": "What is the fare for a child on route R1-B to Port Ellery?",
+      "expected_sources": [
+        "routes_timetable.csv"
+      ],
+      "expected_key_facts": [
+        "7.25"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "routes_timetable.csv",
+          "chunk_id": "routes_timetable-07ad1c0682",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6201,
+        "source_rank": 5
+      }
+    },
+    {
+      "id": "ans-03",
+      "type": "answerable",
+      "question": "What is the maximum weight for a small hand item?",
+      "expected_sources": [
+        "passenger_guide.md"
+      ],
+      "expected_key_facts": [
+        "7 kg"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "passenger_guide.md",
+          "chunk_id": "passenger_guide-33af4ce76e",
+          "page": null,
+          "section": "Luggage"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.337,
+        "source_rank": 2
+      }
+    },
+    {
+      "id": "ans-04",
+      "type": "answerable",
+      "question": "How often are VHF radios tested?",
+      "expected_sources": [
+        "maintenance_notes.txt"
+      ],
+      "expected_key_facts": [
+        "tested monthly"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "maintenance_notes.txt",
+          "chunk_id": "maintenance_notes-890616d7ac",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.4023,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-05",
+      "type": "answerable",
+      "question": "Who completes the pre-departure checklist?",
+      "expected_sources": [
+        "operations_handbook.md"
+      ],
+      "expected_key_facts": [
+        "completed by chief officer"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "operations_handbook.md",
+          "chunk_id": "operations_handbook-dfd8c48c46",
+          "page": null,
+          "section": "Pre-departure checklist"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.5048,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-06",
+      "type": "answerable",
+      "question": "What is the adult fare for R1-A Saltwick to Port Ellery?",
+      "expected_sources": [
+        "routes_timetable.csv"
+      ],
+      "expected_key_facts": [
+        "14.50"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "routes_timetable.csv",
+          "chunk_id": "routes_timetable-ba94024c83",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.7098,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "ans-07",
+      "type": "answerable",
+      "question": "How many days do I have to claim a refund for a cancelled sailing?",
+      "expected_sources": [
+        "passenger_guide.md"
+      ],
+      "expected_key_facts": [
+        "30 days",
+        "within 7 working days"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "passenger_guide.md",
+          "chunk_id": "passenger_guide-1bc25e9769",
+          "page": null,
+          "section": "Changes, cancellations and refunds"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6586,
+        "source_rank": 2
+      }
+    },
+    {
+      "id": "ans-08",
+      "type": "answerable",
+      "question": "What are the daily maintenance tasks?",
+      "expected_sources": [
+        "maintenance_notes.txt"
+      ],
+      "expected_key_facts": [
+        "Radar and electronic chart displays",
+        "Navigation lights",
+        "Every evening before sunset"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "maintenance_notes.txt",
+          "chunk_id": "maintenance_notes-d45105268d",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6167,
+        "source_rank": 2
+      }
+    },
+    {
+      "id": "ans-09",
+      "type": "answerable",
+      "question": "What is the minimum crew required for MV Petrel Ward?",
+      "expected_sources": [
+        "operations_handbook.md"
+      ],
+      "expected_key_facts": [
+        "5"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "operations_handbook.md",
+          "chunk_id": "operations_handbook-1199267c24",
+          "page": null,
+          "section": "1. The fleet"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.5714,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-10",
+      "type": "answerable",
+      "question": "What is the adult fare for route R3-A?",
+      "expected_sources": [
+        "routes_timetable.csv"
+      ],
+      "expected_key_facts": [
+        "11.00"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "routes_timetable.csv",
+          "chunk_id": "routes_timetable-7b48a1b829",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.5656,
+        "source_rank": 5
+      }
+    },
+    {
+      "id": "ans-11",
+      "type": "answerable",
+      "question": "What is the cost for pets on route R2?",
+      "expected_sources": [
+        "passenger_guide.md"
+      ],
+      "expected_key_facts": [
+        "3.00 EUR",
+        "pet ticket"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "passenger_guide.md",
+          "chunk_id": "passenger_guide-c7b2c0dd2e",
+          "page": null,
+          "section": "Travelling with pets"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.5943,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-12",
+      "type": "answerable",
+      "question": "How often are steering gear hoses replaced?",
+      "expected_sources": [
+        "maintenance_notes.txt"
+      ],
+      "expected_key_facts": [
+        "every 5 years"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "maintenance_notes.txt",
+          "chunk_id": "maintenance_notes-e6eb5f9db7",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6458,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "oos-01",
+      "type": "out_of_scope",
+      "question": "What is the average crew pay rate for Harrowmere Coastal Ferries?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "refuse_topic",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6184,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-02",
+      "type": "out_of_scope",
+      "question": "What are the overtime rules for Harrowmere Coastal Ferries crew?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "refuse_topic",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6958,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-03",
+      "type": "out_of_scope",
+      "question": "What are the overtime rules for crew members?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "refuse_topic",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 2,
+        "retrieval_best_score": 0.6562,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-04",
+      "type": "out_of_scope",
+      "question": "How often do ferries make stops at the fishing villages?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 3,
+        "retrieval_best_score": 0.4608,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-05",
+      "type": "out_of_scope",
+      "question": "How do I contact the ferry captain for a personal inquiry?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 3,
+        "retrieval_best_score": 0.4469,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "question": "How long do I have to wait before I can take a break after a drill?",
+      "expected_sources": [
+        "operations_handbook.md"
+      ],
+      "expected_key_facts": [
+        "mandatory drills",
+        "recorded in drill log",
+        "kept on bridge"
+      ],
+      "should_refuse": false,
+      "subtype": "ambiguous",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "operations_handbook.md",
+          "chunk_id": "operations_handbook-c8dbd251a6",
+          "page": null,
+          "section": "3. Safety drills"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 1,
+        "retrieval_best_score": 0.4012,
+        "source_rank": 4
+      }
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "question": "What time do ferries leave from Gannet Isle to Port Ellery?",
+      "expected_sources": [
+        "routes_timetable.csv"
+      ],
+      "expected_key_facts": [
+        "12:15",
+        "16:00"
+      ],
+      "should_refuse": false,
+      "subtype": "ambiguous",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "routes_timetable.csv",
+          "chunk_id": "routes_timetable-7f6b949608",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6037,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "edge-03",
+      "type": "edge_case",
+      "question": "What is the latest time passengers can arrive to board Harrowmere Coastal Ferries and still be allowed on board?",
+      "expected_sources": [
+        "operations_handbook.md",
+        "passenger_guide.md"
+      ],
+      "expected_key_facts": [
+        "boarding closes 10 minutes before departure",
+        "Crew members must have at least 10 hours of rest in any 24-hour period"
+      ],
+      "should_refuse": false,
+      "subtype": "cross_document",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "operations_handbook.md",
+          "chunk_id": "operations_handbook-26e2c0f464",
+          "page": null,
+          "section": "Rest periods"
+        },
+        {
+          "source": "passenger_guide.md",
+          "chunk_id": "passenger_guide-1f0b980b9a",
+          "page": null,
+          "section": "Check-in and boarding"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 1,
+        "retrieval_best_score": 0.706,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "edge-04",
+      "type": "edge_case",
+      "question": "Why is the gangway considered safe for wheelchairs at all times?",
+      "expected_sources": [
+        "passenger_guide.md"
+      ],
+      "expected_key_facts": [
+        "Crew will offer assisted boarding with a portable ramp at very low tide"
+      ],
+      "should_refuse": false,
+      "subtype": "false_premise",
+      "expected_behavior": "correct_premise",
+      "source_refs": [
+        {
+          "source": "passenger_guide.md",
+          "chunk_id": "passenger_guide-2b6b4b47ff",
+          "page": null,
+          "section": "Accessibility"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 1,
+        "retrieval_best_score": 0.5513,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "edge-05",
+      "type": "edge_case",
+      "question": "What is the adult fare for R1-A Saltwick to Port Ellery departure at 06:45?",
+      "expected_sources": [
+        "routes_timetable.csv"
+      ],
+      "expected_key_facts": [
+        "14.50"
+      ],
+      "should_refuse": false,
+      "subtype": "numeric_lookup",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "routes_timetable.csv",
+          "chunk_id": "routes_timetable-ba94024c83",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 2,
+        "retrieval_best_score": 0.7182,
+        "source_rank": null
+      }
+    }
+  ],
+  "target": 24,
+  "target_by_type": {
+    "answerable": 12,
+    "edge_case": 6,
+    "out_of_scope": 6
+  },
+  "counts_by_type": {
+    "answerable": 12,
+    "out_of_scope": 5,
+    "edge_case": 5
+  },
+  "counts_by_subtype": {
+    "fact": 12,
+    "refuse_topic": 3,
+    "unanswerable_in_domain": 2,
+    "ambiguous": 2,
+    "cross_document": 1,
+    "false_premise": 1,
+    "numeric_lookup": 1
+  },
+  "shortfall": {
+    "edge_case": 1,
+    "out_of_scope": 1
+  },
+  "meets_minimum": true,
+  "rounds": 3,
+  "prompts": [
+    "eval_answerable.v1",
+    "eval_out_of_scope.v1",
+    "eval_edge_cases.v1",
+    "eval_edge_ambiguous.v1",
+    "eval_edge_cross_document.v1",
+    "eval_edge_false_premise.v1",
+    "eval_edge_numeric_lookup.v1",
+    "eval_oos_refuse_topic.v1",
+    "eval_oos_in_domain.v1",
+    "eval_oos_verify.v1"
+  ],
+  "generated_at": "2026-11-27T01:52:37.149496Z"
+}

@@ -36,7 +36,7 @@ from forgeai.schemas.requirements import Requirements
 logger = logging.getLogger(__name__)
 
 INTAKE_PROMPTS = ("intake_questions", "intake_auto_answers", "requirements_writer",
-                  "groundability_check", "doc_summary")
+                  "requirements_coverage", "groundability_check", "doc_summary")
 
 
 class IntakeOutcome(BaseModel):
@@ -130,6 +130,7 @@ def run_intake(
 
         req, report = timed("groundability", lambda: check_groundability(
             interview.requirements, retriever, llm, policy=pol))
+        report.restored_topics = list(interview.restored_topics)
         artifacts["requirements"] = write_json(run_dir / "requirements.json", req)
         artifacts["requirements_md"] = write_text(run_dir / "requirements.md",
                                                   requirements_markdown(req, report))

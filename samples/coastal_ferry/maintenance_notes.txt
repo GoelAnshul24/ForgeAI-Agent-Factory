@@ -1,0 +1,62 @@
+HARROWMERE COASTAL FERRIES - TECHNICAL MAINTENANCE NOTES
+Prepared by the Technical Superintendent, Port Ellery. Revision 12.
+
+These notes set out the planned maintenance intervals for the four vessels of the fleet: MV Kestrel Dawn, MV Sea Lark, MV Tern Haven and MV Petrel Ward. Running hours are read from the engine hour meter on each main engine. Where an interval is given both in hours and in calendar time, the item is due at whichever comes first.
+
+ENGINES AND PROPULSION
+
+Daily: the engineer on duty checks engine oil level, coolant level, raw-water strainers and bilge levels before the first sailing and records them in the engine log. A bilge alarm that sounds during the day must be investigated before the next departure.
+
+Every 250 running hours: fuel filters are replaced and the water separator is drained. Drive belts are checked for tension and cracks.
+
+Every 500 running hours: the engine oil and oil filters are changed. An oil sample is sent to the laboratory for analysis. MV Kestrel Dawn, which runs the most hours, normally reaches this interval about every 7 weeks in summer.
+
+Every 2,000 running hours or 12 months: the raw-water pump impellers are replaced, the heat exchangers are cleaned, and the injectors are tested.
+
+Every 12,000 running hours: main engine top overhaul, carried out by the engine maker's service partner during dry dock.
+
+Propellers and shafts are inspected by a diver every 6 months while the vessel is afloat, and in full during the annual dry dock. A propeller showing more than 3 mm of edge damage on any blade is repaired or replaced before the vessel returns to service.
+
+STEERING
+
+The steering gear is tested before the first sailing each day: hard over to port and to starboard, with the time from hard over to hard over recorded. The limit is 28 seconds. If the test takes longer, the vessel does not sail until the cause is found.
+
+Hydraulic oil in the steering system is changed every 3,000 running hours. Steering gear hoses are replaced every 5 years regardless of their condition.
+
+LIFE-SAVING APPLIANCES
+
+Lifejackets are inspected monthly by the crew for damage to the fabric, straps, whistle and light. Lifejacket lights have a battery life of 5 years and are replaced at the date printed on the light.
+
+Liferafts are sent ashore to an approved service station for servicing every 12 months. A vessel may not sail with fewer liferaft places than its certified passenger capacity plus crew while a liferaft is away; spare liferafts are kept at Port Ellery for this purpose.
+
+The rescue boats on MV Kestrel Dawn, MV Sea Lark and MV Petrel Ward have their outboard engines run for at least 5 minutes every week, and the launching davit is load-tested every 5 years at 1.1 times the working load. MV Tern Haven carries no rescue boat.
+
+Lifebuoys are checked weekly. Each vessel carries at least 4 lifebuoys, 2 of them fitted with a self-igniting light and smoke signal.
+
+FIRE PROTECTION
+
+Portable fire extinguishers are checked monthly by the crew (pressure gauge, seal, and no visible damage) and serviced every 12 months by an approved contractor. Each extinguisher is replaced after 10 years.
+
+The fixed fire-detection system is tested weekly by activating one detector in rotation, so that every detector is tested at least once every 3 months. The engine room fixed fire-extinguishing system is inspected every 12 months and the gas cylinders are weighed every 2 years.
+
+Fire hoses are pressure-tested every 12 months. A hose that fails the test is destroyed, not repaired.
+
+HULL, DECK AND GANGWAY
+
+Each vessel spends one week a year in dry dock at the Saltwick slipway between November and January. During dry dock the hull is cleaned and repainted below the waterline, the sacrificial anodes are replaced, and all sea valves are opened and inspected. Anodes that have lost more than 50 percent of their mass before dry dock must be replaced by a diver.
+
+The gangways at all terminals are inspected weekly for wear on the treads, handrails and safety net. The safety net is replaced every 2 years. The gangway at Brindle Bay, which is the steepest at low tide, has its anti-slip treads replaced every 12 months.
+
+Mooring lines are inspected at every turnaround by the deck crew and replaced every 18 months, or immediately if a line shows chafing through more than one third of its strands.
+
+ELECTRICAL AND NAVIGATION EQUIPMENT
+
+Emergency lighting is tested weekly for 10 minutes on battery power. The emergency generator, where fitted, is started weekly and run on load for 30 minutes. The emergency batteries are replaced every 4 years.
+
+The VHF radios and the emergency position-indicating radio beacon (EPIRB) are tested monthly. The EPIRB battery and hydrostatic release are replaced at the expiry date shown on the unit, which is normally every 2 years for the hydrostatic release and 5 years for the battery.
+
+Radar and electronic chart displays are checked daily before the first sailing. Navigation lights are checked every evening before sunset.
+
+RECORDS
+
+Every maintenance task is recorded in the planned maintenance system with the date, the running hours at the time, the name of the person who did the work, and any parts replaced. An overdue item on steering, propulsion, fire protection or life-saving appliances is escalated to the Technical Superintendent on the day it becomes overdue. The vessel's maintenance records are kept for at least 5 years.

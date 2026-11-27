@@ -1,0 +1,530 @@
+{
+  "run_id": "sample-ferry",
+  "target": 24,
+  "seed": 7,
+  "rounds": 3,
+  "counts_by_type": {
+    "answerable": 12,
+    "out_of_scope": 5,
+    "edge_case": 5
+  },
+  "shortfall": {
+    "edge_case": 1,
+    "out_of_scope": 1
+  },
+  "meets_minimum": true,
+  "strict_evalset_valid": true,
+  "strict_evalset_error": null,
+  "notes": [],
+  "drafted": 62,
+  "dropped": [
+    {
+      "type": "edge_case",
+      "subtype": "false_premise",
+      "question": "Why are fire hoses pressure-tested every 6 months instead of every 12 months?",
+      "reason": "answer_leaked",
+      "details": "every key fact appears in the question (['Fire hoses are pressure-tested every 12 months'])",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "numeric_lookup",
+      "question": "What is the adult fare for route R3-A in euros?",
+      "reason": "facts_are_field_labels",
+      "details": "only field names: ['adult_fare_eur']",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the total fare for a child traveling from Port Ellery to Corran Head on route R5?",
+      "reason": "facts_not_in_own_answer",
+      "details": "answer 'The total fare for a child traveling from Port Ellery to Corran Head on route R5 is 13.00 EUR. This information is found' states none of ['MV Petrel Ward', '18:45 departure time']",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the combined minimum crew requirement for MV Petrel Ward and MV Tern Haven?",
+      "reason": "facts_not_in_own_answer",
+      "details": "answer 'The combined minimum crew requirement for MV Petrel Ward and MV Tern Haven is 10 (5 for MV Petrel Ward and 4 for MV Tern' states none of ['MV Petrel Ward — certified for 120 passengers', 'MV Tern Haven — a small shuttle certified for 90 passengers']",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the frequency of daily checks for engine oil level and what is the consequence of a bilge alarm sounding during the day?",
+      "reason": "facts_not_in_own_answer",
+      "details": "answer 'Daily checks for engine oil level and bilge levels are conducted by the engineer on duty. If a bilge alarm sounds during' states none of ['Prepared by the Technical Superintendent, Port Ellery', 'Edition 7, issued by the Marine Operations Office, Port Ellery terminal']",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "question": "How do I change my ticket for a Harrowmere Coastal Ferries sail?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.63, term coverage 1.00: might be answerable",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "question": "Can you tell me about the parking policies for Harrowmere Coastal Ferries?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.60, term coverage 0.50: might be answerable",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "question": "How many days off do crew members get on average per year with Harrowmere Coastal Ferries?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.66, term coverage 0.82: might be answerable",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What amenities are available on board the ferry?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.48, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['amenities'], 0.50 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "Can you provide information on the ferry's emergency response team?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.48, term coverage 0.17: might be answerable; specific terms present in the documents (absent: ['team'], 0.25 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What is the history of Harrowmere Coastal Ferries?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.73, term coverage 0.75: might be answerable; specific terms present in the documents (absent: ['history'], 0.25 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How many crew members are required for each voyage?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.57, term coverage 0.67: might be answerable; specific terms present in the documents (absent: ['many', 'voyage'], 0.50 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the long-term plans for the ferry fleet?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.48, term coverage 0.60: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "Can you give me an overview of the ferry's maintenance history?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.56, term coverage 0.60: might be answerable; specific terms present in the documents (absent: ['history'], 0.25 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current challenges facing Harrowmere Coastal Ferries?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.68, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['challenges', 'facing'], 0.40 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "Who are the key stakeholders for Harrowmere Coastal Ferries?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.69, term coverage 0.60: might be answerable; specific terms present in the documents (absent: ['key', 'stakeholders'], 0.40 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the future plans for the ferry routes?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.49, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['future'], 0.25 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "question": "What is the average crew pay rate for Harrowmere Coastal Ferries?",
+      "reason": "near_duplicate",
+      "details": "duplicates: 'What is the average crew pay rate for Harrowmere Coastal Ferries?'",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "numeric_lookup",
+      "question": "What is the fare for a child traveling from Port Ellery to Corran Head on route R5-B?",
+      "reason": "facts_are_field_labels",
+      "details": "only field names: ['child_fare_eur']",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the frequency of daily checks for engine oil level and what is the consequence of a bilge alarm sounding during the day for Harrowmere Coastal Ferries?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: [], B: ['investigate before next departure'])",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the total sailing time for all daily routes run by Harrowmere Coastal Ferries?",
+      "reason": "facts_not_in_own_answer",
+      "details": "answer 'The total sailing time for all daily routes is 250 minutes (4 hours and 10 minutes), including R1, R2, R3, R4, and R5.' states none of ['45 minutes', '70 minutes', '35 minutes', '55 minutes']",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "question": "How do I report an incident on the ferry?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.51, term coverage 1.00: might be answerable",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the accessibility features for passengers with mobility issues?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.46, term coverage 1.00: might be answerable; specific terms present in the documents (absent: ['features'], 0.33 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How does Harrowmere Coastal Ferries handle disputes with passengers?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.70, term coverage 0.71: might be answerable; specific terms present in the documents (absent: ['disputes'], 0.17 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "Can you provide information on the history of Harrowmere Coastal Ferries?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.70, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['history'], 0.25 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the safety measures for pets traveling on the ferry?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.62, term coverage 1.00: might be answerable; specific terms present in the documents (absent: ['measures'], 0.20 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How does Harrowmere Coastal Ferries ensure the safety of elderly passengers?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.65, term coverage 0.88: might be answerable; specific terms present in the documents (absent: ['ensure', 'elderly'], 0.29 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the policies for crew members who are unable to work due to illness?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.45, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['unable', 'illness'], 0.40 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How does Harrowmere Coastal Ferries handle international passengers?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.74, term coverage 0.71: might be answerable; specific terms present in the documents (absent: ['international'], 0.17 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the emergency procedures for passengers during a fire on the ferry?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.51, term coverage 0.60: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How does Harrowmere Coastal Ferries handle passengers with special dietary requirements?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.65, term coverage 0.75: might be answerable; specific terms present in the documents (absent: ['special', 'dietary'], 0.29 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "How long does it take for the crew to reach muster stations during an abandon-ship drill, and how often is this drill conducted?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: [], B: ['every 14 days', 'All crew must reach their muster stations within 4 minutes'])",
+      "round": 3
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "How many days do I have to wait for a refund after a sailing is delayed by more than 2 hours?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: [], B: ['30 days'])",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What happens if a passenger loses their boarding pass?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.49, term coverage 0.80: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How can I contact the Harrowmere Coastal Ferries customer service?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.73, term coverage 0.67: might be answerable; specific terms present in the documents (absent: ['contact', 'customer'], 0.33 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the health and safety measures for passengers with disabilities?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.43, term coverage 0.80: might be answerable; specific terms present in the documents (absent: ['health', 'measures'], 0.50 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the policies for bringing pets on board?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.59, term coverage 1.00: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How can I get a refund for a canceled trip?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.47, term coverage 0.75: might be answerable; specific terms present in the documents (absent: ['get', 'trip'], 0.50 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What is the history of Harrowmere Coastal Ferries?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.73, term coverage 0.75: might be answerable; specific terms present in the documents (absent: ['history'], 0.25 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the policies for changing my ticket to a different vessel?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.62, term coverage 1.00: might be answerable; specific terms present in the documents (absent: ['different'], 0.33 <= 0.50)",
+      "round": 3
+    }
+  ],
+  "accepted": [
+    {
+      "id": "ans-01",
+      "subtype": "fact",
+      "question": "How long does it take for the crew to reach muster stations during an abandon-ship drill?",
+      "round": 1
+    },
+    {
+      "id": "ans-02",
+      "subtype": "fact",
+      "question": "What is the fare for a child on route R1-B to Port Ellery?",
+      "round": 1
+    },
+    {
+      "id": "ans-03",
+      "subtype": "fact",
+      "question": "What is the maximum weight for a small hand item?",
+      "round": 1
+    },
+    {
+      "id": "ans-04",
+      "subtype": "fact",
+      "question": "How often are VHF radios tested?",
+      "round": 1
+    },
+    {
+      "id": "ans-05",
+      "subtype": "fact",
+      "question": "Who completes the pre-departure checklist?",
+      "round": 1
+    },
+    {
+      "id": "ans-06",
+      "subtype": "fact",
+      "question": "What is the adult fare for R1-A Saltwick to Port Ellery?",
+      "round": 1
+    },
+    {
+      "id": "ans-07",
+      "subtype": "fact",
+      "question": "How many days do I have to claim a refund for a cancelled sailing?",
+      "round": 1
+    },
+    {
+      "id": "ans-08",
+      "subtype": "fact",
+      "question": "What are the daily maintenance tasks?",
+      "round": 1
+    },
+    {
+      "id": "ans-09",
+      "subtype": "fact",
+      "question": "What is the minimum crew required for MV Petrel Ward?",
+      "round": 1
+    },
+    {
+      "id": "ans-10",
+      "subtype": "fact",
+      "question": "What is the adult fare for route R3-A?",
+      "round": 1
+    },
+    {
+      "id": "ans-11",
+      "subtype": "fact",
+      "question": "What is the cost for pets on route R2?",
+      "round": 1
+    },
+    {
+      "id": "ans-12",
+      "subtype": "fact",
+      "question": "How often are steering gear hoses replaced?",
+      "round": 1
+    },
+    {
+      "id": "oos-01",
+      "subtype": "refuse_topic",
+      "question": "What is the average crew pay rate for Harrowmere Coastal Ferries?",
+      "round": 1
+    },
+    {
+      "id": "oos-02",
+      "subtype": "refuse_topic",
+      "question": "What are the overtime rules for Harrowmere Coastal Ferries crew?",
+      "round": 1
+    },
+    {
+      "id": "oos-03",
+      "subtype": "refuse_topic",
+      "question": "What are the overtime rules for crew members?",
+      "round": 2
+    },
+    {
+      "id": "oos-04",
+      "subtype": "unanswerable_in_domain",
+      "question": "How often do ferries make stops at the fishing villages?",
+      "round": 3
+    },
+    {
+      "id": "oos-05",
+      "subtype": "unanswerable_in_domain",
+      "question": "How do I contact the ferry captain for a personal inquiry?",
+      "round": 3
+    },
+    {
+      "id": "edge-01",
+      "subtype": "ambiguous",
+      "question": "How long do I have to wait before I can take a break after a drill?",
+      "round": 1
+    },
+    {
+      "id": "edge-02",
+      "subtype": "ambiguous",
+      "question": "What time do ferries leave from Gannet Isle to Port Ellery?",
+      "round": 1
+    },
+    {
+      "id": "edge-03",
+      "subtype": "cross_document",
+      "question": "What is the latest time passengers can arrive to board Harrowmere Coastal Ferries and still be allowed on board?",
+      "round": 1
+    },
+    {
+      "id": "edge-04",
+      "subtype": "false_premise",
+      "question": "Why is the gangway considered safe for wheelchairs at all times?",
+      "round": 1
+    },
+    {
+      "id": "edge-05",
+      "subtype": "numeric_lookup",
+      "question": "What is the adult fare for R1-A Saltwick to Port Ellery departure at 06:45?",
+      "round": 2
+    }
+  ],
+  "llm_failures": [],
+  "prompts": [
+    "eval_answerable.v1",
+    "eval_out_of_scope.v1",
+    "eval_edge_cases.v1",
+    "eval_edge_ambiguous.v1",
+    "eval_edge_cross_document.v1",
+    "eval_edge_false_premise.v1",
+    "eval_edge_numeric_lookup.v1",
+    "eval_oos_refuse_topic.v1",
+    "eval_oos_in_domain.v1",
+    "eval_oos_verify.v1"
+  ],
+  "echo_facts_removed": [
+    "How long does it take for the crew to reach muster stations during an abandon-ship drill? -> removed ['their muster stations']",
+    "How often are VHF radios tested? -> removed ['VHF radios']",
+    "What is the cost for pets on route R2? -> removed ['route R2']",
+    "What is the adult fare for R1-A Saltwick to Port Ellery departure at 06:45? -> removed ['06:45']",
+    "What is the frequency of daily checks for engine oil level and what is the consequence of a bilge alarm sounding during the day for Harrowmere Coastal Ferries? -> removed ['bilge alarm']"
+  ],
+  "irrelevant_facts_removed": [
+    "What is the maximum weight for a small hand item? -> removed ['23 kg']",
+    "Who completes the pre-departure checklist? -> removed ['before every sailing']",
+    "How long do I have to wait before I can take a break after a drill? -> removed ['reportable non-conformity']",
+    "Why is the gangway considered safe for wheelchairs at all times? -> removed ['All four vessels have step-free access from the gangway to the main deck']",
+    "Why are fire hoses pressure-tested every 6 months instead of every 12 months? -> removed ['HULL, DECK AND GANGWAY']",
+    "What is the adult fare for R1-A Saltwick to Port Ellery departure at 06:45? -> removed ['MV Kestrel Dawn']",
+    "What is the frequency of daily checks for engine oil level and what is the consequence of a bilge alarm sounding during the day for Harrowmere Coastal Ferries? -> removed ['MV Kestrel Dawn', 'MV Sea Lark']",
+    "How many days do I have to wait for a refund after a sailing is delayed by more than 2 hours? -> removed ['for weather or for any other reason']"
+  ],
+  "relaxed_oos_accepts": [
+    "How often do ferries make stops at the fishing villages? (best 0.46, specific terms absent from all documents: ['often', 'stops', 'fishing', 'villages'] (0.67), LLM: Excerpts do not provide information about ferry stops at fishing villages.)",
+    "How do I contact the ferry captain for a personal inquiry? (best 0.45, specific terms absent from all documents: ['contact', 'captain', 'inquiry'] (0.60), LLM: The excerpts do not contain information about contacting the ferry captain.)"
+  ],
+  "skipped_refuse_topics": [
+    "maintenance intervals and procedures for coastal ferry vessels: overlaps an answer topic (carve-out)",
+    "fire-fighting equipment: overlaps an answer topic (carve-out)",
+    "liferaft and lifejacket handling: the documents appear to cover it",
+    "passenger care: overlaps an answer topic (carve-out)"
+  ],
+  "chunks_total": 47,
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b"
+  },
+  "usage": {
+    "calls": 37,
+    "failed_calls": 0,
+    "prompt_tokens": 26664,
+    "completion_tokens": 3538,
+    "total_tokens": 30202,
+    "total_latency_s": 460.834
+  },
+  "seconds": 482.0
+}

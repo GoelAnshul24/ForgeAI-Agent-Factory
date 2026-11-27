@@ -1,0 +1,52 @@
+{
+  "run_id": "sample-ferry-v2",
+  "mode": "auto",
+  "policy": "downgrade_to_refuse",
+  "folder": "samples\\coastal_ferry",
+  "collection": "forge_sample-ferry-v2_docs",
+  "prompts": [
+    "intake_questions.v1",
+    "intake_auto_answers.v1",
+    "requirements_writer.v1",
+    "requirements_coverage.v1",
+    "groundability_check.v1",
+    "doc_summary.v1"
+  ],
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b"
+  },
+  "usage": {
+    "calls": 20,
+    "failed_calls": 0,
+    "prompt_tokens": 19506,
+    "completion_tokens": 2484,
+    "total_tokens": 21990,
+    "total_latency_s": 545.188
+  },
+  "timings_s": {
+    "load": 0.02,
+    "inventory": 86.02,
+    "interview": 152.53,
+    "index": 30.09,
+    "groundability": 293.29
+  },
+  "warnings": [
+    "Restored subject(s) the brief asks for but the requirements writer dropped: 'travelling with pets'",
+    "2 requested topic(s) are NOT supported by the documents: crew pay rates, overtime rules",
+    "Dropped the assumed refusal of 'maintenance intervals': the documents cover it (max similarity 0.61, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'engine maintenance': the documents cover it (max similarity 0.57, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'propeller inspections': the documents cover it (max similarity 0.46, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'radar checks': the documents cover it (max similarity 0.47, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'steering gear testing': the documents cover it (max similarity 0.53, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'fire protection': the documents cover it (max similarity 0.45, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'life-saving appliances': the documents cover it (max similarity 0.48, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'new crew induction': the documents cover it (max similarity 0.74, term coverage 1.00) and the requester did not ask for it to be refused."
+  ],
+  "blocked": false,
+  "verdicts": {
+    "supported": 8,
+    "partial": 3,
+    "unsupported": 2
+  }
+}

@@ -36,8 +36,9 @@ class GroundabilityThresholds(BaseModel):
         default=1, ge=1, description="Chunks >= partial_min_score needed for 'supported'"
     )
     supported_min_coverage: float = Field(
-        default=0.67, ge=0, le=1,
-        description="Share of the topic's content words found in the evidence for 'supported'",
+        default=0.66, ge=0, le=1,
+        description="Share of the topic's content words found in the evidence for 'supported' "
+                    "(0.66, not 0.67: 2 of 3 words = 0.667 must pass)",
     )
     partial_min_coverage: float = Field(default=0.5, ge=0, le=1)
     top_k: int = Field(default=5, ge=1, le=20)
@@ -84,6 +85,14 @@ class GroundabilityReport(BaseModel):
     topics: list[TopicVerdict]
     blocked: bool = False
     warnings: list[str] = Field(default_factory=list)
+    dropped_refusals: list[str] = Field(
+        default_factory=list,
+        description="Assumed must-refuse topics removed because the documents cover them",
+    )
+    restored_topics: list[str] = Field(
+        default_factory=list,
+        description="Requested subjects the requirements writer dropped, restored before checks",
+    )
     llm_check_prompt: str | None = None
 
     def by_verdict(self, status: GroundabilityStatus) -> list[TopicVerdict]:

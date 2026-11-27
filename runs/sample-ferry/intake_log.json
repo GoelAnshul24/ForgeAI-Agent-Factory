@@ -1,0 +1,42 @@
+{
+  "run_id": "sample-ferry",
+  "mode": "auto",
+  "policy": "downgrade_to_refuse",
+  "folder": "samples\\coastal_ferry",
+  "collection": "forge_sample-ferry_docs",
+  "prompts": [
+    "intake_questions.v1",
+    "intake_auto_answers.v1",
+    "requirements_writer.v1",
+    "groundability_check.v1",
+    "doc_summary.v1"
+  ],
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b"
+  },
+  "usage": {
+    "calls": 18,
+    "failed_calls": 0,
+    "prompt_tokens": 18147,
+    "completion_tokens": 2208,
+    "total_tokens": 20355,
+    "total_latency_s": 479.216
+  },
+  "timings_s": {
+    "load": 0.01,
+    "inventory": 84.44,
+    "interview": 125.73,
+    "index": 22.04,
+    "groundability": 260.13
+  },
+  "warnings": [
+    "2 requested topic(s) are NOT supported by the documents: crew pay rates, overtime rules"
+  ],
+  "blocked": false,
+  "verdicts": {
+    "supported": 7,
+    "partial": 3,
+    "unsupported": 2
+  }
+}

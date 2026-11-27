@@ -1,0 +1,21 @@
+route_id,origin,destination,departure_time,duration_min,adult_fare_eur,child_fare_eur,vessel
+R1-A,Port Ellery,Saltwick,06:45,45,14.50,7.25,MV Kestrel Dawn
+R1-A,Port Ellery,Saltwick,10:15,45,14.50,7.25,MV Kestrel Dawn
+R1-A,Port Ellery,Saltwick,15:30,45,14.50,7.25,MV Kestrel Dawn
+R1-B,Saltwick,Port Ellery,08:00,45,14.50,7.25,MV Kestrel Dawn
+R1-B,Saltwick,Port Ellery,12:00,45,14.50,7.25,MV Kestrel Dawn
+R1-B,Saltwick,Port Ellery,17:15,45,14.50,7.25,MV Kestrel Dawn
+R2-A,Port Ellery,Gannet Isle,07:30,70,21.00,10.50,MV Sea Lark
+R2-A,Port Ellery,Gannet Isle,13:45,70,21.00,10.50,MV Sea Lark
+R2-B,Gannet Isle,Port Ellery,12:15,70,21.00,10.50,MV Sea Lark
+R2-B,Gannet Isle,Port Ellery,16:00,70,21.00,10.50,MV Sea Lark
+R3-A,Saltwick,Brindle Bay,07:10,35,11.00,5.50,MV Tern Haven
+R3-A,Saltwick,Brindle Bay,11:40,35,11.00,5.50,MV Tern Haven
+R3-A,Saltwick,Brindle Bay,16:20,35,11.00,5.50,MV Tern Haven
+R3-B,Brindle Bay,Saltwick,08:05,35,11.00,5.50,MV Tern Haven
+R3-B,Brindle Bay,Saltwick,12:35,35,11.00,5.50,MV Tern Haven
+R3-B,Brindle Bay,Saltwick,17:30,35,11.00,5.50,MV Tern Haven
+R4-A,Gannet Isle,Corran Head,09:15,55,17.50,8.75,MV Sea Lark
+R4-B,Corran Head,Gannet Isle,10:40,55,17.50,8.75,MV Sea Lark
+R5-A,Port Ellery,Corran Head,14:00,95,26.00,13.00,MV Petrel Ward
+R5-B,Corran Head,Port Ellery,18:45,95,26.00,13.00,MV Petrel Ward

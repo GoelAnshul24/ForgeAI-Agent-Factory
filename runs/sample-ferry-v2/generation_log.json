@@ -1,0 +1,87 @@
+{
+  "run_id": "sample-ferry-v2",
+  "ok": true,
+  "tools": [
+    "csv_lookup"
+  ],
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "attached": true,
+      "reason": "attached because requested topic(s) 'routes', 'departure times', 'fares' are answered from CSV data (routes_timetable.csv); the LLM also proposed it",
+      "evidence": [
+        "topic 'routes'",
+        "topic 'departure times'",
+        "topic 'fares'",
+        "departure~routes_timetable.csv:departure_time"
+      ],
+      "llm_proposed": true
+    },
+    {
+      "tool": "calculator",
+      "attached": false,
+      "reason": "rejected because no computation or numeric amounts are requested",
+      "evidence": [],
+      "llm_proposed": false
+    },
+    {
+      "tool": "weather",
+      "attached": false,
+      "reason": "rejected because weather is mentioned ('weather') only as documented content (e.g. rules), not as a need for live or forecast data",
+      "evidence": [
+        "weather"
+      ],
+      "llm_proposed": false
+    },
+    {
+      "tool": "current_date",
+      "attached": false,
+      "reason": "rejected because no requested answer depends on today's date (no deadlines, expiry, 'today' or days-until wording)",
+      "evidence": [],
+      "llm_proposed": false
+    }
+  ],
+  "llm_tool_proposal": [
+    {
+      "name": "csv_lookup",
+      "reason": "To find specific rows in the routes_timetable.csv table, which is crucial for answering questions about routes, departure times, fares, luggage limits, boarding procedures, accessibility, changing or refunding tickets, and weather cancellation rules."
+    }
+  ],
+  "persona_source": "llm",
+  "warnings": [
+    "refuse topic 'hull cleaning' overlaps answer topic 'boarding procedures' (semantic); the answer topic takes precedence",
+    "refuse topic 'hull cleaning' overlaps answer topic 'safety drills' (semantic); the answer topic takes precedence",
+    "refuse topic 'turnaround procedures' overlaps answer topic 'boarding procedures' (semantic); the answer topic takes precedence",
+    "refuse topic 'cancellation thresholds' overlaps answer topic 'weather cancellation rules' (shared_terms); the answer topic takes precedence",
+    "refuse topic 'fire-fighting equipment' overlaps answer topic 'safety drills' (semantic); the answer topic takes precedence",
+    "refuse topic 'passenger care' overlaps answer topic 'routes' (semantic); the answer topic takes precedence",
+    "refuse topic 'passenger care' overlaps answer topic 'departure times' (semantic); the answer topic takes precedence",
+    "refuse topic 'passenger care' overlaps answer topic 'fares' (semantic); the answer topic takes precedence",
+    "refuse topic 'passenger care' overlaps answer topic 'boarding procedures' (semantic); the answer topic takes precedence",
+    "refuse topic 'passenger care' overlaps answer topic 'travelling with pets' (semantic); the answer topic takes precedence"
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "indexed_chunks": 47,
+  "collection": "forge_sample-ferry-v2_agent",
+  "prompts": [
+    "system_prompt_writer.v1",
+    "tool_selection.v1"
+  ],
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b"
+  },
+  "usage": {
+    "calls": 3,
+    "failed_calls": 0,
+    "prompt_tokens": 1925,
+    "completion_tokens": 235,
+    "total_tokens": 2160,
+    "total_latency_s": 62.182
+  },
+  "seconds": 92.19
+}

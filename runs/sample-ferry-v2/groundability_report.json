@@ -1,0 +1,696 @@
+{
+  "policy": "downgrade_to_refuse",
+  "thresholds": {
+    "supported_min_score": 0.45,
+    "partial_min_score": 0.3,
+    "min_supporting_chunks": 1,
+    "supported_min_coverage": 0.67,
+    "partial_min_coverage": 0.5,
+    "top_k": 5
+  },
+  "topics": [
+    {
+      "topic": "routes",
+      "verdict": "partial",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "partial",
+      "llm_reason": "The quote directly states that Routes R1, R2, and R3 run all year, which is a concrete fact about the routes topic. [quote not found in evidence; LLM verdict 'supported' downgraded to 'partial']",
+      "disagreement": true,
+      "max_score": 0.5071,
+      "supporting_chunks": 5,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "1. The fleet",
+          "score": 0.5071,
+          "text": "Routes R2, R4 and R5 cross open water and are classed as exposed routes. Routes R1 and R3 stay inside the sheltered Harrowmere Sound and are classed as sheltered routes. This classification matters for the weather rules in section 4."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "page": null,
+          "section": null,
+          "score": 0.4836,
+          "text": "Table routes_timetable.csv (20 rows). Columns: route id, origin, destination, departure time, duration min, adult fare eur, child fare eur, vessel. route id values include: R1-A, R1-B, R2-A, R2-B, R3-A, R3-B, R4-A, R4-B, .... origin values include: Port Ellery, Saltwick, Gannet Isle, Brindle Bay, Corran Head. destination values include: Saltwick, Port Ellery, Gannet Isle, Brindle Bay, Corran Head."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "page": null,
+          "section": null,
+          "score": 0.4298,
+          "text": "route_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 12:00; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn route_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 17:15; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn route_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 07:30; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV"
+        },
+        {
+          "source": "routes_timetable.csv",
+          "page": null,
+          "section": null,
+          "score": 0.4124,
+          "text": "route_id: R4-A; origin: Gannet Isle; destination: Corran Head; departure_time: 09:15; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark route_id: R4-B; origin: Corran Head; destination: Gannet Isle; departure_time: 10:40; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark route_id: R5-A; origin: Port Ellery; destination: Corran Head; departure_time: 14:00; duration_min: 95; adult_fare_eur: 26.00; child_fare_eur: 13.00; vessel: MV P"
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Routes and seasons",
+          "score": 0.4118,
+          "text": "## Routes and seasons Harrowmere runs five routes: - **R1** Port Ellery – Saltwick, 45 minutes, three departures each way per day. - **R2** Port Ellery – Gannet Isle, 70 minutes, two departures each way per day. - **R3** Saltwick – Brindle Bay, 35 minutes, three departures each way per day. - **R4** Gannet Isle – Corran Head, 55 minutes, one departure each way per day. - **R5** Port Ellery – Corran Head, 95 minutes, one departure each way per day. Routes R1, R2 and R3 run all year. Routes R4 and"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "departure times",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The provided CSV table contains a specific departure time for a route, which directly answers the question about departure times. Quote: \"route_id: R2-B; origin: Gannet Isle; destination: Port Ellery; departure_time: 12:15; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark\"",
+      "disagreement": true,
+      "max_score": 0.4581,
+      "supporting_chunks": 5,
+      "lexical_coverage": 0.5,
+      "missing_terms": [
+        "times"
+      ],
+      "evidence": [
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Routes and seasons",
+          "score": 0.4581,
+          "text": "## Routes and seasons Harrowmere runs five routes: - **R1** Port Ellery – Saltwick, 45 minutes, three departures each way per day. - **R2** Port Ellery – Gannet Isle, 70 minutes, two departures each way per day. - **R3** Saltwick – Brindle Bay, 35 minutes, three departures each way per day. - **R4** Gannet Isle – Corran Head, 55 minutes, one departure each way per day. - **R5** Port Ellery – Corran Head, 95 minutes, one departure each way per day. Routes R1, R2 and R3 run all year. Routes R4 and"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "Rest periods",
+          "score": 0.4357,
+          "text": "### Rest periods Crew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day. The duty roster is published every Thursday for the following week."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "page": null,
+          "section": null,
+          "score": 0.4328,
+          "text": "Table routes_timetable.csv (20 rows). Columns: route id, origin, destination, departure time, duration min, adult fare eur, child fare eur, vessel. route id values include: R1-A, R1-B, R2-A, R2-B, R3-A, R3-B, R4-A, R4-B, .... origin values include: Port Ellery, Saltwick, Gannet Isle, Brindle Bay, Corran Head. destination values include: Saltwick, Port Ellery, Gannet Isle, Brindle Bay, Corran Head."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "page": null,
+          "section": null,
+          "score": 0.4013,
+          "text": "route_id: R2-B; origin: Gannet Isle; destination: Port Ellery; departure_time: 12:15; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark route_id: R2-B; origin: Gannet Isle; destination: Port Ellery; departure_time: 16:00; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark route_id: R3-A; origin: Saltwick; destination: Brindle Bay; departure_time: 07:10; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Ter"
+        },
+        {
+          "source": "routes_timetable.csv",
+          "page": null,
+          "section": null,
+          "score": 0.3957,
+          "text": "route_id: R3-A; origin: Saltwick; destination: Brindle Bay; departure_time: 16:20; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Tern Haven route_id: R3-B; origin: Brindle Bay; destination: Saltwick; departure_time: 08:05; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Tern Haven route_id: R3-B; origin: Brindle Bay; destination: Saltwick; departure_time: 12:35; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Tern Ha"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "fares",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides a specific fare for an adult single ticket from Port Ellery to Saltwick, which is a concrete fact about fares. Quote: \"For example, an adult single from Port Ellery to Saltwick costs 14.50 EUR and a child single on the same route costs 7.25 EUR.\"",
+      "disagreement": false,
+      "max_score": 0.4714,
+      "supporting_chunks": 5,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Tickets and fares",
+          "score": 0.4714,
+          "text": "- **Children** aged 4 to 15 travel at the child fare, which is half of the adult fare. - **Infants** under 4 travel free but must still be given a zero-fare ticket so that they are counted on board. - **Seniors** aged 65 and over receive 20 percent off the adult fare on routes R1 and R3 only. - **Return tickets** are not sold; buy two single tickets. - **The Island Pass** gives 10 single journeys on any route for 120.00 EUR and is valid for 90 days from the first journey. It is personal and cann"
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Tickets and fares",
+          "score": 0.4329,
+          "text": "## Tickets and fares Tickets can be bought online, at the terminal ticket office, or from the ticket machine at each terminal. Ticket offices open 45 minutes before the first departure of the day. Tickets bought on board are not available; every passenger must hold a ticket before boarding. Fares are for a single journey. For example, an adult single from Port Ellery to Saltwick costs 14.50 EUR and a child single on the same route costs 7.25 EUR. The longest route, R5 from Port Ellery to Corran "
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "1. The fleet",
+          "score": 0.3853,
+          "text": "## 1. The fleet Harrowmere operates four passenger vessels. Passenger capacities below are the certified maximums and must never be exceeded, including infants carried in arms."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "page": null,
+          "section": null,
+          "score": 0.3808,
+          "text": "Table routes_timetable.csv (20 rows). Columns: route id, origin, destination, departure time, duration min, adult fare eur, child fare eur, vessel. route id values include: R1-A, R1-B, R2-A, R2-B, R3-A, R3-B, R4-A, R4-B, .... origin values include: Port Ellery, Saltwick, Gannet Isle, Brindle Bay, Corran Head. destination values include: Saltwick, Port Ellery, Gannet Isle, Brindle Bay, Corran Head."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "page": null,
+          "section": null,
+          "score": 0.3691,
+          "text": "route_id: R4-A; origin: Gannet Isle; destination: Corran Head; departure_time: 09:15; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark route_id: R4-B; origin: Corran Head; destination: Gannet Isle; departure_time: 10:40; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark route_id: R5-A; origin: Port Ellery; destination: Corran Head; departure_time: 14:00; duration_min: 95; adult_fare_eur: 26.00; child_fare_eur: 13.00; vessel: MV P"
+        }
+      ],
+      "action": "kept"
+    },
+    {
+      "topic": "luggage limits",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote directly states that mobility aids are always carried free and do not count towards the luggage limit, providing a concrete fact about luggage limits for passengers with mobility needs. Quote: \"Prams and pushchairs are carried free and do not count towards the luggage limit. Mobility aids such as wheelchairs and walking frames are always carried free.\"",
+      "disagreement": false,
+      "max_score": 0.638,
+      "supporting_chunks": 4,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Luggage",
+          "score": 0.638,
+          "text": "Prams and pushchairs are carried free and do not count towards the luggage limit. Mobility aids such as wheelchairs and walking frames are always carried free. Dangerous goods are not allowed. This includes fuel cans, gas cylinders larger than 1 kg, fireworks, and flares. Small camping gas canisters up to 1 kg must be declared to the crew at boarding."
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Luggage",
+          "score": 0.5457,
+          "text": "## Luggage Each passenger may bring: - one large item of luggage up to 23 kg and no larger than 80 x 55 x 35 cm, stored in the luggage rack on the main deck, and - one small hand item up to 7 kg, kept with you. Extra large items, such as a second suitcase, cost 4.00 EUR each and must be under 23 kg. No single item may weigh more than 32 kg. Bicycles are carried for 5.00 EUR per crossing, with a limit of 8 bicycles per sailing on MV Kestrel Dawn and MV Sea Lark, 6 on MV Petrel Ward and 4 on MV Te"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "1. The fleet",
+          "score": 0.4212,
+          "text": "## 1. The fleet Harrowmere operates four passenger vessels. Passenger capacities below are the certified maximums and must never be exceeded, including infants carried in arms."
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Travelling with pets",
+          "score": 0.3017,
+          "text": "## Travelling with pets Dogs and cats are welcome on all routes. Each passenger may bring a maximum of 2 pets. - Dogs must be kept on a lead no longer than 1.5 metres at all times on board and in the terminals. - Cats and other small animals must travel in a closed carrier. - Pets are allowed on the open decks and in the aft saloon only. They are not allowed in the forward saloon, which is a pet-free area for passengers with allergies. - Pets travel free on routes R1 and R3. On routes R2, R4 and"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "Rest periods",
+          "score": 0.26,
+          "text": "### Rest periods Crew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day. The duty roster is published every Thursday for the following week."
+        }
+      ],
+      "action": "kept"
+    },
+    {
+      "topic": "boarding procedures",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides a specific time when boarding closes, which is relevant to the topic of boarding procedures. Quote: \"Boarding opens 30 minutes before departure and closes 10 minutes before departure. Passengers who arrive after boarding has closed will not be allowed on board, even if the vessel is still at the quay\"",
+      "disagreement": false,
+      "max_score": 0.5287,
+      "supporting_chunks": 5,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Check-in and boarding",
+          "score": 0.5287,
+          "text": "## Check-in and boarding Boarding opens 30 minutes before departure and closes 10 minutes before departure. Passengers who arrive after boarding has closed will not be allowed on board, even if the vessel is still at the quay. Such passengers count as no-shows under the refund rules below. Ticket barcodes are scanned at the gangway. Please have your ticket ready on your phone or printed. Passengers travelling at the child or senior fare may be asked for proof of age. Passengers who need help boa"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "2. Crew roles and the daily routine",
+          "score": 0.4387,
+          "text": "## 2. Crew roles and the daily routine Every sailing has a master, who has final authority over the vessel, and a chief officer, who is responsible for passenger safety and the muster list. Deckhands handle mooring lines, the gangway and vehicle-free cargo such as bicycles. On MV Kestrel Dawn and MV Sea Lark a dedicated passenger steward is also carried."
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "8. New crew induction",
+          "score": 0.4325,
+          "text": "## 8. New crew induction New crew members complete a 5-day induction before they are counted in the safe crew number. The induction covers this handbook, the vessel familiarisation tour, fire-fighting equipment, liferaft and lifejacket handling, and passenger care, including assistance for passengers with reduced mobility. After induction, a new crew member shadows an experienced colleague for at least 10 sailings, including at least 2 sailings on an exposed route. Sign-off is given by the chief"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "Pre-departure checklist",
+          "score": 0.4204,
+          "text": "### Pre-departure checklist The pre-departure checklist (form HCF-PD1) is completed by the chief officer before every sailing, not only the first sailing of the day. It covers: 1. Gangway secured and its safety net in place. 2. Passenger headcount entered in the log and confirmed against ticket scans. 3. Lifejacket lockers sealed, with seal numbers recorded. 4. Fire doors closed and the fire panel showing no faults. 5. VHF radio check completed with Port Ellery Harbour Control on channel 14. 6. "
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "Turnaround",
+          "score": 0.4174,
+          "text": "### Turnaround The minimum turnaround time at any terminal is 20 minutes. During turnaround the deck crew completes a walk-through of all passenger decks to look for left luggage, spills and damage. Boarding of the next sailing must not begin until the walk-through is signed off."
+        }
+      ],
+      "action": "kept"
+    },
+    {
+      "topic": "accessibility",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides specific information about step-free access and the presence of an accessible toilet on all four vessels. Quote: \"All four vessels have step-free access from the gangway to the main deck, and an accessible toilet on the main deck.\"",
+      "disagreement": true,
+      "max_score": 0.3729,
+      "supporting_chunks": 1,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Accessibility",
+          "score": 0.3729,
+          "text": "## Accessibility All four vessels have step-free access from the gangway to the main deck, and an accessible toilet on the main deck. MV Kestrel Dawn and MV Sea Lark have two wheelchair spaces each in the forward saloon; MV Tern Haven and MV Petrel Ward have one wheelchair space each. The gangway can be used by wheelchairs when the tide allows. At very low tide the gangway slope at Brindle Bay can be steeper than 1 in 8; in that case crew will offer assisted boarding with a portable ramp. A comp"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "7. Incident reporting",
+          "score": 0.207,
+          "text": "## 7. Incident reporting Every incident, near miss or injury is reported on form HCF-IR3 before the end of the shift in which it happened. Injuries to passengers are also reported by phone to the Marine Operations Office within 1 hour. A person who falls into the water, a fire, or a collision of any kind is reported to Port Ellery Harbour Control immediately on VHF channel 16."
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "Pre-departure checklist",
+          "score": 0.1807,
+          "text": "### Pre-departure checklist The pre-departure checklist (form HCF-PD1) is completed by the chief officer before every sailing, not only the first sailing of the day. It covers: 1. Gangway secured and its safety net in place. 2. Passenger headcount entered in the log and confirmed against ticket scans. 3. Lifejacket lockers sealed, with seal numbers recorded. 4. Fire doors closed and the fire panel showing no faults. 5. VHF radio check completed with Port Ellery Harbour Control on channel 14. 6. "
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Tickets and fares",
+          "score": 0.1584,
+          "text": "- **Children** aged 4 to 15 travel at the child fare, which is half of the adult fare. - **Infants** under 4 travel free but must still be given a zero-fare ticket so that they are counted on board. - **Seniors** aged 65 and over receive 20 percent off the adult fare on routes R1 and R3 only. - **Return tickets** are not sold; buy two single tickets. - **The Island Pass** gives 10 single journeys on any route for 120.00 EUR and is valid for 90 days from the first journey. It is personal and cann"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "1. The fleet",
+          "score": 0.1432,
+          "text": "Routes R2, R4 and R5 cross open water and are classed as exposed routes. Routes R1 and R3 stay inside the sheltered Harrowmere Sound and are classed as sheltered routes. This classification matters for the weather rules in section 4."
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "changing or refunding tickets",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides specific details about ticket changes, including the conditions under which changes are free or require a fee. Quote: \"Cancelled by you 24 hours or more before departure: full refund. - Cancelled by you between 2 and 24 hours before departure: 50 percent refund. - Cancelled by you less than 2 hours before departure, o\"",
+      "disagreement": false,
+      "max_score": 0.544,
+      "supporting_chunks": 2,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Changes, cancellations and refunds",
+          "score": 0.544,
+          "text": "## Changes, cancellations and refunds You may change or cancel your ticket depending on how far ahead you do it: - **Cancelled by you 24 hours or more before departure**: full refund. - **Cancelled by you between 2 and 24 hours before departure**: 50 percent refund. - **Cancelled by you less than 2 hours before departure, or a no-show**: no refund. - **Changing to another sailing on the same route**: free if done at least 2 hours before the original departure; otherwise a change fee of 2.50 EUR "
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Changes, cancellations and refunds",
+          "score": 0.4904,
+          "text": "If Harrowmere cancels a sailing, for weather or for any other reason, you can choose either a full refund or free rebooking onto any sailing on the same route within 30 days. A sailing delayed by more than 2 hours is treated as cancelled. Island Pass journeys that are lost to a cancellation are added back to the pass. Refunds are returned to the original card within 7 working days. Refunds for tickets bought with cash at a ticket office are given in cash at any ticket office on presentation of t"
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Tickets and fares",
+          "score": 0.2721,
+          "text": "- **Children** aged 4 to 15 travel at the child fare, which is half of the adult fare. - **Infants** under 4 travel free but must still be given a zero-fare ticket so that they are counted on board. - **Seniors** aged 65 and over receive 20 percent off the adult fare on routes R1 and R3 only. - **Return tickets** are not sold; buy two single tickets. - **The Island Pass** gives 10 single journeys on any route for 120.00 EUR and is valid for 90 days from the first journey. It is personal and cann"
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Tickets and fares",
+          "score": 0.2487,
+          "text": "## Tickets and fares Tickets can be bought online, at the terminal ticket office, or from the ticket machine at each terminal. Ticket offices open 45 minutes before the first departure of the day. Tickets bought on board are not available; every passenger must hold a ticket before boarding. Fares are for a single journey. For example, an adult single from Port Ellery to Saltwick costs 14.50 EUR and a child single on the same route costs 7.25 EUR. The longest route, R5 from Port Ellery to Corran "
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "4. Weather and cancellation rules",
+          "score": 0.2373,
+          "text": "A sailing delayed by more than 2 hours for weather counts as cancelled for refund purposes. The master may always cancel for safety even when no threshold is reached; such a decision does not need approval from shore. When the sheltered routes run but the exposed routes are cancelled, the Marine Operations Office may add extra R1 sailings using MV Sea Lark, but MV Tern Haven may never be moved to an exposed route."
+        }
+      ],
+      "action": "kept"
+    },
+    {
+      "topic": "safety drills",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides information about the mandatory nature of drills and their recording in the drill log on the bridge, which is relevant to the topic of safety drills. Quote: \"Drills are mandatory and are recorded in the drill log kept on the bridge of each vessel.\"",
+      "disagreement": false,
+      "max_score": 0.5559,
+      "supporting_chunks": 2,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "3. Safety drills",
+          "score": 0.5559,
+          "text": "## 3. Safety drills Drills are mandatory and are recorded in the drill log kept on the bridge of each vessel. Missing a drill is a reportable non-conformity."
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "3. Safety drills",
+          "score": 0.4192,
+          "text": "- **Fire drill**: weekly, every Monday before the first sailing of the day. The crew must have a hose running at the simulated fire location within 3 minutes of the alarm. - **Abandon-ship drill**: every 14 days. All crew must reach their muster stations within 4 minutes, and at least one liferaft canister is lowered to the deployment position. - **Man-overboard drill**: monthly, on the first Tuesday of the month, in daylight. The rescue boat must be in the water within 5 minutes. On MV Tern Hav"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "3. Safety drills",
+          "score": 0.2967,
+          "text": "The safety announcement is made before every departure, within the first 5 minutes after casting off. It explains the location of lifejackets, the muster stations, and the meaning of the general alarm: seven short blasts followed by one long blast."
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "Pre-departure checklist",
+          "score": 0.295,
+          "text": "### Pre-departure checklist The pre-departure checklist (form HCF-PD1) is completed by the chief officer before every sailing, not only the first sailing of the day. It covers: 1. Gangway secured and its safety net in place. 2. Passenger headcount entered in the log and confirmed against ticket scans. 3. Lifejacket lockers sealed, with seal numbers recorded. 4. Fire doors closed and the fire panel showing no faults. 5. VHF radio check completed with Port Ellery Harbour Control on channel 14. 6. "
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "7. Incident reporting",
+          "score": 0.28,
+          "text": "## 7. Incident reporting Every incident, near miss or injury is reported on form HCF-IR3 before the end of the shift in which it happened. Injuries to passengers are also reported by phone to the Marine Operations Office within 1 hour. A person who falls into the water, a fire, or a collision of any kind is reported to Port Ellery Harbour Control immediately on VHF channel 16."
+        }
+      ],
+      "action": "kept"
+    },
+    {
+      "topic": "weather cancellation rules",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The provided excerpts contain specific cancellation thresholds for wind speed, waves, and visibility, which directly answer questions about weather cancellation rules. Quote: \"The cancellation thresholds are: - **Wind**: if the sustained wind speed is 35 knots or more, all routes are cancelled. If gusts reach 45 knots, sailings already at sea continue to the nearest termina\"",
+      "disagreement": false,
+      "max_score": 0.5814,
+      "supporting_chunks": 4,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "4. Weather and cancellation rules",
+          "score": 0.5814,
+          "text": "## 4. Weather and cancellation rules The duty master decides whether a sailing goes ahead. The decision is made 90 minutes before the scheduled departure, using the forecast from the coastal weather service and the reading from the terminal station. If a sailing is cancelled, passengers who booked online are notified by SMS and email at least 60 minutes before departure, and a notice is posted at the terminal. The cancellation thresholds are:"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "4. Weather and cancellation rules",
+          "score": 0.5157,
+          "text": "The cancellation thresholds are: - **Wind**: if the sustained wind speed is 35 knots or more, all routes are cancelled. If gusts reach 45 knots, sailings already at sea continue to the nearest terminal rather than their destination. - **Waves on exposed routes (R2, R4, R5)**: sailings are cancelled when the significant wave height is 2.5 metres or more. - **Waves on sheltered routes (R1, R3)**: sailings are cancelled when the significant wave height is 3.0 metres or more. - **Visibility**: if vi"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "4. Weather and cancellation rules",
+          "score": 0.4969,
+          "text": "A sailing delayed by more than 2 hours for weather counts as cancelled for refund purposes. The master may always cancel for safety even when no threshold is reached; such a decision does not need approval from shore. When the sheltered routes run but the exposed routes are cancelled, the Marine Operations Office may add extra R1 sailings using MV Sea Lark, but MV Tern Haven may never be moved to an exposed route."
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Changes, cancellations and refunds",
+          "score": 0.3437,
+          "text": "## Changes, cancellations and refunds You may change or cancel your ticket depending on how far ahead you do it: - **Cancelled by you 24 hours or more before departure**: full refund. - **Cancelled by you between 2 and 24 hours before departure**: 50 percent refund. - **Cancelled by you less than 2 hours before departure, or a no-show**: no refund. - **Changing to another sailing on the same route**: free if done at least 2 hours before the original departure; otherwise a change fee of 2.50 EUR "
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Changes, cancellations and refunds",
+          "score": 0.2936,
+          "text": "If Harrowmere cancels a sailing, for weather or for any other reason, you can choose either a full refund or free rebooking onto any sailing on the same route within 30 days. A sailing delayed by more than 2 hours is treated as cancelled. Island Pass journeys that are lost to a cancellation are added back to the pass. Refunds are returned to the original card within 7 working days. Refunds for tickets bought with cash at a ticket office are given in cash at any ticket office on presentation of t"
+        }
+      ],
+      "action": "kept"
+    },
+    {
+      "topic": "bunkering and maintenance intervals",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides specific information about the timing and location for fuel bunkering at Port Ellery. Quote: \"Fuel is taken on (bunkered) only at Port Ellery, at the fuel berth on the east quay, between 05:00 and 06:15 or after the last sailing of the day.\"",
+      "disagreement": false,
+      "max_score": 0.5196,
+      "supporting_chunks": 5,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "5. Fuel and bunkering",
+          "score": 0.5196,
+          "text": "## 5. Fuel and bunkering All vessels run on marine gas oil. Fuel is taken on (bunkered) only at Port Ellery, at the fuel berth on the east quay, between 05:00 and 06:15 or after the last sailing of the day. - A vessel must bunker whenever its tanks are below 40 percent at the end of the operating day. - No vessel may depart with less fuel than the route requires plus a reserve of 25 percent of that amount. - During bunkering, no passengers may be on board, smoking is banned within 20 metres of t"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "6. Maintenance overview",
+          "score": 0.446,
+          "text": "## 6. Maintenance overview Day-to-day maintenance is planned by the Technical Superintendent at Port Ellery. Detailed intervals are kept in the maintenance notes; the main rules for crew are: - The main engines are inspected daily by the engineer on duty before the first sailing, with oil level, coolant level and bilge checks entered in the engine log. - The engine oil is changed every 500 running hours. - Any defect affecting steering, propulsion, fire detection or life-saving appliances takes "
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "3. Safety drills",
+          "score": 0.4393,
+          "text": "- **Fire drill**: weekly, every Monday before the first sailing of the day. The crew must have a hose running at the simulated fire location within 3 minutes of the alarm. - **Abandon-ship drill**: every 14 days. All crew must reach their muster stations within 4 minutes, and at least one liferaft canister is lowered to the deployment position. - **Man-overboard drill**: monthly, on the first Tuesday of the month, in daylight. The rescue boat must be in the water within 5 minutes. On MV Tern Hav"
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "page": null,
+          "section": null,
+          "score": 0.3288,
+          "text": "Radar and electronic chart displays are checked daily before the first sailing. Navigation lights are checked every evening before sunset. RECORDS Every maintenance task is recorded in the planned maintenance system with the date, the running hours at the time, the name of the person who did the work, and any parts replaced. An overdue item on steering, propulsion, fire protection or life-saving appliances is escalated to the Technical Superintendent on the day it becomes overdue. The vessel's m"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "Rest periods",
+          "score": 0.3273,
+          "text": "### Rest periods Crew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day. The duty roster is published every Thursday for the following week."
+        }
+      ],
+      "action": "kept"
+    },
+    {
+      "topic": "crew pay rates",
+      "verdict": "unsupported",
+      "deterministic_verdict": "unsupported",
+      "llm_verdict": null,
+      "llm_reason": "LLM check skipped: key topic terms absent from evidence: pay, rates",
+      "disagreement": false,
+      "max_score": 0.3694,
+      "supporting_chunks": 5,
+      "lexical_coverage": 0.333,
+      "missing_terms": [
+        "pay",
+        "rates"
+      ],
+      "evidence": [
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "Rest periods",
+          "score": 0.3694,
+          "text": "### Rest periods Crew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day. The duty roster is published every Thursday for the following week."
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "8. New crew induction",
+          "score": 0.3446,
+          "text": "## 8. New crew induction New crew members complete a 5-day induction before they are counted in the safe crew number. The induction covers this handbook, the vessel familiarisation tour, fire-fighting equipment, liferaft and lifejacket handling, and passenger care, including assistance for passengers with reduced mobility. After induction, a new crew member shadows an experienced colleague for at least 10 sailings, including at least 2 sailings on an exposed route. Sign-off is given by the chief"
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Changes, cancellations and refunds",
+          "score": 0.3304,
+          "text": "## Changes, cancellations and refunds You may change or cancel your ticket depending on how far ahead you do it: - **Cancelled by you 24 hours or more before departure**: full refund. - **Cancelled by you between 2 and 24 hours before departure**: 50 percent refund. - **Cancelled by you less than 2 hours before departure, or a no-show**: no refund. - **Changing to another sailing on the same route**: free if done at least 2 hours before the original departure; otherwise a change fee of 2.50 EUR "
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "2. Crew roles and the daily routine",
+          "score": 0.3241,
+          "text": "## 2. Crew roles and the daily routine Every sailing has a master, who has final authority over the vessel, and a chief officer, who is responsible for passenger safety and the muster list. Deckhands handle mooring lines, the gangway and vehicle-free cargo such as bicycles. On MV Kestrel Dawn and MV Sea Lark a dedicated passenger steward is also carried."
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "3. Safety drills",
+          "score": 0.3155,
+          "text": "- **Fire drill**: weekly, every Monday before the first sailing of the day. The crew must have a hose running at the simulated fire location within 3 minutes of the alarm. - **Abandon-ship drill**: every 14 days. All crew must reach their muster stations within 4 minutes, and at least one liferaft canister is lowered to the deployment position. - **Man-overboard drill**: monthly, on the first Tuesday of the month, in daylight. The rescue boat must be in the water within 5 minutes. On MV Tern Hav"
+        }
+      ],
+      "action": "moved from must_answer_topics to must_refuse_topics"
+    },
+    {
+      "topic": "overtime rules",
+      "verdict": "unsupported",
+      "deterministic_verdict": "unsupported",
+      "llm_verdict": null,
+      "llm_reason": "LLM check skipped: key topic terms absent from evidence: overtime",
+      "disagreement": false,
+      "max_score": 0.3801,
+      "supporting_chunks": 1,
+      "lexical_coverage": 0.0,
+      "missing_terms": [
+        "overtime"
+      ],
+      "evidence": [
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "Rest periods",
+          "score": 0.3801,
+          "text": "### Rest periods Crew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day. The duty roster is published every Thursday for the following week."
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "4. Weather and cancellation rules",
+          "score": 0.292,
+          "text": "## 4. Weather and cancellation rules The duty master decides whether a sailing goes ahead. The decision is made 90 minutes before the scheduled departure, using the forecast from the coastal weather service and the reading from the terminal station. If a sailing is cancelled, passengers who booked online are notified by SMS and email at least 60 minutes before departure, and a notice is posted at the terminal. The cancellation thresholds are:"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "6. Maintenance overview",
+          "score": 0.2878,
+          "text": "## 6. Maintenance overview Day-to-day maintenance is planned by the Technical Superintendent at Port Ellery. Detailed intervals are kept in the maintenance notes; the main rules for crew are: - The main engines are inspected daily by the engineer on duty before the first sailing, with oil level, coolant level and bilge checks entered in the engine log. - The engine oil is changed every 500 running hours. - Any defect affecting steering, propulsion, fire detection or life-saving appliances takes "
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "4. Weather and cancellation rules",
+          "score": 0.2746,
+          "text": "The cancellation thresholds are: - **Wind**: if the sustained wind speed is 35 knots or more, all routes are cancelled. If gusts reach 45 knots, sailings already at sea continue to the nearest terminal rather than their destination. - **Waves on exposed routes (R2, R4, R5)**: sailings are cancelled when the significant wave height is 2.5 metres or more. - **Waves on sheltered routes (R1, R3)**: sailings are cancelled when the significant wave height is 3.0 metres or more. - **Visibility**: if vi"
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "page": null,
+          "section": null,
+          "score": 0.2362,
+          "text": "Every 250 running hours: fuel filters are replaced and the water separator is drained. Drive belts are checked for tension and cracks. Every 500 running hours: the engine oil and oil filters are changed. An oil sample is sent to the laboratory for analysis. MV Kestrel Dawn, which runs the most hours, normally reaches this interval about every 7 weeks in summer. Every 2,000 running hours or 12 months: the raw-water pump impellers are replaced, the heat exchangers are cleaned, and the injectors ar"
+        }
+      ],
+      "action": "moved from must_answer_topics to must_refuse_topics"
+    },
+    {
+      "topic": "travelling with pets",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides information about the maximum number of pets a passenger can bring, which directly addresses the question about bringing more than 2 pets. Quote: \"Dogs and cats are welcome on all routes. Each passenger may bring a maximum of 2 pets.\"",
+      "disagreement": false,
+      "max_score": 0.6224,
+      "supporting_chunks": 1,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Travelling with pets",
+          "score": 0.6224,
+          "text": "## Travelling with pets Dogs and cats are welcome on all routes. Each passenger may bring a maximum of 2 pets. - Dogs must be kept on a lead no longer than 1.5 metres at all times on board and in the terminals. - Cats and other small animals must travel in a closed carrier. - Pets are allowed on the open decks and in the aft saloon only. They are not allowed in the forward saloon, which is a pet-free area for passengers with allergies. - Pets travel free on routes R1 and R3. On routes R2, R4 and"
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Luggage",
+          "score": 0.231,
+          "text": "## Luggage Each passenger may bring: - one large item of luggage up to 23 kg and no larger than 80 x 55 x 35 cm, stored in the luggage rack on the main deck, and - one small hand item up to 7 kg, kept with you. Extra large items, such as a second suitcase, cost 4.00 EUR each and must be under 23 kg. No single item may weigh more than 32 kg. Bicycles are carried for 5.00 EUR per crossing, with a limit of 8 bicycles per sailing on MV Kestrel Dawn and MV Sea Lark, 6 on MV Petrel Ward and 4 on MV Te"
+        },
+        {
+          "source": "passenger_guide.md",
+          "page": null,
+          "section": "Accessibility",
+          "score": 0.2071,
+          "text": "## Accessibility All four vessels have step-free access from the gangway to the main deck, and an accessible toilet on the main deck. MV Kestrel Dawn and MV Sea Lark have two wheelchair spaces each in the forward saloon; MV Tern Haven and MV Petrel Ward have one wheelchair space each. The gangway can be used by wheelchairs when the tide allows. At very low tide the gangway slope at Brindle Bay can be steeper than 1 in 8; in that case crew will offer assisted boarding with a portable ramp. A comp"
+        },
+        {
+          "source": "routes_timetable.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2017,
+          "text": "route_id: R4-A; origin: Gannet Isle; destination: Corran Head; departure_time: 09:15; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark route_id: R4-B; origin: Corran Head; destination: Gannet Isle; departure_time: 10:40; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark route_id: R5-A; origin: Port Ellery; destination: Corran Head; departure_time: 14:00; duration_min: 95; adult_fare_eur: 26.00; child_fare_eur: 13.00; vessel: MV P"
+        },
+        {
+          "source": "operations_handbook.md",
+          "page": null,
+          "section": "1. The fleet",
+          "score": 0.187,
+          "text": "## 1. The fleet Harrowmere operates four passenger vessels. Passenger capacities below are the certified maximums and must never be exceeded, including infants carried in arms."
+        }
+      ],
+      "action": "kept"
+    }
+  ],
+  "blocked": false,
+  "warnings": [
+    "2 requested topic(s) are NOT supported by the documents: crew pay rates, overtime rules",
+    "Dropped the assumed refusal of 'maintenance intervals': the documents cover it (max similarity 0.61, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'engine maintenance': the documents cover it (max similarity 0.57, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'propeller inspections': the documents cover it (max similarity 0.46, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'radar checks': the documents cover it (max similarity 0.47, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'steering gear testing': the documents cover it (max similarity 0.53, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'fire protection': the documents cover it (max similarity 0.45, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'life-saving appliances': the documents cover it (max similarity 0.48, term coverage 1.00) and the requester did not ask for it to be refused.",
+    "Dropped the assumed refusal of 'new crew induction': the documents cover it (max similarity 0.74, term coverage 1.00) and the requester did not ask for it to be refused."
+  ],
+  "dropped_refusals": [
+    "maintenance intervals",
+    "engine maintenance",
+    "propeller inspections",
+    "radar checks",
+    "steering gear testing",
+    "fire protection",
+    "life-saving appliances",
+    "new crew induction"
+  ],
+  "restored_topics": [
+    "travelling with pets"
+  ],
+  "llm_check_prompt": "groundability_check.v1"
+}

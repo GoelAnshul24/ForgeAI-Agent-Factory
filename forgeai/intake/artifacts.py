@@ -97,6 +97,9 @@ def groundability_markdown(report: GroundabilityReport) -> str:
     ]
     if report.warnings:
         lines += [f"> **WARNING:** {w}" for w in report.warnings] + [""]
+    if report.restored_topics:
+        lines += ["Restored requested subject(s) the requirements writer dropped (checked like "
+                  "any other topic): " + ", ".join(report.restored_topics), ""]
     lines += ["| Topic | Final | Retrieval | LLM | Max score | Term coverage | Action |",
               "|---|---|---|---|---|---|---|"]
     for t in report.topics:

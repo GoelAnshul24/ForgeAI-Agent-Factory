@@ -103,6 +103,7 @@ class InterviewResult(BaseModel):
     qa: list[ClarifyingQA]
     requirements: Requirements
     warnings: list[str] = Field(default_factory=list)
+    restored_topics: list[str] = Field(default_factory=list)
 
 
 # --- questions -----------------------------------------------------------------
@@ -395,5 +396,83 @@ def run_interview(
                                 extra_assumptions=assumption_lines(qa, rationales),
                                 column_names=column_names)
     warnings.extend(w)
+    req, restored, w = restore_requested_subjects(llm, req)
+    warnings.extend(w)
     return InterviewResult(questions=questions, dropped_questions=dropped, qa=qa,
-                           requirements=req, warnings=warnings)
+                           requirements=req, warnings=warnings, restored_topics=restored)
+
+
+# --- completeness check --------------------------------------------------------
+
+class SubjectList(BaseModel):
+    """LLM output for `requirements_coverage`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    subjects: list[str] = Field(default_factory=list, max_length=30)
+
+
+def _stems(text: str) -> set[str]:
+    from forgeai.intake.groundability import content_words, light_stem
+
+    return {light_stem(w) for w in content_words(text)}
+
+
+def in_brief(phrase: str, brief: str) -> bool:
+    """Is `phrase` copied (nearly) verbatim from the brief? Guards against invented subjects."""
+    p, b = _norm(phrase), _norm(brief)
+    if not p:
+        return False
+    if p in b:
+        return True
+    from difflib import SequenceMatcher
+
+    m = SequenceMatcher(None, p, b, autojunk=False).find_longest_match(0, len(p), 0, len(b))
+    return m.size / len(p) >= 0.9
+
+
+def uncovered_subjects(subjects: list[str], req: Requirements) -> list[str]:
+    """Subjects none of whose content words appear in any must-answer / must-refuse topic, and
+    that are not just the audience."""
+    topic_stems: set[str] = set()
+    for t in req.must_answer_topics + req.must_refuse_topics:
+        topic_stems |= _stems(t)
+    audience = _stems(req.audience)
+    out: list[str] = []
+    for s in subjects:
+        st = _stems(s)
+        if not st or st & topic_stems or st <= audience:
+            continue
+        if s.lower() not in {o.lower() for o in out}:
+            out.append(s)
+    return out
+
+
+def restore_requested_subjects(
+    llm: LLMClient, req: Requirements
+) -> tuple[Requirements, list[str], list[str]]:
+    """Re-add subjects the brief asks for that the requirements writer silently dropped.
+
+    The LLM only EXTRACTS phrases; each must be copied from the brief (checked in code) and not
+    already covered by a topic. Restored subjects go to must_answer_topics, where the
+    groundability guard judges them like any other topic (unsupported ones get refused).
+    Returns `(requirements, restored, warnings)`. Never raises.
+    """
+    if not req.brief:
+        return req, [], []
+    try:
+        draft = llm.generate_json(load_prompt("requirements_coverage", brief=req.brief),
+                                  SubjectList, temperature=0.0)
+    except LLMError as exc:
+        return req, [], [f"completeness check skipped ({type(exc).__name__})"]
+    verified = [s.strip() for s in draft.subjects if s.strip() and in_brief(s, req.brief)]
+    restored = uncovered_subjects(verified, req)
+    if not restored:
+        return req, [], []
+    note = ("Restored subject(s) the brief asks for but the requirements writer dropped: "
+            + ", ".join(f"'{s}'" for s in restored))
+    new = Requirements.model_validate(req.model_copy(update={
+        "must_answer_topics": list(req.must_answer_topics) + restored,
+        "assumptions": list(req.assumptions) + [note],
+    }).model_dump())
+    return new, restored, [note]

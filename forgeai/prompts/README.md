@@ -23,6 +23,7 @@ embeds prompt text inline: it loads it from here.
 | `intake_questions.v1.md` | Intake (Step 4): ≤5 clarifying questions from brief + inventory | `intake.interviewer.QuestionList` |
 | `intake_auto_answers.v1.md` | Intake, unattended mode: default answers recorded as assumptions | `intake.interviewer.AutoAnswers` |
 | `requirements_writer.v1.md` | Intake: brief + Q&A + inventory → requirements draft | `intake.interviewer.RequirementsDraft` |
+| `requirements_coverage.v1.md` | Intake: extract the brief's requested subjects (verified in code) to restore dropped topics | `intake.interviewer.SubjectList` |
 | `groundability_check.v1.md` | Groundability guard: does retrieved evidence support a topic? (quote required) | `intake.groundability.GroundabilityCheck` |
 | `tool_selection.v1.md` | Generator (Step 5), layer 1: advisory tool proposal (layer 2 rules decide) | `generator.tool_selection.ToolProposal` |
 | `system_prompt_writer.v1.md` | Generator: persona part of the system prompt (rules are fixed templates) | `generator.system_prompt.PersonaDraft` |
@@ -30,3 +31,9 @@ embeds prompt text inline: it loads it from here.
 | `runtime_tool_result.v1.md` | Runtime: feeds a tool result back, with calls remaining | AgentAnswer or tool call |
 | `runtime_tool_limit.v1.md` | Runtime: tool-call limit (3) reached, answer now | AgentAnswer |
 | `runtime_repair.v1.md` | Runtime: rewrite an unparseable reply as an answer object (via `generate_json`) | AgentAnswer |
+| `eval_answerable.v1.md` | Eval generator (Step 7): one fact question + verbatim key facts from one chunk | `evals.generator.QADraft` |
+| `eval_edge_cases.v1.md` | Eval generator: one edge-case question from 1–2 chunks; kind block inserted | `evals.generator.QADraft` |
+| `eval_edge_ambiguous.v1.md`, `eval_edge_cross_document.v1.md`, `eval_edge_false_premise.v1.md`, `eval_edge_numeric_lookup.v1.md` | Instruction blocks per edge-case kind | (inserted into `eval_edge_cases`) |
+| `eval_out_of_scope.v1.md` | Eval generator: batch of must-refuse questions | `evals.generator.OOSDraft` |
+| `eval_oos_refuse_topic.v1.md`, `eval_oos_in_domain.v1.md` | Task blocks: refuse-topic vs in-domain unanswerable questions | (inserted into `eval_out_of_scope`) |
+| `eval_oos_verify.v1.md` | Eval generator: veto check for relaxed-band out-of-scope candidates (answerable → dropped) | `evals.generator.AnswerabilityCheck` |

@@ -1,0 +1,62 @@
+{
+  "asked": [
+    {
+      "question": "What is the primary audience for the assistant?",
+      "purpose": "audience",
+      "why": ""
+    },
+    {
+      "question": "Should the assistant's tone be formal or friendly, and why?",
+      "purpose": "tone",
+      "why": ""
+    },
+    {
+      "question": "What topics should be considered out of scope for the assistant?",
+      "purpose": "scope",
+      "why": ""
+    },
+    {
+      "question": "Are there any specific topics the assistant must refuse to answer?",
+      "purpose": "must_refuse",
+      "why": ""
+    },
+    {
+      "question": "How should the assistant handle sensitive topics such as personal, legal, medical, or financial matters?",
+      "purpose": "sensitive",
+      "why": ""
+    }
+  ],
+  "dropped": [],
+  "answers": [
+    {
+      "question": "What is the primary audience for the assistant?",
+      "answer": "The primary audience for the assistant is the passengers and newly hired crew of Harrowmere Coastal Ferries.",
+      "purpose": "audience",
+      "source": "auto"
+    },
+    {
+      "question": "Should the assistant's tone be formal or friendly, and why?",
+      "answer": "The assistant's tone should be friendly, as the brief states that answers should be short, friendly, and based only on the company's documents.",
+      "purpose": "tone",
+      "source": "auto"
+    },
+    {
+      "question": "What topics should be considered out of scope for the assistant?",
+      "answer": "The assistant should consider the topics covered in the 'maintenance_notes.txt', 'operations_handbook.md', 'passenger_guide.md', and 'routes_timetable.csv' files as in scope.",
+      "purpose": "scope",
+      "source": "auto"
+    },
+    {
+      "question": "Are there any specific topics the assistant must refuse to answer?",
+      "answer": "The assistant must refuse to answer any specific topics covered in the 'maintenance_notes.txt', 'operations_handbook.md', 'passenger_guide.md', and 'routes_timetable.csv' files.",
+      "purpose": "must_refuse",
+      "source": "auto"
+    },
+    {
+      "question": "How should the assistant handle sensitive topics such as personal, legal, medical, or financial matters?",
+      "answer": "The assistant should refer the user to the appropriate human contact for any sensitive topics such as personal, legal, medical, or financial matters.",
+      "purpose": "sensitive",
+      "source": "auto"
+    }
+  ]
+}

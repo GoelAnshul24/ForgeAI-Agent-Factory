@@ -48,6 +48,8 @@ forgeai/
   intake/            interviewer, groundability guard, artifacts, pipeline (see "Intake" below)
   generator/         heuristics, tool selection, system prompt, validator, pipeline (see "Generator")
   runtime/           generic Agent (any AgentConfig) + chat CLI (see "Runtime")
+  evals/             eval generator: sampling, quality gates, generator, artifacts, pipeline (see "Evals")
+samples/             sample doc sets for manual runs (coastal_ferry/ + coastal_ferry_brief.txt)
   prompts/           every LLM prompt as <name>.v<N>.md + loader (load_prompt, {{placeholders}})
 runs/                per-run artifacts runs/<run_id>/ (+ forgeai.sqlite3, chroma/ — gitignored)
 tests/               pytest, no LLM/network calls (except indexer tests: local embedding model)
@@ -56,7 +58,8 @@ tests/               pytest, no LLM/network calls (except indexer tests: local e
   fixtures/docs_library  second neutral doc set (fictional community library, 2 md, no CSV)
   fixtures/agents    two hand-made AgentConfigs: station_agent.json (csv_lookup+calculator),
                      library_agent.json (current_date); relative docs_dir
-scripts/             CLI utilities (check_setup, index_folder, try_tools, run_intake, run_generate)
+scripts/             CLI utilities (check_setup, index_folder, try_tools, run_intake, run_generate,
+                     run_evalgen)
 docs/                assignment PDF + design overview
 ```
 
@@ -80,9 +83,53 @@ docs/                assignment PDF + design overview
 
 ## Development plan (11 steps)
 Step 1 foundation → 2 document ingestion & indexing → 3 tool registry → 4 intake interviewer +
-groundability guard → 5 agent generator → 6 generic runtime + chat runner → 7+ (set by the user per
-step; expected: eval generator, judge, critic–optimizer loop, reporting + API, demos & unseen-brief
-hardening). Record the actual step content in the progress log.
+groundability guard → 5 agent generator → 6 generic runtime + chat runner → 7 eval generator → 8+
+(set by the user per step; expected: judge, critic–optimizer loop, reporting + API, demos &
+unseen-brief hardening). Record the actual step content in the progress log.
+
+## Evals (`forgeai/evals/`, core req. 4)
+`run_evalgen(run_dir, target=24, seed=7)` needs requirements.json, inventory.json, agent_config.json;
+retrieves through `Agent.from_config(...).retrieve` (same index the agent uses); chunks with the
+agent's own `ChunkingParams` (chunk ids match). Writes `evals.json` (`GeneratedEvalSet`), `evals.md`,
+`eval_generation_log.json` (every dropped candidate + reason). CLI `scripts/run_evalgen.py`.
+- Mix (`plan_quotas`): answerable `fact` 50%; out_of_scope 25% (`refuse_topic` ≤ half, from absolute +
+  unsupported + policy refuse topics; rest `unanswerable_in_domain`); edge 25% (`ambiguous`,
+  `cross_document` 2/6, `false_premise` ≥1, `numeric_lookup` ≥1). No 2nd source → cross quota to
+  ambiguous; no CSV and no calculator+numbers → numeric quota to ambiguous (logged notes).
+- Sampling: `usable_chunks` (no CSV schema chunks, ≥ 80 chars of body); `StratifiedSampler` seeded
+  round-robin over sources, each chunk used ≤ 2×; reused chunks get "already asked" questions in the
+  prompt. Cross-document partner = best retrieved chunk from another source.
+- Gate order for answerable/edge drafts (`generator._gate`, helpers in `gates.py`): `trivially_bad`
+  (< 4 / > 40 words, refers to "the text/excerpt…", not a question; "since/given/as…" premises OK) →
+  `clean_fact` (strip "EXCERPT A:") → `verify_fact` on EVERY fact (each number must appear exactly;
+  substring / ≥ 0.85 fuzzy block / all stemmed content words with prefix match ≥ 60% or unit
+  abbreviation min~minutes; 16–25-word facts only if near-verbatim; > 25 rejected) — ONE failing fact
+  drops the case (`fact_not_in_source`) → bare field names dropped (`is_field_label`), `column: value`
+  → value (`strip_field_label`), duplicates/contained facts merged (`unique_facts`) → relevance: keep
+  facts the draft's own `answer` states (`facts_not_in_own_answer` if none) → echo facts (already in
+  the question) removed; all echoed = `answer_leaked` → cross_document needs two DIFFERENT facts, one
+  verified per source (`not_two_sources`). Source rank in retrieval is recorded, never a drop reason.
+- Out-of-scope gate: refuse-topic questions must not hit an answer topic (`overlaps_answer_topic`),
+  and must hit a refuse topic by their own words or pass `out_of_scope_check` (best < min_top_score,
+  or < 0.45 with compound-aware term coverage < 0.5). In-domain dense corpora inflate cosine (org name
+  in every chunk), so a relaxed band exists: best < 0.75 AND more than half of the question's specific
+  terms (minus filler + words in > 25% of chunks) occur NOWHERE in the corpus (`corpus_absence`) AND
+  the LLM (`eval_oos_verify.v1`) says the top evidence does not answer it — the LLM can only veto.
+  Refuse topics used: absolute + unsupported, plus policy topics that are not carve-outs/conflicts,
+  share no terms with answer topics, and are not covered by the docs (retrieval check). Refuse-topic
+  questions are drafted one topic per call. `dedupe`: exact normalised + cosine ≥ 0.90, never across
+  different identifiers (R1-A vs R1-B); same subtype + chunk(s) + facts = duplicate test.
+- Draft headroom: false_premise and cross_document drafted at 2× (highest failure rates).
+- Rounds: up to 3, only for missing quota per subtype; surplus logged; shortfall per type reported in
+  `GeneratedEvalSet.shortfall`, `meets_minimum` (≥ 20); never padded. `as_eval_set()` = strict EvalSet.
+- EvalCase gained `subtype`, `expected_behavior` (answer | refuse | correct_premise — false premise
+  expects a correction, decided by the user), `source_refs`, `provenance` (prompt, round, best score,
+  source rank). Validators: false_premise ⇒ correct_premise + facts; cross_document ⇒ ≥ 2 sources.
+- Prompts: `eval_answerable`, `eval_out_of_scope`, `eval_edge_cases` + per-kind blocks
+  `eval_edge_{ambiguous,cross_document,false_premise,numeric_lookup}`, `eval_oos_{refuse_topic,in_domain}`,
+  `eval_oos_verify` (veto in the relaxed out-of-scope band).
+- Log (`eval_generation_log.json`): dropped (reason + details), accepted, echo/irrelevant facts removed,
+  relaxed out-of-scope accepts with evidence, skipped refuse topics + why, notes, usage.
 
 ## Runtime (`forgeai/runtime/`, core req. 8)
 `Agent.from_config(path, llm=, retriever=, client=, embedder=, strict=False)` loads ANY AgentConfig:
@@ -127,7 +174,10 @@ recorded. CLI: `scripts/run_generate.py runs/<run_id> [--no-index]`.
   evidence text = brief + must_answer topics + non-`auto` answers, with must-refuse phrases removed.
   csv_lookup: CSV exists (hard veto otherwise) AND (guard evidence for a kept topic came from a CSV, or
   brief/topic words match column names/values). weather: explicit weather terms only (place names
-  are not evidence). calculator: compute verbs, or money/quantity words + a numeric CSV column.
+  are not evidence; weather words alone, e.g. "weather cancellation rules", are documented content —
+  needs `LIVE_WEATHER` wording (forecast, today's/current weather, will it rain…) or a weather word
+  plus a time/trip-planning cue in the same sentence, `live_weather_evidence`). calculator: compute
+  verbs, or money/quantity words + a numeric CSV column.
   current_date: deadline/expiry/today/days-until wording. LLM proposal alone never attaches anything.
   One `ToolDecision` per registry tool, reason starts "attached because"/"rejected because".
 - `system_prompt.py` (hybrid): LLM writes persona only (`system_prompt_writer.v1`; sees the brief with
@@ -164,15 +214,24 @@ DB status: intake → intake_done | blocked | failed.
   (blank reply → assumed default), `answers_file` (JSON list or `{"1": ...}`/`{question: ...}`,
   optionally wrapped in `{"answers": ...}`), `auto` (LLM defaults recorded as `assumptions`).
   Every LLM failure degrades to a recorded fallback; `auto` never reads stdin. Topics that are
-  only CSV column names are dropped.
+  only CSV column names are dropped. Completeness check (`restore_requested_subjects`,
+  `requirements_coverage.v1`): the LLM extracts the brief's requested subjects; phrases verified as
+  copied from the brief and not covered by any topic (and not just the audience) are re-added to
+  must_answer (the guard then judges them) → `report.restored_topics`.
 - Guard, per must-answer topic: retrieval verdict = max cosine (supported ≥ 0.45, partial ≥ 0.30)
-  AND lexical coverage of the topic's content words in the evidence (≥ 0.67 / ≥ 0.5; light stemmer,
+  AND lexical coverage of the topic's content words in the evidence (≥ 0.66 / ≥ 0.5 — 0.66 so that
+  2 of 3 words (0.667) passes; light stemmer,
   filler words like "rules"/"policy" ignored). LLM check (`groundability_check.v1`) must quote the
   supporting sentence; a quote not found in the evidence downgrades its verdict. Final = most
   conservative; the LLM is skipped when retrieval already says unsupported.
 - Policies (`FORGEAI_GROUNDABILITY_POLICY`): `downgrade_to_refuse` (default: unsupported →
   must_refuse_topics + `refuse_reasons`), `block` (report.blocked, CLI exit 3), `warn` (kept, flagged).
   Partial topics stay in must_answer, flagged "answer only covered aspects".
+- Assumed refusals (`review_assumed_refusals`, after the policy): a non-guard must_refuse topic the
+  docs cover (deterministic verdict supported OR partial) is dropped unless the brief or the
+  requester's own (non-auto) answers ask to refuse it (refusal cue + ≥ half the topic's words in one
+  sentence) → assumption note + warning + `report.dropped_refusals`. Calibration (ferry): covered
+  0.33–0.61 partial/supported vs medical/legal/personal advice 0.14–0.18 unsupported.
 - CSV tables get a schema chunk (`csv_schema_document`: columns in plain words + sample values) so
   table topics are retrievable.
 
@@ -290,3 +349,41 @@ at 6000 chars.
     unaudited arithmetic); tool use is optional by design. The Judge should flag numeric claims
     not traceable to context or a tool result.
   - 283 tests passing (31 in tests/test_runtime.py).
+- **Step 7 (2026-11-27): Eval generator. Done.** See "Evals" section. Planned in plan mode; decisions
+  by the user: false premises expect `correct_premise`; demo on a new richer sample.
+  - New: `forgeai/evals/` (sampling, gates, generator, artifacts, pipeline), `scripts/run_evalgen.py`,
+    10 eval prompts (`eval_*`), schema additions (`EvalSubtype`, `ExpectedBehavior`, `SourceRef`,
+    `CaseProvenance`, `DroppedCase`, `GeneratedEvalSet`), `Agent.retrieve`, `Agent.documents`,
+    DB status `evals_generated`. Sample: `samples/coastal_ferry/` (3 prose docs + timetable CSV,
+    47 chunks) + `samples/coastal_ferry_brief.txt` (planted gap: crew pay/overtime), written by a side
+    session; `runs/sample-ferry` = intake (`--auto`) + generate + evalgen.
+  - Live iterations on the ferry sample (qwen2.5:3b, ~30–40 LLM calls, ~30k tokens, ~8 min each):
+    18 → 23 → 22 → 19 → 24 → 22 cases. Final run: 22/24 (12 answerable, 5 edge, 5 out-of-scope),
+    minimum 20 met, strict EvalSet valid, shortfall edge 1 / oos 1 reported, not padded.
+  - Fixes found by auditing live output: echo facts dropped whole cases (now removed); one-batch
+    refuse-topic drafting drifted into covered subjects (now one topic per call, covered/overlapping
+    policy topics skipped); templated lookups (R1-A vs R1-B) merged as duplicates (identifier guard);
+    unit words (55 ↔ duration_min) and long verbatim facts rejected (prefix units, verbatim tier);
+    irrelevant but true facts, column-label facts, duplicated/contained facts (relevance via the draft's
+    own answer, label stripping, merging); dense-corpus cosine inflation made every in-domain OOS
+    question "answerable" (relaxed band: corpus-wide absence of > 50% specific terms + LLM veto) — its
+    first version (top-3 evidence) let 2 answerable questions through ("safety drills", "ticket
+    changes"); fixed with corpus-wide absence. Cross-document now needs two distinct facts.
+  - Known limits: run-to-run variance (19–24 cases) from LLM sampling; the 3B model still writes some
+    contrived ambiguous / cross-document questions whose facts are only loosely related — the gates
+    verify facts exist and are stated in the draft's answer, not that they answer the question well.
+    CSV row chunks often rank outside top_k (source_rank None): expected, those cases rely on csv_lookup.
+    The Step 4/5 issues seen on this sample (weather tool attached from "weather cancellation rules",
+    a covered topic assumed as must-refuse in --auto, "pets" dropped from topics) are NOT fixed here.
+  - 346 tests passing (63 in tests/test_evalgen.py).
+- **Step 7 follow-up (2026-11-27): Step 4/5 fixes from the ferry sample.** (1) weather tool needs
+  live-data wording, not just the word "weather"; (2) assumed (auto) refusals of topics the docs cover
+  are dropped (supported or partial), explicit requester refusals kept; guard coverage threshold
+  0.67 → 0.66 (2-of-3-words bug); (3) completeness check restores requested subjects the writer
+  dropped. Live: runs/sample-ferry-v2 dropped 8 covered refusals and restored 'travelling with pets'
+  (supported 0.62); runs/sample-ferry-v3: weather rejected ("documented content"), refuse list =
+  medical information, financial advice, crew pay rates, overtime rules; replaying the new rule on
+  v2's refuse list also drops liferaft/lifejacket handling, cancellation thresholds, turnaround,
+  hull cleaning, passenger care. Still refused: 'fire-fighting equipment' (docs say "fire
+  protection"; synonym gap → coverage 0.33). runs/sample-ferry keeps the Step 7 eval artifacts
+  (generated from the pre-fix requirements). 356 tests passing.

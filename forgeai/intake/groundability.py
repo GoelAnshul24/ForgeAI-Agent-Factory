@@ -291,4 +291,72 @@ def check_groundability(
         llm_check_prompt=prompt_id("groundability_check") if llm is not None else None,
     )
     new_req = Requirements.model_validate(apply_policy(req, report).model_dump())
+    new_req = review_assumed_refusals(new_req, report, retriever, th)
     return new_req, report
+
+
+_REFUSAL_CUE = re.compile(
+    r"\b(?:refuse|refusing|decline|declining|must not|mustn't|should not|shouldn't|do not|"
+    r"don't|never|avoid|not (?:answer|discuss|cover|handle)|out of scope|exclude|excluding|"
+    r"off[- ]limits|no questions)\b", re.IGNORECASE)
+
+
+def requester_asked_to_refuse(topic: str, req: Requirements) -> bool:
+    """True if the brief or the requester's OWN answers (not `auto` assumptions) ask to refuse
+    `topic`: a sentence with a refusal cue that also names most of the topic's words."""
+    texts = [req.brief] + [qa.answer for qa in req.clarifying_qa if qa.source != "auto"]
+    words = {light_stem(w) for w in content_words(topic)}
+    if not words:
+        return False
+    for text in texts:
+        for sentence in re.split(r"(?<=[.!?;])\s+|\n", text or ""):
+            if not _REFUSAL_CUE.search(sentence):
+                continue
+            s_words = {light_stem(w) for w in content_words(sentence)}
+            if len(words & s_words) / len(words) >= 0.5:
+                return True
+    return False
+
+
+def review_assumed_refusals(
+    req: Requirements, report: GroundabilityReport, retriever: Retriever,
+    th: GroundabilityThresholds,
+) -> Requirements:
+    """Drop broad must-refuse topics that the documents clearly cover, unless the requester
+    explicitly asked for them to be refused.
+
+    In --auto mode the LLM proposes refuse topics itself and has been seen to list subjects the
+    documents cover in detail ("liferaft and lifejacket handling"), which would make the agent
+    refuse documented, often safety-critical, questions. Guard-moved (unsupported) topics are
+    never touched. Each drop is recorded as an assumption and a report warning.
+    """
+    absolute = {t.lower() for t in req.unsupported_topics()} | \
+        {t.lower() for t in req.refuse_reasons}
+    keep: list[str] = []
+    notes: list[str] = []
+    for t in req.must_refuse_topics:
+        if t.lower() in absolute or requester_asked_to_refuse(t, req):
+            keep.append(t)
+            continue
+        hits = retriever(t, th.top_k)
+        verdict, max_score, _ = deterministic_verdict(hits, th, t)
+        # partial is enough: covered topics score 0.33-0.61 here, while genuine policy
+        # refusals (medical/legal/personal advice) stay 'unsupported' (calibrated on the ferry
+        # sample: 0.14-0.18). Dropping an assumed refusal adds nothing to must_answer; the agent
+        # still answers only from retrieved context.
+        if verdict in (S.SUPPORTED, S.PARTIAL):
+            cov, _ = lexical_coverage(t, _evidence_texts(hits, th))
+            note = (f"Dropped the assumed refusal of '{t}': the documents cover it "
+                    f"({verdict.value}; max similarity {max_score:.2f}, term coverage {cov:.2f}) "
+                    "and the requester did not ask for it to be refused.")
+            notes.append(note)
+            report.dropped_refusals.append(t)
+            report.warnings.append(note)
+        else:
+            keep.append(t)
+    if not notes:
+        return req
+    return Requirements.model_validate(req.model_copy(update={
+        "must_refuse_topics": keep,
+        "assumptions": list(req.assumptions) + notes,
+    }).model_dump())
