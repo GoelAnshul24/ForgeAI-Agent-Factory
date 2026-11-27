@@ -69,6 +69,7 @@ def run_intake(
     summarize_docs: bool = True,
     runs_dir: Path | None = None,
     db_path: Path | str | None = None,
+    preset_questions: list | None = None,
 ) -> IntakeOutcome:
     """Run inventory -> interview -> index -> groundability guard and write all artifacts.
 
@@ -82,8 +83,9 @@ def run_intake(
     llm = llm or get_llm()
     pol: GroundabilityPolicy = policy or s.groundability_policy
     conn = db.connect(db_path or s.db_path)
-    run_id = db.create_run(conn, brief, str(Path(folder).resolve()),
-                           meta={"mode": mode, "policy": pol}, run_id=run_id)
+    if run_id is None or db.get_run(conn, run_id) is None:
+        run_id = db.create_run(conn, brief, str(Path(folder).resolve()),
+                               meta={"mode": mode, "policy": pol}, run_id=run_id)
     run_dir = (runs_dir or s.runs_dir) / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     db.update_run_status(conn, run_id, "intake")
@@ -113,7 +115,8 @@ def run_intake(
         interview: InterviewResult = timed("interview", lambda: run_interview(
             llm, brief, inventory.to_text(), mode=mode, answers_file=answers_file, ask=ask,
             inventory_topics=inv_topics,
-            column_names=[c for t in loaded.tables for c in t.columns]))
+            column_names=[c for t in loaded.tables for c in t.columns],
+            preset_questions=preset_questions))
         artifacts["questions"] = write_json(run_dir / "clarifying_questions.json", {
             "asked": [q.model_dump() for q in interview.questions],
             "dropped": [q.model_dump() for q in interview.dropped_questions],

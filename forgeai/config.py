@@ -70,6 +70,15 @@ class Settings(BaseSettings):
     summary_max_files: int = Field(default=30, ge=0, description="Files given an LLM topic summary")
     summary_sample_chunks: int = Field(default=4, ge=1, le=20)
 
+    # Pipeline safety budget (0 = unlimited)
+    budget_max_llm_calls: int = Field(default=600, ge=0)
+    budget_max_minutes: float = Field(default=180.0, ge=0)
+
+    # API
+    api_max_upload_mb: float = Field(default=20.0, gt=0)
+    api_max_files: int = Field(default=50, ge=1)
+    api_cors_origins: list[str] = Field(default_factory=lambda: ["*"])
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

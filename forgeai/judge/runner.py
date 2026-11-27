@@ -151,6 +151,8 @@ def run_eval(
         artifacts = {
             "results": write_json(out_dir / "results.json", rows),
             "scorecard": write_json(out_dir / "scorecard.json", sc),
+            "failures": write_json(out_dir / "failures.json",
+                                   [r.model_dump(mode="json") for r in results if not r.passed]),
             "scorecard_md": write_text(out_dir / "scorecard.md", scorecard_markdown(sc, results)),
         }
         db.record_score(conn, run_id, iteration, total=sc.total, passed=sc.passed,

@@ -355,6 +355,7 @@ def run_interview(
     inventory_topics: list[str] | None = None,
     max_questions: int = MAX_CLARIFYING_QUESTIONS,
     column_names: list[str] | None = None,
+    preset_questions: list[ProposedQuestion] | None = None,
 ) -> InterviewResult:
     """Run the full interview and return the (pre-groundability) requirements.
 
@@ -374,7 +375,10 @@ def run_interview(
     brief = brief.strip()
     warnings: list[str] = []
     try:
-        questions, dropped = generate_questions(llm, brief, inventory_text, max_questions)
+        if preset_questions is not None:  # e.g. already shown to the requester via the API
+            questions, dropped = cap_questions(list(preset_questions), max_questions)
+        else:
+            questions, dropped = generate_questions(llm, brief, inventory_text, max_questions)
     except LLMError as exc:
         logger.warning("Question generation failed: %s", exc)
         warnings.append(f"clarifying questions could not be generated ({type(exc).__name__}); "

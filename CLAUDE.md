@@ -52,6 +52,9 @@ forgeai/
   judge/             deterministic checks, LLM judge, scoring, calibration, runner (see "Judge")
   optimizer/         failure classifier, fix operators, critic-optimizer loop (see "Optimizer")
   reporting/         final_report.md builder
+  pipeline.py        run_factory: all stages, resumable, budgeted (see "Pipeline, CLI, API")
+  api/               FastAPI app (runs, uploads, Q&A, start, status, SSE, files, chat)
+  __main__.py        `python -m forgeai run|serve`
 samples/             sample doc sets for manual runs (coastal_ferry/ + coastal_ferry_brief.txt)
   prompts/           every LLM prompt as <name>.v<N>.md + loader (load_prompt, {{placeholders}})
 runs/                per-run artifacts runs/<run_id>/ (+ forgeai.sqlite3, chroma/ — gitignored)
@@ -87,8 +90,36 @@ docs/                assignment PDF + design overview
 ## Development plan (11 steps)
 Step 1 foundation → 2 document ingestion & indexing → 3 tool registry → 4 intake interviewer +
 groundability guard → 5 agent generator → 6 generic runtime + chat runner → 7 eval generator → 8 judge
-→ 9 critic–optimizer loop + honest report → 10+ (set by the user per step; expected: reporting + API, demos &
+→ 9 critic–optimizer loop + honest report → 10 pipeline + CLI + API → 11 (set by the user;
+expected: reporting + API, demos &
 unseen-brief hardening). Record the actual step content in the progress log.
+
+## Pipeline, CLI, API (Step 10)
+- `forgeai/pipeline.py`: `run_factory(brief, docs_folder, run_id, options=FactoryOptions(...), llm,
+  on_event, ask, runs_dir, db_path)` → `FactoryResult{status: completed|failed|blocked|
+  budget_exhausted, stages, error, report, pass_rate, budget}`. Stages `intake, generate, evalgen,
+  eval (iter_0), optimize, report`; SQLite table `stages` (status/started/finished/seconds/llm_calls/
+  error; `db.set_stage/get_stages`). Resume: a stage is skipped if done in the DB AND its outputs exist
+  (`STAGE_OUTPUTS`). A failing stage is recorded, the rest marked skipped, `write_partial_report` writes
+  final_report.md (PARTIAL + stage table + full body when agent/evals/baseline exist). Events →
+  `runs/<id>/logs/events.jsonl` + callback; `logs/pipeline.log`. Budget: `llm/budget.BudgetedClient`
+  wraps the LLM (max calls / wall time; `BudgetExceeded` is an LLMError so stages degrade, the
+  pipeline stops between stages). Settings `FORGEAI_BUDGET_MAX_LLM_CALLS` (600),
+  `FORGEAI_BUDGET_MAX_MINUTES` (180). Intake reuses an existing DB run; `preset_questions` (API) and
+  `runs/<id>/answers.json` switch intake to answers_file mode. `groundability.json` = copy of the guard
+  report; each `iter_<n>/` also gets `failures.json`.
+- CLI `forgeai/__main__.py`: `python -m forgeai run --brief/--brief-file --docs --auto|--interactive|
+  --answers-file [--run-id] [--eval-target] [--max-iterations] [--max-llm-calls] [--max-minutes]
+  [--skip-optimize]` (exit 0/2/3/4 = completed/failed/blocked/budget); `python -m forgeai serve`.
+- API `forgeai/api/app.py` (`create_app(runs_dir, db_path, llm_factory)`): POST /runs, POST
+  /runs/{id}/documents (multipart; type = loader extensions, `FORGEAI_API_MAX_UPLOAD_MB` 20,
+  `FORGEAI_API_MAX_FILES` 50, safe names), GET /runs/{id}/questions, POST /runs/{id}/answers, POST
+  /runs/{id}/start (202, daemon thread), GET /runs/{id}/status, GET /runs/{id}/events (SSE tail of
+  events.jsonl until run_finished), GET /runs/{id}/files[/{path}] (traversal-safe), POST
+  /runs/{id}/chat (session history; final_agent_config.json preferred), GET /health. CORS
+  `FORGEAI_API_CORS_ORIGINS`. Requires `python-multipart`.
+- Tests: `tests/fake_factory_llm.py` (schema-aware fake LLM driving every stage) +
+  `tests/test_pipeline_api.py` (full mocked run, resume, crash+resume, budget, API incl. SSE).
 
 ## Optimizer + report (`forgeai/optimizer/`, `forgeai/reporting/`, core req. 6 + 7)
 `run_optimization(run_dir, max_iterations=3, target=0.85, tolerance=0.01, eval_fn=None)`: baseline =
@@ -487,3 +518,18 @@ at 6000 chars.
     (missed 2, wrongful 1), retrieval_miss 1 — the report states the fallback. Both fixes were genuine
     regressions with a 3B agent: generic prompt rules shift behaviour across many cases. This sample
     agent still has the weather tool (pre-fix config; sample-ferry-v3 has the fixed one).
+- **Step 10 (2026-11-27): One-command pipeline, CLI, FastAPI + SSE. Done (deadline mode).** See
+  "Pipeline, CLI, API". New: `forgeai/pipeline.py`, `forgeai/llm/budget.py`, `forgeai/__main__.py`,
+  `forgeai/api/app.py`, DB `stages` table, settings `FORGEAI_BUDGET_*` / `FORGEAI_API_*`,
+  `python-multipart` dependency, tests `tests/fake_factory_llm.py` + `tests/test_pipeline_api.py`.
+  395 tests passing (mocked full pipeline, resume with 0 LLM calls, crash → partial report → resume,
+  budget stop, API flow incl. SSE / uploads / Q&A / files / chat).
+  - Real run: `python -m forgeai run --brief-file tests/fixtures/intake/brief_gap.txt --docs
+    tests/fixtures/docs --auto --run-id sanity-factory --eval-target 12 --max-iterations 1` →
+    completed, exit 0, 19 min, 75 LLM calls, ~69k tokens: intake 384 s (17 calls), generate 49 s,
+    evalgen 259 s (12 cases, no shortfall), baseline eval 8/12, optimizer iter 1 strict_refusal
+    ACCEPTED 67% → 75% (fixed oos-03, no regressions), report written. Reduced eval target (12) and
+    1 iteration were for time only; defaults are 24 cases and 3 iterations.
+  - Limitations: the API worker is an in-process daemon thread (a server restart loses running jobs;
+    resume via `python -m forgeai run --run-id`); no auth on the API; a full default run on CPU takes
+    roughly 45–60 min with qwen2.5:3b.

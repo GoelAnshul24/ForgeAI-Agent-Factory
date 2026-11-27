@@ -46,14 +46,51 @@ CREATE TABLE IF NOT EXISTS scores (
     created_at  TEXT NOT NULL,
     UNIQUE (run_id, iteration)
 );
+CREATE TABLE IF NOT EXISTS stages (
+    run_id      TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
+    stage       TEXT NOT NULL,
+    status      TEXT NOT NULL,
+    started_at  TEXT,
+    finished_at TEXT,
+    seconds     REAL NOT NULL DEFAULT 0,
+    llm_calls   INTEGER NOT NULL DEFAULT 0,
+    error       TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (run_id, stage)
+);
 """
 
 RUN_STATUSES = frozenset({
     "created", "intake", "intake_done", "blocked", "generating", "generated", "evals_generated",
     "evaluating", "evaluated",
     "optimizing",
-    "completed", "failed",
+    "completed", "failed", "running", "budget_exhausted", "partial",
 })
+STAGE_STATUSES = frozenset({"pending", "running", "done", "failed", "skipped"})
+
+
+def set_stage(conn: sqlite3.Connection, run_id: str, stage: str, status: str,
+              seconds: float = 0.0, llm_calls: int = 0, error: str = "") -> None:
+    """Insert or update one pipeline stage's status and timing."""
+    if status not in STAGE_STATUSES:
+        raise ValueError(f"unknown stage status {status!r}")
+    ts = _now()
+    with transaction(conn):
+        conn.execute(
+            "INSERT INTO stages (run_id, stage, status, started_at, finished_at, seconds, "
+            "llm_calls, error) VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(run_id, stage) DO UPDATE SET status=excluded.status, "
+            "started_at=COALESCE(CASE WHEN excluded.status='running' THEN excluded.started_at END,"
+            " stages.started_at), finished_at=excluded.finished_at, seconds=excluded.seconds, "
+            "llm_calls=excluded.llm_calls, error=excluded.error",
+            (run_id, stage, status, ts if status == "running" else None,
+             ts if status in ("done", "failed", "skipped") else None, seconds, llm_calls, error))
+
+
+def get_stages(conn: sqlite3.Connection, run_id: str) -> list[dict[str, Any]]:
+    """All recorded stages of a run, in insertion order."""
+    rows = conn.execute("SELECT stage, status, started_at, finished_at, seconds, llm_calls, error "
+                        "FROM stages WHERE run_id = ? ORDER BY rowid", (run_id,)).fetchall()
+    return [dict(r) for r in rows]
 
 
 def _now() -> str:

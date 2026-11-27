@@ -5,9 +5,9 @@ retrieval agent. It interviews the requester, checks which topics the documents 
 support, generates a declarative agent definition and an eval set, then judges and
 optimizes the agent (max 3 iterations) and writes an honest quality report.
 
-> Status: **Step 9 of 11**. Foundation, document processing + retrieval index, tool registry,
+> Status: **Step 10 of 11**. Foundation, document processing + retrieval index, tool registry,
 > intake interviewer + groundability guard, agent generator, generic runtime + chat runner,
-> eval generator, judge, critic-optimizer loop + final report.
+> eval generator, judge, critic-optimizer loop + final report, one-command pipeline + API.
 
 ## Setup (Windows / PowerShell)
 
@@ -32,6 +32,48 @@ optimizes the agent (max 3 iterations) and writes an honest quality report.
 To use a cloud model instead, set `FORGEAI_LLM_PROVIDER=cloud` plus
 `FORGEAI_CLOUD_BASE_URL`, `FORGEAI_CLOUD_API_KEY` and `FORGEAI_CLOUD_MODEL` in `.env`.
 Failed cloud calls fall back to Ollama automatically.
+
+## Run the whole factory (one command, unattended)
+
+```powershell
+.venv\Scripts\python -m forgeai run --brief-file brief.txt --docs "C:\path\to\docs" --auto
+```
+Runs intake (inventory, indexing, clarifying questions answered as recorded assumptions,
+groundability guard) -> agent generation -> eval generation -> baseline eval -> optimizer (max 3
+iterations) -> `final_report.md`, printing each stage live. Everything lands in `runs/<run_id>/`
+(`requirements.*`, `groundability.json`, `agent_config.*`, `evals.*`, `iter_<n>/scorecard.json` +
+`failures.json`, `iterations.*`, `final_report.md`, `logs/`). Re-running with `--run-id <id>`
+resumes and skips finished stages. A failing stage is recorded and a partial report is written.
+Safety budget: `--max-llm-calls N --max-minutes M` (defaults in `.env`:
+`FORGEAI_BUDGET_MAX_LLM_CALLS`, `FORGEAI_BUDGET_MAX_MINUTES`). Exit code 0 completed, 2 failed,
+3 blocked by the groundability guard, 4 budget exhausted.
+
+## REST API
+
+```powershell
+.venv\Scripts\python -m forgeai serve --port 8000     # docs at http://127.0.0.1:8000/docs
+```
+```bash
+# 1. create a run
+curl -X POST localhost:8000/runs -H "Content-Type: application/json"      -d '{"brief": "An assistant that answers passenger questions about routes, fares and luggage."}'
+# -> {"run_id": "20261127-101500-a1b2c3", "status": "created"}
+RUN=20261127-101500-a1b2c3
+# 2. upload documents (.pdf .md .txt .csv .docx; size/type limits enforced)
+curl -X POST localhost:8000/runs/$RUN/documents -F files=@guide.md -F files=@fares.csv
+# 3. optional clarification: get the questions, answer them (blank answer = assume)
+curl localhost:8000/runs/$RUN/questions
+curl -X POST localhost:8000/runs/$RUN/answers -H "Content-Type: application/json"      -d '{"answers": ["Passengers", "Short and friendly"]}'
+# 4. start in a background worker (returns immediately)
+curl -X POST localhost:8000/runs/$RUN/start -H "Content-Type: application/json" -d '{}'
+# 5. follow progress (Server-Sent Events) or poll status
+curl -N localhost:8000/runs/$RUN/events
+curl localhost:8000/runs/$RUN/status
+# 6. artifacts and the report
+curl localhost:8000/runs/$RUN/files
+curl localhost:8000/runs/$RUN/files/final_report.md
+# 7. chat with the generated agent (pass the returned session_id back for history)
+curl -X POST localhost:8000/runs/$RUN/chat -H "Content-Type: application/json"      -d '{"message": "How much luggage can I bring?"}'
+```
 
 ## Inspect and query a document folder
 
