@@ -50,6 +50,8 @@ forgeai/
   runtime/           generic Agent (any AgentConfig) + chat CLI (see "Runtime")
   evals/             eval generator: sampling, quality gates, generator, artifacts, pipeline (see "Evals")
   judge/             deterministic checks, LLM judge, scoring, calibration, runner (see "Judge")
+  optimizer/         failure classifier, fix operators, critic-optimizer loop (see "Optimizer")
+  reporting/         final_report.md builder
 samples/             sample doc sets for manual runs (coastal_ferry/ + coastal_ferry_brief.txt)
   prompts/           every LLM prompt as <name>.v<N>.md + loader (load_prompt, {{placeholders}})
 runs/                per-run artifacts runs/<run_id>/ (+ forgeai.sqlite3, chroma/ — gitignored)
@@ -60,7 +62,7 @@ tests/               pytest, no LLM/network calls (except indexer tests: local e
   fixtures/agents    two hand-made AgentConfigs: station_agent.json (csv_lookup+calculator),
                      library_agent.json (current_date); relative docs_dir
 scripts/             CLI utilities (check_setup, index_folder, try_tools, run_intake, run_generate,
-                     run_evalgen, calibrate_judge, run_eval)
+                     run_evalgen, calibrate_judge, run_eval, run_optimize, make_report)
 docs/                assignment PDF + design overview
 ```
 
@@ -85,8 +87,38 @@ docs/                assignment PDF + design overview
 ## Development plan (11 steps)
 Step 1 foundation → 2 document ingestion & indexing → 3 tool registry → 4 intake interviewer +
 groundability guard → 5 agent generator → 6 generic runtime + chat runner → 7 eval generator → 8 judge
-→ 9+ (set by the user per step; expected: critic–optimizer loop, reporting + API, demos &
+→ 9 critic–optimizer loop + honest report → 10+ (set by the user per step; expected: reporting + API, demos &
 unseen-brief hardening). Record the actual step content in the progress log.
+
+## Optimizer + report (`forgeai/optimizer/`, `forgeai/reporting/`, core req. 6 + 7)
+`run_optimization(run_dir, max_iterations=3, target=0.85, tolerance=0.01, eval_fn=None)`: baseline =
+`iter_0` (reused if present, `--fresh-baseline` to re-run) → per iteration (hard cap 3): stop if no
+failures / pass rate ≥ target → `classify_all` → most common category (ties: wrong_refusal,
+retrieval_miss, hallucination, prompt_defect) → first untried applicable operator → write
+`iter_<n>/agent_config.json` → eval → accept iff pass rate up by > tolerance (or equal and mean score
++0.02) AND regressions < fixed (per-case compare), else REVERT. Stops after 2 consecutive reverts or
+when no operator applies. Writes `iterations.json/.md` (ChangeLogEntry: operator, config_diff, why,
+failures_addressed, score before/after = pass rate, mean before/after, fixed, regressions,
+accepted, decision_reason), `final_agent_config.json`; DB iterations + status completed.
+CLI `scripts/run_optimize.py runs/<id>` (also writes the report), `scripts/make_report.py runs/<id>`.
+- `classifier.py`: one category per failed case (see module docstring for the rule order):
+  missed_refusal / wrongful_refusal (→ wrong_refusal), refused after retrieval miss / source not
+  retrieved / right source wrong chunk (→ retrieval_miss), unsupported numbers/claims with the source
+  retrieved (→ hallucination), facts present in the passages seen (→ prompt_defect); partial presence
+  → LLM tie-break (`failure_tiebreak.v1`), fallback ≥ half present. Evidence stored per case. The
+  runner now saves in-context chunk ids + texts in results.json (older results fall back).
+- `fixes.py` operators (each declares `addresses`): widen_retrieval (top_k +2, floor −0.05),
+  keyword_query (`retrieval.keyword_query`: second query of content words, merged), rechunk_smaller
+  (×0.75, 20% overlap, new collection `…_i<n>` → re-index), relax_refusal (min_top_score −0.05 +
+  rule), strict_refusal (+0.05 + rule), strict_grounding (rule + `temperature` 0.0), llm_prompt_patch
+  (`prompt_patch.v1`, one general rule, rejected if it contains an expected fact/number → generic
+  rule). Rules are prompt files `optimizer_rule_*.v1.md`, appended under `## Optimizer rules`.
+  `AgentConfig` gained `temperature` (0.1) and `retrieval.keyword_query` (False).
+- `reporting/report.py` → `final_report.md`: headline with eval-set size, inflation warning at ≥ 85%,
+  brief/requirements, groundability flags (+ dropped refusals, restored topics), final config + tool
+  decisions, per-iteration table (accepted/REVERTED), remaining failures grouped by category with 2
+  examples + evidence + why, judge calibration + same-model caveat, limitations, next steps. Never
+  states a bare 100%.
 
 ## Judge (`forgeai/judge/`, core req. 5)
 `run_eval(run_dir, iteration, llm, judge_llm, audit, limit)` answers every case of `evals.json` with
@@ -439,3 +471,19 @@ at 6000 chars.
   - Known limits: judge = agent model (qwen2.5:3b; only model installed) → `same_model` flagged;
     deterministic grounding is word-overlap based and missed edge-03's nonsense claim (caught by
     fact coverage instead); soft refusals without the `refused` flag are left to the LLM, which is strict.
+- **Step 9 (2026-11-27): Critic–optimizer loop + honest report. Done (deadline mode: one live run).**
+  See "Optimizer + report". New: `forgeai/optimizer/` (classifier, fixes, loop), `forgeai/reporting/`,
+  `ClassifiedFailure`, ChangeLogEntry fields, `AgentConfig.temperature`, `retrieval.keyword_query`,
+  prompts `failure_tiebreak.v1`, `prompt_patch.v1`, `optimizer_rule_*.v1` (4), scripts `run_optimize.py`,
+  `make_report.py`; runner stores in-context chunk ids/texts and accepts `config_path`.
+  390 tests passing (10 in tests/test_optimizer.py).
+  - Live (runs/sample-ferry = the pre-follow-up Step 5 agent + Step 7 evals, baseline iter_0 reused,
+    15/22): iter 1 llm_prompt_patch ("review all passages…") 68% → 64% (regression oos-05) REVERTED;
+    iter 2 strict_refusal (min_top_score 0.30 → 0.35 + rule) 68% → 59% (fixed edge-05, broke ans-03,
+    ans-06, oos-05) REVERTED; stopped after two consecutive reverts. Final = baseline 15/22 (68%).
+    ~57 LLM calls, ~100k tokens, ~20 min. `final_report.md` written.
+  - Honest notes: the reused iter_0 had no passage texts, so the live classification used the fallback
+    (6/7 → prompt_defect); re-classifying iter_1 (which has texts) gives prompt_defect 4, wrong_refusal 3
+    (missed 2, wrongful 1), retrieval_miss 1 — the report states the fallback. Both fixes were genuine
+    regressions with a 3B agent: generic prompt rules shift behaviour across many cases. This sample
+    agent still has the weather tool (pre-fix config; sample-ferry-v3 has the fixed one).

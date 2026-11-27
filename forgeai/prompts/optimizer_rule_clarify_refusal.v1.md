@@ -1,0 +1,1 @@
+If the retrieved context contains information that answers the question, even only part of it, answer from that information and cite it. Refuse only when the context has nothing relevant to the question.

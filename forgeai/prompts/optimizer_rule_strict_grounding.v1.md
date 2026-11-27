@@ -1,0 +1,1 @@
+Use only facts that appear word for word in the retrieved context. Every number, name, time and rule in your answer must be copied from the context; if a detail is not there, leave it out instead of estimating it.

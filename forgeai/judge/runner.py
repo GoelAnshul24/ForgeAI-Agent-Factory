@@ -95,6 +95,7 @@ def run_eval(
     use_llm_judge: bool = True,
     db_path: str | Path | None = None,
     calibration_path: Path | None = None,
+    config_path: str | Path | None = None,
 ) -> EvalRunOutcome:
     """Answer every eval case with the run's agent and judge it.
 
@@ -104,13 +105,14 @@ def run_eval(
     s = get_settings()
     run_dir = Path(run_dir)
     run_id = run_dir.name
-    for needed in ("agent_config.json", "evals.json"):
-        if not (run_dir / needed).is_file():
-            raise FileNotFoundError(f"{run_dir / needed} not found")
+    cfg_path = Path(config_path) if config_path else run_dir / "agent_config.json"
+    for needed in (cfg_path, run_dir / "evals.json"):
+        if not needed.is_file():
+            raise FileNotFoundError(f"{needed} not found")
     evalset = GeneratedEvalSet.model_validate_json((run_dir / "evals.json").read_text("utf-8"))
     cases = evalset.cases[:limit] if limit else evalset.cases
     llm = llm or get_llm()
-    agent = Agent.from_config(run_dir / "agent_config.json", llm=llm, retriever=retriever)
+    agent = Agent.from_config(cfg_path, llm=llm, retriever=retriever)
     jllm = judge_llm or get_judge_llm(llm)
     judge = LLMJudge(jllm) if use_llm_judge else None
     emb = embed if embed is not None else _default_embed()
@@ -135,7 +137,9 @@ def run_eval(
                 "refusal_kind": resp.refusal_kind, "refusal_reason": resp.refusal_reason,
                 "confidence": resp.confidence, "steps": resp.trace.steps,
                 "retrieved": [{"source": c.source, "section": c.section, "score": c.score,
-                               "in_context": c.in_context} for c in resp.trace.retrieved],
+                               "in_context": c.in_context, "chunk_id": c.chunk_id,
+                               "text": c.text[:1500] if c.in_context else ""}
+                              for c in resp.trace.retrieved],
                 "tool_calls": [t.model_dump(mode="json") for t in resp.trace.tool_calls],
                 "warnings": resp.trace.warnings, "fallback": resp.trace.fallback}})
         reliability = load_reliability(calibration_path or (s.runs_dir / "judge_calibration.json"))

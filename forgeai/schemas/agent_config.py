@@ -55,6 +55,9 @@ class RetrievalParams(BaseModel):
     similarity_threshold: float = Field(
         default=0.25, ge=0.0, le=1.0, description="Chunks below this cosine similarity are dropped"
     )
+    keyword_query: bool = Field(
+        default=False, description="Also retrieve with the question's content words and merge"
+    )
 
 
 class AgentAnswer(BaseModel):
@@ -242,6 +245,7 @@ class AgentConfig(BaseModel):
     knowledge: KnowledgeBase = Field(default_factory=KnowledgeBase)
     design_notes: DesignNotes = Field(default_factory=DesignNotes)
     provenance: Provenance = Field(default_factory=Provenance)
+    temperature: float = Field(default=0.1, ge=0.0, le=1.0, description="Answer sampling temperature")
 
     @model_validator(mode="after")
     def _unique_tools(self) -> "AgentConfig":

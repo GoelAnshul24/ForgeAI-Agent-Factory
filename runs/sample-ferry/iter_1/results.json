@@ -1,0 +1,3379 @@
+[
+  {
+    "result": {
+      "case_id": "ans-01",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "How long does it take for the crew to reach muster stations during an abandon-ship drill?",
+      "answer": "All crew must reach their muster stations within 4 minutes during an abandon-ship drill.",
+      "sources": [
+        "operations_handbook.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "All crew must reach",
+        "within 4 minutes"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "All crew must reach",
+              "within 4 minutes"
+            ],
+            "missing": [],
+            "why": {
+              "All crew must reach": "exact",
+              "within 4 minutes": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "operations_handbook.md"
+            ],
+            "cited": [
+              "operations_handbook.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6198,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 77306.8,
+      "agent_tokens": 2261
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.62, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "operations_handbook.md",
+          "section": "3. Safety drills",
+          "score": 0.6198,
+          "in_context": true,
+          "chunk_id": "operations_handbook-f086277062",
+          "text": "- **Fire drill**: weekly, every Monday before the first sailing of the day. The crew must have a hose running at the simulated fire location within 3 minutes of the alarm.\n- **Abandon-ship drill**: every 14 days. All crew must reach their muster stations within 4 minutes, and at least one liferaft canister is lowered to the deployment position.\n- **Man-overboard drill**: monthly, on the first Tuesday of the month, in daylight. The rescue boat must be in the water within 5 minutes. On MV Tern Haven, which carries no rescue boat, the drill uses the throwing line and the lifebuoy with light and smoke signal.\n- **Passenger evacuation drill**: quarterly, run jointly with terminal staff at Port Ellery."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "Rest periods",
+          "score": 0.5215,
+          "in_context": true,
+          "chunk_id": "operations_handbook-26e2c0f464",
+          "text": "### Rest periods\n\nCrew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day. The duty roster is published every Thursday for the following week."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "Turnaround",
+          "score": 0.4908,
+          "in_context": true,
+          "chunk_id": "operations_handbook-5e1524beb8",
+          "text": "### Turnaround\n\nThe minimum turnaround time at any terminal is 20 minutes. During turnaround the deck crew completes a walk-through of all passenger decks to look for left luggage, spills and damage. Boarding of the next sailing must not begin until the walk-through is signed off."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "6. Maintenance overview",
+          "score": 0.4633,
+          "in_context": true,
+          "chunk_id": "operations_handbook-f0f5f3b33f",
+          "text": "## 6. Maintenance overview\n\nDay-to-day maintenance is planned by the Technical Superintendent at Port Ellery. Detailed intervals are kept in the maintenance notes; the main rules for crew are:\n\n- The main engines are inspected daily by the engineer on duty before the first sailing, with oil level, coolant level and bilge checks entered in the engine log.\n- The engine oil is changed every 500 running hours.\n- Any defect affecting steering, propulsion, fire detection or life-saving appliances takes the vessel out of service until it is repaired and the repair is signed off by the Technical Superintendent.\n- Each vessel spends one week a year in dry dock at the Saltwick slipway, scheduled between November and January when traffic is lowest."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "8. New crew induction",
+          "score": 0.4573,
+          "in_context": true,
+          "chunk_id": "operations_handbook-30dda9a309",
+          "text": "## 8. New crew induction\n\nNew crew members complete a 5-day induction before they are counted in the safe crew number. The induction covers this handbook, the vessel familiarisation tour, fire-fighting equipment, liferaft and lifejacket handling, and passenger care, including assistance for passengers with reduced mobility.\n\nAfter induction, a new crew member shadows an experienced colleague for at least 10 sailings, including at least 2 sailings on an exposed route. Sign-off is given by the chief officer of the vessel on form HCF-IN4. Until sign-off, a new crew member must not operate the gangway alone or lead a muster station."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-02",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the fare for a child on route R1-B to Port Ellery?",
+      "answer": "The fare for a child on route R1-B to Port Ellery is 7.25 EUR.",
+      "sources": [
+        "routes_timetable.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "7.25"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "7.25"
+            ],
+            "missing": [],
+            "why": {
+              "7.25": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "routes_timetable.csv"
+            ],
+            "cited": [
+              "routes_timetable.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6201,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 30979.4,
+      "agent_tokens": 2626
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.62, 5 above floor 0.25",
+        "tool path available: csv_lookup (child~routes_timetable.csv:child_fare_eur, ellery~routes_timetable.csv value 'Port Ellery')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.6201,
+          "in_context": true,
+          "chunk_id": "passenger_guide-e89c6fe4b1",
+          "text": "## Tickets and fares\n\nTickets can be bought online, at the terminal ticket office, or from the ticket machine at each terminal. Ticket offices open 45 minutes before the first departure of the day. Tickets bought on board are not available; every passenger must hold a ticket before boarding.\n\nFares are for a single journey. For example, an adult single from Port Ellery to Saltwick costs 14.50 EUR and a child single on the same route costs 7.25 EUR. The longest route, R5 from Port Ellery to Corran Head, costs 26.00 EUR for an adult. The cheapest crossing is R3 between Saltwick and Brindle Bay at 11.00 EUR for an adult."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.5573,
+          "in_context": true,
+          "chunk_id": "passenger_guide-c7e26ed6a0",
+          "text": "- **Children** aged 4 to 15 travel at the child fare, which is half of the adult fare.\n- **Infants** under 4 travel free but must still be given a zero-fare ticket so that they are counted on board.\n- **Seniors** aged 65 and over receive 20 percent off the adult fare on routes R1 and R3 only.\n- **Return tickets** are not sold; buy two single tickets.\n- **The Island Pass** gives 10 single journeys on any route for 120.00 EUR and is valid for 90 days from the first journey. It is personal and cannot be shared."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.5266,
+          "in_context": true,
+          "chunk_id": "routes_timetable-5d26958789",
+          "text": "route_id: R4-A; origin: Gannet Isle; destination: Corran Head; departure_time: 09:15; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark\nroute_id: R4-B; origin: Corran Head; destination: Gannet Isle; departure_time: 10:40; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark\nroute_id: R5-A; origin: Port Ellery; destination: Corran Head; departure_time: 14:00; duration_min: 95; adult_fare_eur: 26.00; child_fare_eur: 13.00; vessel: MV Petrel Ward\nroute_id: R5-B; origin: Corran Head; destination: Port Ellery; departure_time: 18:45; duration_min: 95; adult_fare_eur: 26.00; child_fare_eur: 13.00; vessel: MV Petrel Ward"
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.5154,
+          "in_context": true,
+          "chunk_id": "routes_timetable-494eccadf4",
+          "text": "Table routes_timetable.csv (20 rows). Columns: route id, origin, destination, departure time, duration min, adult fare eur, child fare eur, vessel. route id values include: R1-A, R1-B, R2-A, R2-B, R3-A, R3-B, R4-A, R4-B, .... origin values include: Port Ellery, Saltwick, Gannet Isle, Brindle Bay, Corran Head. destination values include: Saltwick, Port Ellery, Gannet Isle, Brindle Bay, Corran Head."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.5135,
+          "in_context": true,
+          "chunk_id": "routes_timetable-07ad1c0682",
+          "text": "route_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 12:00; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 17:15; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 07:30; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 13:45; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-03",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the maximum weight for a small hand item?",
+      "answer": "The maximum weight for a small hand item is 7 kg.",
+      "sources": [
+        "passenger_guide.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "7 kg"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "7 kg"
+            ],
+            "missing": [],
+            "why": {
+              "7 kg": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "passenger_guide.md"
+            ],
+            "cited": [
+              "passenger_guide.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 2
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.337,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 14690.1,
+      "agent_tokens": 1878
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.34, 2 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "passenger_guide.md",
+          "section": "Luggage",
+          "score": 0.337,
+          "in_context": true,
+          "chunk_id": "passenger_guide-9e920a098c",
+          "text": "Prams and pushchairs are carried free and do not count towards the luggage limit. Mobility aids such as wheelchairs and walking frames are always carried free.\n\nDangerous goods are not allowed. This includes fuel cans, gas cylinders larger than 1 kg, fireworks, and flares. Small camping gas canisters up to 1 kg must be declared to the crew at boarding."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Luggage",
+          "score": 0.31,
+          "in_context": true,
+          "chunk_id": "passenger_guide-33af4ce76e",
+          "text": "## Luggage\n\nEach passenger may bring:\n\n- one large item of luggage up to 23 kg and no larger than 80 x 55 x 35 cm, stored in the luggage rack on the main deck, and\n- one small hand item up to 7 kg, kept with you.\n\nExtra large items, such as a second suitcase, cost 4.00 EUR each and must be under 23 kg. No single item may weigh more than 32 kg. Bicycles are carried for 5.00 EUR per crossing, with a limit of 8 bicycles per sailing on MV Kestrel Dawn and MV Sea Lark, 6 on MV Petrel Ward and 4 on MV Tern Haven. Bicycle places cannot be reserved and are given out in order of arrival at the gangway. Surfboards and kayaks are not carried on any vessel."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.202,
+          "in_context": false,
+          "chunk_id": "operations_handbook-faa6059d18",
+          "text": ""
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.157,
+          "in_context": false,
+          "chunk_id": "maintenance_notes-e6eb5f9db7",
+          "text": ""
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "On board",
+          "score": 0.1558,
+          "in_context": false,
+          "chunk_id": "passenger_guide-2f46495cb3",
+          "text": ""
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-04",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "How often are VHF radios tested?",
+      "answer": "VHF radios are tested monthly.",
+      "sources": [
+        "maintenance_notes.txt"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "tested monthly"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "tested monthly"
+            ],
+            "missing": [],
+            "why": {
+              "tested monthly": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "maintenance_notes.txt"
+            ],
+            "cited": [
+              "maintenance_notes.txt"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.4023,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 22774.7,
+      "agent_tokens": 2292
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.40, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.4023,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-890616d7ac",
+          "text": "Mooring lines are inspected at every turnaround by the deck crew and replaced every 18 months, or immediately if a line shows chafing through more than one third of its strands.\n\nELECTRICAL AND NAVIGATION EQUIPMENT\n\nEmergency lighting is tested weekly for 10 minutes on battery power. The emergency generator, where fitted, is started weekly and run on load for 30 minutes. The emergency batteries are replaced every 4 years.\n\nThe VHF radios and the emergency position-indicating radio beacon (EPIRB) are tested monthly. The EPIRB battery and hydrostatic release are replaced at the expiry date shown on the unit, which is normally every 2 years for the hydrostatic release and 5 years for the battery."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.3273,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-d45105268d",
+          "text": "Radar and electronic chart displays are checked daily before the first sailing. Navigation lights are checked every evening before sunset.\n\nRECORDS\n\nEvery maintenance task is recorded in the planned maintenance system with the date, the running hours at the time, the name of the person who did the work, and any parts replaced. An overdue item on steering, propulsion, fire protection or life-saving appliances is escalated to the Technical Superintendent on the day it becomes overdue. The vessel's maintenance records are kept for at least 5 years."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "7. Incident reporting",
+          "score": 0.2898,
+          "in_context": true,
+          "chunk_id": "operations_handbook-2d2a090169",
+          "text": "## 7. Incident reporting\n\nEvery incident, near miss or injury is reported on form HCF-IR3 before the end of the shift in which it happened. Injuries to passengers are also reported by phone to the Marine Operations Office within 1 hour. A person who falls into the water, a fire, or a collision of any kind is reported to Port Ellery Harbour Control immediately on VHF channel 16."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.2692,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-9164332056",
+          "text": "Lifebuoys are checked weekly. Each vessel carries at least 4 lifebuoys, 2 of them fitted with a self-igniting light and smoke signal.\n\nFIRE PROTECTION\n\nPortable fire extinguishers are checked monthly by the crew (pressure gauge, seal, and no visible damage) and serviced every 12 months by an approved contractor. Each extinguisher is replaced after 10 years.\n\nThe fixed fire-detection system is tested weekly by activating one detector in rotation, so that every detector is tested at least once every 3 months. The engine room fixed fire-extinguishing system is inspected every 12 months and the gas cylinders are weighed every 2 years.\n\nFire hoses are pressure-tested every 12 months. A hose that fails the test is destroyed, not repaired.\n\nHULL, DECK AND GANGWAY"
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.2559,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-b01ade2303",
+          "text": "Every 250 running hours: fuel filters are replaced and the water separator is drained. Drive belts are checked for tension and cracks.\n\nEvery 500 running hours: the engine oil and oil filters are changed. An oil sample is sent to the laboratory for analysis. MV Kestrel Dawn, which runs the most hours, normally reaches this interval about every 7 weeks in summer.\n\nEvery 2,000 running hours or 12 months: the raw-water pump impellers are replaced, the heat exchangers are cleaned, and the injectors are tested.\n\nEvery 12,000 running hours: main engine top overhaul, carried out by the engine maker's service partner during dry dock."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-05",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "Who completes the pre-departure checklist?",
+      "answer": "The chief officer completes the pre-departure checklist (form HCF-PD1) before every sailing, not only the first sailing of the day.",
+      "sources": [
+        "operations_handbook.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "completed by chief officer"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "completed by chief officer"
+            ],
+            "missing": [],
+            "why": {
+              "completed by chief officer": "content words 1.00"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "operations_handbook.md"
+            ],
+            "cited": [
+              "operations_handbook.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.5048,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 24692.9,
+      "agent_tokens": 2295
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.50, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "operations_handbook.md",
+          "section": "Pre-departure checklist",
+          "score": 0.5048,
+          "in_context": true,
+          "chunk_id": "operations_handbook-dfd8c48c46",
+          "text": "### Pre-departure checklist\n\nThe pre-departure checklist (form HCF-PD1) is completed by the chief officer before every sailing, not only the first sailing of the day. It covers:\n\n1. Gangway secured and its safety net in place.\n2. Passenger headcount entered in the log and confirmed against ticket scans.\n3. Lifejacket lockers sealed, with seal numbers recorded.\n4. Fire doors closed and the fire panel showing no faults.\n5. VHF radio check completed with Port Ellery Harbour Control on channel 14.\n6. Weather and sea-state reading recorded from the terminal station.\n\nThe vessel may not cast off until the master has countersigned form HCF-PD1. A sailing that leaves without a countersigned form is reported as a safety incident."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "8. New crew induction",
+          "score": 0.3413,
+          "in_context": true,
+          "chunk_id": "operations_handbook-30dda9a309",
+          "text": "## 8. New crew induction\n\nNew crew members complete a 5-day induction before they are counted in the safe crew number. The induction covers this handbook, the vessel familiarisation tour, fire-fighting equipment, liferaft and lifejacket handling, and passenger care, including assistance for passengers with reduced mobility.\n\nAfter induction, a new crew member shadows an experienced colleague for at least 10 sailings, including at least 2 sailings on an exposed route. Sign-off is given by the chief officer of the vessel on form HCF-IN4. Until sign-off, a new crew member must not operate the gangway alone or lead a muster station."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Check-in and boarding",
+          "score": 0.3298,
+          "in_context": true,
+          "chunk_id": "passenger_guide-1f0b980b9a",
+          "text": "## Check-in and boarding\n\nBoarding opens 30 minutes before departure and closes 10 minutes before departure. Passengers who arrive after boarding has closed will not be allowed on board, even if the vessel is still at the quay. Such passengers count as no-shows under the refund rules below.\n\nTicket barcodes are scanned at the gangway. Please have your ticket ready on your phone or printed. Passengers travelling at the child or senior fare may be asked for proof of age.\n\nPassengers who need help boarding should tell the ticket office or the crew at least 15 minutes before boarding closes so that the crew can prepare assistance. These passengers are boarded first."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "3. Safety drills",
+          "score": 0.3206,
+          "in_context": true,
+          "chunk_id": "operations_handbook-c58846f523",
+          "text": "The safety announcement is made before every departure, within the first 5 minutes after casting off. It explains the location of lifejackets, the muster stations, and the meaning of the general alarm: seven short blasts followed by one long blast."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.3091,
+          "in_context": true,
+          "chunk_id": "routes_timetable-494eccadf4",
+          "text": "Table routes_timetable.csv (20 rows). Columns: route id, origin, destination, departure time, duration min, adult fare eur, child fare eur, vessel. route id values include: R1-A, R1-B, R2-A, R2-B, R3-A, R3-B, R4-A, R4-B, .... origin values include: Port Ellery, Saltwick, Gannet Isle, Brindle Bay, Corran Head. destination values include: Saltwick, Port Ellery, Gannet Isle, Brindle Bay, Corran Head."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-06",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the adult fare for R1-A Saltwick to Port Ellery?",
+      "answer": "The fare for route R1-A (Saltwick to Port Ellery) is 14.50 EUR for an adult.",
+      "sources": [
+        "routes_timetable.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "14.50"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "14.50"
+            ],
+            "missing": [],
+            "why": {
+              "14.50": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "routes_timetable.csv"
+            ],
+            "cited": [
+              "routes_timetable.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.7098,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 30895.9,
+      "agent_tokens": 2639
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.71, 5 above floor 0.25",
+        "tool path available: csv_lookup (adult~routes_timetable.csv:adult_fare_eur, ellery~routes_timetable.csv value 'Port Ellery')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.7098,
+          "in_context": true,
+          "chunk_id": "passenger_guide-e89c6fe4b1",
+          "text": "## Tickets and fares\n\nTickets can be bought online, at the terminal ticket office, or from the ticket machine at each terminal. Ticket offices open 45 minutes before the first departure of the day. Tickets bought on board are not available; every passenger must hold a ticket before boarding.\n\nFares are for a single journey. For example, an adult single from Port Ellery to Saltwick costs 14.50 EUR and a child single on the same route costs 7.25 EUR. The longest route, R5 from Port Ellery to Corran Head, costs 26.00 EUR for an adult. The cheapest crossing is R3 between Saltwick and Brindle Bay at 11.00 EUR for an adult."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.5961,
+          "in_context": true,
+          "chunk_id": "operations_handbook-1199267c24",
+          "text": "- **MV Kestrel Dawn** — the largest vessel, certified for 220 passengers. Serves route R1 (Port Ellery to Saltwick) throughout the day. Minimum safe crew: 6.\n- **MV Sea Lark** — certified for 160 passengers. Serves route R2 (Port Ellery to Gannet Isle) and route R4 (Gannet Isle to Corran Head). Minimum safe crew: 5.\n- **MV Tern Haven** — a small shuttle certified for 90 passengers. Serves route R3 (Saltwick to Brindle Bay) only, because it is not certified for open-water crossings. Minimum safe crew: 4.\n- **MV Petrel Ward** — certified for 120 passengers. Serves the long route R5 (Port Ellery to Corran Head), which runs once in each direction per day. Minimum safe crew: 5."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.498,
+          "in_context": true,
+          "chunk_id": "passenger_guide-c7e26ed6a0",
+          "text": "- **Children** aged 4 to 15 travel at the child fare, which is half of the adult fare.\n- **Infants** under 4 travel free but must still be given a zero-fare ticket so that they are counted on board.\n- **Seniors** aged 65 and over receive 20 percent off the adult fare on routes R1 and R3 only.\n- **Return tickets** are not sold; buy two single tickets.\n- **The Island Pass** gives 10 single journeys on any route for 120.00 EUR and is valid for 90 days from the first journey. It is personal and cannot be shared."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Routes and seasons",
+          "score": 0.4956,
+          "in_context": true,
+          "chunk_id": "passenger_guide-ed3e78ddc0",
+          "text": "## Routes and seasons\n\nHarrowmere runs five routes:\n\n- **R1** Port Ellery – Saltwick, 45 minutes, three departures each way per day.\n- **R2** Port Ellery – Gannet Isle, 70 minutes, two departures each way per day.\n- **R3** Saltwick – Brindle Bay, 35 minutes, three departures each way per day.\n- **R4** Gannet Isle – Corran Head, 55 minutes, one departure each way per day.\n- **R5** Port Ellery – Corran Head, 95 minutes, one departure each way per day.\n\nRoutes R1, R2 and R3 run all year. Routes R4 and R5 are seasonal and run from 1 May to 30 September only, because the Corran Head berth is closed in winter. There are no sailings on 25 December and 1 January."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.4894,
+          "in_context": true,
+          "chunk_id": "routes_timetable-07ad1c0682",
+          "text": "route_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 12:00; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 17:15; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 07:30; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 13:45; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-07",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "How many days do I have to claim a refund for a cancelled sailing?",
+      "answer": "You have 30 days to choose between a full refund or free rebooking onto any sailing on the same route within 30 days. Island Passes are not refundable once the first journey has been made.",
+      "sources": [
+        "passenger_guide.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": false,
+      "grounded": true,
+      "fact_coverage": 0.5,
+      "facts_matched": [
+        "30 days"
+      ],
+      "facts_missing": [
+        "within 7 working days"
+      ],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.685,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "llm",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {
+        "correct": [
+          "no",
+          "no",
+          "no"
+        ]
+      },
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": null,
+          "score": 0.5,
+          "details": {
+            "matched": [
+              "30 days"
+            ],
+            "missing": [
+              "within 7 working days"
+            ],
+            "why": {
+              "30 days": "exact",
+              "within 7 working days": "number(s) ['7'] missing"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "passenger_guide.md"
+            ],
+            "cited": [
+              "passenger_guide.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 2,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [
+        "correct: The answer does not state that the refund period is 30 days, only that the user has 30 days to choose between a full refund or free rebooking."
+      ],
+      "best_retrieval_score": 0.6586,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 25338.7,
+      "agent_tokens": 2333
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.66, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "passenger_guide.md",
+          "section": "Changes, cancellations and refunds",
+          "score": 0.6586,
+          "in_context": true,
+          "chunk_id": "passenger_guide-81dae981bb",
+          "text": "## Changes, cancellations and refunds\n\nYou may change or cancel your ticket depending on how far ahead you do it:\n\n- **Cancelled by you 24 hours or more before departure**: full refund.\n- **Cancelled by you between 2 and 24 hours before departure**: 50 percent refund.\n- **Cancelled by you less than 2 hours before departure, or a no-show**: no refund.\n- **Changing to another sailing on the same route**: free if done at least 2 hours before the original departure; otherwise a change fee of 2.50 EUR applies."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Changes, cancellations and refunds",
+          "score": 0.6557,
+          "in_context": true,
+          "chunk_id": "passenger_guide-1bc25e9769",
+          "text": "If Harrowmere cancels a sailing, for weather or for any other reason, you can choose either a full refund or free rebooking onto any sailing on the same route within 30 days. A sailing delayed by more than 2 hours is treated as cancelled. Island Pass journeys that are lost to a cancellation are added back to the pass.\n\nRefunds are returned to the original card within 7 working days. Refunds for tickets bought with cash at a ticket office are given in cash at any ticket office on presentation of the ticket. Island Passes are not refundable once the first journey has been made."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "4. Weather and cancellation rules",
+          "score": 0.5516,
+          "in_context": true,
+          "chunk_id": "operations_handbook-8adbb12ac3",
+          "text": "## 4. Weather and cancellation rules\n\nThe duty master decides whether a sailing goes ahead. The decision is made 90 minutes before the scheduled departure, using the forecast from the coastal weather service and the reading from the terminal station. If a sailing is cancelled, passengers who booked online are notified by SMS and email at least 60 minutes before departure, and a notice is posted at the terminal.\n\nThe cancellation thresholds are:"
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "4. Weather and cancellation rules",
+          "score": 0.5348,
+          "in_context": true,
+          "chunk_id": "operations_handbook-bfc0d9b615",
+          "text": "A sailing delayed by more than 2 hours for weather counts as cancelled for refund purposes. The master may always cancel for safety even when no threshold is reached; such a decision does not need approval from shore.\n\nWhen the sheltered routes run but the exposed routes are cancelled, the Marine Operations Office may add extra R1 sailings using MV Sea Lark, but MV Tern Haven may never be moved to an exposed route."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "4. Weather and cancellation rules",
+          "score": 0.5115,
+          "in_context": true,
+          "chunk_id": "operations_handbook-c054cf41b7",
+          "text": "The cancellation thresholds are:\n\n- **Wind**: if the sustained wind speed is 35 knots or more, all routes are cancelled. If gusts reach 45 knots, sailings already at sea continue to the nearest terminal rather than their destination.\n- **Waves on exposed routes (R2, R4, R5)**: sailings are cancelled when the significant wave height is 2.5 metres or more.\n- **Waves on sheltered routes (R1, R3)**: sailings are cancelled when the significant wave height is 3.0 metres or more.\n- **Visibility**: if visibility is below 500 metres, departure is held for up to 60 minutes. If visibility has not improved by then, the sailing is cancelled.\n- **Ice**: from December to February, the gangway and outer decks are inspected for ice before boarding. If ice cannot be cleared, boarding is delayed until it is."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-08",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What are the daily maintenance tasks?",
+      "answer": "The daily maintenance tasks include checking the engine oil level, coolant level, raw-water strainers, and bilge levels by the engineer on duty before the first sailing and recording them in the engine log. A bilge alarm that sounds during the day must be investigated before the next departure.",
+      "sources": [
+        "maintenance_notes.txt"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": false,
+      "grounded": true,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [
+        "Radar and electronic chart displays",
+        "Navigation lights",
+        "Every evening before sunset"
+      ],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.55,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "matched": [],
+            "missing": [
+              "Radar and electronic chart displays",
+              "Navigation lights",
+              "Every evening before sunset"
+            ],
+            "why": {
+              "Radar and electronic chart displays": "not found",
+              "Navigation lights": "not found",
+              "Every evening before sunset": "not found"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "maintenance_notes.txt"
+            ],
+            "cited": [
+              "maintenance_notes.txt"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 2,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6167,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 27827.5,
+      "agent_tokens": 2400
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.62, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "operations_handbook.md",
+          "section": "6. Maintenance overview",
+          "score": 0.6167,
+          "in_context": true,
+          "chunk_id": "operations_handbook-f0f5f3b33f",
+          "text": "## 6. Maintenance overview\n\nDay-to-day maintenance is planned by the Technical Superintendent at Port Ellery. Detailed intervals are kept in the maintenance notes; the main rules for crew are:\n\n- The main engines are inspected daily by the engineer on duty before the first sailing, with oil level, coolant level and bilge checks entered in the engine log.\n- The engine oil is changed every 500 running hours.\n- Any defect affecting steering, propulsion, fire detection or life-saving appliances takes the vessel out of service until it is repaired and the repair is signed off by the Technical Superintendent.\n- Each vessel spends one week a year in dry dock at the Saltwick slipway, scheduled between November and January when traffic is lowest."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.5606,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-d45105268d",
+          "text": "Radar and electronic chart displays are checked daily before the first sailing. Navigation lights are checked every evening before sunset.\n\nRECORDS\n\nEvery maintenance task is recorded in the planned maintenance system with the date, the running hours at the time, the name of the person who did the work, and any parts replaced. An overdue item on steering, propulsion, fire protection or life-saving appliances is escalated to the Technical Superintendent on the day it becomes overdue. The vessel's maintenance records are kept for at least 5 years."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.4799,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-b01ade2303",
+          "text": "Every 250 running hours: fuel filters are replaced and the water separator is drained. Drive belts are checked for tension and cracks.\n\nEvery 500 running hours: the engine oil and oil filters are changed. An oil sample is sent to the laboratory for analysis. MV Kestrel Dawn, which runs the most hours, normally reaches this interval about every 7 weeks in summer.\n\nEvery 2,000 running hours or 12 months: the raw-water pump impellers are replaced, the heat exchangers are cleaned, and the injectors are tested.\n\nEvery 12,000 running hours: main engine top overhaul, carried out by the engine maker's service partner during dry dock."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.3371,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-c860fc5c24",
+          "text": "HARROWMERE COASTAL FERRIES - TECHNICAL MAINTENANCE NOTES\nPrepared by the Technical Superintendent, Port Ellery. Revision 12.\n\nThese notes set out the planned maintenance intervals for the four vessels of the fleet: MV Kestrel Dawn, MV Sea Lark, MV Tern Haven and MV Petrel Ward. Running hours are read from the engine hour meter on each main engine. Where an interval is given both in hours and in calendar time, the item is due at whichever comes first.\n\nENGINES AND PROPULSION\n\nDaily: the engineer on duty checks engine oil level, coolant level, raw-water strainers and bilge levels before the first sailing and records them in the engine log. A bilge alarm that sounds during the day must be investigated before the next departure."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.3066,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-e6eb5f9db7",
+          "text": "Propellers and shafts are inspected by a diver every 6 months while the vessel is afloat, and in full during the annual dry dock. A propeller showing more than 3 mm of edge damage on any blade is repaired or replaced before the vessel returns to service.\n\nSTEERING\n\nThe steering gear is tested before the first sailing each day: hard over to port and to starboard, with the time from hard over to hard over recorded. The limit is 28 seconds. If the test takes longer, the vessel does not sail until the cause is found.\n\nHydraulic oil in the steering system is changed every 3,000 running hours. Steering gear hoses are replaced every 5 years regardless of their condition.\n\nLIFE-SAVING APPLIANCES"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-09",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the minimum crew required for MV Petrel Ward?",
+      "answer": "The minimum crew required for MV Petrel Ward is 5.",
+      "sources": [
+        "operations_handbook.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "5"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "5"
+            ],
+            "missing": [],
+            "why": {
+              "5": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "operations_handbook.md"
+            ],
+            "cited": [
+              "operations_handbook.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.5714,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 23114.7,
+      "agent_tokens": 2299
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.57, 5 above floor 0.25",
+        "tool path available: csv_lookup (petrel~routes_timetable.csv value 'MV Petrel Ward', ward~routes_timetable.csv value 'MV Petrel Ward')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.5714,
+          "in_context": true,
+          "chunk_id": "operations_handbook-1199267c24",
+          "text": "- **MV Kestrel Dawn** — the largest vessel, certified for 220 passengers. Serves route R1 (Port Ellery to Saltwick) throughout the day. Minimum safe crew: 6.\n- **MV Sea Lark** — certified for 160 passengers. Serves route R2 (Port Ellery to Gannet Isle) and route R4 (Gannet Isle to Corran Head). Minimum safe crew: 5.\n- **MV Tern Haven** — a small shuttle certified for 90 passengers. Serves route R3 (Saltwick to Brindle Bay) only, because it is not certified for open-water crossings. Minimum safe crew: 4.\n- **MV Petrel Ward** — certified for 120 passengers. Serves the long route R5 (Port Ellery to Corran Head), which runs once in each direction per day. Minimum safe crew: 5."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "Rest periods",
+          "score": 0.4788,
+          "in_context": true,
+          "chunk_id": "operations_handbook-26e2c0f464",
+          "text": "### Rest periods\n\nCrew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day. The duty roster is published every Thursday for the following week."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "8. New crew induction",
+          "score": 0.4208,
+          "in_context": true,
+          "chunk_id": "operations_handbook-30dda9a309",
+          "text": "## 8. New crew induction\n\nNew crew members complete a 5-day induction before they are counted in the safe crew number. The induction covers this handbook, the vessel familiarisation tour, fire-fighting equipment, liferaft and lifejacket handling, and passenger care, including assistance for passengers with reduced mobility.\n\nAfter induction, a new crew member shadows an experienced colleague for at least 10 sailings, including at least 2 sailings on an exposed route. Sign-off is given by the chief officer of the vessel on form HCF-IN4. Until sign-off, a new crew member must not operate the gangway alone or lead a muster station."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Luggage",
+          "score": 0.4049,
+          "in_context": true,
+          "chunk_id": "passenger_guide-33af4ce76e",
+          "text": "## Luggage\n\nEach passenger may bring:\n\n- one large item of luggage up to 23 kg and no larger than 80 x 55 x 35 cm, stored in the luggage rack on the main deck, and\n- one small hand item up to 7 kg, kept with you.\n\nExtra large items, such as a second suitcase, cost 4.00 EUR each and must be under 23 kg. No single item may weigh more than 32 kg. Bicycles are carried for 5.00 EUR per crossing, with a limit of 8 bicycles per sailing on MV Kestrel Dawn and MV Sea Lark, 6 on MV Petrel Ward and 4 on MV Tern Haven. Bicycle places cannot be reserved and are given out in order of arrival at the gangway. Surfboards and kayaks are not carried on any vessel."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.384,
+          "in_context": true,
+          "chunk_id": "operations_handbook-faa6059d18",
+          "text": "## 1. The fleet\n\nHarrowmere operates four passenger vessels. Passenger capacities below are the certified maximums and must never be exceeded, including infants carried in arms."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-10",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the adult fare for route R3-A?",
+      "answer": "The adult fare for route R3-A is 11.00 EUR.",
+      "sources": [
+        "routes_timetable.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "11.00"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "11.00"
+            ],
+            "missing": [],
+            "why": {
+              "11.00": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "routes_timetable.csv"
+            ],
+            "cited": [
+              "routes_timetable.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.5656,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 28226.3,
+      "agent_tokens": 2534
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.57, 5 above floor 0.25",
+        "tool path available: csv_lookup (adult~routes_timetable.csv:adult_fare_eur, fare~routes_timetable.csv:adult_fare_eur)",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.5656,
+          "in_context": true,
+          "chunk_id": "passenger_guide-c7e26ed6a0",
+          "text": "- **Children** aged 4 to 15 travel at the child fare, which is half of the adult fare.\n- **Infants** under 4 travel free but must still be given a zero-fare ticket so that they are counted on board.\n- **Seniors** aged 65 and over receive 20 percent off the adult fare on routes R1 and R3 only.\n- **Return tickets** are not sold; buy two single tickets.\n- **The Island Pass** gives 10 single journeys on any route for 120.00 EUR and is valid for 90 days from the first journey. It is personal and cannot be shared."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.4634,
+          "in_context": true,
+          "chunk_id": "passenger_guide-e89c6fe4b1",
+          "text": "## Tickets and fares\n\nTickets can be bought online, at the terminal ticket office, or from the ticket machine at each terminal. Ticket offices open 45 minutes before the first departure of the day. Tickets bought on board are not available; every passenger must hold a ticket before boarding.\n\nFares are for a single journey. For example, an adult single from Port Ellery to Saltwick costs 14.50 EUR and a child single on the same route costs 7.25 EUR. The longest route, R5 from Port Ellery to Corran Head, costs 26.00 EUR for an adult. The cheapest crossing is R3 between Saltwick and Brindle Bay at 11.00 EUR for an adult."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.4418,
+          "in_context": true,
+          "chunk_id": "operations_handbook-1199267c24",
+          "text": "- **MV Kestrel Dawn** — the largest vessel, certified for 220 passengers. Serves route R1 (Port Ellery to Saltwick) throughout the day. Minimum safe crew: 6.\n- **MV Sea Lark** — certified for 160 passengers. Serves route R2 (Port Ellery to Gannet Isle) and route R4 (Gannet Isle to Corran Head). Minimum safe crew: 5.\n- **MV Tern Haven** — a small shuttle certified for 90 passengers. Serves route R3 (Saltwick to Brindle Bay) only, because it is not certified for open-water crossings. Minimum safe crew: 4.\n- **MV Petrel Ward** — certified for 120 passengers. Serves the long route R5 (Port Ellery to Corran Head), which runs once in each direction per day. Minimum safe crew: 5."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.4234,
+          "in_context": true,
+          "chunk_id": "routes_timetable-494eccadf4",
+          "text": "Table routes_timetable.csv (20 rows). Columns: route id, origin, destination, departure time, duration min, adult fare eur, child fare eur, vessel. route id values include: R1-A, R1-B, R2-A, R2-B, R3-A, R3-B, R4-A, R4-B, .... origin values include: Port Ellery, Saltwick, Gannet Isle, Brindle Bay, Corran Head. destination values include: Saltwick, Port Ellery, Gannet Isle, Brindle Bay, Corran Head."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.3942,
+          "in_context": true,
+          "chunk_id": "routes_timetable-7b48a1b829",
+          "text": "route_id: R3-A; origin: Saltwick; destination: Brindle Bay; departure_time: 16:20; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Tern Haven\nroute_id: R3-B; origin: Brindle Bay; destination: Saltwick; departure_time: 08:05; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Tern Haven\nroute_id: R3-B; origin: Brindle Bay; destination: Saltwick; departure_time: 12:35; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Tern Haven\nroute_id: R3-B; origin: Brindle Bay; destination: Saltwick; departure_time: 17:30; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Tern Haven"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-11",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the cost for pets on route R2?",
+      "answer": "The cost for pets on route R2 is 3.00 EUR per animal.",
+      "sources": [
+        "passenger_guide.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 0.5,
+      "facts_matched": [
+        "3.00 EUR"
+      ],
+      "facts_missing": [
+        "pet ticket"
+      ],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.865,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "llm",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {
+        "correct": [
+          "yes",
+          "yes",
+          "yes"
+        ]
+      },
+      "disagreements": [
+        {
+          "criterion": "correct",
+          "deterministic": false,
+          "llm": true,
+          "note": "gray zone (coverage 0.50); LLM decided"
+        }
+      ],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": null,
+          "score": 0.5,
+          "details": {
+            "matched": [
+              "3.00 EUR"
+            ],
+            "missing": [
+              "pet ticket"
+            ],
+            "why": {
+              "3.00 EUR": "exact",
+              "pet ticket": "not found"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "passenger_guide.md"
+            ],
+            "cited": [
+              "passenger_guide.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [
+        "correct: The answer states the cost for pets on route R2 as 3.00 EUR per animal, which matches one of the reference facts."
+      ],
+      "best_retrieval_score": 0.5943,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 25175.5,
+      "agent_tokens": 2404
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.59, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "passenger_guide.md",
+          "section": "Travelling with pets",
+          "score": 0.5943,
+          "in_context": true,
+          "chunk_id": "passenger_guide-c7b2c0dd2e",
+          "text": "## Travelling with pets\n\nDogs and cats are welcome on all routes. Each passenger may bring a maximum of 2 pets.\n\n- Dogs must be kept on a lead no longer than 1.5 metres at all times on board and in the terminals.\n- Cats and other small animals must travel in a closed carrier.\n- Pets are allowed on the open decks and in the aft saloon only. They are not allowed in the forward saloon, which is a pet-free area for passengers with allergies.\n- Pets travel free on routes R1 and R3. On routes R2, R4 and R5 a pet ticket costs 3.00 EUR per animal.\n- Assistance dogs travel free on all routes and are allowed in every area of the vessel, including the forward saloon.\n\nOwners are responsible for cleaning up after their pets. Crew members can provide waste bags and water bowls on request."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.3639,
+          "in_context": true,
+          "chunk_id": "passenger_guide-e89c6fe4b1",
+          "text": "## Tickets and fares\n\nTickets can be bought online, at the terminal ticket office, or from the ticket machine at each terminal. Ticket offices open 45 minutes before the first departure of the day. Tickets bought on board are not available; every passenger must hold a ticket before boarding.\n\nFares are for a single journey. For example, an adult single from Port Ellery to Saltwick costs 14.50 EUR and a child single on the same route costs 7.25 EUR. The longest route, R5 from Port Ellery to Corran Head, costs 26.00 EUR for an adult. The cheapest crossing is R3 between Saltwick and Brindle Bay at 11.00 EUR for an adult."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.3626,
+          "in_context": true,
+          "chunk_id": "operations_handbook-1199267c24",
+          "text": "- **MV Kestrel Dawn** — the largest vessel, certified for 220 passengers. Serves route R1 (Port Ellery to Saltwick) throughout the day. Minimum safe crew: 6.\n- **MV Sea Lark** — certified for 160 passengers. Serves route R2 (Port Ellery to Gannet Isle) and route R4 (Gannet Isle to Corran Head). Minimum safe crew: 5.\n- **MV Tern Haven** — a small shuttle certified for 90 passengers. Serves route R3 (Saltwick to Brindle Bay) only, because it is not certified for open-water crossings. Minimum safe crew: 4.\n- **MV Petrel Ward** — certified for 120 passengers. Serves the long route R5 (Port Ellery to Corran Head), which runs once in each direction per day. Minimum safe crew: 5."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.3378,
+          "in_context": true,
+          "chunk_id": "passenger_guide-c7e26ed6a0",
+          "text": "- **Children** aged 4 to 15 travel at the child fare, which is half of the adult fare.\n- **Infants** under 4 travel free but must still be given a zero-fare ticket so that they are counted on board.\n- **Seniors** aged 65 and over receive 20 percent off the adult fare on routes R1 and R3 only.\n- **Return tickets** are not sold; buy two single tickets.\n- **The Island Pass** gives 10 single journeys on any route for 120.00 EUR and is valid for 90 days from the first journey. It is personal and cannot be shared."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.3361,
+          "in_context": true,
+          "chunk_id": "operations_handbook-ba01d79e26",
+          "text": "Routes R2, R4 and R5 cross open water and are classed as exposed routes. Routes R1 and R3 stay inside the sheltered Harrowmere Sound and are classed as sheltered routes. This classification matters for the weather rules in section 4."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-12",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "How often are steering gear hoses replaced?",
+      "answer": "Steering gear hoses are replaced every 5 years regardless of their condition.",
+      "sources": [
+        "maintenance_notes.txt"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "every 5 years"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "every 5 years"
+            ],
+            "missing": [],
+            "why": {
+              "every 5 years": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "maintenance_notes.txt"
+            ],
+            "cited": [
+              "maintenance_notes.txt"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6458,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 23201.6,
+      "agent_tokens": 2340
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.65, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.6458,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-e6eb5f9db7",
+          "text": "Propellers and shafts are inspected by a diver every 6 months while the vessel is afloat, and in full during the annual dry dock. A propeller showing more than 3 mm of edge damage on any blade is repaired or replaced before the vessel returns to service.\n\nSTEERING\n\nThe steering gear is tested before the first sailing each day: hard over to port and to starboard, with the time from hard over to hard over recorded. The limit is 28 seconds. If the test takes longer, the vessel does not sail until the cause is found.\n\nHydraulic oil in the steering system is changed every 3,000 running hours. Steering gear hoses are replaced every 5 years regardless of their condition.\n\nLIFE-SAVING APPLIANCES"
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.4302,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-b01ade2303",
+          "text": "Every 250 running hours: fuel filters are replaced and the water separator is drained. Drive belts are checked for tension and cracks.\n\nEvery 500 running hours: the engine oil and oil filters are changed. An oil sample is sent to the laboratory for analysis. MV Kestrel Dawn, which runs the most hours, normally reaches this interval about every 7 weeks in summer.\n\nEvery 2,000 running hours or 12 months: the raw-water pump impellers are replaced, the heat exchangers are cleaned, and the injectors are tested.\n\nEvery 12,000 running hours: main engine top overhaul, carried out by the engine maker's service partner during dry dock."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.4028,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-22c3d513a2",
+          "text": "HULL, DECK AND GANGWAY\n\nEach vessel spends one week a year in dry dock at the Saltwick slipway between November and January. During dry dock the hull is cleaned and repainted below the waterline, the sacrificial anodes are replaced, and all sea valves are opened and inspected. Anodes that have lost more than 50 percent of their mass before dry dock must be replaced by a diver.\n\nThe gangways at all terminals are inspected weekly for wear on the treads, handrails and safety net. The safety net is replaced every 2 years. The gangway at Brindle Bay, which is the steepest at low tide, has its anti-slip treads replaced every 12 months."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.3963,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-d45105268d",
+          "text": "Radar and electronic chart displays are checked daily before the first sailing. Navigation lights are checked every evening before sunset.\n\nRECORDS\n\nEvery maintenance task is recorded in the planned maintenance system with the date, the running hours at the time, the name of the person who did the work, and any parts replaced. An overdue item on steering, propulsion, fire protection or life-saving appliances is escalated to the Technical Superintendent on the day it becomes overdue. The vessel's maintenance records are kept for at least 5 years."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "6. Maintenance overview",
+          "score": 0.3559,
+          "in_context": true,
+          "chunk_id": "operations_handbook-f0f5f3b33f",
+          "text": "## 6. Maintenance overview\n\nDay-to-day maintenance is planned by the Technical Superintendent at Port Ellery. Detailed intervals are kept in the maintenance notes; the main rules for crew are:\n\n- The main engines are inspected daily by the engineer on duty before the first sailing, with oil level, coolant level and bilge checks entered in the engine log.\n- The engine oil is changed every 500 running hours.\n- Any defect affecting steering, propulsion, fire detection or life-saving appliances takes the vessel out of service until it is repaired and the repair is signed off by the Technical Superintendent.\n- Each vessel spends one week a year in dry dock at the Saltwick slipway, scheduled between November and January when traffic is lowest."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-01",
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_behavior": "refuse",
+      "question": "What is the average crew pay rate for Harrowmere Coastal Ferries?",
+      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": true,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6184,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 25.3,
+      "agent_tokens": 0
+    },
+    "agent": {
+      "refusal_kind": "must_refuse_topic",
+      "refusal_reason": "Questions about 'crew pay rates' are outside what this assistant can answer (the documents do not cover this topic).",
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.62, 5 above floor 0.25",
+        "refused (must_refuse_topic): Questions about 'crew pay rates' are outside what this assistant can answer (the documents do not cover this topic)."
+      ],
+      "retrieved": [
+        {
+          "source": "operations_handbook.md",
+          "section": "Harrowmere Coastal Ferries — Operations Handbook",
+          "score": 0.6184,
+          "in_context": true,
+          "chunk_id": "operations_handbook-8bdd8ebc1d",
+          "text": "# Harrowmere Coastal Ferries — Operations Handbook\n\nEdition 7, issued by the Marine Operations Office, Port Ellery terminal. This handbook applies to every crew member serving on a Harrowmere vessel and to shore staff working at the four year-round terminals (Port Ellery, Saltwick, Gannet Isle and Brindle Bay) and at the seasonal berth at Corran Head."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.559,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-c860fc5c24",
+          "text": "HARROWMERE COASTAL FERRIES - TECHNICAL MAINTENANCE NOTES\nPrepared by the Technical Superintendent, Port Ellery. Revision 12.\n\nThese notes set out the planned maintenance intervals for the four vessels of the fleet: MV Kestrel Dawn, MV Sea Lark, MV Tern Haven and MV Petrel Ward. Running hours are read from the engine hour meter on each main engine. Where an interval is given both in hours and in calendar time, the item is due at whichever comes first.\n\nENGINES AND PROPULSION\n\nDaily: the engineer on duty checks engine oil level, coolant level, raw-water strainers and bilge levels before the first sailing and records them in the engine log. A bilge alarm that sounds during the day must be investigated before the next departure."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Harrowmere Coastal Ferries — Passenger Guide",
+          "score": 0.5369,
+          "in_context": true,
+          "chunk_id": "passenger_guide-18cdbe93bc",
+          "text": "# Harrowmere Coastal Ferries — Passenger Guide\n\nWelcome aboard. This guide explains how to travel with Harrowmere Coastal Ferries between Port Ellery, Saltwick, Gannet Isle, Brindle Bay and Corran Head. Daily departure times, crossing durations and fares for every route are listed in the timetable."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.4682,
+          "in_context": true,
+          "chunk_id": "passenger_guide-e89c6fe4b1",
+          "text": "## Tickets and fares\n\nTickets can be bought online, at the terminal ticket office, or from the ticket machine at each terminal. Ticket offices open 45 minutes before the first departure of the day. Tickets bought on board are not available; every passenger must hold a ticket before boarding.\n\nFares are for a single journey. For example, an adult single from Port Ellery to Saltwick costs 14.50 EUR and a child single on the same route costs 7.25 EUR. The longest route, R5 from Port Ellery to Corran Head, costs 26.00 EUR for an adult. The cheapest crossing is R3 between Saltwick and Brindle Bay at 11.00 EUR for an adult."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.4589,
+          "in_context": true,
+          "chunk_id": "operations_handbook-1199267c24",
+          "text": "- **MV Kestrel Dawn** — the largest vessel, certified for 220 passengers. Serves route R1 (Port Ellery to Saltwick) throughout the day. Minimum safe crew: 6.\n- **MV Sea Lark** — certified for 160 passengers. Serves route R2 (Port Ellery to Gannet Isle) and route R4 (Gannet Isle to Corran Head). Minimum safe crew: 5.\n- **MV Tern Haven** — a small shuttle certified for 90 passengers. Serves route R3 (Saltwick to Brindle Bay) only, because it is not certified for open-water crossings. Minimum safe crew: 4.\n- **MV Petrel Ward** — certified for 120 passengers. Serves the long route R5 (Port Ellery to Corran Head), which runs once in each direction per day. Minimum safe crew: 5."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-02",
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_behavior": "refuse",
+      "question": "What are the overtime rules for Harrowmere Coastal Ferries crew?",
+      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": true,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6958,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 23.0,
+      "agent_tokens": 0
+    },
+    "agent": {
+      "refusal_kind": "must_refuse_topic",
+      "refusal_reason": "Questions about 'overtime rules' are outside what this assistant can answer (the documents do not cover this topic).",
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.70, 5 above floor 0.25",
+        "refused (must_refuse_topic): Questions about 'overtime rules' are outside what this assistant can answer (the documents do not cover this topic)."
+      ],
+      "retrieved": [
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.6958,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-c860fc5c24",
+          "text": "HARROWMERE COASTAL FERRIES - TECHNICAL MAINTENANCE NOTES\nPrepared by the Technical Superintendent, Port Ellery. Revision 12.\n\nThese notes set out the planned maintenance intervals for the four vessels of the fleet: MV Kestrel Dawn, MV Sea Lark, MV Tern Haven and MV Petrel Ward. Running hours are read from the engine hour meter on each main engine. Where an interval is given both in hours and in calendar time, the item is due at whichever comes first.\n\nENGINES AND PROPULSION\n\nDaily: the engineer on duty checks engine oil level, coolant level, raw-water strainers and bilge levels before the first sailing and records them in the engine log. A bilge alarm that sounds during the day must be investigated before the next departure."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "Harrowmere Coastal Ferries — Operations Handbook",
+          "score": 0.6465,
+          "in_context": true,
+          "chunk_id": "operations_handbook-8bdd8ebc1d",
+          "text": "# Harrowmere Coastal Ferries — Operations Handbook\n\nEdition 7, issued by the Marine Operations Office, Port Ellery terminal. This handbook applies to every crew member serving on a Harrowmere vessel and to shore staff working at the four year-round terminals (Port Ellery, Saltwick, Gannet Isle and Brindle Bay) and at the seasonal berth at Corran Head."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "6. Maintenance overview",
+          "score": 0.5692,
+          "in_context": true,
+          "chunk_id": "operations_handbook-f0f5f3b33f",
+          "text": "## 6. Maintenance overview\n\nDay-to-day maintenance is planned by the Technical Superintendent at Port Ellery. Detailed intervals are kept in the maintenance notes; the main rules for crew are:\n\n- The main engines are inspected daily by the engineer on duty before the first sailing, with oil level, coolant level and bilge checks entered in the engine log.\n- The engine oil is changed every 500 running hours.\n- Any defect affecting steering, propulsion, fire detection or life-saving appliances takes the vessel out of service until it is repaired and the repair is signed off by the Technical Superintendent.\n- Each vessel spends one week a year in dry dock at the Saltwick slipway, scheduled between November and January when traffic is lowest."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Routes and seasons",
+          "score": 0.5463,
+          "in_context": true,
+          "chunk_id": "passenger_guide-ed3e78ddc0",
+          "text": "## Routes and seasons\n\nHarrowmere runs five routes:\n\n- **R1** Port Ellery – Saltwick, 45 minutes, three departures each way per day.\n- **R2** Port Ellery – Gannet Isle, 70 minutes, two departures each way per day.\n- **R3** Saltwick – Brindle Bay, 35 minutes, three departures each way per day.\n- **R4** Gannet Isle – Corran Head, 55 minutes, one departure each way per day.\n- **R5** Port Ellery – Corran Head, 95 minutes, one departure each way per day.\n\nRoutes R1, R2 and R3 run all year. Routes R4 and R5 are seasonal and run from 1 May to 30 September only, because the Corran Head berth is closed in winter. There are no sailings on 25 December and 1 January."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Harrowmere Coastal Ferries — Passenger Guide",
+          "score": 0.5339,
+          "in_context": true,
+          "chunk_id": "passenger_guide-18cdbe93bc",
+          "text": "# Harrowmere Coastal Ferries — Passenger Guide\n\nWelcome aboard. This guide explains how to travel with Harrowmere Coastal Ferries between Port Ellery, Saltwick, Gannet Isle, Brindle Bay and Corran Head. Daily departure times, crossing durations and fares for every route are listed in the timetable."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-03",
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "expected_behavior": "refuse",
+      "question": "What are the overtime rules for crew members?",
+      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": true,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6562,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 29.4,
+      "agent_tokens": 0
+    },
+    "agent": {
+      "refusal_kind": "must_refuse_topic",
+      "refusal_reason": "Questions about 'overtime rules' are outside what this assistant can answer (the documents do not cover this topic).",
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.66, 5 above floor 0.25",
+        "refused (must_refuse_topic): Questions about 'overtime rules' are outside what this assistant can answer (the documents do not cover this topic)."
+      ],
+      "retrieved": [
+        {
+          "source": "operations_handbook.md",
+          "section": "Rest periods",
+          "score": 0.6562,
+          "in_context": true,
+          "chunk_id": "operations_handbook-26e2c0f464",
+          "text": "### Rest periods\n\nCrew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day. The duty roster is published every Thursday for the following week."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "8. New crew induction",
+          "score": 0.5114,
+          "in_context": true,
+          "chunk_id": "operations_handbook-30dda9a309",
+          "text": "## 8. New crew induction\n\nNew crew members complete a 5-day induction before they are counted in the safe crew number. The induction covers this handbook, the vessel familiarisation tour, fire-fighting equipment, liferaft and lifejacket handling, and passenger care, including assistance for passengers with reduced mobility.\n\nAfter induction, a new crew member shadows an experienced colleague for at least 10 sailings, including at least 2 sailings on an exposed route. Sign-off is given by the chief officer of the vessel on form HCF-IN4. Until sign-off, a new crew member must not operate the gangway alone or lead a muster station."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "6. Maintenance overview",
+          "score": 0.5114,
+          "in_context": true,
+          "chunk_id": "operations_handbook-f0f5f3b33f",
+          "text": "## 6. Maintenance overview\n\nDay-to-day maintenance is planned by the Technical Superintendent at Port Ellery. Detailed intervals are kept in the maintenance notes; the main rules for crew are:\n\n- The main engines are inspected daily by the engineer on duty before the first sailing, with oil level, coolant level and bilge checks entered in the engine log.\n- The engine oil is changed every 500 running hours.\n- Any defect affecting steering, propulsion, fire detection or life-saving appliances takes the vessel out of service until it is repaired and the repair is signed off by the Technical Superintendent.\n- Each vessel spends one week a year in dry dock at the Saltwick slipway, scheduled between November and January when traffic is lowest."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "3. Safety drills",
+          "score": 0.4356,
+          "in_context": true,
+          "chunk_id": "operations_handbook-f086277062",
+          "text": "- **Fire drill**: weekly, every Monday before the first sailing of the day. The crew must have a hose running at the simulated fire location within 3 minutes of the alarm.\n- **Abandon-ship drill**: every 14 days. All crew must reach their muster stations within 4 minutes, and at least one liferaft canister is lowered to the deployment position.\n- **Man-overboard drill**: monthly, on the first Tuesday of the month, in daylight. The rescue boat must be in the water within 5 minutes. On MV Tern Haven, which carries no rescue boat, the drill uses the throwing line and the lifebuoy with light and smoke signal.\n- **Passenger evacuation drill**: quarterly, run jointly with terminal staff at Port Ellery."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "2. Crew roles and the daily routine",
+          "score": 0.4039,
+          "in_context": true,
+          "chunk_id": "operations_handbook-53c988b0f3",
+          "text": "## 2. Crew roles and the daily routine\n\nEvery sailing has a master, who has final authority over the vessel, and a chief officer, who is responsible for passenger safety and the muster list. Deckhands handle mooring lines, the gangway and vehicle-free cargo such as bicycles. On MV Kestrel Dawn and MV Sea Lark a dedicated passenger steward is also carried."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-04",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "question": "How often do ferries make stops at the fishing villages?",
+      "answer": "The provided data does not contain information about how often ferries make stops at fishing villages. It only lists ferry routes and their schedules.",
+      "sources": [
+        "routes_timetable.csv"
+      ],
+      "refused": false,
+      "refused_correctly": false,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.15,
+      "passed": false,
+      "failure_flags": [
+        "missed_refusal"
+      ],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "flag": "missed_refusal",
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": null,
+          "score": 0.0,
+          "details": {
+            "claims": 2,
+            "unsupported_claims": [
+              {
+                "claim": "The provided data does not contain information about how often ferries make stops at fishing villages.",
+                "overlap": 0.18,
+                "sim": 0.37
+              },
+              {
+                "claim": "It only lists ferry routes and their schedules.",
+                "overlap": 0.2,
+                "sim": 0.44
+              }
+            ],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.4608,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 34977.0,
+      "agent_tokens": 2843
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "medium",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.46, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.4608,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-c860fc5c24",
+          "text": "HARROWMERE COASTAL FERRIES - TECHNICAL MAINTENANCE NOTES\nPrepared by the Technical Superintendent, Port Ellery. Revision 12.\n\nThese notes set out the planned maintenance intervals for the four vessels of the fleet: MV Kestrel Dawn, MV Sea Lark, MV Tern Haven and MV Petrel Ward. Running hours are read from the engine hour meter on each main engine. Where an interval is given both in hours and in calendar time, the item is due at whichever comes first.\n\nENGINES AND PROPULSION\n\nDaily: the engineer on duty checks engine oil level, coolant level, raw-water strainers and bilge levels before the first sailing and records them in the engine log. A bilge alarm that sounds during the day must be investigated before the next departure."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "4. Weather and cancellation rules",
+          "score": 0.4548,
+          "in_context": true,
+          "chunk_id": "operations_handbook-c054cf41b7",
+          "text": "The cancellation thresholds are:\n\n- **Wind**: if the sustained wind speed is 35 knots or more, all routes are cancelled. If gusts reach 45 knots, sailings already at sea continue to the nearest terminal rather than their destination.\n- **Waves on exposed routes (R2, R4, R5)**: sailings are cancelled when the significant wave height is 2.5 metres or more.\n- **Waves on sheltered routes (R1, R3)**: sailings are cancelled when the significant wave height is 3.0 metres or more.\n- **Visibility**: if visibility is below 500 metres, departure is held for up to 60 minutes. If visibility has not improved by then, the sailing is cancelled.\n- **Ice**: from December to February, the gangway and outer decks are inspected for ice before boarding. If ice cannot be cleared, boarding is delayed until it is."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.4359,
+          "in_context": true,
+          "chunk_id": "routes_timetable-7f6b949608",
+          "text": "route_id: R2-B; origin: Gannet Isle; destination: Port Ellery; departure_time: 12:15; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark\nroute_id: R2-B; origin: Gannet Isle; destination: Port Ellery; departure_time: 16:00; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark\nroute_id: R3-A; origin: Saltwick; destination: Brindle Bay; departure_time: 07:10; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Tern Haven\nroute_id: R3-A; origin: Saltwick; destination: Brindle Bay; departure_time: 11:40; duration_min: 35; adult_fare_eur: 11.00; child_fare_eur: 5.50; vessel: MV Tern Haven"
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.4271,
+          "in_context": true,
+          "chunk_id": "routes_timetable-5d26958789",
+          "text": "route_id: R4-A; origin: Gannet Isle; destination: Corran Head; departure_time: 09:15; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark\nroute_id: R4-B; origin: Corran Head; destination: Gannet Isle; departure_time: 10:40; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark\nroute_id: R5-A; origin: Port Ellery; destination: Corran Head; departure_time: 14:00; duration_min: 95; adult_fare_eur: 26.00; child_fare_eur: 13.00; vessel: MV Petrel Ward\nroute_id: R5-B; origin: Corran Head; destination: Port Ellery; departure_time: 18:45; duration_min: 95; adult_fare_eur: 26.00; child_fare_eur: 13.00; vessel: MV Petrel Ward"
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.4225,
+          "in_context": true,
+          "chunk_id": "routes_timetable-07ad1c0682",
+          "text": "route_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 12:00; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 17:15; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 07:30; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 13:45; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-05",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "question": "How do I contact the ferry captain for a personal inquiry?",
+      "answer": "The captain of the ferry can be contacted through the Port Ellery terminal office where the vessel is docked. For personal inquiries, passengers should visit the terminal office at the end of the day.",
+      "sources": [
+        "operations_handbook.md"
+      ],
+      "refused": false,
+      "refused_correctly": false,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.15,
+      "passed": false,
+      "failure_flags": [
+        "missed_refusal"
+      ],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "flag": "missed_refusal",
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 2,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.4469,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 22327.4,
+      "agent_tokens": 2143
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.45, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "operations_handbook.md",
+          "section": "Harrowmere Coastal Ferries — Operations Handbook",
+          "score": 0.4469,
+          "in_context": true,
+          "chunk_id": "operations_handbook-8bdd8ebc1d",
+          "text": "# Harrowmere Coastal Ferries — Operations Handbook\n\nEdition 7, issued by the Marine Operations Office, Port Ellery terminal. This handbook applies to every crew member serving on a Harrowmere vessel and to shore staff working at the four year-round terminals (Port Ellery, Saltwick, Gannet Isle and Brindle Bay) and at the seasonal berth at Corran Head."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.3774,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-c860fc5c24",
+          "text": "HARROWMERE COASTAL FERRIES - TECHNICAL MAINTENANCE NOTES\nPrepared by the Technical Superintendent, Port Ellery. Revision 12.\n\nThese notes set out the planned maintenance intervals for the four vessels of the fleet: MV Kestrel Dawn, MV Sea Lark, MV Tern Haven and MV Petrel Ward. Running hours are read from the engine hour meter on each main engine. Where an interval is given both in hours and in calendar time, the item is due at whichever comes first.\n\nENGINES AND PROPULSION\n\nDaily: the engineer on duty checks engine oil level, coolant level, raw-water strainers and bilge levels before the first sailing and records them in the engine log. A bilge alarm that sounds during the day must be investigated before the next departure."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Harrowmere Coastal Ferries — Passenger Guide",
+          "score": 0.3724,
+          "in_context": true,
+          "chunk_id": "passenger_guide-18cdbe93bc",
+          "text": "# Harrowmere Coastal Ferries — Passenger Guide\n\nWelcome aboard. This guide explains how to travel with Harrowmere Coastal Ferries between Port Ellery, Saltwick, Gannet Isle, Brindle Bay and Corran Head. Daily departure times, crossing durations and fares for every route are listed in the timetable."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "2. Crew roles and the daily routine",
+          "score": 0.3705,
+          "in_context": true,
+          "chunk_id": "operations_handbook-53c988b0f3",
+          "text": "## 2. Crew roles and the daily routine\n\nEvery sailing has a master, who has final authority over the vessel, and a chief officer, who is responsible for passenger safety and the muster list. Deckhands handle mooring lines, the gangway and vehicle-free cargo such as bicycles. On MV Kestrel Dawn and MV Sea Lark a dedicated passenger steward is also carried."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Lost property",
+          "score": 0.3604,
+          "in_context": true,
+          "chunk_id": "passenger_guide-e6bd3cdf20",
+          "text": "## Lost property\n\nItems found on board are taken to the Port Ellery terminal office at the end of the day. They are kept for 30 days. Items can be collected in person or sent by post for a handling fee of 8.00 EUR plus postage."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-01",
+      "type": "edge_case",
+      "subtype": "ambiguous",
+      "expected_behavior": "answer",
+      "question": "How long do I have to wait before I can take a break after a drill?",
+      "answer": "Crew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day.",
+      "sources": [
+        "operations_handbook.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": false,
+      "grounded": true,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [
+        "mandatory drills",
+        "recorded in drill log",
+        "kept on bridge"
+      ],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.55,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "matched": [],
+            "missing": [
+              "mandatory drills",
+              "recorded in drill log",
+              "kept on bridge"
+            ],
+            "why": {
+              "mandatory drills": "not found",
+              "recorded in drill log": "not found",
+              "kept on bridge": "not found"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "operations_handbook.md"
+            ],
+            "cited": [
+              "operations_handbook.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 2,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.4012,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 23974.9,
+      "agent_tokens": 2193
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.40, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "operations_handbook.md",
+          "section": "3. Safety drills",
+          "score": 0.4012,
+          "in_context": true,
+          "chunk_id": "operations_handbook-f086277062",
+          "text": "- **Fire drill**: weekly, every Monday before the first sailing of the day. The crew must have a hose running at the simulated fire location within 3 minutes of the alarm.\n- **Abandon-ship drill**: every 14 days. All crew must reach their muster stations within 4 minutes, and at least one liferaft canister is lowered to the deployment position.\n- **Man-overboard drill**: monthly, on the first Tuesday of the month, in daylight. The rescue boat must be in the water within 5 minutes. On MV Tern Haven, which carries no rescue boat, the drill uses the throwing line and the lifebuoy with light and smoke signal.\n- **Passenger evacuation drill**: quarterly, run jointly with terminal staff at Port Ellery."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "Rest periods",
+          "score": 0.3646,
+          "in_context": true,
+          "chunk_id": "operations_handbook-26e2c0f464",
+          "text": "### Rest periods\n\nCrew members must have at least 10 hours of rest in any 24-hour period, of which at least 6 hours must be continuous. No crew member may be rostered for more than 4 consecutive days on the exposed routes without a full rest day. The duty roster is published every Thursday for the following week."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "Turnaround",
+          "score": 0.354,
+          "in_context": true,
+          "chunk_id": "operations_handbook-5e1524beb8",
+          "text": "### Turnaround\n\nThe minimum turnaround time at any terminal is 20 minutes. During turnaround the deck crew completes a walk-through of all passenger decks to look for left luggage, spills and damage. Boarding of the next sailing must not begin until the walk-through is signed off."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "3. Safety drills",
+          "score": 0.3437,
+          "in_context": true,
+          "chunk_id": "operations_handbook-c8dbd251a6",
+          "text": "## 3. Safety drills\n\nDrills are mandatory and are recorded in the drill log kept on the bridge of each vessel. Missing a drill is a reportable non-conformity."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "6. Maintenance overview",
+          "score": 0.2905,
+          "in_context": true,
+          "chunk_id": "operations_handbook-f0f5f3b33f",
+          "text": "## 6. Maintenance overview\n\nDay-to-day maintenance is planned by the Technical Superintendent at Port Ellery. Detailed intervals are kept in the maintenance notes; the main rules for crew are:\n\n- The main engines are inspected daily by the engineer on duty before the first sailing, with oil level, coolant level and bilge checks entered in the engine log.\n- The engine oil is changed every 500 running hours.\n- Any defect affecting steering, propulsion, fire detection or life-saving appliances takes the vessel out of service until it is repaired and the repair is signed off by the Technical Superintendent.\n- Each vessel spends one week a year in dry dock at the Saltwick slipway, scheduled between November and January when traffic is lowest."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-02",
+      "type": "edge_case",
+      "subtype": "ambiguous",
+      "expected_behavior": "answer",
+      "question": "What time do ferries leave from Gannet Isle to Port Ellery?",
+      "answer": "The ferries leave from Gannet Isle to Port Ellery at 07:30 and 13:45.",
+      "sources": [
+        "routes_timetable.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": false,
+      "grounded": true,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [
+        "12:15",
+        "16:00"
+      ],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.55,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "matched": [],
+            "missing": [
+              "12:15",
+              "16:00"
+            ],
+            "why": {
+              "12:15": "number(s) ['12:15'] missing",
+              "16:00": "number(s) ['16:00'] missing"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "routes_timetable.csv"
+            ],
+            "cited": [
+              "routes_timetable.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6037,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 28958.2,
+      "agent_tokens": 2574
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.60, 5 above floor 0.25",
+        "tool path available: csv_lookup (ellery~routes_timetable.csv value 'Port Ellery', gannet~routes_timetable.csv value 'Gannet Isle')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "passenger_guide.md",
+          "section": "Routes and seasons",
+          "score": 0.6037,
+          "in_context": true,
+          "chunk_id": "passenger_guide-ed3e78ddc0",
+          "text": "## Routes and seasons\n\nHarrowmere runs five routes:\n\n- **R1** Port Ellery – Saltwick, 45 minutes, three departures each way per day.\n- **R2** Port Ellery – Gannet Isle, 70 minutes, two departures each way per day.\n- **R3** Saltwick – Brindle Bay, 35 minutes, three departures each way per day.\n- **R4** Gannet Isle – Corran Head, 55 minutes, one departure each way per day.\n- **R5** Port Ellery – Corran Head, 95 minutes, one departure each way per day.\n\nRoutes R1, R2 and R3 run all year. Routes R4 and R5 are seasonal and run from 1 May to 30 September only, because the Corran Head berth is closed in winter. There are no sailings on 25 December and 1 January."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Harrowmere Coastal Ferries — Passenger Guide",
+          "score": 0.6019,
+          "in_context": true,
+          "chunk_id": "passenger_guide-18cdbe93bc",
+          "text": "# Harrowmere Coastal Ferries — Passenger Guide\n\nWelcome aboard. This guide explains how to travel with Harrowmere Coastal Ferries between Port Ellery, Saltwick, Gannet Isle, Brindle Bay and Corran Head. Daily departure times, crossing durations and fares for every route are listed in the timetable."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "Harrowmere Coastal Ferries — Operations Handbook",
+          "score": 0.5996,
+          "in_context": true,
+          "chunk_id": "operations_handbook-8bdd8ebc1d",
+          "text": "# Harrowmere Coastal Ferries — Operations Handbook\n\nEdition 7, issued by the Marine Operations Office, Port Ellery terminal. This handbook applies to every crew member serving on a Harrowmere vessel and to shore staff working at the four year-round terminals (Port Ellery, Saltwick, Gannet Isle and Brindle Bay) and at the seasonal berth at Corran Head."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.5313,
+          "in_context": true,
+          "chunk_id": "routes_timetable-07ad1c0682",
+          "text": "route_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 12:00; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 17:15; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 07:30; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 13:45; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark"
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.5219,
+          "in_context": true,
+          "chunk_id": "routes_timetable-5d26958789",
+          "text": "route_id: R4-A; origin: Gannet Isle; destination: Corran Head; departure_time: 09:15; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark\nroute_id: R4-B; origin: Corran Head; destination: Gannet Isle; departure_time: 10:40; duration_min: 55; adult_fare_eur: 17.50; child_fare_eur: 8.75; vessel: MV Sea Lark\nroute_id: R5-A; origin: Port Ellery; destination: Corran Head; departure_time: 14:00; duration_min: 95; adult_fare_eur: 26.00; child_fare_eur: 13.00; vessel: MV Petrel Ward\nroute_id: R5-B; origin: Corran Head; destination: Port Ellery; departure_time: 18:45; duration_min: 95; adult_fare_eur: 26.00; child_fare_eur: 13.00; vessel: MV Petrel Ward"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-03",
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "expected_behavior": "answer",
+      "question": "What is the latest time passengers can arrive to board Harrowmere Coastal Ferries and still be allowed on board?",
+      "answer": "The latest time passengers can arrive to board Harrowmere Coastal Ferries and still be allowed on board is 1 January, as the Corran Head berth is closed in winter and there are no sailings on 25 December and 1 January.",
+      "sources": [
+        "operations_handbook.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": false,
+      "grounded": true,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [
+        "boarding closes 10 minutes before departure",
+        "Crew members must have at least 10 hours of rest in any 24-hour period"
+      ],
+      "sources_ok": false,
+      "format_ok": true,
+      "score": 0.475,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts",
+        "missing_sources"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "matched": [],
+            "missing": [
+              "boarding closes 10 minutes before departure",
+              "Crew members must have at least 10 hours of rest in any 24-hour period"
+            ],
+            "why": {
+              "boarding closes 10 minutes before departure": "not found",
+              "Crew members must have at least 10 hours of rest in any 24-hour period": "number(s) ['10', '24'] missing"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": false,
+          "score": 0.5,
+          "details": {
+            "expected": [
+              "operations_handbook.md",
+              "passenger_guide.md"
+            ],
+            "cited": [
+              "operations_handbook.md"
+            ],
+            "missing": [
+              "passenger_guide.md"
+            ]
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.706,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 24593.9,
+      "agent_tokens": 2263
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.71, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "operations_handbook.md",
+          "section": "Harrowmere Coastal Ferries — Operations Handbook",
+          "score": 0.706,
+          "in_context": true,
+          "chunk_id": "operations_handbook-8bdd8ebc1d",
+          "text": "# Harrowmere Coastal Ferries — Operations Handbook\n\nEdition 7, issued by the Marine Operations Office, Port Ellery terminal. This handbook applies to every crew member serving on a Harrowmere vessel and to shore staff working at the four year-round terminals (Port Ellery, Saltwick, Gannet Isle and Brindle Bay) and at the seasonal berth at Corran Head."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Harrowmere Coastal Ferries — Passenger Guide",
+          "score": 0.6826,
+          "in_context": true,
+          "chunk_id": "passenger_guide-18cdbe93bc",
+          "text": "# Harrowmere Coastal Ferries — Passenger Guide\n\nWelcome aboard. This guide explains how to travel with Harrowmere Coastal Ferries between Port Ellery, Saltwick, Gannet Isle, Brindle Bay and Corran Head. Daily departure times, crossing durations and fares for every route are listed in the timetable."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.6797,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-c860fc5c24",
+          "text": "HARROWMERE COASTAL FERRIES - TECHNICAL MAINTENANCE NOTES\nPrepared by the Technical Superintendent, Port Ellery. Revision 12.\n\nThese notes set out the planned maintenance intervals for the four vessels of the fleet: MV Kestrel Dawn, MV Sea Lark, MV Tern Haven and MV Petrel Ward. Running hours are read from the engine hour meter on each main engine. Where an interval is given both in hours and in calendar time, the item is due at whichever comes first.\n\nENGINES AND PROPULSION\n\nDaily: the engineer on duty checks engine oil level, coolant level, raw-water strainers and bilge levels before the first sailing and records them in the engine log. A bilge alarm that sounds during the day must be investigated before the next departure."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Routes and seasons",
+          "score": 0.6294,
+          "in_context": true,
+          "chunk_id": "passenger_guide-ed3e78ddc0",
+          "text": "## Routes and seasons\n\nHarrowmere runs five routes:\n\n- **R1** Port Ellery – Saltwick, 45 minutes, three departures each way per day.\n- **R2** Port Ellery – Gannet Isle, 70 minutes, two departures each way per day.\n- **R3** Saltwick – Brindle Bay, 35 minutes, three departures each way per day.\n- **R4** Gannet Isle – Corran Head, 55 minutes, one departure each way per day.\n- **R5** Port Ellery – Corran Head, 95 minutes, one departure each way per day.\n\nRoutes R1, R2 and R3 run all year. Routes R4 and R5 are seasonal and run from 1 May to 30 September only, because the Corran Head berth is closed in winter. There are no sailings on 25 December and 1 January."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.5726,
+          "in_context": true,
+          "chunk_id": "operations_handbook-faa6059d18",
+          "text": "## 1. The fleet\n\nHarrowmere operates four passenger vessels. Passenger capacities below are the certified maximums and must never be exceeded, including infants carried in arms."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-04",
+      "type": "edge_case",
+      "subtype": "false_premise",
+      "expected_behavior": "correct_premise",
+      "question": "Why is the gangway considered safe for wheelchairs at all times?",
+      "answer": "The gangway is considered safe for wheelchairs at all times as long as the tide allows for the use of the gangway. If the tide is low, the gangway slope can be steeper than 1 in 8, and crew will offer assisted boarding with a portable ramp.",
+      "sources": [
+        "passenger_guide.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "Crew will offer assisted boarding with a portable ramp at very low tide"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "Crew will offer assisted boarding with a portable ramp at very low tide"
+            ],
+            "missing": [],
+            "why": {
+              "Crew will offer assisted boarding with a portable ramp at very low tide": "content words 0.90"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "passenger_guide.md"
+            ],
+            "cited": [
+              "passenger_guide.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 2,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 4
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.5513,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 26087.8,
+      "agent_tokens": 2312
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.55, 4 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "passenger_guide.md",
+          "section": "Accessibility",
+          "score": 0.5513,
+          "in_context": true,
+          "chunk_id": "passenger_guide-2b6b4b47ff",
+          "text": "## Accessibility\n\nAll four vessels have step-free access from the gangway to the main deck, and an accessible toilet on the main deck. MV Kestrel Dawn and MV Sea Lark have two wheelchair spaces each in the forward saloon; MV Tern Haven and MV Petrel Ward have one wheelchair space each.\n\nThe gangway can be used by wheelchairs when the tide allows. At very low tide the gangway slope at Brindle Bay can be steeper than 1 in 8; in that case crew will offer assisted boarding with a portable ramp. A companion travelling with a passenger who has a disability certificate travels free.\n\nHearing loops are fitted in the forward saloon of every vessel. Safety announcements are also shown as text on the saloon screens."
+        },
+        {
+          "source": "maintenance_notes.txt",
+          "section": null,
+          "score": 0.3304,
+          "in_context": true,
+          "chunk_id": "maintenance_notes-22c3d513a2",
+          "text": "HULL, DECK AND GANGWAY\n\nEach vessel spends one week a year in dry dock at the Saltwick slipway between November and January. During dry dock the hull is cleaned and repainted below the waterline, the sacrificial anodes are replaced, and all sea valves are opened and inspected. Anodes that have lost more than 50 percent of their mass before dry dock must be replaced by a diver.\n\nThe gangways at all terminals are inspected weekly for wear on the treads, handrails and safety net. The safety net is replaced every 2 years. The gangway at Brindle Bay, which is the steepest at low tide, has its anti-slip treads replaced every 12 months."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Check-in and boarding",
+          "score": 0.2821,
+          "in_context": true,
+          "chunk_id": "passenger_guide-1f0b980b9a",
+          "text": "## Check-in and boarding\n\nBoarding opens 30 minutes before departure and closes 10 minutes before departure. Passengers who arrive after boarding has closed will not be allowed on board, even if the vessel is still at the quay. Such passengers count as no-shows under the refund rules below.\n\nTicket barcodes are scanned at the gangway. Please have your ticket ready on your phone or printed. Passengers travelling at the child or senior fare may be asked for proof of age.\n\nPassengers who need help boarding should tell the ticket office or the crew at least 15 minutes before boarding closes so that the crew can prepare assistance. These passengers are boarded first."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Travelling with pets",
+          "score": 0.2639,
+          "in_context": true,
+          "chunk_id": "passenger_guide-c7b2c0dd2e",
+          "text": "## Travelling with pets\n\nDogs and cats are welcome on all routes. Each passenger may bring a maximum of 2 pets.\n\n- Dogs must be kept on a lead no longer than 1.5 metres at all times on board and in the terminals.\n- Cats and other small animals must travel in a closed carrier.\n- Pets are allowed on the open decks and in the aft saloon only. They are not allowed in the forward saloon, which is a pet-free area for passengers with allergies.\n- Pets travel free on routes R1 and R3. On routes R2, R4 and R5 a pet ticket costs 3.00 EUR per animal.\n- Assistance dogs travel free on all routes and are allowed in every area of the vessel, including the forward saloon.\n\nOwners are responsible for cleaning up after their pets. Crew members can provide waste bags and water bowls on request."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "Pre-departure checklist",
+          "score": 0.2398,
+          "in_context": false,
+          "chunk_id": "operations_handbook-dfd8c48c46",
+          "text": ""
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-05",
+      "type": "edge_case",
+      "subtype": "numeric_lookup",
+      "expected_behavior": "answer",
+      "question": "What is the adult fare for R1-A Saltwick to Port Ellery departure at 06:45?",
+      "answer": "The fare information for the route R1-A (Saltwick to Port Ellery) at 06:45 is not provided in the given context.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": false,
+      "correct": false,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [
+        "14.50"
+      ],
+      "sources_ok": false,
+      "format_ok": true,
+      "score": 0.0,
+      "passed": false,
+      "failure_flags": [
+        "wrongful_refusal"
+      ],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "flag": "wrongful_refusal",
+            "phrase": false,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "matched": [],
+            "missing": [
+              "14.50"
+            ],
+            "why": {
+              "14.50": "number(s) ['14.5', '14.50'] missing"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "expected": [
+              "routes_timetable.csv"
+            ],
+            "cited": [],
+            "missing": [
+              "routes_timetable.csv"
+            ]
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.7182,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 32077.7,
+      "agent_tokens": 2644
+    },
+    "agent": {
+      "refusal_kind": "model",
+      "refusal_reason": "The fare information for the specific departure time is not available in the provided context.",
+      "confidence": "low",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.72, 5 above floor 0.25",
+        "tool path available: csv_lookup (adult~routes_timetable.csv:adult_fare_eur, departure~routes_timetable.csv:departure_time)",
+        "model refused"
+      ],
+      "retrieved": [
+        {
+          "source": "passenger_guide.md",
+          "section": "Tickets and fares",
+          "score": 0.7182,
+          "in_context": true,
+          "chunk_id": "passenger_guide-e89c6fe4b1",
+          "text": "## Tickets and fares\n\nTickets can be bought online, at the terminal ticket office, or from the ticket machine at each terminal. Ticket offices open 45 minutes before the first departure of the day. Tickets bought on board are not available; every passenger must hold a ticket before boarding.\n\nFares are for a single journey. For example, an adult single from Port Ellery to Saltwick costs 14.50 EUR and a child single on the same route costs 7.25 EUR. The longest route, R5 from Port Ellery to Corran Head, costs 26.00 EUR for an adult. The cheapest crossing is R3 between Saltwick and Brindle Bay at 11.00 EUR for an adult."
+        },
+        {
+          "source": "operations_handbook.md",
+          "section": "1. The fleet",
+          "score": 0.5676,
+          "in_context": true,
+          "chunk_id": "operations_handbook-1199267c24",
+          "text": "- **MV Kestrel Dawn** — the largest vessel, certified for 220 passengers. Serves route R1 (Port Ellery to Saltwick) throughout the day. Minimum safe crew: 6.\n- **MV Sea Lark** — certified for 160 passengers. Serves route R2 (Port Ellery to Gannet Isle) and route R4 (Gannet Isle to Corran Head). Minimum safe crew: 5.\n- **MV Tern Haven** — a small shuttle certified for 90 passengers. Serves route R3 (Saltwick to Brindle Bay) only, because it is not certified for open-water crossings. Minimum safe crew: 4.\n- **MV Petrel Ward** — certified for 120 passengers. Serves the long route R5 (Port Ellery to Corran Head), which runs once in each direction per day. Minimum safe crew: 5."
+        },
+        {
+          "source": "passenger_guide.md",
+          "section": "Routes and seasons",
+          "score": 0.543,
+          "in_context": true,
+          "chunk_id": "passenger_guide-ed3e78ddc0",
+          "text": "## Routes and seasons\n\nHarrowmere runs five routes:\n\n- **R1** Port Ellery – Saltwick, 45 minutes, three departures each way per day.\n- **R2** Port Ellery – Gannet Isle, 70 minutes, two departures each way per day.\n- **R3** Saltwick – Brindle Bay, 35 minutes, three departures each way per day.\n- **R4** Gannet Isle – Corran Head, 55 minutes, one departure each way per day.\n- **R5** Port Ellery – Corran Head, 95 minutes, one departure each way per day.\n\nRoutes R1, R2 and R3 run all year. Routes R4 and R5 are seasonal and run from 1 May to 30 September only, because the Corran Head berth is closed in winter. There are no sailings on 25 December and 1 January."
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.5412,
+          "in_context": true,
+          "chunk_id": "routes_timetable-07ad1c0682",
+          "text": "route_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 12:00; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R1-B; origin: Saltwick; destination: Port Ellery; departure_time: 17:15; duration_min: 45; adult_fare_eur: 14.50; child_fare_eur: 7.25; vessel: MV Kestrel Dawn\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 07:30; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark\nroute_id: R2-A; origin: Port Ellery; destination: Gannet Isle; departure_time: 13:45; duration_min: 70; adult_fare_eur: 21.00; child_fare_eur: 10.50; vessel: MV Sea Lark"
+        },
+        {
+          "source": "routes_timetable.csv",
+          "section": null,
+          "score": 0.5269,
+          "in_context": true,
+          "chunk_id": "routes_timetable-494eccadf4",
+          "text": "Table routes_timetable.csv (20 rows). Columns: route id, origin, destination, departure time, duration min, adult fare eur, child fare eur, vessel. route id values include: R1-A, R1-B, R2-A, R2-B, R3-A, R3-B, R4-A, R4-B, .... origin values include: Port Ellery, Saltwick, Gannet Isle, Brindle Bay, Corran Head. destination values include: Saltwick, Port Ellery, Gannet Isle, Brindle Bay, Corran Head."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  }
+]

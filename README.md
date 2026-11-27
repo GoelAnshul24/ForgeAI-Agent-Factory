@@ -5,9 +5,9 @@ retrieval agent. It interviews the requester, checks which topics the documents 
 support, generates a declarative agent definition and an eval set, then judges and
 optimizes the agent (max 3 iterations) and writes an honest quality report.
 
-> Status: **Step 8 of 11**. Foundation, document processing + retrieval index, tool registry,
+> Status: **Step 9 of 11**. Foundation, document processing + retrieval index, tool registry,
 > intake interviewer + groundability guard, agent generator, generic runtime + chat runner,
-> eval generator, judge.
+> eval generator, judge, critic-optimizer loop + final report.
 
 ## Setup (Windows / PowerShell)
 
@@ -85,6 +85,15 @@ logged with a reason; a shortfall is reported, never padded.
 Calibration measures the judge on labelled answers (`runs/judge_calibration.md`); `run_eval`
 answers every eval case and writes `iter_<n>/scorecard.md` (deterministic checks first, an LLM judge
 only for gray zones, bias defenses documented in `forgeai/judge/llm_judge.py`).
+
+## Optimize and report
+
+```powershell
+.venv\Scripts\python scripts\run_optimize.py runs\<run_id>
+```
+Classifies every failure (retrieval miss / wrong refusal / hallucination / prompt defect),
+applies one targeted config change per iteration (max 3), keeps it only if the score improves
+without net regressions, logs everything to `iterations.md`, and writes `final_report.md`.
 
 ## Chat with a generated agent
 

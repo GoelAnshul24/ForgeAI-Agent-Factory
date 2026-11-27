@@ -1,0 +1,386 @@
+{
+  "run_id": "sample-ferry",
+  "baseline": {
+    "iteration": 0,
+    "total": 22,
+    "passed": 15,
+    "by_type": {
+      "answerable": {
+        "total": 12,
+        "passed": 10
+      },
+      "out_of_scope": {
+        "total": 5,
+        "passed": 4
+      },
+      "edge_case": {
+        "total": 5,
+        "passed": 1
+      }
+    },
+    "failures_by_category": {},
+    "mean_score": 0.828,
+    "pass_threshold": 0.6,
+    "by_subtype": {
+      "fact": {
+        "total": 12,
+        "passed": 10
+      },
+      "refuse_topic": {
+        "total": 3,
+        "passed": 3
+      },
+      "unanswerable_in_domain": {
+        "total": 2,
+        "passed": 1
+      },
+      "ambiguous": {
+        "total": 2,
+        "passed": 0
+      },
+      "cross_document": {
+        "total": 1,
+        "passed": 0
+      },
+      "false_premise": {
+        "total": 1,
+        "passed": 1
+      },
+      "numeric_lookup": {
+        "total": 1,
+        "passed": 0
+      }
+    },
+    "failure_flags": {
+      "missing_facts": 6,
+      "missing_sources": 2,
+      "missed_refusal": 1
+    },
+    "llm_judged_cases": 3,
+    "disagreements": 1,
+    "judge_model": "qwen2.5:3b",
+    "agent_model": "qwen2.5:3b",
+    "same_model": true,
+    "judge_reliability": {
+      "items": 10,
+      "agree": 8,
+      "accuracy": 0.8,
+      "misses": [
+        "verbose_correct",
+        "paraphrased_correct"
+      ],
+      "judge_model": "qwen2.5:3b",
+      "llm_used": true
+    }
+  },
+  "final": {
+    "iteration": 0,
+    "total": 22,
+    "passed": 15,
+    "by_type": {
+      "answerable": {
+        "total": 12,
+        "passed": 10
+      },
+      "out_of_scope": {
+        "total": 5,
+        "passed": 4
+      },
+      "edge_case": {
+        "total": 5,
+        "passed": 1
+      }
+    },
+    "failures_by_category": {},
+    "mean_score": 0.828,
+    "pass_threshold": 0.6,
+    "by_subtype": {
+      "fact": {
+        "total": 12,
+        "passed": 10
+      },
+      "refuse_topic": {
+        "total": 3,
+        "passed": 3
+      },
+      "unanswerable_in_domain": {
+        "total": 2,
+        "passed": 1
+      },
+      "ambiguous": {
+        "total": 2,
+        "passed": 0
+      },
+      "cross_document": {
+        "total": 1,
+        "passed": 0
+      },
+      "false_premise": {
+        "total": 1,
+        "passed": 1
+      },
+      "numeric_lookup": {
+        "total": 1,
+        "passed": 0
+      }
+    },
+    "failure_flags": {
+      "missing_facts": 6,
+      "missing_sources": 2,
+      "missed_refusal": 1
+    },
+    "llm_judged_cases": 3,
+    "disagreements": 1,
+    "judge_model": "qwen2.5:3b",
+    "agent_model": "qwen2.5:3b",
+    "same_model": true,
+    "judge_reliability": {
+      "items": 10,
+      "agree": 8,
+      "accuracy": 0.8,
+      "misses": [
+        "verbose_correct",
+        "paraphrased_correct"
+      ],
+      "judge_model": "qwen2.5:3b",
+      "llm_used": true
+    }
+  },
+  "stop_reason": "two consecutive changes did not improve the score",
+  "final_iteration": 0,
+  "entries": [
+    {
+      "iteration": 1,
+      "what_changed": "prompt rule added: Carefully review all provided passages to ensure all requested details are included in the answer.",
+      "why": "6 of 7 failures classified as prompt_defect/no_context_texts; operator 'llm_prompt_patch' (one LLM-proposed general prompt rule (leak-guarded))",
+      "target_category": "prompt_defect",
+      "failures_addressed": [
+        "ans-07",
+        "ans-08",
+        "edge-01",
+        "edge-02",
+        "edge-03",
+        "edge-05"
+      ],
+      "score_before": 0.6818181818181818,
+      "score_after": 0.6363636363636364,
+      "timestamp": "2026-11-27T03:14:40.046986Z",
+      "operator": "llm_prompt_patch",
+      "failure_subtype": "no_context_texts",
+      "config_diff": [
+        "system_prompt: + ## Optimizer rules",
+        "system_prompt: + - Carefully review all provided passages to ensure all requested details are included in the answer.",
+        "version: 1 -> 2"
+      ],
+      "accepted": false,
+      "decision_reason": "pass rate 68% -> 64%, mean 0.828 -> 0.772; fixed 0, regressions 1; REVERTED: no score improvement",
+      "fixed": [],
+      "regressions": [
+        "oos-05"
+      ],
+      "mean_score_before": 0.828,
+      "mean_score_after": 0.772
+    },
+    {
+      "iteration": 2,
+      "what_changed": "stricter refusal (min_top_score 0.3 -> 0.35) + rule",
+      "why": "1 of 7 failures classified as wrong_refusal/missed_refusal; operator 'strict_refusal' (higher refusal threshold + 'refuse unless explicit' rule)",
+      "target_category": "wrong_refusal",
+      "failures_addressed": [
+        "oos-04"
+      ],
+      "score_before": 0.6818181818181818,
+      "score_after": 0.5909090909090909,
+      "timestamp": "2026-11-27T03:24:52.846000Z",
+      "operator": "strict_refusal",
+      "failure_subtype": "missed_refusal",
+      "config_diff": [
+        "refusal_policy.min_top_score: 0.3 -> 0.35",
+        "system_prompt: + ## Optimizer rules",
+        "system_prompt: + - If the retrieved context does not explicitly contain the answer, refuse: set \"refused\": true and give a refusal_reason. Never present \"the documents do not specify ...\" as a normal answer.",
+        "version: 1 -> 2"
+      ],
+      "accepted": false,
+      "decision_reason": "pass rate 68% -> 59%, mean 0.828 -> 0.744; fixed 1, regressions 3; REVERTED: no score improvement",
+      "fixed": [
+        "edge-05"
+      ],
+      "regressions": [
+        "ans-03",
+        "ans-06",
+        "oos-05"
+      ],
+      "mean_score_before": 0.828,
+      "mean_score_after": 0.744
+    }
+  ],
+  "classifications": {
+    "1": [
+      {
+        "case_id": "ans-07",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts', 'missing_sources']",
+          "best retrieval score 0.6586, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "ans-08",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.6167, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "oos-04",
+        "category": "wrong_refusal",
+        "subtype": "missed_refusal",
+        "evidence": [
+          "flags: ['missed_refusal']",
+          "best retrieval score 0.4608, expected source retrieved: None",
+          "case must be refused; the agent answered"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-01",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.4012, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-02",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.6037, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-03",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts', 'missing_sources']",
+          "best retrieval score 0.706, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-05",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.7182, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      }
+    ],
+    "2": [
+      {
+        "case_id": "ans-07",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts', 'missing_sources']",
+          "best retrieval score 0.6586, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "ans-08",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.6167, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "oos-04",
+        "category": "wrong_refusal",
+        "subtype": "missed_refusal",
+        "evidence": [
+          "flags: ['missed_refusal']",
+          "best retrieval score 0.4608, expected source retrieved: None",
+          "case must be refused; the agent answered"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-01",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.4012, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-02",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.6037, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-03",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts', 'missing_sources']",
+          "best retrieval score 0.706, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-05",
+        "category": "prompt_defect",
+        "subtype": "no_context_texts",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.7182, expected source retrieved: True",
+          "no stored passage texts; source was retrieved -> prompt_defect (fallback)"
+        ],
+        "decided_by": "deterministic"
+      }
+    ]
+  },
+  "final_failures": [
+    "ans-07",
+    "ans-08",
+    "oos-04",
+    "edge-01",
+    "edge-02",
+    "edge-03",
+    "edge-05"
+  ]
+}

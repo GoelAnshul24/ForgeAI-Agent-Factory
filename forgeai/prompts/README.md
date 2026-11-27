@@ -39,3 +39,6 @@ embeds prompt text inline: it loads it from here.
 | `eval_oos_verify.v1.md` | Eval generator: veto check for relaxed-band out-of-scope candidates (answerable → dropped) | `evals.generator.AnswerabilityCheck` |
 | `judge_rubric.v1.md` | Judge (Step 8): one criterion, one answer, reference facts/context; ignore length | `schemas.judge.JudgeVerdict` |
 | `judge_criterion_{correct,grounded,refusal}.v1.md` | Criterion blocks inserted into the rubric | (inserted) |
+| `failure_tiebreak.v1.md` | Optimizer (Step 9): retrieval_miss vs prompt_defect when only some facts were in context | `optimizer.classifier.TieBreak` |
+| `prompt_patch.v1.md` | Optimizer: one general prompt rule from failing cases (leak-guarded) | `optimizer.fixes.PromptPatch` |
+| `optimizer_rule_{clarify_refusal,strict_refusal,strict_grounding,answer_all_parts}.v1.md` | Fixed rule texts appended by fix operators under `## Optimizer rules` | (appended to agent prompts) |

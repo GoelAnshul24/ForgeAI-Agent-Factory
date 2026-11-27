@@ -221,9 +221,23 @@ class Agent:
                 '"refusal_reason": ...}')
 
     def retrieve(self, query: str, k: int | None = None) -> list[RetrievedChunk]:
-        """Retrieve exactly as `answer` does (best first), e.g. for eval gates."""
-        hits = self._retrieve(query, k or self.config.retrieval.top_k)
-        return sorted(hits, key=lambda h: -h.score)
+        """Retrieve exactly as `answer` does (best first), e.g. for eval gates.
+
+        With `retrieval.keyword_query`, a second query made of the question's content words is
+        run and hits are merged by chunk id (max score), then the best `k` are kept.
+        """
+        k = k or self.config.retrieval.top_k
+        hits = list(self._retrieve(query, k))
+        if self.config.retrieval.keyword_query:
+            kw = " ".join(content_words(query))
+            if kw and kw != query:
+                best: dict[str, RetrievedChunk] = {h.chunk.chunk_id: h for h in hits}
+                for h in self._retrieve(kw, k):
+                    cur = best.get(h.chunk.chunk_id)
+                    if cur is None or h.score > cur.score:
+                        best[h.chunk.chunk_id] = h
+                hits = list(best.values())
+        return sorted(hits, key=lambda h: -h.score)[:k]
 
     def describe(self) -> str:
         """One-paragraph description for the chat banner."""
@@ -268,7 +282,7 @@ class Agent:
     def _answer(self, question: str, history: list[Message], query: str,
                 trace: Trace) -> AgentResponse:
         cfg, rp = self.config, self.config.refusal_policy
-        hits = sorted(self._retrieve(query, cfg.retrieval.top_k), key=lambda h: -h.score)
+        hits = self.retrieve(query, cfg.retrieval.top_k)
         floor = cfg.retrieval.similarity_threshold
         context = [h for h in hits if h.score >= floor]
         trace.best_score = round(hits[0].score, 4) if hits else 0.0
@@ -353,7 +367,7 @@ class Agent:
 
     def _chat(self, messages: list[Message], trace: Trace) -> str:
         schema = None if self.config.tools else AgentAnswer.model_json_schema()
-        raw = self.llm.chat(messages, temperature=0.1, json_schema=schema)
+        raw = self.llm.chat(messages, temperature=self.config.temperature, json_schema=schema)
         trace.raw_outputs.append(raw[:_RAW_KEEP])
         return raw
 
