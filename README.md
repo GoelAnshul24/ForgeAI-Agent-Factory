@@ -167,9 +167,17 @@ curl -X POST localhost:8000/runs/$RUN/chat -H "Content-Type: application/json" -
 
 ## Demos (core requirement 9)
 
-Both demos were run **once** with the command below and default settings (24-case eval target,
-3 iterations, `--auto`). Their complete outputs are committed under `demos/<name>/run/` and were
-never hand-edited. The documents are fictional and were synthesized from the committed prompts in
+Both demos were run with the commands below and default settings (24-case eval target, 3
+iterations, `--auto`). Their outputs are committed under `demos/<name>/run/`.
+
+- **Procurement:** the committed run is the second one. The first was aborted at intake after it
+  exposed a groundability bug (fix 3 in `stress_test_report.md`).
+- **HR:** the eval, optimize and report stages were re-run through the pipeline's resume after
+  the runtime citation fix (fix 4). Its intake, agent and eval set come from the original run.
+- **No results were hand-edited.** Only absolute machine paths were rewritten to repo-relative
+  ones (see Known limitations).
+
+The documents are fictional and were synthesized from the committed prompts in
 `forgeai/prompts/demo_synthesis/` (see the README there).
 
 ```powershell
@@ -294,5 +302,5 @@ notepad runs\review\final_report.md
 # if short on time: add --max-iterations 1 or --max-minutes 45 (the report states what was cut)
 ```
 
-Repository conventions, architecture notes and the step-by-step progress log are in `CLAUDE.md`.
-The 9-requirement PASS/FAIL checklist with file evidence is in `REQUIREMENTS_CHECKLIST.md`.
+The 9-requirement PASS/FAIL checklist with file evidence is in `REQUIREMENTS_CHECKLIST.md`. The
+stress cases, and the bugs they found and fixed, are in `stress_test_report.md`.
