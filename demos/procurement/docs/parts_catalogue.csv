@@ -1,0 +1,161 @@
+part_number,description,category,supplier,unit_price_eur,lead_time_days,stock_qty,min_order_qty
+MEN-5446,fuel injector Wartsila 6L32,main engine,Baltic Marine Parts,7575.80,24,0,1
+AUX-6918,fuel filter element Yanmar 6EY18,auxiliary engine,Baltic Marine Parts,1095.86,25,40,1
+PMP-6278,pump shaft sleeve DN50,pumps,Nordhavn Engineering,3494.71,18,3,1
+VLV-9236,butterfly valve DN125,valves,Nordhavn Engineering,1016.44,24,74,1
+HVC-4728,compressor contactor 5 kW,hvac,Nordhavn Engineering,438.64,15,0,1
+ELE-2287,LED floodlight 16 A,electrical,Kestrel Industrial,1549.91,17,0,1
+NAV-3726,radar magnetron marine grade,navigation,Kestrel Industrial,7181.06,29,37,1
+DCK-3626,mooring rope 40 mm,deck,Portside Spares,1787.95,24,1,1
+SAF-3340,fire extinguisher 6 kg,safety,Portside Spares,95.02,10,3,10
+MEN-8010,turbocharger cartridge MAN 7S60,main engine,Baltic Marine Parts,4204.62,58,69,1
+AUX-5527,starter motor Cummins KTA19,auxiliary engine,Baltic Marine Parts,181.87,19,62,1
+PMP-1027,mechanical seal kit DN80,pumps,Nordhavn Engineering,4154.46,32,117,1
+VLV-7029,globe valve DN25,valves,Nordhavn Engineering,1795.34,5,40,1
+HVC-9202,air handling filter 5 kW,hvac,Nordhavn Engineering,1805.50,11,0,1
+ELE-8866,circuit breaker 125 A,electrical,Kestrel Industrial,2282.87,21,26,1
+NAV-3337,AIS transponder standard,navigation,Kestrel Industrial,784.83,50,0,1
+DCK-1253,fairlead roller 32 mm,deck,Portside Spares,239.20,3,69,1
+SAF-9161,smoke detector adult,safety,Portside Spares,603.31,9,92,1
+MEN-7618,piston ring set MAN 6S50,main engine,Baltic Marine Parts,2582.03,15,2,1
+AUX-4216,starter motor Caterpillar 3512,auxiliary engine,Baltic Marine Parts,583.74,24,10,1
+PMP-3964,bilge pump DN50,pumps,Nordhavn Engineering,4470.92,18,80,1
+VLV-5403,check valve DN80,valves,Nordhavn Engineering,484.95,11,65,1
+HVC-8702,air handling filter 12 kW,hvac,Nordhavn Engineering,347.29,31,26,1
+ELE-7438,shore power cable 63 A,electrical,Kestrel Industrial,431.96,5,15,1
+NAV-8741,echo sounder transducer type B,navigation,Kestrel Industrial,4428.49,36,55,1
+DCK-9125,shackle 32 mm,deck,Portside Spares,1042.47,21,23,1
+SAF-1403,immersion suit adult,safety,Portside Spares,373.32,20,114,1
+MEN-7479,piston ring set Wartsila 6L32,main engine,Baltic Marine Parts,7748.75,14,95,1
+AUX-4916,governor actuator Yanmar 6EY18,auxiliary engine,Baltic Marine Parts,940.79,7,67,1
+PMP-2342,gear pump DN50,pumps,Nordhavn Engineering,2788.10,10,0,1
+VLV-5740,butterfly valve DN80,valves,Nordhavn Engineering,1110.62,13,14,1
+HVC-8369,fan motor 5 kW,hvac,Nordhavn Engineering,2834.07,14,32,1
+ELE-7933,LED floodlight 63 A,electrical,Kestrel Industrial,505.36,13,0,1
+NAV-4620,GPS antenna standard,navigation,Kestrel Industrial,2694.96,9,24,1
+DCK-9083,hatch cover seal 40 mm,deck,Portside Spares,929.22,21,30,1
+SAF-3780,lifejacket adult,safety,Portside Spares,1395.93,5,103,1
+MEN-6282,turbocharger cartridge Wartsila 6L32,main engine,Baltic Marine Parts,1283.15,14,39,1
+AUX-6799,governor actuator Cummins KTA19,auxiliary engine,Baltic Marine Parts,2237.21,32,19,1
+PMP-3077,mechanical seal kit DN50,pumps,Nordhavn Engineering,3176.32,25,16,1
+VLV-6221,ball valve DN125,valves,Nordhavn Engineering,167.56,8,17,1
+HVC-2154,compressor contactor 25 kW,hvac,Nordhavn Engineering,606.82,43,62,1
+ELE-6421,circuit breaker 32 A,electrical,Kestrel Industrial,1641.58,16,35,1
+NAV-8763,AIS transponder marine grade,navigation,Kestrel Industrial,4305.41,7,37,1
+DCK-9424,mooring rope 32 mm,deck,Portside Spares,747.22,4,32,1
+SAF-4954,smoke detector standard,safety,Portside Spares,784.68,2,56,1
+MEN-6920,cylinder liner MAN 6S50,main engine,Baltic Marine Parts,4645.11,59,107,1
+AUX-2577,cylinder head gasket Yanmar 6EY18,auxiliary engine,Baltic Marine Parts,932.29,11,104,1
+PMP-4679,bilge pump DN150,pumps,Nordhavn Engineering,3532.08,40,2,1
+VLV-3415,pressure relief valve DN25,valves,Nordhavn Engineering,1445.25,23,0,1
+HVC-3443,condenser coil 5 kW,hvac,Nordhavn Engineering,1639.76,10,67,1
+ELE-2300,battery charger 63 A,electrical,Kestrel Industrial,244.87,7,113,1
+NAV-8056,gyro compass sensor type B,navigation,Kestrel Industrial,1134.50,7,109,1
+DCK-4710,winch brake lining 40 mm,deck,Portside Spares,590.72,5,0,1
+SAF-2836,smoke detector 9 kg,safety,Portside Spares,1311.95,3,50,1
+MEN-7160,cylinder liner Wartsila 6L32,main engine,Baltic Marine Parts,3571.81,21,0,1
+AUX-8362,water pump impeller Cummins KTA19,auxiliary engine,Baltic Marine Parts,1857.62,19,93,1
+PMP-8960,gear pump DN150,pumps,Nordhavn Engineering,1817.02,32,113,1
+VLV-9384,check valve DN50,valves,Nordhavn Engineering,243.13,23,6,1
+HVC-3417,expansion valve 12 kW,hvac,Nordhavn Engineering,513.36,37,17,1
+ELE-5361,LED floodlight 125 A,electrical,Kestrel Industrial,2333.78,28,89,1
+NAV-8914,echo sounder transducer standard,navigation,Kestrel Industrial,2014.77,40,0,1
+DCK-1911,hatch cover seal 48 mm,deck,Portside Spares,1757.33,13,13,1
+SAF-3136,lifejacket 9 kg,safety,Portside Spares,728.99,17,82,1
+MEN-1465,connecting rod bearing MAN 6S50,main engine,Baltic Marine Parts,7426.89,30,8,1
+AUX-3375,cylinder head gasket Cummins KTA19,auxiliary engine,Baltic Marine Parts,1873.58,7,83,1
+PMP-8614,mechanical seal kit DN100,pumps,Nordhavn Engineering,1064.14,35,47,1
+VLV-6475,butterfly valve DN50,valves,Nordhavn Engineering,952.03,6,0,1
+HVC-8484,expansion valve 25 kW,hvac,Nordhavn Engineering,2117.43,29,0,1
+ELE-9927,battery charger 32 A,electrical,Kestrel Industrial,2348.75,15,12,1
+NAV-9519,AIS transponder type B,navigation,Kestrel Industrial,2038.68,42,10,1
+DCK-9911,fairlead roller 48 mm,deck,Portside Spares,1765.68,22,56,1
+SAF-8452,fire extinguisher adult,safety,Portside Spares,828.39,6,88,1
+MEN-1019,exhaust valve MAN 6S50,main engine,Baltic Marine Parts,2528.97,25,0,1
+AUX-9081,water pump impeller Caterpillar 3512,auxiliary engine,Baltic Marine Parts,1706.56,34,91,1
+PMP-7362,pump shaft sleeve DN150,pumps,Nordhavn Engineering,4714.83,26,96,1
+VLV-4551,ball valve DN25,valves,Nordhavn Engineering,290.87,25,53,1
+HVC-3391,expansion valve 5 kW,hvac,Nordhavn Engineering,718.71,38,0,1
+ELE-9847,LED floodlight 32 A,electrical,Kestrel Industrial,1367.60,12,78,1
+NAV-2450,echo sounder transducer marine grade,navigation,Kestrel Industrial,1133.60,23,16,1
+DCK-4894,winch brake lining 32 mm,deck,Portside Spares,1892.22,20,19,1
+SAF-4631,SCBA cylinder 6 kg,safety,Portside Spares,301.97,12,98,1
+MEN-1918,fuel injector Wartsila 8L46,main engine,Baltic Marine Parts,5505.41,55,0,1
+AUX-1003,cylinder head gasket Caterpillar 3512,auxiliary engine,Baltic Marine Parts,1474.96,19,13,1
+PMP-3953,centrifugal pump DN100,pumps,Nordhavn Engineering,1509.59,29,37,1
+VLV-7391,butterfly valve DN25,valves,Nordhavn Engineering,453.05,14,7,1
+HVC-1778,fan motor 12 kW,hvac,Nordhavn Engineering,1451.93,27,37,1
+ELE-2186,motor starter 16 A,electrical,Kestrel Industrial,743.94,5,55,1
+NAV-2165,gyro compass sensor marine grade,navigation,Kestrel Industrial,5400.62,45,52,1
+DCK-8872,hatch cover seal 24 mm,deck,Portside Spares,500.89,25,62,1
+SAF-7172,lifejacket standard,safety,Portside Spares,709.95,2,70,1
+MEN-4824,connecting rod bearing MAN 7S60,main engine,Baltic Marine Parts,6892.85,21,84,1
+AUX-1266,governor actuator Caterpillar 3512,auxiliary engine,Baltic Marine Parts,77.81,35,28,10
+PMP-4384,mechanical seal kit DN150,pumps,Nordhavn Engineering,1266.34,29,112,1
+VLV-5674,ball valve DN50,valves,Nordhavn Engineering,1257.38,18,74,1
+HVC-1954,air handling filter 25 kW,hvac,Nordhavn Engineering,1855.37,18,15,1
+ELE-8306,circuit breaker 16 A,electrical,Kestrel Industrial,2616.33,21,87,1
+NAV-4718,GPS antenna marine grade,navigation,Kestrel Industrial,1008.27,12,3,1
+DCK-3360,fairlead roller 40 mm,deck,Portside Spares,1099.40,23,41,1
+SAF-8821,fire extinguisher 9 kg,safety,Portside Spares,953.74,20,14,1
+MEN-4476,connecting rod bearing Wartsila 8L46,main engine,Baltic Marine Parts,5176.07,36,6,1
+AUX-9888,starter motor Yanmar 6EY18,auxiliary engine,Baltic Marine Parts,1889.23,33,39,1
+PMP-5110,centrifugal pump DN150,pumps,Nordhavn Engineering,96.58,27,109,10
+VLV-2621,pressure relief valve DN50,valves,Nordhavn Engineering,394.53,8,4,1
+HVC-6566,fan motor 25 kW,hvac,Nordhavn Engineering,537.38,43,66,1
+ELE-2142,battery charger 125 A,electrical,Kestrel Industrial,2124.64,20,0,1
+NAV-7728,radar magnetron standard,navigation,Kestrel Industrial,5552.15,15,32,1
+DCK-1543,shackle 48 mm,deck,Portside Spares,1524.80,23,6,1
+SAF-6824,SCBA cylinder 9 kg,safety,Portside Spares,990.80,10,0,1
+MEN-8166,fuel injector MAN 7S60,main engine,Baltic Marine Parts,2904.90,55,61,1
+AUX-1091,fuel filter element Cummins KTA19,auxiliary engine,Baltic Marine Parts,2390.03,32,26,1
+PMP-8576,bilge pump DN100,pumps,Nordhavn Engineering,3435.72,22,86,1
+VLV-3897,pressure relief valve DN80,valves,Nordhavn Engineering,1887.36,6,45,1
+HVC-1217,condenser coil 25 kW,hvac,Nordhavn Engineering,1796.11,38,83,1
+ELE-5184,circuit breaker 63 A,electrical,Kestrel Industrial,2716.73,12,39,1
+NAV-5882,radar magnetron type B,navigation,Kestrel Industrial,4797.54,39,31,1
+DCK-4079,shackle 40 mm,deck,Portside Spares,640.26,15,0,1
+SAF-8591,immersion suit standard,safety,Portside Spares,1108.01,13,92,1
+MEN-6033,cylinder liner Wartsila 8L46,main engine,Baltic Marine Parts,8958.53,59,99,1
+AUX-6166,water pump impeller Yanmar 6EY18,auxiliary engine,Baltic Marine Parts,853.28,31,91,1
+PMP-4405,pump shaft sleeve DN80,pumps,Nordhavn Engineering,5294.29,23,112,1
+VLV-3465,check valve DN125,valves,Nordhavn Engineering,73.20,23,39,2
+HVC-9507,condenser coil 12 kW,hvac,Nordhavn Engineering,1657.05,17,77,1
+ELE-1595,motor starter 32 A,electrical,Kestrel Industrial,404.01,26,0,1
+NAV-2695,GPS antenna type B,navigation,Kestrel Industrial,2522.93,47,55,1
+DCK-8077,fairlead roller 24 mm,deck,Portside Spares,639.82,15,0,1
+SAF-2346,SCBA cylinder adult,safety,Portside Spares,88.63,5,81,10
+MEN-9051,fuel injector MAN 6S50,main engine,Baltic Marine Parts,1823.40,52,18,1
+AUX-4078,fuel filter element Caterpillar 3512,auxiliary engine,Baltic Marine Parts,215.42,35,0,1
+PMP-8413,gear pump DN80,pumps,Nordhavn Engineering,802.52,17,0,1
+VLV-4175,ball valve DN80,valves,Nordhavn Engineering,539.97,9,37,1
+HVC-4018,compressor contactor 12 kW,hvac,Nordhavn Engineering,2717.44,39,82,1
+ELE-5461,battery charger 16 A,electrical,Kestrel Industrial,972.71,20,31,1
+NAV-8219,gyro compass sensor standard,navigation,Kestrel Industrial,6611.56,40,0,1
+DCK-9702,mooring rope 48 mm,deck,Portside Spares,722.14,13,74,1
+SAF-5384,immersion suit 9 kg,safety,Portside Spares,1201.95,19,70,1
+MEN-9574,piston ring set Wartsila 8L46,main engine,Baltic Marine Parts,7614.30,30,0,1
+PMP-3636,pump shaft sleeve DN100,pumps,Nordhavn Engineering,4591.85,21,117,1
+VLV-7268,globe valve DN50,valves,Nordhavn Engineering,1531.08,25,0,1
+ELE-3173,shore power cable 16 A,electrical,Kestrel Industrial,2213.93,27,57,1
+DCK-3492,shackle 24 mm,deck,Portside Spares,813.20,13,0,1
+SAF-9134,lifejacket 6 kg,safety,Portside Spares,987.27,9,14,1
+MEN-2926,exhaust valve MAN 7S60,main engine,Baltic Marine Parts,556.84,27,24,1
+PMP-6065,centrifugal pump DN50,pumps,Nordhavn Engineering,4257.06,21,116,1
+VLV-2942,pressure relief valve DN125,valves,Nordhavn Engineering,995.11,13,46,1
+ELE-6990,shore power cable 125 A,electrical,Kestrel Industrial,255.03,22,115,1
+DCK-9834,winch brake lining 24 mm,deck,Portside Spares,200.41,3,120,1
+SAF-6244,immersion suit 6 kg,safety,Portside Spares,236.10,4,108,1
+MEN-1775,turbocharger cartridge MAN 6S50,main engine,Baltic Marine Parts,5244.81,34,97,1
+PMP-8098,gear pump DN100,pumps,Nordhavn Engineering,3526.21,10,96,1
+VLV-5678,globe valve DN125,valves,Nordhavn Engineering,770.58,7,4,1
+ELE-7270,motor starter 125 A,electrical,Kestrel Industrial,783.07,11,95,1
+DCK-3353,hatch cover seal 32 mm,deck,Portside Spares,1783.37,15,37,1
+SAF-9169,fire extinguisher standard,safety,Portside Spares,333.21,2,110,1
+MEN-2313,exhaust valve Wartsila 6L32,main engine,Baltic Marine Parts,8257.84,37,87,1
+PMP-3196,centrifugal pump DN80,pumps,Nordhavn Engineering,3611.80,26,68,1
+VLV-7063,globe valve DN80,valves,Nordhavn Engineering,1517.25,17,91,1
+ELE-9727,motor starter 63 A,electrical,Kestrel Industrial,682.69,22,72,1
+DCK-1190,winch brake lining 48 mm,deck,Portside Spares,581.97,11,67,1
+SAF-4456,SCBA cylinder standard,safety,Portside Spares,854.25,2,6,1
+MEN-8954,piston ring set MAN 7S60,main engine,Baltic Marine Parts,1673.74,45,31,1

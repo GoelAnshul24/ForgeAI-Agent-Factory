@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -63,6 +64,16 @@ class GenerationResult(BaseModel):
 
 REASON_NOT_IN_DOCS = "the documents do not cover this topic"
 REASON_OUT_OF_SCOPE = "outside this assistant's scope"
+
+
+def portable_path(folder: str) -> str:
+    """`folder` relative to the working directory when it lies inside it (portable configs);
+    otherwise unchanged. The runtime resolves relative paths against the config file, then the
+    working directory."""
+    try:
+        return Path(folder).resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except (ValueError, OSError):
+        return folder
 
 
 def build_refusal_policy(
@@ -140,7 +151,8 @@ def generate_agent_config(
         tools=selection.tools,
         output_contract=contract,
         refusal_policy=refusal,
-        knowledge=KnowledgeBase(docs_dir=inventory.folder, collection_name=collection_name,
+        knowledge=KnowledgeBase(docs_dir=portable_path(inventory.folder),
+                                collection_name=collection_name,
                                 embedding_model=embedding_model,
                                 csv_tables=[t.source for t in tables]),
         design_notes=DesignNotes(chunking_rationale=chunk_why, retrieval_rationale=retr.rationale,

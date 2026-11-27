@@ -25,7 +25,7 @@ from forgeai.intake.artifacts import (
     write_json,
     write_text,
 )
-from forgeai.intake.groundability import Retriever, check_groundability
+from forgeai.intake.groundability import CorpusSignals, Retriever, check_groundability
 from forgeai.intake.interviewer import AnswerMode, IntakeError, InterviewResult, run_interview
 from forgeai.llm import LLMClient, get_llm
 from forgeai.prompts import prompt_id
@@ -131,8 +131,10 @@ def run_intake(
             def retriever(q: str, k: int) -> list:  # noqa: E306
                 return retrieve(q, collection, top_k=k)
 
+        corpus = CorpusSignals.build([d.text for d in loaded.documents],
+                                     {t.source: list(t.columns) for t in loaded.tables})
         req, report = timed("groundability", lambda: check_groundability(
-            interview.requirements, retriever, llm, policy=pol))
+            interview.requirements, retriever, llm, policy=pol, corpus=corpus))
         report.restored_topics = list(interview.restored_topics)
         artifacts["requirements"] = write_json(run_dir / "requirements.json", req)
         artifacts["requirements_md"] = write_text(run_dir / "requirements.md",

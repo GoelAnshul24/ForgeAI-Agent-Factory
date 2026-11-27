@@ -46,6 +46,62 @@ _SNIPPET_CHARS = 500
 S = GroundabilityStatus
 
 
+_GLUE_WORDS = frozenset({"the", "and", "for", "of", "per", "each", "all", "any", "with"})
+# generic measure/qualifier words a topic may add to a column name ("stock level" ~ stock_qty)
+_QUALIFIERS = ("level", "levels", "number", "amount", "value", "values", "count", "quantity",
+               "status", "availability", "details", "information", "info", "data", "figure",
+               "figures", "per", "each", "current")
+
+
+class CorpusSignals(BaseModel):
+    """Corpus-wide lexical evidence used to rescue topics that short-phrase embeddings miss.
+
+    MiniLM scores a short topic like "lead time" low against whole CSV row chunks (0.27) even
+    when it is literally a table column (`lead_time_days`), and "payment terms" low (0.28) even
+    when it is a section heading of a PDF. Step 11 (procurement demo) showed such topics being
+    moved to must-refuse. These two deterministic signals lift an `unsupported` retrieval
+    verdict to `partial` (never to `supported`).
+    """
+
+    table_columns: dict[str, list[str]] = Field(default_factory=dict)   # source -> columns
+    stem_text: str = ""                                                 # " stem stem ... "
+
+    @classmethod
+    def build(cls, texts: list[str], tables: dict[str, list[str]] | None = None) -> "CorpusSignals":
+        """From document texts and `{csv source: column names}`."""
+        words = [light_stem(w) for t in texts
+                 for w in re.findall(r"[a-z0-9]+", t.lower().replace("_", " "))]
+        return cls(table_columns=dict(tables or {}), stem_text=f" {' '.join(words)} ")
+
+    def table_match(self, topic: str) -> str | None:
+        """'src:col' list when >= half of the topic's content words name table columns."""
+        # literal topic words (content_words drops fillers like "options", which matter here)
+        words = list(dict.fromkeys(w for w in re.findall(r"[a-z0-9]+", topic.lower())
+                                   if len(w) > 2 and w not in _GLUE_WORDS))
+        if not words or not self.table_columns:
+            return None
+        hits: dict[str, set[str]] = {}
+        stems = {light_stem(w) for w in words}
+        for src, cols in self.table_columns.items():
+            for col in cols:
+                plist = [light_stem(p) for p in content_words(re.sub(r"[_\-.]+", " ", col))]
+                if not plist or plist[0] not in stems:
+                    continue            # the column's head word must be named ("time off" !~ lead_time)
+                parts = set(plist)
+                for w in words:
+                    if light_stem(w) in parts:
+                        hits.setdefault(w, set()).add(f"{src}:{col}")
+        unmatched = [w for w in words if w not in hits]
+        if not hits or any(light_stem(w) not in _QUALIFIER_STEMS for w in unmatched):
+            return None         # "stock level" ~ stock_qty, but "stock options" !~ in_stock
+        return ", ".join(sorted({c for cs in hits.values() for c in cs}))
+
+    def phrase_match(self, topic: str) -> bool:
+        """The topic's exact (stemmed) multi-word phrase occurs in the documents."""
+        words = [light_stem(w) for w in re.findall(r"[a-z0-9]+", topic.lower())]
+        return len(content_words(topic)) >= 2 and f" {' '.join(words)} " in self.stem_text
+
+
 class GroundabilityCheck(BaseModel):
     """LLM output for `groundability_check`. The quote is verified against the evidence."""
 
@@ -103,6 +159,9 @@ def light_stem(word: str) -> str:
             w = w[: -len(suf)] + ("y" if suf in ("ies", "ied") else "")
             break
     return w[:6]
+
+
+_QUALIFIER_STEMS = frozenset(light_stem(w) for w in _QUALIFIERS)
 
 
 def content_words(text: str) -> list[str]:
@@ -179,11 +238,19 @@ def assess_topic(
     retriever: Retriever,
     llm: LLMClient | None,
     th: GroundabilityThresholds,
+    corpus: CorpusSignals | None = None,
 ) -> TopicVerdict:
     """Combine the deterministic and LLM signals for one topic."""
     hits = retriever(topic, th.top_k)
     det, max_score, supporting = deterministic_verdict(hits, th, topic)
     coverage, missing = lexical_coverage(topic, _evidence_texts(hits, th))
+    rescue = ""
+    if det == S.UNSUPPORTED and corpus is not None:
+        cols = corpus.table_match(topic)
+        if cols:
+            rescue = f"table columns name this topic ({cols}); answer it from the table"
+        elif corpus.phrase_match(topic):
+            rescue = "the exact topic phrase occurs in the documents"
     snippets = [
         EvidenceSnippet(source=h.chunk.source, page=h.chunk.page, section=h.chunk.section,
                         score=round(h.score, 4), text=" ".join(h.chunk.text.split())[:_SNIPPET_CHARS])
@@ -191,7 +258,12 @@ def assess_topic(
     ]
     llm_verdict: GroundabilityStatus | None = None
     reason = ""
-    if det == S.UNSUPPORTED:
+    if rescue:
+        # deterministic lexical rescue: capped at partial, LLM skipped (the weak retrieval
+        # snippets would not show it the evidence that triggered the rescue)
+        det = S.PARTIAL
+        reason = f"Lexical rescue to partial: {rescue}. LLM check skipped."
+    elif det == S.UNSUPPORTED:
         reason = ("LLM check skipped: retrieval evidence below threshold"
                   if max_score < th.partial_min_score or coverage >= th.partial_min_coverage
                   else f"LLM check skipped: key topic terms absent from evidence: {', '.join(missing)}")
@@ -203,8 +275,11 @@ def assess_topic(
             check = llm_check(llm, topic, scope, shown)
             llm_verdict, reason = S(check.verdict), check.reason
             if llm_verdict != S.UNSUPPORTED and not quote_in_evidence(check.quote, shown):
-                # claimed support without a verifiable quote: do not trust the upgrade
-                llm_verdict = S.UNSUPPORTED if not check.quote.strip() else S.PARTIAL
+                # claimed support without a verifiable quote: do not trust it beyond "partial".
+                # (Step 11 stress fix: an empty/garbled quote from a small model used to force
+                # "unsupported" and silently removed topics that retrieval strongly supports.
+                # The LLM can still veto with an explicit "unsupported" verdict.)
+                llm_verdict = S.PARTIAL
                 reason = (f"{reason} [quote not found in evidence; LLM verdict "
                           f"'{check.verdict}' downgraded to '{llm_verdict.value}']").strip()
             elif check.quote and llm_verdict != S.UNSUPPORTED:
@@ -281,11 +356,16 @@ def check_groundability(
     llm: LLMClient | None,
     policy: GroundabilityPolicy | None = None,
     thresholds: GroundabilityThresholds | None = None,
+    corpus: CorpusSignals | None = None,
 ) -> tuple[Requirements, GroundabilityReport]:
-    """Assess every must-answer topic and apply `policy`. Returns `(new requirements, report)`."""
+    """Assess every must-answer topic and apply `policy`. Returns `(new requirements, report)`.
+
+    `corpus` (optional) enables the lexical rescue of table-column / exact-phrase topics.
+    """
     th = thresholds or default_thresholds()
     pol: GroundabilityPolicy = policy or get_settings().groundability_policy
-    topics = [assess_topic(t, req.scope, retriever, llm, th) for t in req.must_answer_topics]
+    topics = [assess_topic(t, req.scope, retriever, llm, th, corpus)
+              for t in req.must_answer_topics]
     report = GroundabilityReport(
         policy=pol, thresholds=th, topics=topics,
         llm_check_prompt=prompt_id("groundability_check") if llm is not None else None,

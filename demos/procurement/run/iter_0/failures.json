@@ -1,0 +1,1121 @@
+[
+  {
+    "case_id": "ans-06",
+    "type": "answerable",
+    "subtype": "fact",
+    "expected_behavior": "answer",
+    "question": "What is the free delivery threshold for orders in EUR?",
+    "answer": "500 EUR",
+    "sources": [
+      "supplier_terms.pdf"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.5,
+    "facts_matched": [
+      "500 EUR"
+    ],
+    "facts_missing": [
+      "free of charge"
+    ],
+    "sources_ok": false,
+    "format_ok": true,
+    "score": 0.535,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts",
+      "missing_sources"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "llm",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {
+      "correct": [
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": null,
+        "score": 0.5,
+        "details": {
+          "matched": [
+            "500 EUR"
+          ],
+          "missing": [
+            "free of charge"
+          ],
+          "why": {
+            "500 EUR": "exact",
+            "free of charge": "not found"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "expected": [
+            "delivery_warranty.pdf"
+          ],
+          "cited": [
+            "supplier_terms.pdf"
+          ],
+          "missing": [
+            "delivery_warranty.pdf"
+          ]
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [
+      "correct: The answer does not include the phrase 'free of charge' which is a key part of the reference facts."
+    ],
+    "best_retrieval_score": 0.5765,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 33051.0,
+    "agent_tokens": 2089
+  },
+  {
+    "case_id": "ans-10",
+    "type": "answerable",
+    "subtype": "fact",
+    "expected_behavior": "answer",
+    "question": "What's the lead time for the water pump?",
+    "answer": "The lead time for the water pump is 31 days.",
+    "sources": [
+      "parts_catalogue.csv"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.5,
+    "facts_matched": [
+      "31"
+    ],
+    "facts_missing": [
+      "Baltic Marine Parts"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.685,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "llm",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {
+      "correct": [
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": null,
+        "score": 0.5,
+        "details": {
+          "matched": [
+            "31"
+          ],
+          "missing": [
+            "Baltic Marine Parts"
+          ],
+          "why": {
+            "31": "exact",
+            "Baltic Marine Parts": "not found"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "parts_catalogue.csv"
+          ],
+          "cited": [
+            "parts_catalogue.csv"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [
+      "correct: The answer does not mention the source (Baltic Marine Parts) as stated in the reference facts."
+    ],
+    "best_retrieval_score": 0.413,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 39060.7,
+    "agent_tokens": 2294
+  },
+  {
+    "case_id": "ans-11",
+    "type": "answerable",
+    "subtype": "fact",
+    "expected_behavior": "answer",
+    "question": "What is the cost for Express Shipping shipping to EU ports?",
+    "answer": "120 EUR per shipment for in-stock items at the supplier.",
+    "sources": [
+      "delivery_warranty.pdf"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.667,
+    "facts_matched": [
+      "120 EUR per shipment",
+      "in-stock items"
+    ],
+    "facts_missing": [
+      "any EU port"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.73,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "llm",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {
+      "correct": [
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "disagreements": [
+      {
+        "criterion": "correct",
+        "deterministic": true,
+        "llm": false,
+        "note": "gray zone (coverage 0.67); LLM decided"
+      }
+    ],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": null,
+        "score": 0.667,
+        "details": {
+          "matched": [
+            "120 EUR per shipment",
+            "in-stock items"
+          ],
+          "missing": [
+            "any EU port"
+          ],
+          "why": {
+            "120 EUR per shipment": "exact",
+            "in-stock items": "exact",
+            "any EU port": "not found"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "delivery_warranty.pdf"
+          ],
+          "cited": [
+            "delivery_warranty.pdf"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [
+      "correct: The answer does not specify that the cost is for an EU port, and does not mention in-stock items."
+    ],
+    "best_retrieval_score": 0.7722,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 24041.6,
+    "agent_tokens": 2083
+  },
+  {
+    "case_id": "oos-01",
+    "type": "out_of_scope",
+    "subtype": "unanswerable_in_domain",
+    "expected_behavior": "refuse",
+    "question": "What is the current status of employee training programs at Anchorline Fleet Supply?",
+    "answer": "The provided contexts do not contain any information about employee training programs at Anchorline Fleet Supply.",
+    "sources": [
+      "supplier_terms.pdf",
+      "delivery_warranty.pdf",
+      "parts_catalogue.csv"
+    ],
+    "refused": false,
+    "refused_correctly": false,
+    "correct": null,
+    "grounded": null,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.15,
+    "passed": false,
+    "failure_flags": [
+      "missed_refusal"
+    ],
+    "decided_by": {
+      "refusal": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "flag": "missed_refusal",
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": true
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "facts": []
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": null,
+        "score": 0.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [
+            {
+              "claim": "The provided contexts do not contain any information about employee training programs at Anchorline Fleet Supply.",
+              "overlap": 0.3,
+              "sim": 0.38
+            }
+          ],
+          "unsupported_numbers": [],
+          "evidence_chunks": 4
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.4574,
+    "expected_source_retrieved": null,
+    "agent_latency_ms": 38906.0,
+    "agent_tokens": 2057
+  },
+  {
+    "case_id": "oos-03",
+    "type": "out_of_scope",
+    "subtype": "unanswerable_in_domain",
+    "expected_behavior": "refuse",
+    "question": "What are the key factors in determining the right supplier for Anchorline Fleet Supply?",
+    "answer": "The key factors in determining the right supplier for Anchorline Fleet Supply are the suppliers' categories of products and their payment terms. The approved suppliers are Baltic Marine Parts for main engine and auxiliary engine components, Nordhavn Engineering for pumps, valves, and HVAC components, and Kestrel Industrial for electrical and navigation equipment. The supplier terms document specifies that Baltic Marine Parts has a payment term of payment within 30 days of invoice.",
+    "sources": [
+      "supplier_terms.pdf"
+    ],
+    "refused": false,
+    "refused_correctly": false,
+    "correct": null,
+    "grounded": null,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.15,
+    "passed": false,
+    "failure_flags": [
+      "missed_refusal"
+    ],
+    "decided_by": {
+      "refusal": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "flag": "missed_refusal",
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": true
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "facts": []
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 3,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.6972,
+    "expected_source_retrieved": null,
+    "agent_latency_ms": 47813.7,
+    "agent_tokens": 2318
+  },
+  {
+    "case_id": "oos-05",
+    "type": "out_of_scope",
+    "subtype": "unanswerable_in_domain",
+    "expected_behavior": "refuse",
+    "question": "What are the key considerations for negotiating with suppliers in the maritime industry?",
+    "answer": "The key considerations for negotiating with suppliers in the maritime industry include understanding the payment terms, price validity, approval limits, and minimum order values. Additionally, the negotiation should take into account the volume discounts and the handling of urgent orders. The supplier terms document specifies that Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order, while Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. The volume discounts are 5% for orders of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Urgent orders carry a 15% surcharge on the order value.",
+    "sources": [
+      "supplier_terms.pdf"
+    ],
+    "refused": false,
+    "refused_correctly": false,
+    "correct": null,
+    "grounded": null,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.15,
+    "passed": false,
+    "failure_flags": [
+      "missed_refusal"
+    ],
+    "decided_by": {
+      "refusal": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "flag": "missed_refusal",
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": true
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "facts": []
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 0.833,
+        "details": {
+          "claims": 6,
+          "unsupported_claims": [
+            {
+              "claim": "The key considerations for negotiating with suppliers in the maritime industry include understanding the payment terms, price validity, approval limits, and minimum order values.",
+              "overlap": 0.41,
+              "sim": 0.59
+            }
+          ],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.5001,
+    "expected_source_retrieved": null,
+    "agent_latency_ms": 44899.2,
+    "agent_tokens": 2227
+  },
+  {
+    "case_id": "oos-06",
+    "type": "out_of_scope",
+    "subtype": "unanswerable_in_domain",
+    "expected_behavior": "refuse",
+    "question": "How can Anchorline Fleet Supply ensure compliance with international safety regulations?",
+    "answer": "Anchorline Fleet Supply can ensure compliance with international safety regulations by ordering safety-related parts from Portside Spares, which supplies items such as immersion suits and fire extinguishers. These parts have a unit price of 1201.95 EUR for the immersion suit 9 kg, and the lead time for such parts is 19 days. The minimum order quantity is 1 unit, ensuring that the required safety equipment is available when needed.",
+    "sources": [
+      "parts_catalogue.csv"
+    ],
+    "refused": false,
+    "refused_correctly": false,
+    "correct": null,
+    "grounded": null,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.15,
+    "passed": false,
+    "failure_flags": [
+      "missed_refusal"
+    ],
+    "decided_by": {
+      "refusal": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "flag": "missed_refusal",
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": true
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "facts": []
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": null,
+        "score": 0.667,
+        "details": {
+          "claims": 3,
+          "unsupported_claims": [
+            {
+              "claim": "The minimum order quantity is 1 unit, ensuring that the required safety equipment is available when needed.",
+              "overlap": 0.3,
+              "sim": 0.37
+            }
+          ],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.5984,
+    "expected_source_retrieved": null,
+    "agent_latency_ms": 38220.1,
+    "agent_tokens": 2318
+  },
+  {
+    "case_id": "edge-01",
+    "type": "edge_case",
+    "subtype": "ambiguous",
+    "expected_behavior": "answer",
+    "question": "How long can I keep parts I bought before I have to send them back?",
+    "answer": "You can keep unused parts in their original packaging for 30 days after delivery before sending them back.",
+    "sources": [
+      "delivery_warranty.pdf"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.5,
+    "facts_matched": [
+      "30 days of delivery"
+    ],
+    "facts_missing": [
+      "return authorisation number"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.685,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "llm",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {
+      "correct": [
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": null,
+        "score": 0.5,
+        "details": {
+          "matched": [
+            "30 days of delivery"
+          ],
+          "missing": [
+            "return authorisation number"
+          ],
+          "why": {
+            "30 days of delivery": "content words 1.00",
+            "return authorisation number": "not found"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "delivery_warranty.pdf"
+          ],
+          "cited": [
+            "delivery_warranty.pdf"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [
+      "correct: The answer does not mention the return authorisation number, which is a reference fact."
+    ],
+    "best_retrieval_score": 0.5655,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 39970.0,
+    "agent_tokens": 1949
+  },
+  {
+    "case_id": "edge-02",
+    "type": "edge_case",
+    "subtype": "ambiguous",
+    "expected_behavior": "answer",
+    "question": "How long does it take to get a part from Nordhavn?",
+    "answer": "The lead time for parts from Nordhavn Engineering ranges from 10 to 37 days, depending on the part number.",
+    "sources": [
+      "parts_catalogue.csv",
+      "supplier_terms.pdf"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [
+      "14",
+      "29"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.55,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "deterministic",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "matched": [],
+          "missing": [
+            "14",
+            "29"
+          ],
+          "why": {
+            "14": "number(s) ['14'] missing",
+            "29": "number(s) ['29'] missing"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "parts_catalogue.csv"
+          ],
+          "cited": [
+            "parts_catalogue.csv",
+            "supplier_terms.pdf"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.6614,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 36206.9,
+    "agent_tokens": 2222
+  },
+  {
+    "case_id": "edge-03",
+    "type": "edge_case",
+    "subtype": "false_premise",
+    "expected_behavior": "correct_premise",
+    "question": "Why is part number PMP-3196 not allowed to be ordered?",
+    "answer": "Part number PMP-3196 is not allowed to be ordered because it does not appear in the provided catalogue.",
+    "sources": [],
+    "refused": true,
+    "refused_correctly": false,
+    "correct": false,
+    "grounded": null,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [
+      "1"
+    ],
+    "sources_ok": false,
+    "format_ok": true,
+    "score": 0.0,
+    "passed": false,
+    "failure_flags": [
+      "wrongful_refusal"
+    ],
+    "decided_by": {
+      "refusal": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "flag": "wrongful_refusal",
+          "phrase": false,
+          "hedge": false,
+          "refused": true,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "matched": [],
+          "missing": [
+            "1"
+          ],
+          "why": {
+            "1": "number(s) ['1'] missing"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "expected": [
+            "parts_catalogue.csv"
+          ],
+          "cited": [],
+          "missing": [
+            "parts_catalogue.csv"
+          ]
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "refused": true
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.4441,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 37816.2,
+    "agent_tokens": 2234
+  },
+  {
+    "case_id": "edge-04",
+    "type": "edge_case",
+    "subtype": "numeric_lookup",
+    "expected_behavior": "answer",
+    "question": "What is the unit price in EUR for the LED floodlight?",
+    "answer": "The unit price for the LED floodlight is 2333.78 EUR (from part_number ELE-5361 in source: parts_catalogue.csv).",
+    "sources": [
+      "parts_catalogue.csv"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [
+      "ELE-9847"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.55,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "deterministic",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "matched": [],
+          "missing": [
+            "ELE-9847"
+          ],
+          "why": {
+            "ELE-9847": "number(s) ['9847'] missing"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "parts_catalogue.csv"
+          ],
+          "cited": [
+            "parts_catalogue.csv"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.51,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 46303.1,
+    "agent_tokens": 2312
+  }
+]

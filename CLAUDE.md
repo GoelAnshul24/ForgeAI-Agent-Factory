@@ -56,9 +56,13 @@ forgeai/
   api/               FastAPI app (runs, uploads, Q&A, start, status, SSE, files, chat)
   __main__.py        `python -m forgeai run|serve`
 samples/             sample doc sets for manual runs (coastal_ferry/ + coastal_ferry_brief.txt)
+demos/               the two committed demos: hr/ and procurement/, each brief.txt + docs/ + run/ (complete
+                     artifacts copied from runs/demo-<name>/, never hand-edited); procurement/sources/ =
+                     frozen markdown the supplier PDFs are rendered from (scripts/synthesize_demo_docs.py)
   prompts/           every LLM prompt as <name>.v<N>.md + loader (load_prompt, {{placeholders}})
 runs/                per-run artifacts runs/<run_id>/ (+ forgeai.sqlite3, chroma/ — gitignored)
 tests/               pytest, no LLM/network calls (except indexer tests: local embedding model)
+  stress/            Step 11 stress cases: whole factory on hostile inputs (fake LLM, real embedder)
   fixtures/docs      tiny neutral fixture folder (2 md + 1 csv, fictional research station)
   fixtures/intake    brief_gap.txt (asks for salaries/payroll the docs lack), answers.json
   fixtures/docs_library  second neutral doc set (fictional community library, 2 md, no CSV)
@@ -229,8 +233,11 @@ agent's own `ChunkingParams` (chunk ids match). Writes `evals.json` (`GeneratedE
   relaxed out-of-scope accepts with evidence, skipped refuse topics + why, notes, usage.
 
 ## Runtime (`forgeai/runtime/`, core req. 8)
-`Agent.from_config(path, llm=, retriever=, client=, embedder=, strict=False)` loads ANY AgentConfig:
-resolves relative `knowledge.docs_dir` against the config file; fatal checks (unknown tool, csv_lookup
+`Agent.from_config(path, llm=, retriever=, client=, embedder=, strict=False, docs_dir=None)` loads ANY
+AgentConfig: `docs_dir` overrides the recorded folder (chat `--docs`); relative `knowledge.docs_dir`
+resolves against the config file, then the working dir (generator now writes cwd-relative paths);
+JSON-schema decoding (no tools) uses `decoding_schema()` = AgentAnswer with every field required
+(else qwen omitted `sources`: Step 11 HR bug); fatal checks (unknown tool, csv_lookup
 without CSV, floor > min_top_score, leftover placeholders, missing docs) raise `AgentLoadError`; the
 full generator validator only warns unless `strict`. Index: reuse `knowledge.collection_name` if its
 stored chunking/embedder match, else rebuild (`load_warnings` says why). Tools: `build_registry(cfg.tools)`
@@ -276,6 +283,8 @@ recorded. CLI: `scripts/run_generate.py runs/<run_id> [--no-index]`.
   plus a time/trip-planning cue in the same sentence, `live_weather_evidence`). calculator: compute
   verbs, or money/quantity words + a numeric CSV column.
   current_date: deadline/expiry/today/days-until wording. LLM proposal alone never attaches anything.
+  Table-term evidence (`strong_table_evidence`, Step 11): a column-name match, or >= 2 distinct
+  request words matching cell values (one word vs one value attached csv_lookup wrongly).
   One `ToolDecision` per registry tool, reason starts "attached because"/"rejected because".
 - `system_prompt.py` (hybrid): LLM writes persona only (`system_prompt_writer.v1`; sees the brief with
   must-refuse phrases stripped); a persona mentioning a refused topic is rejected (1 retry, then a
@@ -331,6 +340,14 @@ DB status: intake → intake_done | blocked | failed.
   0.33–0.61 partial/supported vs medical/legal/personal advice 0.14–0.18 unsupported.
 - CSV tables get a schema chunk (`csv_schema_document`: columns in plain words + sample values) so
   table topics are retrievable.
+- Step 11 guard hardening: (a) an LLM "supported" without a verifiable quote is capped at partial
+  (an empty quote used to force unsupported and erase strongly retrieved topics); (b) lexical rescue
+  `CorpusSignals` (built in intake from all document texts + CSV columns): an `unsupported` topic
+  becomes **partial** (never supported, LLM skipped) if it names a table column (the column's head
+  word; every other literal topic word is a column part or a qualifier like "level"/"number":
+  "stock level" ~ stock_qty, "time off" !~ lead_time_days, "stock options" !~ in_stock) or its exact
+  multi-word phrase occurs in the docs ("payment terms" heading). Short topics embed poorly
+  against CSV row chunks (0.27) and PDF text (0.28).
 
 ## Tool registry (`forgeai/tools/`)
 Exactly four tools; each has `name`, `description`, `when_to_use`, `when_not_to_use`, a Pydantic
@@ -533,3 +550,37 @@ at 6000 chars.
   - Limitations: the API worker is an in-process daemon thread (a server restart loses running jobs;
     resume via `python -m forgeai run --run-id`); no auth on the API; a full default run on CPU takes
     roughly 45–60 min with qwen2.5:3b.
+- **Step 11 (2026-11-27): Demos, stress hardening, README, checklist. Done (submission cutoff).**
+  - Demo data: `demos/hr/` (3 md policies, Meridian Marine Services; planted gap: pension
+    contributions + salary review timetable) and `demos/procurement/` (160-row parts catalogue CSV +
+    supplier terms / delivery-warranty PDFs, Anchorline Fleet Supply). Prose written by Claude from
+    `forgeai/prompts/demo_synthesis/*.md`; `scripts/synthesize_demo_docs.py` regenerates the CSV
+    (seed 20261127) and renders the PDFs (fpdf2, added to requirements) from `demos/procurement/sources/`.
+  - Real runs (`--auto`, defaults, qwen2.5:3b, HR and procurement in parallel):
+    HR: 22 evals; iter_0 17/22 (77%, mean 0.87); iter 1 strict_refusal 17/22 reverted; iter 2
+    relax_refusal 18/22 accepted (fixed edge-04, 0 regressions); iter 3 widen_retrieval eval
+    interrupted. Procurement: csv_lookup + calculator (weather/date rejected); 22 evals; iter_0 11/22
+    (50%, mean 0.69); iter 1 llm_prompt_patch 11/22 reverted (fixed oos-01, regressed ans-12);
+    iter 2 strict_refusal eval interrupted. Both optimizers were STOPPED by the user at the
+    submission cutoff (no iterations.json / final_agent_config.json); `scripts/summarize_interrupted_run.py`
+    (deterministic) wrote `iterations_partial.{json,md}` (decision inferred from the next iteration's
+    config version) and the pipeline's PARTIAL `final_report.md`. Artifacts copied to `demos/*/run/`
+    (+ console logs); working copies `runs/demo-*/` and `runs/_demo_logs/` are gitignored.
+  - Bugs found by the demos/stress and fixed (details in `stress_test_report.md`): (1) empty LLM quote
+    forced "unsupported" (now partial); (2) csv_lookup attached from one shared value word
+    (`strong_table_evidence`); (3) table-column / heading topics refused (`CorpusSignals` rescue to
+    partial; first procurement run aborted and re-run); (4) tool-less agents never cited sources
+    (`decoding_schema`; HR eval/optimize re-run via resume, intake/agent/evals kept); (5) absolute
+    `docs_dir` not portable (cwd-relative paths, cwd fallback, chat `--docs`). HR intake predates
+    fixes 1 and 3 ("social media", "purchase orders" refused though mentioned).
+  - Procurement weaknesses (3B agent, not fixed): never calls csv_lookup (reads CSV row chunks,
+    sometimes the wrong row), soft refusals without `refused`, answers generic OOS questions.
+  - `tests/stress/test_stress.py`: 5 whole-factory cases (unsupported / all-unsupported brief, tiny
+    docs, messy docs, IT-helpdesk domain) + 3 unit tests; report headline warns below 20 cases.
+  - Final README (mermaid architecture, requirement map, setup, commands, demo results, bias
+    defenses, limitations, review cheat sheet), `REQUIREMENTS_CHECKLIST.md` (9/9 PASS, req. 6/7 with
+    the interruption caveat). 405 tests passing.
+  - Pre-submission safety pass: absolute machine paths (`docs_dir`, inventory `folder`, their .md
+    views) in 28 committed run files (`demos/*/run/`, `runs/sample-ferry*/`) rewritten to repo-relative
+    paths (no results touched); configs load from the repo root without `--docs`. No secrets, .env,
+    credentials or emails in committed files; .venv, caches, sqlite, chroma, demo working copies ignored.

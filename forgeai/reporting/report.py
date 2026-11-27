@@ -75,6 +75,10 @@ def build_report(run_dir: str | Path) -> str:
           + (f", shortfall {evalset.shortfall}" if evalset.shortfall else "") + ").",
           "This number measures this eval set with this judge; read the limitations below "
           "before relying on it.", ""]
+    if not evalset.meets_minimum:
+        L += [f"> **Eval set below the minimum of 20 cases ({len(evalset.cases)}):** the documents "
+              "did not yield enough distinct, verifiable cases; the set was not padded. Treat the "
+              "score as indicative only.", ""]
     if final_sc.pass_rate >= 0.85:
         L += ["> **Why this score may be inflated:** the eval set was generated from the same "
               "documents by the same small model family; the cases are short single-fact "

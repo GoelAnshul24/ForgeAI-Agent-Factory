@@ -19,3 +19,4 @@ python-docx>=1.1
 # Dev / test
 pytest>=8.2
 python-multipart>=0.0.9
+fpdf2>=2.7  # demo PDF rendering (scripts/synthesize_demo_docs.py)

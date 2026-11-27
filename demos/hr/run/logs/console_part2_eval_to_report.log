@@ -1,0 +1,7 @@
+[forgeai] run demo-hr resumed
+[forgeai]    intake skipped (already done)
+[forgeai]    generate skipped (already done)
+[forgeai]    evalgen skipped (already done)
+[forgeai] -> eval ...
+[forgeai]    eval done in 897.0s, 27 LLM calls {'passed': 17, 'total': 22}
+[forgeai] -> optimize ...

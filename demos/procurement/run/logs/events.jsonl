@@ -1,0 +1,10 @@
+{"ts": 1795754110.423, "type": "run_started", "run_id": "demo-procurement", "resumed": true}
+{"ts": 1795754110.432, "type": "stage_started", "stage": "intake"}
+{"ts": 1795754568.818, "type": "stage_finished", "stage": "intake", "seconds": 458.4, "llm_calls": 14, "blocked": false, "warnings": 3}
+{"ts": 1795754568.827, "type": "stage_started", "stage": "generate"}
+{"ts": 1795754637.854, "type": "stage_finished", "stage": "generate", "seconds": 69.0, "llm_calls": 2}
+{"ts": 1795754637.864, "type": "stage_started", "stage": "evalgen"}
+{"ts": 1795755721.117, "type": "stage_finished", "stage": "evalgen", "seconds": 1083.2, "llm_calls": 41, "cases": 22, "shortfall": {"edge_case": 2}}
+{"ts": 1795755721.126, "type": "stage_started", "stage": "eval"}
+{"ts": 1795756766.574, "type": "stage_finished", "stage": "eval", "seconds": 1045.4, "llm_calls": 33, "passed": 11, "total": 22}
+{"ts": 1795756766.583, "type": "stage_started", "stage": "optimize"}

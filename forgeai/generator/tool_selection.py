@@ -174,6 +174,20 @@ def table_term_matches(text: str, tables: list[TableData], max_values: int = 200
     return sorted(set(hits))[:10]
 
 
+def strong_table_evidence(hits: list[str]) -> list[str]:
+    """Hits that justify csv_lookup: any column-name match, or >= 2 distinct words hitting values.
+
+    Step 11 stress fix: one shared word with a single cell value (brief "water recycling" vs the
+    value "Water salinity probe") attached csv_lookup to an agent that never needs the table.
+    The runtime applies the same >= 2-word rule before a table question bypasses refusal.
+    """
+    column_hits = [h for h in hits if " value '" not in h]
+    value_words = {h.split("~", 1)[0] for h in hits if " value '" in h}
+    if column_hits or len(value_words) >= 2:
+        return hits
+    return []
+
+
 def csv_backed_topics(report: GroundabilityReport | None, tables: list[TableData]) -> list[str]:
     """Kept topics whose supporting evidence comes from a CSV table."""
     if report is None or not tables:
@@ -227,7 +241,7 @@ def decide_tools(
 
     # csv_lookup
     csv_topics = csv_backed_topics(report, tables)
-    term_hits = table_term_matches(text, tables) if tables else []
+    term_hits = strong_table_evidence(table_term_matches(text, tables)) if tables else []
     if not tables:
         checks["csv_lookup"] = (False, [], "the documents contain no CSV table (hard veto)")
     elif csv_topics or term_hits:

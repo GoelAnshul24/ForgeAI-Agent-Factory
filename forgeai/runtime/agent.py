@@ -39,6 +39,18 @@ from forgeai.llm.base import LLMClient, LLMError, Message, extract_json_text
 from forgeai.prompts import load_prompt
 from forgeai.runtime.models import AgentResponse, ToolCallTrace, Trace, TraceChunk
 from forgeai.schemas.agent_config import AgentAnswer, AgentConfig
+
+
+def decoding_schema() -> dict:
+    """`AgentAnswer` JSON schema with EVERY field required, for constrained decoding.
+
+    Step 11 (HR demo, first live agent without tools): with the plain model schema `sources` is
+    optional (it has a default), so Ollama's schema-constrained decoding let qwen2.5:3b omit it
+    on every answer -> no citations at all. Validation still uses `AgentAnswer` itself.
+    """
+    schema = AgentAnswer.model_json_schema()
+    schema["required"] = list(schema.get("properties", {}))
+    return schema
 from forgeai.tools.registry import (
     ToolCall,
     ToolRegistry,
@@ -103,6 +115,7 @@ class Agent:
         client: Any = None,
         embedder: Any = None,
         strict: bool = False,
+        docs_dir: str | Path | None = None,
     ) -> None:
         """Validate the config, prepare the index and instantiate only the listed tools.
 
@@ -113,6 +126,8 @@ class Agent:
             retriever: inject `(query, k) -> hits` to bypass Chroma (tests).
             client / embedder: Chroma client and embedder overrides (tests).
             strict: if True, any generator-validator error is fatal; otherwise it is a warning.
+            docs_dir: override `knowledge.docs_dir` (e.g. a committed config moved to another
+                machine, where the recorded absolute path does not exist).
 
         Raises:
             AgentLoadError: if the config cannot be run.
@@ -122,7 +137,7 @@ class Agent:
         self.config = config
         self.config_path = Path(config_path) if config_path else None
         self.load_warnings: list[str] = []
-        self.docs_dir = self._resolve_docs_dir()
+        self.docs_dir = Path(docs_dir).resolve() if docs_dir else self._resolve_docs_dir()
         self.tables: list[TableData] = []
         documents = []
         if self.docs_dir is not None and self.docs_dir.is_dir():
@@ -165,8 +180,10 @@ class Agent:
         if not raw:
             return None
         p = Path(raw)
-        if not p.is_absolute() and self.config_path is not None:
-            p = (self.config_path.parent / p).resolve()
+        if not p.is_absolute():
+            candidates = ([(self.config_path.parent / p).resolve()] if self.config_path else [])
+            candidates.append(p.resolve())                       # relative to the working dir
+            p = next((c for c in candidates if c.is_dir()), candidates[0])
         return p
 
     def _check_runnable(self, strict: bool) -> None:
@@ -366,7 +383,7 @@ class Agent:
     # --- LLM conversation ----------------------------------------------------------
 
     def _chat(self, messages: list[Message], trace: Trace) -> str:
-        schema = None if self.config.tools else AgentAnswer.model_json_schema()
+        schema = None if self.config.tools else decoding_schema()
         raw = self.llm.chat(messages, temperature=self.config.temperature, json_schema=schema)
         trace.raw_outputs.append(raw[:_RAW_KEEP])
         return raw

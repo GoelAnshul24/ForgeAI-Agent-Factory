@@ -108,7 +108,7 @@
     "refusal_message": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question."
   },
   "knowledge": {
-    "docs_dir": "C:\\Users\\chinmay jain\\OneDrive\\Desktop\\forgeai-project\\samples\\coastal_ferry",
+    "docs_dir": "samples/coastal_ferry",
     "collection_name": "forge_sample-ferry-v2_agent",
     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
     "csv_tables": [

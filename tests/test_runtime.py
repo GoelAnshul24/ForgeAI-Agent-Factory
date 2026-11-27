@@ -340,3 +340,34 @@ def test_single_table_word_does_not_bypass_low_score_refusal(scripted) -> None:
     agent = _agent(scripted, STATION, [], ("instruments.csv", 0.2, "Table ..."))
     r = agent.answer("What is the water temperature in Lisbon?")  # 'water' matches a value only
     assert r.refused and r.refusal_kind == "low_retrieval_score"
+
+
+def test_decoding_schema_requires_every_answer_field() -> None:
+    """Constrained decoding must not let the model skip `sources` (Step 11 HR demo bug)."""
+    from forgeai.runtime.agent import decoding_schema
+
+    s = decoding_schema()
+    assert set(s["required"]) == {"answer", "sources", "confidence", "refused", "refusal_reason"}
+
+
+def test_docs_dir_override_and_cwd_fallback(tmp_path, monkeypatch) -> None:
+    """A committed config whose recorded docs_dir does not exist can be pointed at its docs."""
+    import json as _json
+
+    from forgeai.runtime.agent import Agent
+    from forgeai.schemas.agent_config import AgentConfig
+
+    src = Path(__file__).parent / "fixtures" / "agents" / "library_agent.json"
+    cfg = _json.loads(src.read_text("utf-8"))
+    docs = (src.parent / cfg["knowledge"]["docs_dir"]).resolve()
+    cfg["knowledge"]["docs_dir"] = "Z:/moved/away/docs"
+    moved = tmp_path / "agent.json"
+    moved.write_text(_json.dumps(cfg), "utf-8")
+    hits = lambda q, k: []   # noqa: E731 - no index needed
+    a = Agent.from_config(moved, llm=object(), retriever=hits, docs_dir=docs)
+    assert a.docs_dir == docs
+    cfg["knowledge"]["docs_dir"] = docs.name                 # relative to the working directory
+    moved.write_text(_json.dumps(cfg), "utf-8")
+    monkeypatch.chdir(docs.parent)
+    assert Agent(AgentConfig.model_validate(cfg), config_path=moved, llm=object(),
+                 retriever=hits).docs_dir == docs

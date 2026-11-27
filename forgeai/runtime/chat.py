@@ -105,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--config", required=True, help="Path to agent_config.json")
     p.add_argument("--debug", action="store_true", help="Show retrieved chunks, tool calls, steps")
+    p.add_argument("--docs", help="Document folder (overrides the config's knowledge.docs_dir, e.g. for a config moved to another machine)")
     p.add_argument("-q", "--question", action="append",
                    help="Ask this question non-interactively (repeatable, keeps history)")
     p.add_argument("--strict", action="store_true", help="Refuse to load configs with any "
@@ -114,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING,
                         format="%(levelname)s %(name)s: %(message)s")
     try:
-        agent = Agent.from_config(args.config, strict=args.strict)
+        agent = Agent.from_config(args.config, strict=args.strict, docs_dir=args.docs)
     except AgentLoadError as exc:
         print(f"Cannot load agent: {exc}")
         return 1

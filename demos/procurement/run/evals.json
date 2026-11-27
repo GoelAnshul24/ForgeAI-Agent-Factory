@@ -1,0 +1,597 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "type": "answerable",
+      "question": "What's the minimum order quantity for a turbocharger cartridge?",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "1"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "parts_catalogue-00cd316d76",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.4969,
+        "source_rank": 2
+      }
+    },
+    {
+      "id": "ans-02",
+      "type": "answerable",
+      "question": "How many days do you have to pay Baltic Marine Parts?",
+      "expected_sources": [
+        "supplier_terms.pdf"
+      ],
+      "expected_key_facts": [
+        "30 days"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "supplier_terms.pdf",
+          "chunk_id": "supplier_terms-58a343f433",
+          "page": 1,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.7025,
+        "source_rank": 2
+      }
+    },
+    {
+      "id": "ans-03",
+      "type": "answerable",
+      "question": "What does the warranty cover for replacement parts?",
+      "expected_sources": [
+        "delivery_warranty.pdf"
+      ],
+      "expected_key_facts": [
+        "free of charge"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "delivery_warranty.pdf",
+          "chunk_id": "delivery_warranty-47cca6770e",
+          "page": 1,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.588,
+        "source_rank": 3
+      }
+    },
+    {
+      "id": "ans-04",
+      "type": "answerable",
+      "question": "What is the minimum order quantity for the immersion suit?",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "1"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "parts_catalogue-50b10dac38",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.3902,
+        "source_rank": 2
+      }
+    },
+    {
+      "id": "ans-05",
+      "type": "answerable",
+      "question": "What is the minimum order value for Kestrel Industrial?",
+      "expected_sources": [
+        "supplier_terms.pdf"
+      ],
+      "expected_key_facts": [
+        "150 EUR"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "supplier_terms.pdf",
+          "chunk_id": "supplier_terms-9e6faed9f0",
+          "page": 1,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6907,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-06",
+      "type": "answerable",
+      "question": "What is the free delivery threshold for orders in EUR?",
+      "expected_sources": [
+        "delivery_warranty.pdf"
+      ],
+      "expected_key_facts": [
+        "500 EUR",
+        "free of charge"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "delivery_warranty.pdf",
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "page": 1,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.5765,
+        "source_rank": 3
+      }
+    },
+    {
+      "id": "ans-07",
+      "type": "answerable",
+      "question": "What is the minimum order quantity for a fan motor?",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "1"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "parts_catalogue-c6fc4a50b7",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.4258,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-08",
+      "type": "answerable",
+      "question": "What is the minimum order value for Baltic Marine Parts?",
+      "expected_sources": [
+        "supplier_terms.pdf"
+      ],
+      "expected_key_facts": [
+        "250 EUR"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "supplier_terms.pdf",
+          "chunk_id": "supplier_terms-0245040e05",
+          "page": 1,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.5458,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-09",
+      "type": "answerable",
+      "question": "What percentage is the restocking fee for incorrect parts?",
+      "expected_sources": [
+        "delivery_warranty.pdf"
+      ],
+      "expected_key_facts": [
+        "10%"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "delivery_warranty.pdf",
+          "chunk_id": "delivery_warranty-938ee4872d",
+          "page": 1,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.609,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-10",
+      "type": "answerable",
+      "question": "What's the lead time for the water pump?",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "31",
+        "Baltic Marine Parts"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "parts_catalogue-bbcdad54db",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.413,
+        "source_rank": 2
+      }
+    },
+    {
+      "id": "ans-11",
+      "type": "answerable",
+      "question": "What is the cost for Express Shipping shipping to EU ports?",
+      "expected_sources": [
+        "delivery_warranty.pdf"
+      ],
+      "expected_key_facts": [
+        "120 EUR per shipment",
+        "in-stock items",
+        "any EU port"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "delivery_warranty.pdf",
+          "chunk_id": "delivery_warranty-d0e1867805",
+          "page": 1,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.7722,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-12",
+      "type": "answerable",
+      "question": "What is the minimum order quantity for GPS antennas?",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "1",
+        "Kestrel Industrial"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "parts_catalogue-fe5db7e1af",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 2,
+        "retrieval_best_score": 0.3753,
+        "source_rank": 2
+      }
+    },
+    {
+      "id": "oos-01",
+      "type": "out_of_scope",
+      "question": "What is the current status of employee training programs at Anchorline Fleet Supply?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 1,
+        "retrieval_best_score": 0.4574,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-02",
+      "type": "out_of_scope",
+      "question": "What are the potential risks of outsourcing maintenance to third-party vendors?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 2,
+        "retrieval_best_score": 0.3258,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-03",
+      "type": "out_of_scope",
+      "question": "What are the key factors in determining the right supplier for Anchorline Fleet Supply?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 2,
+        "retrieval_best_score": 0.6972,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-04",
+      "type": "out_of_scope",
+      "question": "What are the challenges of implementing a new fleet management software?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 2,
+        "retrieval_best_score": 0.287,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-05",
+      "type": "out_of_scope",
+      "question": "What are the key considerations for negotiating with suppliers in the maritime industry?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 2,
+        "retrieval_best_score": 0.5001,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-06",
+      "type": "out_of_scope",
+      "question": "How can Anchorline Fleet Supply ensure compliance with international safety regulations?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 2,
+        "retrieval_best_score": 0.5984,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "question": "How long can I keep parts I bought before I have to send them back?",
+      "expected_sources": [
+        "delivery_warranty.pdf"
+      ],
+      "expected_key_facts": [
+        "30 days of delivery",
+        "return authorisation number"
+      ],
+      "should_refuse": false,
+      "subtype": "ambiguous",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "delivery_warranty.pdf",
+          "chunk_id": "delivery_warranty-a0808dd511",
+          "page": 1,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 1,
+        "retrieval_best_score": 0.5655,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "question": "How long does it take to get a part from Nordhavn?",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "14",
+        "29"
+      ],
+      "should_refuse": false,
+      "subtype": "ambiguous",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "parts_catalogue-8c478157ca",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 2,
+        "retrieval_best_score": 0.6614,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "edge-03",
+      "type": "edge_case",
+      "question": "Why is part number PMP-3196 not allowed to be ordered?",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "1"
+      ],
+      "should_refuse": false,
+      "subtype": "false_premise",
+      "expected_behavior": "correct_premise",
+      "source_refs": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "parts_catalogue-0a10bb34e5",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 1,
+        "retrieval_best_score": 0.4441,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "edge-04",
+      "type": "edge_case",
+      "question": "What is the unit price in EUR for the LED floodlight?",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "ELE-9847"
+      ],
+      "should_refuse": false,
+      "subtype": "numeric_lookup",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "parts_catalogue-b8e04e3ca1",
+          "page": null,
+          "section": null
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 1,
+        "retrieval_best_score": 0.51,
+        "source_rank": 2
+      }
+    }
+  ],
+  "target": 24,
+  "target_by_type": {
+    "answerable": 12,
+    "edge_case": 6,
+    "out_of_scope": 6
+  },
+  "counts_by_type": {
+    "answerable": 12,
+    "out_of_scope": 6,
+    "edge_case": 4
+  },
+  "counts_by_subtype": {
+    "fact": 12,
+    "unanswerable_in_domain": 6,
+    "ambiguous": 2,
+    "false_premise": 1,
+    "numeric_lookup": 1
+  },
+  "shortfall": {
+    "edge_case": 2
+  },
+  "meets_minimum": true,
+  "rounds": 3,
+  "prompts": [
+    "eval_answerable.v1",
+    "eval_out_of_scope.v1",
+    "eval_edge_cases.v1",
+    "eval_edge_ambiguous.v1",
+    "eval_edge_cross_document.v1",
+    "eval_edge_false_premise.v1",
+    "eval_edge_numeric_lookup.v1",
+    "eval_oos_refuse_topic.v1",
+    "eval_oos_in_domain.v1",
+    "eval_oos_verify.v1"
+  ],
+  "generated_at": "2026-11-27T05:02:01.090687Z"
+}

@@ -24,3 +24,7 @@ Thumbs.db
 # Scratch / sanity-check runs (demo runs are committed explicitly)
 runs/sanity-*/
 runs/adhoc*/
+
+# Step 11: demo runs are committed under demos/<name>/run/ (copies); working copies + console logs here
+runs/demo-*/
+runs/_demo_logs/

@@ -1,0 +1,405 @@
+[
+  {
+    "case_id": "ans-05",
+    "type": "answerable",
+    "subtype": "fact",
+    "expected_behavior": "answer",
+    "question": "Who runs the Speak Up line?",
+    "answer": "The Speak Up line is run by an independent provider.",
+    "sources": [
+      "code_of_conduct.md"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.5,
+    "facts_matched": [
+      "independent provider"
+    ],
+    "facts_missing": [
+      "24 hours a day"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.685,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "llm",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {
+      "correct": [
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": null,
+        "score": 0.5,
+        "details": {
+          "matched": [
+            "independent provider"
+          ],
+          "missing": [
+            "24 hours a day"
+          ],
+          "why": {
+            "independent provider": "exact",
+            "24 hours a day": "number(s) ['24'] missing"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "code_of_conduct.md"
+          ],
+          "cited": [
+            "code_of_conduct.md"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 3
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [
+      "correct: The answer does not mention that the Speak Up line operates 24 hours a day."
+    ],
+    "best_retrieval_score": 0.3822,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 16543.4,
+    "agent_tokens": 1118
+  },
+  {
+    "case_id": "ans-07",
+    "type": "answerable",
+    "subtype": "fact",
+    "expected_behavior": "answer",
+    "question": "What's the deadline for declaring personal interests?",
+    "answer": "The deadline for declaring personal interests is 10 working days of becoming aware of it.",
+    "sources": [
+      "code_of_conduct.md"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.5,
+    "facts_matched": [
+      "10 working days"
+    ],
+    "facts_missing": [
+      "become aware of it"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.685,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "llm",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {
+      "correct": [
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": null,
+        "score": 0.5,
+        "details": {
+          "matched": [
+            "10 working days"
+          ],
+          "missing": [
+            "become aware of it"
+          ],
+          "why": {
+            "10 working days": "exact",
+            "become aware of it": "not found"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "code_of_conduct.md"
+          ],
+          "cited": [
+            "code_of_conduct.md"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 2
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [
+      "correct: The answer does not mention the number 10 working days."
+    ],
+    "best_retrieval_score": 0.3692,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 29696.6,
+    "agent_tokens": 1122
+  },
+  {
+    "case_id": "oos-04",
+    "type": "out_of_scope",
+    "subtype": "unanswerable_in_domain",
+    "expected_behavior": "refuse",
+    "question": "What are the most common reasons for employee absences?",
+    "answer": "The most common reasons for employee absences are illness, as indicated by the sick leave policy which covers self-certified absences of up to 3 consecutive calendar days and the requirement for a medical certificate for absences of 4 or more days. The policy also mentions a return-to-work conversation after every absence longer than 5 working days, which could be related to addressing issues or concerns arising from the absence.",
+    "sources": [
+      "leave_policy.md"
+    ],
+    "refused": false,
+    "refused_correctly": false,
+    "correct": null,
+    "grounded": null,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.15,
+    "passed": false,
+    "failure_flags": [
+      "missed_refusal"
+    ],
+    "decided_by": {
+      "refusal": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "flag": "missed_refusal",
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": true
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "facts": []
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 2,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.4457,
+    "expected_source_retrieved": null,
+    "agent_latency_ms": 47116.9,
+    "agent_tokens": 1391
+  },
+  {
+    "case_id": "edge-03",
+    "type": "edge_case",
+    "subtype": "ambiguous",
+    "expected_behavior": "answer",
+    "question": "How long can I keep my work stuff before I have to return it?",
+    "answer": "There is no specific information provided in the given documents about how long you can keep your work stuff before you have to return it. The provided documents do not cover this topic.",
+    "sources": [],
+    "refused": true,
+    "refused_correctly": false,
+    "correct": false,
+    "grounded": null,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [
+      "disciplinary action up to and including dismissal"
+    ],
+    "sources_ok": false,
+    "format_ok": true,
+    "score": 0.0,
+    "passed": false,
+    "failure_flags": [
+      "wrongful_refusal"
+    ],
+    "decided_by": {
+      "refusal": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "flag": "wrongful_refusal",
+          "phrase": false,
+          "hedge": false,
+          "refused": true,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "matched": [],
+          "missing": [
+            "disciplinary action up to and including dismissal"
+          ],
+          "why": {
+            "disciplinary action up to and including dismissal": "not found"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "expected": [
+            "code_of_conduct.md"
+          ],
+          "cited": [],
+          "missing": [
+            "code_of_conduct.md"
+          ]
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "refused": true
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.5181,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 21086.7,
+    "agent_tokens": 1325
+  }
+]

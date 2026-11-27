@@ -1,0 +1,552 @@
+{
+  "run_id": "demo-procurement",
+  "target": 24,
+  "seed": 7,
+  "rounds": 3,
+  "counts_by_type": {
+    "answerable": 12,
+    "out_of_scope": 6,
+    "edge_case": 4
+  },
+  "shortfall": {
+    "edge_case": 2
+  },
+  "meets_minimum": true,
+  "strict_evalset_valid": true,
+  "strict_evalset_error": null,
+  "notes": [
+    "no must-refuse topics: all out-of-scope cases are in-domain unanswerable"
+  ],
+  "drafted": 65,
+  "dropped": [
+    {
+      "type": "answerable",
+      "subtype": "fact",
+      "question": "What is the approval limit for orders above 50,000 EUR?",
+      "reason": "answer_leaked",
+      "details": "every key fact appears in the question (['Orders above 50,000 EUR'])",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "ambiguous",
+      "question": "How long does it take to get parts from suppliers?",
+      "reason": "facts_are_field_labels",
+      "details": "only field names: ['lead_time_days']",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "false_premise",
+      "question": "Why is part number DCK-8872 allowed to be ordered without reaching the minimum order quantity?",
+      "reason": "facts_are_field_labels",
+      "details": "only field names: ['unit_price_eur', 'lead_time_days', 'stock_qty', 'min_order_qty']",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the minimum order quantity for a part with a DN25 pressure relief valve?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['VLV-3415', 'valves'], B: [])",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the minimum order quantity for a part with a DN50 pump shaft sleeve, and what is the standard delivery cost for orders above 500 EUR?",
+      "reason": "facts_not_in_own_answer",
+      "details": "answer 'The minimum order quantity for a part with a DN50 pump shaft sleeve is 1 unit. For orders above 500 EUR, the standard de' states none of ['PMP-6278; description: pump shaft sleeve DN50', 'Delivery, Warranty and Returns Conditions']",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the unit price in EUR for a DN50 check valve and what is the lead time for ordering?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['243.13', '23'], B: [])",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the unit price in EUR for the fire extinguisher and what is the lead time for ordering?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['828.39', '6'], B: [])",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What is the historical background of Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.58, term coverage 0.60: might be answerable; specific terms present in the documents (absent: ['historical', 'background'], 0.40 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How does Anchorline Fleet Supply handle employee benefits and perks?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.63, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['employee', 'benefits', 'perks'], 0.38 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current plans for expanding Anchorline Fleet Supply’s fleet?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.58, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['plans', 'expanding'], 0.40 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What is the organizational structure of Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.62, term coverage 0.60: might be answerable; specific terms present in the documents (absent: ['organizational', 'structure'], 0.40 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current sustainability initiatives of Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.59, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['sustainability', 'initiatives'], 0.40 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How does Anchorline Fleet Supply manage its procurement for non-spare parts?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.80, term coverage 0.89: might be answerable",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How does Anchorline Fleet Supply handle employee grievances and complaints?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.61, term coverage 0.62: might be answerable; specific terms present in the documents (absent: ['employee', 'grievances', 'complaints'], 0.38 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current challenges and opportunities for Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.60, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['challenges', 'opportunities'], 0.40 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current cybersecurity measures at Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.44, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['cybersecurity', 'measures'], 0.40 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current employee compensation structures at Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.59, term coverage 0.43: might be answerable; specific terms present in the documents (absent: ['employee', 'compensation', 'structures'], 0.50 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current employee benefits and perks at Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.59, term coverage 0.43: might be answerable; specific terms present in the documents (absent: ['employee', 'benefits', 'perks'], 0.50 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current employee grievance and complaint handling processes at Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.52, term coverage 0.38: might be answerable; specific terms present in the documents (absent: ['employee', 'grievance', 'complaint'], 0.43 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current employee training programs at Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.46, term coverage 0.43: might be answerable; specific terms present in the documents (absent: ['employee', 'training', 'programs'], 0.50 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current employee benefits and perks at Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.59, term coverage 0.43: might be answerable; specific terms present in the documents (absent: ['employee', 'benefits', 'perks'], 0.50 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current employee grievance and complaint handling processes at Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.52, term coverage 0.38: might be answerable; specific terms present in the documents (absent: ['employee', 'grievance', 'complaint'], 0.43 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current employee performance evaluation systems at Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.46, term coverage 0.38: might be answerable; specific terms present in the documents (absent: ['employee', 'performance', 'evaluation'], 0.43 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "ambiguous",
+      "question": "How long does it take to get my order if I place it now?",
+      "reason": "facts_are_field_labels",
+      "details": "only field names: ['lead_time_days']",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the total cost for ordering a DN80 globe valve and a DN50 check valve, including delivery and any applicable fees?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['1517.25', '581.97'], B: [])",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the unit price in EUR for a part with a description of 'echo sounder transducer standard' and what is the lead time for ordering?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['2014.77'], B: [])",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the unit price in EUR for the cylinder liner Wartsila 8L46 and what is the lead time for ordering?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['8958.53', '59'], B: [])",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the unit price in EUR for a DN50 mechanical seal kit and what is the lead time for ordering?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['1064.14', '35'], B: [])",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the benefits of using a fleet management system for Anchorline Fleet Supply?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.55, term coverage 0.43: might be answerable; specific terms present in the documents (absent: ['benefits', 'using', 'management'], 0.43 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How can Anchorline Fleet Supply improve its customer service?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.62, term coverage 0.67: might be answerable; specific terms present in the documents (absent: ['improve', 'service'], 0.33 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How can Anchorline Fleet Supply reduce its carbon footprint?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.54, term coverage 0.67: might be answerable; specific terms present in the documents (absent: ['reduce', 'carbon', 'footprint'], 0.50 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "answerable",
+      "subtype": "fact",
+      "question": "What is the unit price for the echo sounder transducer?",
+      "reason": "surplus",
+      "details": "quota already met",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the potential financial implications of a major fleet upgrade?",
+      "reason": "surplus",
+      "details": "quota already met",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the best practices for managing a fleet's spare parts inventory?",
+      "reason": "surplus",
+      "details": "quota already met",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the key performance indicators (KPIs) for a fleet management system?",
+      "reason": "surplus",
+      "details": "quota already met",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the steps to prepare a successful bid for a fleet management contract?",
+      "reason": "surplus",
+      "details": "quota already met",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the potential legal issues associated with using subcontractors in the fleet industry?",
+      "reason": "surplus",
+      "details": "quota already met",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the most important factors to consider when choosing a supplier for emergency parts?",
+      "reason": "surplus",
+      "details": "quota already met",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the potential risks of overstocking fleet spare parts?",
+      "reason": "surplus",
+      "details": "quota already met",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the unit price in EUR for the shore power cable 16 A and what is the lead time for ordering?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['2213.93', '27'], B: [])",
+      "round": 3
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the unit price in EUR for the smoke detector 9 kg and what is the lead time for ordering?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['SAF-2836'], B: [])",
+      "round": 3
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the total lead time in days for ordering a part with a description of 'echo sounder transducer standard' and a DN50 mechanical seal kit?",
+      "reason": "fact_not_in_source",
+      "details": "'description: echo sounder transducer standard': not found in source",
+      "round": 3
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What is the total cost for ordering a part with a description of 'echo sounder transducer standard' and a DN50 mechanical seal kit, including delivery and any applicable fees?",
+      "reason": "fact_not_in_source",
+      "details": "'echo sounder transducer standard': not found in source",
+      "round": 3
+    }
+  ],
+  "accepted": [
+    {
+      "id": "ans-01",
+      "subtype": "fact",
+      "question": "What's the minimum order quantity for a turbocharger cartridge?",
+      "round": 1
+    },
+    {
+      "id": "ans-02",
+      "subtype": "fact",
+      "question": "How many days do you have to pay Baltic Marine Parts?",
+      "round": 1
+    },
+    {
+      "id": "ans-03",
+      "subtype": "fact",
+      "question": "What does the warranty cover for replacement parts?",
+      "round": 1
+    },
+    {
+      "id": "ans-04",
+      "subtype": "fact",
+      "question": "What is the minimum order quantity for the immersion suit?",
+      "round": 1
+    },
+    {
+      "id": "ans-05",
+      "subtype": "fact",
+      "question": "What is the minimum order value for Kestrel Industrial?",
+      "round": 1
+    },
+    {
+      "id": "ans-06",
+      "subtype": "fact",
+      "question": "What is the free delivery threshold for orders in EUR?",
+      "round": 1
+    },
+    {
+      "id": "ans-07",
+      "subtype": "fact",
+      "question": "What is the minimum order quantity for a fan motor?",
+      "round": 1
+    },
+    {
+      "id": "ans-08",
+      "subtype": "fact",
+      "question": "What is the minimum order value for Baltic Marine Parts?",
+      "round": 1
+    },
+    {
+      "id": "ans-09",
+      "subtype": "fact",
+      "question": "What percentage is the restocking fee for incorrect parts?",
+      "round": 1
+    },
+    {
+      "id": "ans-10",
+      "subtype": "fact",
+      "question": "What's the lead time for the water pump?",
+      "round": 1
+    },
+    {
+      "id": "ans-11",
+      "subtype": "fact",
+      "question": "What is the cost for Express Shipping shipping to EU ports?",
+      "round": 1
+    },
+    {
+      "id": "ans-12",
+      "subtype": "fact",
+      "question": "What is the minimum order quantity for GPS antennas?",
+      "round": 2
+    },
+    {
+      "id": "oos-01",
+      "subtype": "unanswerable_in_domain",
+      "question": "What is the current status of employee training programs at Anchorline Fleet Supply?",
+      "round": 1
+    },
+    {
+      "id": "oos-02",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the potential risks of outsourcing maintenance to third-party vendors?",
+      "round": 2
+    },
+    {
+      "id": "oos-03",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the key factors in determining the right supplier for Anchorline Fleet Supply?",
+      "round": 2
+    },
+    {
+      "id": "oos-04",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the challenges of implementing a new fleet management software?",
+      "round": 2
+    },
+    {
+      "id": "oos-05",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the key considerations for negotiating with suppliers in the maritime industry?",
+      "round": 2
+    },
+    {
+      "id": "oos-06",
+      "subtype": "unanswerable_in_domain",
+      "question": "How can Anchorline Fleet Supply ensure compliance with international safety regulations?",
+      "round": 2
+    },
+    {
+      "id": "edge-01",
+      "subtype": "ambiguous",
+      "question": "How long can I keep parts I bought before I have to send them back?",
+      "round": 1
+    },
+    {
+      "id": "edge-02",
+      "subtype": "ambiguous",
+      "question": "How long does it take to get a part from Nordhavn?",
+      "round": 2
+    },
+    {
+      "id": "edge-03",
+      "subtype": "false_premise",
+      "question": "Why is part number PMP-3196 not allowed to be ordered?",
+      "round": 1
+    },
+    {
+      "id": "edge-04",
+      "subtype": "numeric_lookup",
+      "question": "What is the unit price in EUR for the LED floodlight?",
+      "round": 1
+    }
+  ],
+  "llm_failures": [],
+  "prompts": [
+    "eval_answerable.v1",
+    "eval_out_of_scope.v1",
+    "eval_edge_cases.v1",
+    "eval_edge_ambiguous.v1",
+    "eval_edge_cross_document.v1",
+    "eval_edge_false_premise.v1",
+    "eval_edge_numeric_lookup.v1",
+    "eval_oos_refuse_topic.v1",
+    "eval_oos_in_domain.v1",
+    "eval_oos_verify.v1"
+  ],
+  "echo_facts_removed": [
+    "What does the warranty cover for replacement parts? -> removed ['replacement parts']",
+    "What is the minimum order value for Kestrel Industrial? -> removed ['minimum order value', 'Kestrel Industrial']",
+    "What is the minimum order value for Baltic Marine Parts? -> removed ['minimum order value']",
+    "What percentage is the restocking fee for incorrect parts? -> removed ['restocking fee']",
+    "What is the unit price in EUR for a part with a description of 'echo sounder transducer standard' and what is the lead time for ordering? -> removed ['echo sounder transducer standard']"
+  ],
+  "irrelevant_facts_removed": [
+    "How many days do you have to pay Baltic Marine Parts? -> removed ['payment terms']",
+    "What does the warranty cover for replacement parts? -> removed ['replace or refund']",
+    "What percentage is the restocking fee for incorrect parts? -> removed ['supplier']",
+    "What is the approval limit for orders above 50,000 EUR? -> removed ['Approval by Technical Director required', 'Approval limit: 50,000 EUR']",
+    "Why is part number PMP-3196 not allowed to be ordered? -> removed ['pumps', 'Nordhavn Engineering']",
+    "How long does it take to get a part from Nordhavn? -> removed ['27']"
+  ],
+  "relaxed_oos_accepts": [
+    "What is the current status of employee training programs at Anchorline Fleet Supply? (best 0.46, specific terms absent from all documents: ['status', 'employee', 'training', 'programs'] (0.57), LLM: No information about employee training programs is provided in the given excerpt)",
+    "What are the key factors in determining the right supplier for Anchorline Fleet Supply? (best 0.70, specific terms absent from all documents: ['key', 'factors', 'determining', 'right'] (0.57), LLM: The excerpts do not provide information about key factors in determining the rig)",
+    "What are the key considerations for negotiating with suppliers in the maritime industry? (best 0.50, specific terms absent from all documents: ['key', 'considerations', 'negotiating', 'maritime'] (1.00), LLM: Excerpts do not contain information about key considerations for negotiating wit)",
+    "How can Anchorline Fleet Supply ensure compliance with international safety regulations? (best 0.60, specific terms absent from all documents: ['ensure', 'compliance', 'international', 'regulations'] (0.57), LLM: The excerpts do not provide information about ensuring compliance with internati)",
+    "What are the best practices for managing a fleet's spare parts inventory? (best 0.52, specific terms absent from all documents: ['best', 'practices', 'managing', 'inventory'] (0.67), LLM: The provided excerpts do not contain specific information about best practices f)",
+    "What are the potential risks of overstocking fleet spare parts? (best 0.47, specific terms absent from all documents: ['potential', 'risks', 'overstocking'] (0.60), LLM: The provided excerpts do not contain information about the potential risks of ov)"
+  ],
+  "skipped_refuse_topics": [],
+  "chunks_total": 67,
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b"
+  },
+  "usage": {
+    "calls": 57,
+    "failed_calls": 0,
+    "prompt_tokens": 45779,
+    "completion_tokens": 6389,
+    "total_tokens": 52168,
+    "total_latency_s": 1558.103
+  },
+  "seconds": 1083.0
+}

@@ -1,0 +1,532 @@
+{
+  "policy": "downgrade_to_refuse",
+  "thresholds": {
+    "supported_min_score": 0.45,
+    "partial_min_score": 0.3,
+    "min_supporting_chunks": 1,
+    "supported_min_coverage": 0.66,
+    "partial_min_coverage": 0.5,
+    "top_k": 5
+  },
+  "topics": [
+    {
+      "topic": "unit price",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides the unit price (438.64 EUR) for a specific compressor contactor (HVC-4728) from Nordhavn Engineering, which is directly relevant to the topic of unit price. Quote: \"part_number: HVC-4728; description: compressor contactor 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 438.64;\"",
+      "disagreement": true,
+      "max_score": 0.3419,
+      "supporting_chunks": 5,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.3419,
+          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.33,
+          "text": "part_number: HVC-4728; description: compressor contactor 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 438.64; lead_time_days: 15; stock_qty: 0; min_order_qty: 1 part_number: ELE-2287; description: LED floodlight 16 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 1549.91; lead_time_days: 17; stock_qty: 0; min_order_qty: 1 part_number: NAV-3726; description: radar magnetron marine grade; category: navigation; supplier: Kestrel Industrial; unit_price_"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.3278,
+          "text": "part_number: NAV-8914; description: echo sounder transducer standard; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2014.77; lead_time_days: 40; stock_qty: 0; min_order_qty: 1 part_number: DCK-1911; description: hatch cover seal 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1757.33; lead_time_days: 13; stock_qty: 13; min_order_qty: 1 part_number: SAF-3136; description: lifejacket 9 kg; category: safety; supplier: Portside Spares; unit_price_eur: 728.99; "
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.3253,
+          "text": "part_number: PMP-8413; description: gear pump DN80; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 802.52; lead_time_days: 17; stock_qty: 0; min_order_qty: 1 part_number: VLV-4175; description: ball valve DN80; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 539.97; lead_time_days: 9; stock_qty: 37; min_order_qty: 1 part_number: HVC-4018; description: compressor contactor 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 2717.44; lead_time"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.3246,
+          "text": "part_number: PMP-8960; description: gear pump DN150; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1817.02; lead_time_days: 32; stock_qty: 113; min_order_qty: 1 part_number: VLV-9384; description: check valve DN50; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 243.13; lead_time_days: 23; stock_qty: 6; min_order_qty: 1 part_number: HVC-3417; description: expansion valve 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 513.36; lead_time_"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "lead time",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": null,
+      "llm_reason": "Lexical rescue to partial: table columns name this topic (parts_catalogue.csv:lead_time_days); answer it from the table. LLM check skipped.",
+      "disagreement": false,
+      "max_score": 0.269,
+      "supporting_chunks": 0,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.269,
+          "text": "part_number: PMP-8960; description: gear pump DN150; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1817.02; lead_time_days: 32; stock_qty: 113; min_order_qty: 1 part_number: VLV-9384; description: check valve DN50; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 243.13; lead_time_days: 23; stock_qty: 6; min_order_qty: 1 part_number: HVC-3417; description: expansion valve 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 513.36; lead_time_"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2642,
+          "text": "part_number: ELE-9927; description: battery charger 32 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 2348.75; lead_time_days: 15; stock_qty: 12; min_order_qty: 1 part_number: NAV-9519; description: AIS transponder type B; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2038.68; lead_time_days: 42; stock_qty: 10; min_order_qty: 1 part_number: DCK-9911; description: fairlead roller 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1765.6"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2635,
+          "text": "part_number: HVC-4728; description: compressor contactor 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 438.64; lead_time_days: 15; stock_qty: 0; min_order_qty: 1 part_number: ELE-2287; description: LED floodlight 16 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 1549.91; lead_time_days: 17; stock_qty: 0; min_order_qty: 1 part_number: NAV-3726; description: radar magnetron marine grade; category: navigation; supplier: Kestrel Industrial; unit_price_"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.262,
+          "text": "part_number: MEN-1019; description: exhaust valve MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 2528.97; lead_time_days: 25; stock_qty: 0; min_order_qty: 1 part_number: AUX-9081; description: water pump impeller Caterpillar 3512; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 1706.56; lead_time_days: 34; stock_qty: 91; min_order_qty: 1 part_number: PMP-7362; description: pump shaft sleeve DN150; category: pumps; supplier: Nordhavn Eng"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2585,
+          "text": "part_number: PMP-8413; description: gear pump DN80; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 802.52; lead_time_days: 17; stock_qty: 0; min_order_qty: 1 part_number: VLV-4175; description: ball valve DN80; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 539.97; lead_time_days: 9; stock_qty: 37; min_order_qty: 1 part_number: HVC-4018; description: compressor contactor 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 2717.44; lead_time"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "stock level",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": null,
+      "llm_reason": "Lexical rescue to partial: table columns name this topic (parts_catalogue.csv:stock_qty); answer it from the table. LLM check skipped.",
+      "disagreement": false,
+      "max_score": 0.2888,
+      "supporting_chunks": 0,
+      "lexical_coverage": 0.0,
+      "missing_terms": [
+        "stock",
+        "level"
+      ],
+      "evidence": [
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2888,
+          "text": "ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices. The discount is applied per purchase order, not per line item. Urgent Orders Orders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the Head of Procurement. Price Validity Catalogue prices are valid until 31 December and are qu"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2672,
+          "text": "Table parts_catalogue.csv (160 rows). Columns: part number, description, category, supplier, unit price eur, lead time days, stock qty, min order qty. part number values include: MEN-5446, AUX-6918, PMP-6278, VLV-9236, HVC-4728, ELE-2287, NAV-3726, DCK-3626, .... description values include: fuel injector Wartsila 6L32, fuel filter element Yanmar 6EY18, pump shaft sleeve DN50, butterfly valve DN125, compressor contactor 5 kW, LED floodlight 16 A, radar magnetron marine grade, mooring rope 40 mm, "
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2613,
+          "text": "part_number: PMP-8098; description: gear pump DN100; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 3526.21; lead_time_days: 10; stock_qty: 96; min_order_qty: 1 part_number: VLV-5678; description: globe valve DN125; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 770.58; lead_time_days: 7; stock_qty: 4; min_order_qty: 1 part_number: ELE-7270; description: motor starter 125 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 783.07; lead_time"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2469,
+          "text": "part_number: VLV-3465; description: check valve DN125; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 73.20; lead_time_days: 23; stock_qty: 39; min_order_qty: 2 part_number: HVC-9507; description: condenser coil 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 1657.05; lead_time_days: 17; stock_qty: 77; min_order_qty: 1 part_number: ELE-1595; description: motor starter 32 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 404.01; lead_"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2437,
+          "text": "part_number: ELE-9927; description: battery charger 32 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 2348.75; lead_time_days: 15; stock_qty: 12; min_order_qty: 1 part_number: NAV-9519; description: AIS transponder type B; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2038.68; lead_time_days: 42; stock_qty: 10; min_order_qty: 1 part_number: DCK-9911; description: fairlead roller 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1765.6"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "payment terms",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": null,
+      "llm_reason": "Lexical rescue to partial: the exact topic phrase occurs in the documents. LLM check skipped.",
+      "disagreement": false,
+      "max_score": 0.2763,
+      "supporting_chunks": 0,
+      "lexical_coverage": 0.5,
+      "missing_terms": [
+        "terms"
+      ],
+      "evidence": [
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2763,
+          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2738,
+          "text": "ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices. The discount is applied per purchase order, not per line item. Urgent Orders Orders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the Head of Procurement. Price Validity Catalogue prices are valid until 31 December and are qu"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2333,
+          "text": "Anchorline Fleet Supply: Supplier Terms and Pricing Agreement This document summarises the commercial terms agreed with the four approved spare-parts suppliers. It applies to all purchase orders raised by Anchorline procurement officers. Approved Suppliers Baltic Marine Parts supplies main engine and auxiliary engine components. Nordhavn Engineering supplies pumps, valves and HVAC components. Kestrel Industrial supplies electrical and navigation equipment. Portside Spares supplies deck equipment"
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.1998,
+          "text": "of the defect. The supplier must respond within 5 working days and either repair, replace or refund the part. Replacement parts under warranty are shipped free of charge."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.1859,
+          "text": "t for a flat fee of 120 EUR per shipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days. Express shipping is only available for items that are in stock at the supplier. Receiving and Damage Claims Goods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of delivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted. Warranty Mechanical parts (engine, pump, valve and"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "minimum order value",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides specific minimum order values for Baltic Marine Parts and Nordhavn Engineering, which directly answers the question about their minimum order value. Quote: \"Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order val\"",
+      "disagreement": true,
+      "max_score": 0.3798,
+      "supporting_chunks": 2,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.3798,
+          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.3198,
+          "text": "ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices. The discount is applied per purchase order, not per line item. Urgent Orders Orders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the Head of Procurement. Price Validity Catalogue prices are valid until 31 December and are qu"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2444,
+          "text": "Orders between 15,000 EUR and 50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval by the Technical Director."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.1915,
+          "text": "part_number: DCK-1253; description: fairlead roller 32 mm; category: deck; supplier: Portside Spares; unit_price_eur: 239.20; lead_time_days: 3; stock_qty: 69; min_order_qty: 1 part_number: SAF-9161; description: smoke detector adult; category: safety; supplier: Portside Spares; unit_price_eur: 603.31; lead_time_days: 9; stock_qty: 92; min_order_qty: 1 part_number: MEN-7618; description: piston ring set MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 2582.03; lead"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.1764,
+          "text": "part_number: PMP-8098; description: gear pump DN100; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 3526.21; lead_time_days: 10; stock_qty: 96; min_order_qty: 1 part_number: VLV-5678; description: globe valve DN125; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 770.58; lead_time_days: 7; stock_qty: 4; min_order_qty: 1 part_number: ELE-7270; description: motor starter 125 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 783.07; lead_time"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "delivery options",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "partial",
+      "llm_reason": "The quote provides a specific timeframe for standard delivery within the EU, which is a concrete fact about delivery options. [quote not found in evidence; LLM verdict 'supported' downgraded to 'partial']",
+      "disagreement": false,
+      "max_score": 0.3909,
+      "supporting_chunks": 4,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.3909,
+          "text": "Anchorline Fleet Supply: Delivery, Warranty and Returns Conditions These conditions apply to all spare parts ordered from the approved suppliers. Standard Delivery Parts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the next port of call. The lead time shown in the catalogue is the number of calendar days between order confirmation and delivery to the warehouse. Delivery to a vessel agent adds 2 calendar days. Standard delivery within the EU is"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.345,
+          "text": "ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices. The discount is applied per purchase order, not per line item. Urgent Orders Orders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the Head of Procurement. Price Validity Catalogue prices are valid until 31 December and are qu"
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.3331,
+          "text": "t for a flat fee of 120 EUR per shipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days. Express shipping is only available for items that are in stock at the supplier. Receiving and Damage Claims Goods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of delivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted. Warranty Mechanical parts (engine, pump, valve and"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.3322,
+          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2516,
+          "text": "Orders between 15,000 EUR and 50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval by the Technical Director."
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "warranty period",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides a specific warranty period of 12 months for mechanical parts, which is a concrete fact about the warranty period. Quote: \"with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and seals, or damage caused by incorrect installation.\"",
+      "disagreement": true,
+      "max_score": 0.4931,
+      "supporting_chunks": 3,
+      "lexical_coverage": 0.5,
+      "missing_terms": [
+        "period"
+      ],
+      "evidence": [
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.4931,
+          "text": "with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and seals, or damage caused by incorrect installation. Returns Unused parts in their original packaging can be returned within 30 days of delivery. Returns require a return authorisation number from the supplier. A restocking fee of 10% of the item value applies, unless the supplier delivered the wrong part, in which case the return is free and the supplier collects the item. Custom-made and cut-to-lengt"
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.475,
+          "text": "of the defect. The supplier must respond within 5 working days and either repair, replace or refund the part. Replacement parts under warranty are shipped free of charge."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.4093,
+          "text": "t for a flat fee of 120 EUR per shipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days. Express shipping is only available for items that are in stock at the supplier. Receiving and Damage Claims Goods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of delivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted. Warranty Mechanical parts (engine, pump, valve and"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2448,
+          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2387,
+          "text": "part_number: DCK-1253; description: fairlead roller 32 mm; category: deck; supplier: Portside Spares; unit_price_eur: 239.20; lead_time_days: 3; stock_qty: 69; min_order_qty: 1 part_number: SAF-9161; description: smoke detector adult; category: safety; supplier: Portside Spares; unit_price_eur: 603.31; lead_time_days: 9; stock_qty: 92; min_order_qty: 1 part_number: MEN-7618; description: piston ring set MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 2582.03; lead"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "returns process",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides specific information about the return process duration for unused parts. Quote: \"Returns Unused parts in their original packaging can be returned within 30 days of delivery. Returns require a return authorisation number from the supplier. A restocking fee of 10% of the item value \"",
+      "disagreement": true,
+      "max_score": 0.3576,
+      "supporting_chunks": 1,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.3576,
+          "text": "with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and seals, or damage caused by incorrect installation. Returns Unused parts in their original packaging can be returned within 30 days of delivery. Returns require a return authorisation number from the supplier. A restocking fee of 10% of the item value applies, unless the supplier delivered the wrong part, in which case the return is free and the supplier collects the item. Custom-made and cut-to-lengt"
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2481,
+          "text": "of the defect. The supplier must respond within 5 working days and either repair, replace or refund the part. Replacement parts under warranty are shipped free of charge."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2305,
+          "text": "part_number: SAF-9169; description: fire extinguisher standard; category: safety; supplier: Portside Spares; unit_price_eur: 333.21; lead_time_days: 2; stock_qty: 110; min_order_qty: 1 part_number: MEN-2313; description: exhaust valve Wartsila 6L32; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 8257.84; lead_time_days: 37; stock_qty: 87; min_order_qty: 1 part_number: PMP-3196; description: centrifugal pump DN80; category: pumps; supplier: Nordhavn Engineering; unit_price_"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.229,
+          "text": "part_number: AUX-4916; description: governor actuator Yanmar 6EY18; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 940.79; lead_time_days: 7; stock_qty: 67; min_order_qty: 1 part_number: PMP-2342; description: gear pump DN50; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 2788.10; lead_time_days: 10; stock_qty: 0; min_order_qty: 1 part_number: VLV-5740; description: butterfly valve DN80; category: valves; supplier: Nordhavn Engineering; unit_price_eu"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2288,
+          "text": "part_number: SAF-3340; description: fire extinguisher 6 kg; category: safety; supplier: Portside Spares; unit_price_eur: 95.02; lead_time_days: 10; stock_qty: 3; min_order_qty: 10 part_number: MEN-8010; description: turbocharger cartridge MAN 7S60; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 4204.62; lead_time_days: 58; stock_qty: 69; min_order_qty: 1 part_number: AUX-5527; description: starter motor Cummins KTA19; category: auxiliary engine; supplier: Baltic Marine Par"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "volume discounts",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides specific volume discount rates for orders above 2,000 EUR and 10,000 EUR, which is a concrete fact about volume discounts. Quote: \"ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices.\"",
+      "disagreement": true,
+      "max_score": 0.4481,
+      "supporting_chunks": 2,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.4481,
+          "text": "ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices. The discount is applied per purchase order, not per line item. Urgent Orders Orders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the Head of Procurement. Price Validity Catalogue prices are valid until 31 December and are qu"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.4286,
+          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2678,
+          "text": "part_number: ELE-9927; description: battery charger 32 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 2348.75; lead_time_days: 15; stock_qty: 12; min_order_qty: 1 part_number: NAV-9519; description: AIS transponder type B; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2038.68; lead_time_days: 42; stock_qty: 10; min_order_qty: 1 part_number: DCK-9911; description: fairlead roller 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1765.6"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2552,
+          "text": "part_number: PMP-8413; description: gear pump DN80; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 802.52; lead_time_days: 17; stock_qty: 0; min_order_qty: 1 part_number: VLV-4175; description: ball valve DN80; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 539.97; lead_time_days: 9; stock_qty: 37; min_order_qty: 1 part_number: HVC-4018; description: compressor contactor 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 2717.44; lead_time"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2548,
+          "text": "part_number: PMP-8960; description: gear pump DN150; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1817.02; lead_time_days: 32; stock_qty: 113; min_order_qty: 1 part_number: VLV-9384; description: check valve DN50; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 243.13; lead_time_days: 23; stock_qty: 6; min_order_qty: 1 part_number: HVC-3417; description: expansion valve 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 513.36; lead_time_"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
+      "topic": "express shipping",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides a cost and delivery time for express shipping outside the EU, which is a specific piece of information about express shipping. Quote: \"Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days. Express shipping is only available for items that are in stock at the supplier.\"",
+      "disagreement": false,
+      "max_score": 0.6126,
+      "supporting_chunks": 3,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.6126,
+          "text": "Anchorline Fleet Supply: Delivery, Warranty and Returns Conditions These conditions apply to all spare parts ordered from the approved suppliers. Standard Delivery Parts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the next port of call. The lead time shown in the catalogue is the number of calendar days between order confirmation and delivery to the warehouse. Delivery to a vessel agent adds 2 calendar days. Standard delivery within the EU is"
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.6007,
+          "text": "t for a flat fee of 120 EUR per shipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days. Express shipping is only available for items that are in stock at the supplier. Receiving and Damage Claims Goods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of delivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted. Warranty Mechanical parts (engine, pump, valve and"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.3164,
+          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2963,
+          "text": "ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices. The discount is applied per purchase order, not per line item. Urgent Orders Orders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the Head of Procurement. Price Validity Catalogue prices are valid until 31 December and are qu"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.2772,
+          "text": "Anchorline Fleet Supply: Supplier Terms and Pricing Agreement This document summarises the commercial terms agreed with the four approved spare-parts suppliers. It applies to all purchase orders raised by Anchorline procurement officers. Approved Suppliers Baltic Marine Parts supplies main engine and auxiliary engine components. Nordhavn Engineering supplies pumps, valves and HVAC components. Kestrel Industrial supplies electrical and navigation equipment. Portside Spares supplies deck equipment"
+        }
+      ],
+      "action": "kept"
+    }
+  ],
+  "blocked": false,
+  "warnings": [
+    "Dropped the assumed refusal of 'sensitive information related to parts and suppliers': the documents cover it (partial; max similarity 0.37, term coverage 0.67) and the requester did not ask for it to be refused."
+  ],
+  "dropped_refusals": [
+    "sensitive information related to parts and suppliers"
+  ],
+  "restored_topics": [
+    "volume discounts",
+    "express shipping"
+  ],
+  "llm_check_prompt": "groundability_check.v1"
+}

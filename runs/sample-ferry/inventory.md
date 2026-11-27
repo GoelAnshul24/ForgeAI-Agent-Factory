@@ -1,4 +1,4 @@
-Folder: C:\Users\chinmay jain\OneDrive\Desktop\forgeai-project\samples\coastal_ferry
+Folder: samples/coastal_ferry
 Usable files: 4 {'txt': 1, 'md': 2, 'csv': 1} | chunks: 47 | chars: 25183
 - maintenance_notes.txt [txt, 5436 B, 8 chunks]
     summary: This document outlines maintenance intervals and procedures for coastal ferry vessels, including engine maintenance, propeller inspections, hull cleaning, and radar checks.

@@ -1,0 +1,62 @@
+{
+  "asked": [
+    {
+      "question": "Who will primarily use this assistant?",
+      "purpose": "audience",
+      "why": ""
+    },
+    {
+      "question": "Should the assistant's tone be formal or friendly, and why?",
+      "purpose": "tone",
+      "why": ""
+    },
+    {
+      "question": "What aspects of the code of conduct should be included in the assistant's responses?",
+      "purpose": "scope",
+      "why": "To ensure the assistant covers all relevant topics as per the brief."
+    },
+    {
+      "question": "What should the assistant refuse to answer regarding sensitive cases?",
+      "purpose": "must_refuse",
+      "why": "To comply with the brief and maintain confidentiality."
+    },
+    {
+      "question": "How should the assistant handle questions about personal matters, such as parental leave?",
+      "purpose": "sensitive",
+      "why": "To provide appropriate and respectful responses."
+    }
+  ],
+  "dropped": [],
+  "answers": [
+    {
+      "question": "Who will primarily use this assistant?",
+      "answer": "The shore-based employees of Meridian Marine Services.",
+      "purpose": "audience",
+      "source": "auto"
+    },
+    {
+      "question": "Should the assistant's tone be formal or friendly, and why?",
+      "answer": "Friendly, to ensure the interaction is clear and approachable.",
+      "purpose": "tone",
+      "source": "auto"
+    },
+    {
+      "question": "What aspects of the code of conduct should be included in the assistant's responses?",
+      "answer": "Conflicts of Interest, Whistleblowing, Confidentiality and Social Media, Purchase Orders, Contracts, Vessel Positions, and Data Protection.",
+      "purpose": "scope",
+      "source": "auto"
+    },
+    {
+      "question": "What should the assistant refuse to answer regarding sensitive cases?",
+      "answer": "Refuse to answer sensitive cases and refer the user to the appropriate human contact.",
+      "purpose": "must_refuse",
+      "source": "auto"
+    },
+    {
+      "question": "How should the assistant handle questions about personal matters, such as parental leave?",
+      "answer": "State that the assistant does not have information on personal matters and refer the user to the appropriate human contact.",
+      "purpose": "sensitive",
+      "source": "auto"
+    }
+  ]
+}

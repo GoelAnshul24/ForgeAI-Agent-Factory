@@ -1,0 +1,150 @@
+{
+  "brief": "Anchorline Fleet Supply wants an assistant for its procurement officers who buy spare parts for the fleet. Officers should be able to look up parts in the catalogue by part number or description and get the unit price, supplier, lead time and stock level, calculate order totals for given quantities including volume discounts, and understand each supplier's payment terms, minimum order values, delivery and express shipping options, warranty periods and the returns process. Answers must be precise and cite their source.",
+  "scope": "The assistant will help procurement officers at Anchorline Fleet Supply look up parts in the catalogue by part number or description, calculate order totals, understand payment terms, minimum order values, delivery options, warranty periods, and the returns process for the parts listed in the parts_catalogue.csv file.",
+  "audience": "Procurement officers at Anchorline Fleet Supply who buy spare parts for the fleet.",
+  "tone": "Formal and professional",
+  "must_answer_topics": [
+    "unit price",
+    "lead time",
+    "stock level",
+    "payment terms",
+    "minimum order value",
+    "delivery options",
+    "warranty period",
+    "returns process",
+    "volume discounts",
+    "express shipping"
+  ],
+  "must_refuse_topics": [],
+  "refuse_reasons": {},
+  "assumptions": [
+    "Assumed answer to 'What is the primary audience for this assistant?': The primary audience for this assistant is the procurement officers at Anchorline Fleet Supply who buy spare parts for the fleet. (The brief specifies that the assistant is for procurement officers, so the audience is clearly defined as these individuals.)",
+    "Assumed answer to 'Should the assistant's tone be formal or conversational?': The assistant's tone should be formal and professional. (The brief does not specify a conversational tone, and a formal tone is appropriate for professional procurement tasks.)",
+    "Assumed answer to 'What are the scope boundaries for the assistant's functionality?': The scope boundaries for the assistant's functionality should include looking up parts by part number or description, calculating order totals, understanding payment terms, minimum order values, delivery options, warranty periods, and the returns process for the parts listed in the parts_catalogue.csv file. (The scope is limited to the information provided in the parts_catalogue.csv and supplier_terms.pdf, which cover the parts and suppliers mentioned in the documents.)",
+    "Assumed answer to 'Are there any specific topics or categories of parts that should be excluded from the assistant's scope?': There are no specific topics or categories of parts that should be excluded from the assistant's scope based on the provided documents. (The documents cover a wide range of parts, and no exclusions are mentioned in the brief or documents.)",
+    "Assumed answer to 'How should the assistant handle sensitive or personal information related to the parts and suppliers?': The assistant should not handle any sensitive or personal information related to the parts and suppliers, as per the brief's instructions to refer users to appropriate human contacts for such matters. (The brief explicitly states that sensitive or individual-specific matters should be referred to human contacts, not answered by the assistant.)",
+    "The assistant will refer users to appropriate human contacts for any sensitive or personal information related to the parts and suppliers.",
+    "Restored subject(s) the brief asks for but the requirements writer dropped: 'volume discounts', 'express shipping'",
+    "Dropped the assumed refusal of 'sensitive information related to parts and suppliers': the documents cover it (partial; max similarity 0.37, term coverage 0.67) and the requester did not ask for it to be refused."
+  ],
+  "clarifying_qa": [
+    {
+      "question": "What is the primary audience for this assistant?",
+      "answer": "The primary audience for this assistant is the procurement officers at Anchorline Fleet Supply who buy spare parts for the fleet.",
+      "purpose": "audience",
+      "source": "auto"
+    },
+    {
+      "question": "Should the assistant's tone be formal or conversational?",
+      "answer": "The assistant's tone should be formal and professional.",
+      "purpose": "tone",
+      "source": "auto"
+    },
+    {
+      "question": "What are the scope boundaries for the assistant's functionality?",
+      "answer": "The scope boundaries for the assistant's functionality should include looking up parts by part number or description, calculating order totals, understanding payment terms, minimum order values, delivery options, warranty periods, and the returns process for the parts listed in the parts_catalogue.csv file.",
+      "purpose": "scope",
+      "source": "auto"
+    },
+    {
+      "question": "Are there any specific topics or categories of parts that should be excluded from the assistant's scope?",
+      "answer": "There are no specific topics or categories of parts that should be excluded from the assistant's scope based on the provided documents.",
+      "purpose": "must_refuse",
+      "source": "auto"
+    },
+    {
+      "question": "How should the assistant handle sensitive or personal information related to the parts and suppliers?",
+      "answer": "The assistant should not handle any sensitive or personal information related to the parts and suppliers, as per the brief's instructions to refer users to appropriate human contacts for such matters.",
+      "purpose": "sensitive",
+      "source": "auto"
+    }
+  ],
+  "groundability_flags": [
+    {
+      "topic": "unit price",
+      "status": "partial",
+      "evidence_sources": [
+        "parts_catalogue.csv",
+        "supplier_terms.pdf"
+      ],
+      "max_score": 0.3419,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.34, term coverage 1.00; LLM: supported (The quote provides the unit price (438.64 EUR) for a specific compressor contactor (HVC-4728) from Nordhavn Engineering, which is directly relevant to the topic of unit price. Quote: \"part_number: HVC-4728; description: compressor contactor 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 438.64;\")"
+    },
+    {
+      "topic": "lead time",
+      "status": "partial",
+      "evidence_sources": [],
+      "max_score": 0.269,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.27, term coverage 1.00 (Lexical rescue to partial: table columns name this topic (parts_catalogue.csv:lead_time_days); answer it from the table. LLM check skipped.)"
+    },
+    {
+      "topic": "stock level",
+      "status": "partial",
+      "evidence_sources": [],
+      "max_score": 0.2888,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.29, term coverage 0.00 (missing: stock, level) (Lexical rescue to partial: table columns name this topic (parts_catalogue.csv:stock_qty); answer it from the table. LLM check skipped.)"
+    },
+    {
+      "topic": "payment terms",
+      "status": "partial",
+      "evidence_sources": [],
+      "max_score": 0.2763,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.28, term coverage 0.50 (missing: terms) (Lexical rescue to partial: the exact topic phrase occurs in the documents. LLM check skipped.)"
+    },
+    {
+      "topic": "minimum order value",
+      "status": "partial",
+      "evidence_sources": [
+        "supplier_terms.pdf"
+      ],
+      "max_score": 0.3798,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.38, term coverage 1.00; LLM: supported (The quote provides specific minimum order values for Baltic Marine Parts and Nordhavn Engineering, which directly answers the question about their minimum order value. Quote: \"Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order val\")"
+    },
+    {
+      "topic": "delivery options",
+      "status": "partial",
+      "evidence_sources": [
+        "delivery_warranty.pdf",
+        "supplier_terms.pdf"
+      ],
+      "max_score": 0.3909,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.39, term coverage 1.00; LLM: partial (The quote provides a specific timeframe for standard delivery within the EU, which is a concrete fact about delivery options. [quote not found in evidence; LLM verdict 'supported' downgraded to 'partial'])"
+    },
+    {
+      "topic": "warranty period",
+      "status": "partial",
+      "evidence_sources": [
+        "delivery_warranty.pdf"
+      ],
+      "max_score": 0.4931,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.49, term coverage 0.50 (missing: period); LLM: supported (The quote provides a specific warranty period of 12 months for mechanical parts, which is a concrete fact about the warranty period. Quote: \"with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and seals, or damage caused by incorrect installation.\")"
+    },
+    {
+      "topic": "returns process",
+      "status": "partial",
+      "evidence_sources": [
+        "delivery_warranty.pdf"
+      ],
+      "max_score": 0.3576,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.36, term coverage 1.00; LLM: supported (The quote provides specific information about the return process duration for unused parts. Quote: \"Returns Unused parts in their original packaging can be returned within 30 days of delivery. Returns require a return authorisation number from the supplier. A restocking fee of 10% of the item value \")"
+    },
+    {
+      "topic": "volume discounts",
+      "status": "partial",
+      "evidence_sources": [
+        "supplier_terms.pdf"
+      ],
+      "max_score": 0.4481,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.45, term coverage 1.00; LLM: supported (The quote provides specific volume discount rates for orders above 2,000 EUR and 10,000 EUR, which is a concrete fact about volume discounts. Quote: \"ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices.\")"
+    }
+  ]
+}

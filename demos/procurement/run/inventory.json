@@ -1,0 +1,93 @@
+{
+  "folder": "demos/procurement/docs",
+  "files": [
+    {
+      "source": "delivery_warranty.pdf",
+      "file_type": "pdf",
+      "size_bytes": 2478,
+      "page_count": 1,
+      "chunk_count": 4,
+      "char_count": 2211,
+      "csv_columns": [],
+      "csv_row_count": null,
+      "summary": "This document outlines delivery, warranty, and returns conditions for spare parts.",
+      "topics": [
+        "Delivery Conditions",
+        "Warranty",
+        "Returns",
+        "Express Shipping",
+        "Damage Claims",
+        "Mechanical Parts Warranty",
+        "Electrical and Navigation Equipment Warranty",
+        "Custom-Made Items"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "parts_catalogue.csv",
+      "file_type": "csv",
+      "size_bytes": 12400,
+      "page_count": null,
+      "chunk_count": 41,
+      "char_count": 30511,
+      "csv_columns": [
+        "part_number",
+        "description",
+        "category",
+        "supplier",
+        "unit_price_eur",
+        "lead_time_days",
+        "stock_qty",
+        "min_order_qty"
+      ],
+      "csv_row_count": 160,
+      "summary": "This document catalogs various parts including valves, HVAC components, electrical equipment, and safety gear.",
+      "topics": [
+        "valves",
+        "HVAC",
+        "electrical",
+        "safety",
+        "main engine",
+        "navigation",
+        "deck",
+        "SCBA cylinders"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "supplier_terms.pdf",
+      "file_type": "pdf",
+      "size_bytes": 2374,
+      "page_count": 1,
+      "chunk_count": 4,
+      "char_count": 2198,
+      "csv_columns": [],
+      "csv_row_count": null,
+      "summary": "This document outlines the terms and conditions for purchasing from four approved suppliers: Baltic Marine Parts, Nordhavn Engineering, Kestrel Industrial, and Portside Spares.",
+      "topics": [
+        "supplier terms",
+        "payment terms",
+        "minimum order values",
+        "volume discounts",
+        "urgent orders",
+        "price validity",
+        "procurement officers",
+        "purchase orders"
+      ],
+      "warnings": []
+    }
+  ],
+  "skipped": [],
+  "by_type": {
+    "pdf": 2,
+    "csv": 1
+  },
+  "total_chunks": 49,
+  "total_chars": 34920,
+  "chunking": {
+    "strategy": "paragraph",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "summary_prompt": "doc_summary.v1"
+}

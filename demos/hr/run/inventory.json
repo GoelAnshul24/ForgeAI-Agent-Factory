@@ -1,0 +1,83 @@
+{
+  "folder": "demos/hr/docs",
+  "files": [
+    {
+      "source": "code_of_conduct.md",
+      "file_type": "md",
+      "size_bytes": 2976,
+      "page_count": null,
+      "chunk_count": 8,
+      "char_count": 2975,
+      "csv_columns": [],
+      "csv_row_count": null,
+      "summary": "The document outlines a comprehensive code of conduct for Meridian Marine Services, covering conflicts of interest, confidentiality, social media usage, and whistleblowing.",
+      "topics": [
+        "Conflicts of Interest",
+        "Whistleblowing",
+        "Confidentiality and Social Media",
+        "Commercial Information",
+        "Purchase Orders",
+        "Contracts",
+        "Vessel Positions",
+        "Data Protection"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "leave_policy.md",
+      "file_type": "md",
+      "size_bytes": 3191,
+      "page_count": null,
+      "chunk_count": 7,
+      "char_count": 3190,
+      "csv_columns": [],
+      "csv_row_count": null,
+      "summary": "This document outlines Meridian Marine Services' leave policies for shore-based employees, including request procedures, parental leave, and unpaid leave.",
+      "topics": [
+        "Leave Policy",
+        "Shore Staff",
+        "Requesting Leave",
+        "Parental Leave",
+        "Unpaid Leave",
+        "Dry-Dock Season",
+        "Paternity Leave",
+        "Adoptive Parents"
+      ],
+      "warnings": []
+    },
+    {
+      "source": "travel_expense_policy.md",
+      "file_type": "md",
+      "size_bytes": 2577,
+      "page_count": null,
+      "chunk_count": 9,
+      "char_count": 2576,
+      "csv_columns": [],
+      "csv_row_count": null,
+      "summary": "This document outlines Meridian Marine Services' business travel and expense policy, including hotel costs, local transport, and travel safety.",
+      "topics": [
+        "Business Travel",
+        "Hotel Costs",
+        "Local Transport",
+        "Mileage Reimbursement",
+        "Travel Safety",
+        "Security Briefing",
+        "Travel Assistance",
+        "Medical Insurance"
+      ],
+      "warnings": []
+    }
+  ],
+  "skipped": [],
+  "by_type": {
+    "md": 3
+  },
+  "total_chunks": 24,
+  "total_chars": 8741,
+  "chunking": {
+    "strategy": "paragraph",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "summary_prompt": "doc_summary.v1"
+}

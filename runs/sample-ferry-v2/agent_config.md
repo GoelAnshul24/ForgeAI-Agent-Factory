@@ -37,7 +37,7 @@ Attached: `csv_lookup`
 - retrieval: top_k 5, similarity floor 0.25
 - rationale: Dominant prose type is md (75% of prose characters across 3 file(s)) -> strategy 'paragraph' because heading/paragraph structure is preserved in this format. Mean prose file length is 7,131 chars -> chunk_size 800 (<3k: 600, <30k: 800, else 1000); overlap 80 (10% of chunk size). CSV files are packed row-by-row regardless of strategy.
 - rationale: Corpus has 47 chunks -> top_k 5 (<20: 4, <300: 5, else 6) to leave room for answers spanning two documents. Chunks below cosine 0.25 are dropped; the agent refuses when its best chunk scores below 0.30, the same threshold the groundability guard used for 'partial' support (calibrated on MiniLM: unrelated queries score below ~0.30).
-- knowledge base: `C:\Users\chinmay jain\OneDrive\Desktop\forgeai-project\samples\coastal_ferry` -> collection `forge_sample-ferry-v2_agent` (sentence-transformers/all-MiniLM-L6-v2)
+- knowledge base: `samples/coastal_ferry` -> collection `forge_sample-ferry-v2_agent` (sentence-transformers/all-MiniLM-L6-v2)
 
 ## Refusal policy
 

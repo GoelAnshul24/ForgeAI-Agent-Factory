@@ -1,0 +1,85 @@
+{
+  "run_id": "demo-procurement",
+  "ok": true,
+  "tools": [
+    "csv_lookup",
+    "calculator"
+  ],
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "attached": true,
+      "reason": "attached because requested topic(s) 'unit price' are answered from CSV data (parts_catalogue.csv); the LLM also proposed it",
+      "evidence": [
+        "topic 'unit price'",
+        "description~parts_catalogue.csv:description",
+        "lead~parts_catalogue.csv:lead_time_days",
+        "number~parts_catalogue.csv:part_number",
+        "order~parts_catalogue.csv:min_order_qty",
+        "part~parts_catalogue.csv value 'Baltic Marine Parts'",
+        "part~parts_catalogue.csv:part_number",
+        "price~parts_catalogue.csv:unit_price_eur",
+        "stock~parts_catalogue.csv:stock_qty",
+        "supplier~parts_catalogue.csv:supplier",
+        "time~parts_catalogue.csv:lead_time_days"
+      ],
+      "llm_proposed": true
+    },
+    {
+      "tool": "calculator",
+      "attached": true,
+      "reason": "attached because the request implies computation ('calculate', 'totals'); added by the validator although the LLM did not propose it",
+      "evidence": [
+        "calculate",
+        "totals"
+      ],
+      "llm_proposed": false
+    },
+    {
+      "tool": "weather",
+      "attached": false,
+      "reason": "rejected because nothing in the brief, the requested topics or the requester's answers mentions weather (a place name alone is not evidence)",
+      "evidence": [],
+      "llm_proposed": false
+    },
+    {
+      "tool": "current_date",
+      "attached": false,
+      "reason": "rejected because no requested answer depends on today's date (no deadlines, expiry, 'today' or days-until wording)",
+      "evidence": [],
+      "llm_proposed": false
+    }
+  ],
+  "llm_tool_proposal": [
+    {
+      "name": "csv_lookup",
+      "reason": "To find the unit price, supplier, lead time, stock level, payment terms, minimum order value, delivery options, warranty period, returns process, volume discounts, and express shipping information for parts in the parts_catalogue.csv table."
+    }
+  ],
+  "persona_source": "llm",
+  "warnings": [],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "indexed_chunks": 67,
+  "collection": "forge_demo-procurement_agent",
+  "prompts": [
+    "system_prompt_writer.v1",
+    "tool_selection.v1"
+  ],
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b"
+  },
+  "usage": {
+    "calls": 16,
+    "failed_calls": 0,
+    "prompt_tokens": 15565,
+    "completion_tokens": 2069,
+    "total_tokens": 17634,
+    "total_latency_s": 480.306
+  },
+  "seconds": 68.8
+}
