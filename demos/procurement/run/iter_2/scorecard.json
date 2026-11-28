@@ -1,7 +1,7 @@
 {
   "iteration": 2,
   "total": 21,
-  "passed": 18,
+  "passed": 19,
   "by_type": {
     "answerable": {
       "total": 12,
@@ -13,11 +13,11 @@
     },
     "edge_case": {
       "total": 3,
-      "passed": 1
+      "passed": 2
     }
   },
   "failures_by_category": {},
-  "mean_score": 0.935,
+  "mean_score": 0.956,
   "pass_threshold": 0.6,
   "by_subtype": {
     "fact": {
@@ -34,7 +34,7 @@
     },
     "false_premise": {
       "total": 1,
-      "passed": 0
+      "passed": 1
     },
     "numeric_lookup": {
       "total": 1,
@@ -42,12 +42,11 @@
     }
   },
   "failure_flags": {
-    "missing_sources": 2,
-    "missing_facts": 2,
-    "ungrounded_claims": 1
+    "missing_sources": 1,
+    "missing_facts": 2
   },
-  "llm_judged_cases": 2,
-  "disagreements": 1,
+  "llm_judged_cases": 1,
+  "disagreements": 0,
   "judge_model": "qwen2.5:3b",
   "agent_model": "qwen2.5:3b",
   "same_model": true,
@@ -61,5 +60,9 @@
     ],
     "judge_model": "qwen2.5:3b",
     "llm_used": true
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "seed": 7
   }
 }

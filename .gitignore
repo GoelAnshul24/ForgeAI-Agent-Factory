@@ -34,3 +34,4 @@ runs/_demo_logs/
 # Development notes (kept locally, not part of the submission)
 CLAUDE.md
 .claude/
+runs/_archive_v2/

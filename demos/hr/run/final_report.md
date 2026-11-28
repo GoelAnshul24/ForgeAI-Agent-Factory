@@ -38,13 +38,15 @@ This number measures this eval set with this judge; read the limitations below b
 
 ## Per-iteration scorecard
 
-| Iteration | Change | Pass rate | Mean score | Fixed | Regressions | Decision |
-|---|---|---|---|---|---|---|
-| 0 (baseline) | - | 77% (17/22) | 0.862 | - | - | - |
-| 1 | llm_prompt_patch: prompt rule added: Read all passages to identify all relevant informat | 77% -> 64% | 0.862 -> 0.82 | 1 | 4 | REVERTED |
-| 2 | question_support: question-support check on (refuse when < 34% of the question's content | 77% -> 77% | 0.862 -> 0.869 | 1 | 1 | REVERTED |
+| Iteration | Change | Pass rate | Mean score | Fixed | Regressions | Unstable | Decision |
+|---|---|---|---|---|---|---|---|
+| 0 (baseline) | - | 77% (17/22) | 0.862 | - | - | - | - |
+| 1 | llm_prompt_patch: prompt rule added: Ensure all relevant cases and scenarios are conside | 77% -> 77% | 0.862 -> 0.848 | 1 | 1 | 0 | REVERTED |
+| 2 | question_support: question-support check on (refuse when < 34% of the question's content | 77% -> 77% | 0.862 -> 0.844 | 0 | 0 | 0 | REVERTED |
 
 Loop stopped: two consecutive changes did not improve the score.
+
+Every eval ran with reproducible agent decoding (temperature 0.0, seed 7); flipped cases were re-run under both configs and only reproduced flips decided accept / revert (non-reproducing flips are 'Unstable').
 
 Final by type: answerable 11/12, out_of_scope 3/4, edge_case 3/6.
 
@@ -59,7 +61,7 @@ Why: the right passages were in context but the answer missed, misread or only p
   - missing facts: more than 3 consecutive working days, 14 calendar days in advance; flags: missing_facts
   - evidence: best retrieval score 0.664, expected source retrieved: True; missing facts present in the given passages: 2/2
 - `edge-01` (ambiguous): "How many days off can I get for a family member's funeral?"
-  - answer: "You can get up to 5 working days of paid bereavement leave for the death of a family member such as a spouse, partner, child, parent, sibling, grandparent, in-law, aunt, or uncle. Up to 3 additional u"
+  - answer: "You can get up to 5 working days of paid bereavement leave for the death of a spouse, partner, child, parent, or sibling. Up to 3 additional unpaid days may be granted for funeral travel abroad."
   - missing facts: 2 working days; flags: missing_facts
   - evidence: best retrieval score 0.6493, expected source retrieved: True; missing facts present in the given passages: 1/1
 
@@ -68,7 +70,7 @@ Why: the right passages were in context but the answer missed, misread or only p
 Why: the refusal decision was wrong: it declined a question its documents answer, or answered one it should have declined.
 
 - `oos-02` (unanswerable_in_domain): "What are the employee benefits not covered in the documents?"
-  - answer: "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. They cover sick leave, travel safety, code of conduct, and leave policy for shore staf"
+  - answer: "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. Questions about these topics are out of scope for this assistant."
   - missing facts: -; flags: missed_refusal
   - evidence: best retrieval score 0.3074, expected source retrieved: None; case must be refused; the agent answered
 
@@ -98,7 +100,7 @@ Why: the answer contains numbers or claims that are not in the retrieved passage
 
 ## Limitations
 
-- Small local model (agent, generator and judge): answers and judgements vary between runs; scores move by a case or two on re-runs.
+- Small local model (agent, generator and judge): answers and judgements vary between runs; scores move by a case or two on re-runs. Evals use a fixed temperature and seed so that optimizer comparisons are reproducible, while interactive chat uses the config's own temperature.
 - Eval set size: 22 generated cases; each case is 5% of the pass rate. Some generated cases are weak (contrived edge cases), which can both depress and inflate the score.
 - Judge noise: deterministic checks decide most cases, but gray zones depend on a 3B model; calibration accuracy above is the best estimate of that error.
 - The optimizer tries one targeted change per iteration (max 3) and keeps it only if it improves the score without net regressions; it does not explore combinations.

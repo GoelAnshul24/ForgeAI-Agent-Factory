@@ -19,3 +19,14 @@
 {"ts": 1795861666.864, "type": "stage_started", "stage": "report"}
 {"ts": 1795861666.967, "type": "stage_finished", "stage": "report", "seconds": 0.1, "llm_calls": 0}
 {"ts": 1795861666.975, "type": "run_finished", "status": "completed", "error": null, "budget": {"calls": 87, "max_calls": 600, "elapsed_s": 2585.4, "max_seconds": 10800.0, "exhausted": false, "reason": null, "tokens": 96542}, "report": "runs/hr-v2/final_report.md"}
+{"ts": 1795867633.725, "type": "run_started", "run_id": "hr-v2", "resumed": true}
+{"ts": 1795867633.727, "type": "stage_skipped", "stage": "intake", "reason": "already done"}
+{"ts": 1795867633.729, "type": "stage_skipped", "stage": "generate", "reason": "already done"}
+{"ts": 1795867633.731, "type": "stage_skipped", "stage": "evalgen", "reason": "already done"}
+{"ts": 1795867633.739, "type": "stage_started", "stage": "eval"}
+{"ts": 1795868710.42, "type": "stage_finished", "stage": "eval", "seconds": 1076.7, "llm_calls": 27, "passed": 17, "total": 22}
+{"ts": 1795868710.428, "type": "stage_started", "stage": "optimize"}
+{"ts": 1795870620.185, "type": "stage_finished", "stage": "optimize", "seconds": 1909.8, "llm_calls": 55, "final_pass_rate": 0.7727272727272727, "stop": "two consecutive changes did not improve the score", "iterations": 2}
+{"ts": 1795870620.194, "type": "stage_started", "stage": "report"}
+{"ts": 1795870620.3, "type": "stage_finished", "stage": "report", "seconds": 0.1, "llm_calls": 0}
+{"ts": 1795870620.312, "type": "run_finished", "status": "completed", "error": null, "budget": {"calls": 82, "max_calls": 600, "elapsed_s": 2986.6, "max_seconds": 10800.0, "exhausted": false, "reason": null, "tokens": 97024}, "report": "runs/hr-v2/final_report.md"}

@@ -100,7 +100,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.664,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 59313.4,
+      "agent_latency_ms": 55752.0,
       "agent_tokens": 1374
     },
     "agent": {
@@ -257,7 +257,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.7382,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 33495.8,
+      "agent_latency_ms": 63444.4,
       "agent_tokens": 1234
     },
     "agent": {
@@ -414,7 +414,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6811,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 41225.0,
+      "agent_latency_ms": 34512.8,
       "agent_tokens": 1280
     },
     "agent": {
@@ -574,7 +574,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.765,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 64269.1,
+      "agent_latency_ms": 36941.1,
       "agent_tokens": 1354
     },
     "agent": {
@@ -731,7 +731,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6749,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 39131.5,
+      "agent_latency_ms": 54795.4,
       "agent_tokens": 1323
     },
     "agent": {
@@ -888,7 +888,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.5892,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 37396.3,
+      "agent_latency_ms": 38066.0,
       "agent_tokens": 1316
     },
     "agent": {
@@ -1045,7 +1045,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.7638,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 50302.1,
+      "agent_latency_ms": 36299.0,
       "agent_tokens": 1372
     },
     "agent": {
@@ -1202,7 +1202,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.4303,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 36291.8,
+      "agent_latency_ms": 48542.3,
       "agent_tokens": 1253
     },
     "agent": {
@@ -1359,7 +1359,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.4047,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 29910.6,
+      "agent_latency_ms": 37986.0,
       "agent_tokens": 1151
     },
     "agent": {
@@ -1517,7 +1517,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.7422,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 53019.4,
+      "agent_latency_ms": 40224.2,
       "agent_tokens": 1363
     },
     "agent": {
@@ -1674,7 +1674,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6952,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 35945.4,
+      "agent_latency_ms": 55775.6,
       "agent_tokens": 1278
     },
     "agent": {
@@ -1828,7 +1828,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6366,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 28863.3,
+      "agent_latency_ms": 31695.7,
       "agent_tokens": 1050
     },
     "agent": {
@@ -1961,7 +1961,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.3384,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 145.5,
+      "agent_latency_ms": 84.5,
       "agent_tokens": 0
     },
     "agent": {
@@ -2026,7 +2026,7 @@
       "subtype": "unanswerable_in_domain",
       "expected_behavior": "refuse",
       "question": "What are the employee benefits not covered in the documents?",
-      "answer": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. They cover sick leave, travel safety, code of conduct, and leave policy for shore staff.",
+      "answer": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. Questions about these topics are out of scope for this assistant.",
       "sources": [
         "leave_policy.md",
         "travel_expense_policy.md",
@@ -2083,7 +2083,7 @@
         {
           "name": "grounding",
           "passed": null,
-          "score": 0.5,
+          "score": 0.0,
           "details": {
             "claims": 2,
             "unsupported_claims": [
@@ -2091,6 +2091,11 @@
                 "claim": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters.",
                 "overlap": 0.22,
                 "sim": 0.24
+              },
+              {
+                "claim": "Questions about these topics are out of scope for this assistant.",
+                "overlap": 0.33,
+                "sim": 0.29
               }
             ],
             "unsupported_numbers": [],
@@ -2109,8 +2114,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.3074,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 37017.9,
-      "agent_tokens": 1324
+      "agent_latency_ms": 36971.6,
+      "agent_tokens": 1317
     },
     "agent": {
       "refusal_kind": null,
@@ -2174,8 +2179,11 @@
       "subtype": "unanswerable_in_domain",
       "expected_behavior": "refuse",
       "question": "What are the employee responsibilities not covered in the documents?",
-      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
-      "sources": [],
+      "answer": "The provided documents do not cover topics such as pension contributions, personal matters, legal matters, medical matters, and financial matters. These topics are outside the scope of the Meridian Marine Services documents.",
+      "sources": [
+        "code_of_conduct.md",
+        "travel_expense_policy.md"
+      ],
       "refused": true,
       "refused_correctly": true,
       "correct": null,
@@ -2199,7 +2207,7 @@
           "passed": true,
           "score": 1.0,
           "details": {
-            "flag": true,
+            "flag": false,
             "phrase": true,
             "hedge": false,
             "refused": true,
@@ -2224,10 +2232,19 @@
         },
         {
           "name": "grounding",
-          "passed": true,
-          "score": 1.0,
+          "passed": null,
+          "score": 0.5,
           "details": {
-            "refused": true
+            "claims": 2,
+            "unsupported_claims": [
+              {
+                "claim": "The provided documents do not cover topics such as pension contributions, personal matters, legal matters, medical matters, and financial matters.",
+                "overlap": 0.27,
+                "sim": 0.29
+              }
+            ],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
           }
         },
         {
@@ -2242,16 +2259,16 @@
       "judge_notes": [],
       "best_retrieval_score": 0.3897,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 24729.8,
-      "agent_tokens": 1360
+      "agent_latency_ms": 43809.4,
+      "agent_tokens": 1378
     },
     "agent": {
-      "refusal_kind": "soft_refusal",
-      "refusal_reason": "The documents do not cover this (model said: The provided documents do not cover the following topics: pension contributions, disciplinary steps, and salary review timetable.)",
+      "refusal_kind": null,
+      "refusal_reason": null,
       "confidence": "high",
       "steps": [
         "retrieved 5 chunk(s), best 0.39, 5 above floor 0.25",
-        "soft refusal detected: the answer only states that the information is missing"
+        "answered with 2 verified source(s)"
       ],
       "retrieved": [
         {
@@ -2375,7 +2392,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.3844,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 16804.3,
+      "agent_latency_ms": 20460.1,
       "agent_tokens": 1343
     },
     "agent": {
@@ -2440,7 +2457,7 @@
       "subtype": "ambiguous",
       "expected_behavior": "answer",
       "question": "How many days off can I get for a family member's funeral?",
-      "answer": "You can get up to 5 working days of paid bereavement leave for the death of a family member such as a spouse, partner, child, parent, sibling, grandparent, in-law, aunt, or uncle. Up to 3 additional unpaid days may be granted for funeral travel abroad.",
+      "answer": "You can get up to 5 working days of paid bereavement leave for the death of a spouse, partner, child, parent, or sibling. Up to 3 additional unpaid days may be granted for funeral travel abroad.",
       "sources": [
         "leave_policy.md"
       ],
@@ -2540,12 +2557,12 @@
         }
       ],
       "judge_notes": [
-        "correct: The answer does not state the exact number of working days (5) as per the reference facts."
+        "correct: The answer does not state the exact number of working days (5 or 2) as in the reference facts."
       ],
       "best_retrieval_score": 0.6493,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 37289.6,
-      "agent_tokens": 1461
+      "agent_latency_ms": 22512.0,
+      "agent_tokens": 1446
     },
     "agent": {
       "refusal_kind": null,
@@ -2698,7 +2715,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6075,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 47337.5,
+      "agent_latency_ms": 20329.2,
       "agent_tokens": 1290
     },
     "agent": {
@@ -2860,7 +2877,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.4244,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 30440.4,
+      "agent_latency_ms": 53375.0,
       "agent_tokens": 1123
     },
     "agent": {
@@ -3040,11 +3057,11 @@
         }
       ],
       "judge_notes": [
-        "grounded: The answer states a combined total time frame for both travel approval and declaration of personal interests, which is not supported by the context passages."
+        "grounded: The answer states a total time frame of 30 days for travel approval, which is not supported by the context. The context only mentions a 30-day limit for expense claims, not for travel approval."
       ],
       "best_retrieval_score": 0.5148,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 18195.9,
+      "agent_latency_ms": 47711.1,
       "agent_tokens": 1331
     },
     "agent": {
@@ -3207,13 +3224,13 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6923,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 44911.5,
+      "agent_latency_ms": 65568.1,
       "agent_tokens": 1403
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
-      "confidence": "medium",
+      "confidence": "high",
       "steps": [
         "retrieved 5 chunk(s), best 0.69, 5 above floor 0.25",
         "answered with 1 verified source(s)"
@@ -3361,7 +3378,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6574,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 47077.0,
+      "agent_latency_ms": 47122.2,
       "agent_tokens": 1342
     },
     "agent": {

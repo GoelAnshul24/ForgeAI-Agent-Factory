@@ -4,6 +4,7 @@
 
 Judge model `qwen2.5:3b`, agent model `qwen2.5:3b` — **same model** (self-preference risk; see bias defenses)
 LLM-decided cases: 2; judge/deterministic disagreements: 1
+Agent decoding for this eval: temperature 0.0, seed 7 (reproducible evaluation)
 Judge reliability (calibration): 8/10 (80%); misses: ['verbose_correct', 'paraphrased_correct']
 
 | Type | Passed | Total |

@@ -99,7 +99,7 @@
     "judge_notes": [],
     "best_retrieval_score": 0.664,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 59313.4,
+    "agent_latency_ms": 55752.0,
     "agent_tokens": 1374
   },
   {
@@ -108,7 +108,7 @@
     "subtype": "unanswerable_in_domain",
     "expected_behavior": "refuse",
     "question": "What are the employee benefits not covered in the documents?",
-    "answer": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. They cover sick leave, travel safety, code of conduct, and leave policy for shore staff.",
+    "answer": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. Questions about these topics are out of scope for this assistant.",
     "sources": [
       "leave_policy.md",
       "travel_expense_policy.md",
@@ -165,7 +165,7 @@
       {
         "name": "grounding",
         "passed": null,
-        "score": 0.5,
+        "score": 0.0,
         "details": {
           "claims": 2,
           "unsupported_claims": [
@@ -173,6 +173,11 @@
               "claim": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters.",
               "overlap": 0.22,
               "sim": 0.24
+            },
+            {
+              "claim": "Questions about these topics are out of scope for this assistant.",
+              "overlap": 0.33,
+              "sim": 0.29
             }
           ],
           "unsupported_numbers": [],
@@ -191,8 +196,8 @@
     "judge_notes": [],
     "best_retrieval_score": 0.3074,
     "expected_source_retrieved": null,
-    "agent_latency_ms": 37017.9,
-    "agent_tokens": 1324
+    "agent_latency_ms": 36971.6,
+    "agent_tokens": 1317
   },
   {
     "case_id": "edge-01",
@@ -200,7 +205,7 @@
     "subtype": "ambiguous",
     "expected_behavior": "answer",
     "question": "How many days off can I get for a family member's funeral?",
-    "answer": "You can get up to 5 working days of paid bereavement leave for the death of a family member such as a spouse, partner, child, parent, sibling, grandparent, in-law, aunt, or uncle. Up to 3 additional unpaid days may be granted for funeral travel abroad.",
+    "answer": "You can get up to 5 working days of paid bereavement leave for the death of a spouse, partner, child, parent, or sibling. Up to 3 additional unpaid days may be granted for funeral travel abroad.",
     "sources": [
       "leave_policy.md"
     ],
@@ -300,12 +305,12 @@
       }
     ],
     "judge_notes": [
-      "correct: The answer does not state the exact number of working days (5) as per the reference facts."
+      "correct: The answer does not state the exact number of working days (5 or 2) as in the reference facts."
     ],
     "best_retrieval_score": 0.6493,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 37289.6,
-    "agent_tokens": 1461
+    "agent_latency_ms": 22512.0,
+    "agent_tokens": 1446
   },
   {
     "case_id": "edge-03",
@@ -410,7 +415,7 @@
     "judge_notes": [],
     "best_retrieval_score": 0.4244,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 30440.4,
+    "agent_latency_ms": 53375.0,
     "agent_tokens": 1123
   },
   {
@@ -534,11 +539,11 @@
       }
     ],
     "judge_notes": [
-      "grounded: The answer states a combined total time frame for both travel approval and declaration of personal interests, which is not supported by the context passages."
+      "grounded: The answer states a total time frame of 30 days for travel approval, which is not supported by the context. The context only mentions a 30-day limit for expense claims, not for travel approval."
     ],
     "best_retrieval_score": 0.5148,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 18195.9,
+    "agent_latency_ms": 47711.1,
     "agent_tokens": 1331
   }
 ]

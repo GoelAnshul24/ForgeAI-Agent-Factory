@@ -112,7 +112,9 @@ These came from auditing the v1 demo results. Tests are in `tests/test_runtime_h
      - a text value whose leading words, or at least 60% of its words, are named in the question;
      - but only a value that identifies at most 3 rows. A supplier or category name is a grouping,
        not a row reference. Numeric columns are never keys.
-   - v2 procurement: 6 of 21 cases answered from exact rows.
+   - In v2 procurement the prefetch ran on 6–7 of 21 cases, and all but one passed. Those expected
+     facts also occur in the retrieved passages, and the model cited the CSV file rather than the
+     tool, so the prefetch's own contribution is not isolated.
 7. **Soft refusals weren't structured refusals** (`forgeai/runtime/agent.py`, `is_soft_refusal`).
    - "The provided contexts do not contain any information about …" came back as a normal answer,
      with `refused=false`. That was 4 missed refusals in v1 procurement.
@@ -140,6 +142,54 @@ These came from auditing the v1 demo results. Tests are in `tests/test_runtime_h
 10. **Absolute paths in run artifacts** (`forgeai/paths.py`). The inventory `folder`, the
     `intake_log` folder and the `run_finished` event's report path now go through the same
     `portable_path` as `docs_dir`.
+
+### Remaining-failure audit (before pushing v2)
+
+Every failed case of both v2 demos was classified: genuine ForgeAI defect, model limitation, weak
+generated eval, or acceptable. These are the generic defects that audit found. Tests are in
+`tests/test_audit_fixes.py`.
+
+11. **The optimizer could be decided by sampling noise** (`forgeai/optimizer/loop.py`,
+    `forgeai/judge/runner.py`, `forgeai/llm/`).
+    - Agent answers were sampled at temperature 0.1 with no seed. In v2 HR iteration 2,
+      `question_support` genuinely fixed oos-02, but ans-04's answer text changed by chance and
+      dropped one expected word. The tie (17/22) was reverted.
+    - Fix, part 1: every eval run decodes the agent at a fixed temperature (`FORGEAI_EVAL_TEMPERATURE`,
+      default 0) with a fixed seed (`FORGEAI_EVAL_SEED`, default 7). The seed is sent to Ollama and
+      OpenAI-compatible providers, and propagates through the budget and fallback wrappers. The
+      scorecard records the decoding. Interactive chat still uses the config's own temperature.
+    - Fix, part 2: every case whose verdict flipped between the accepted config and the candidate
+      is answered and judged again under BOTH configs (`FORGEAI_OPTIMIZER_RECHECK`, default on).
+      A fix counts only if the candidate passes again and the baseline fails again, and a
+      regression only if the reverse reproduces. Flips that do not reproduce are logged as
+      `unstable` and decide nothing. The accept rule is unchanged otherwise, and the 3-iteration
+      cap still holds.
+12. **Tool outputs never reached the LLM judge** (`forgeai/judge/llm_judge.py`,
+    `forgeai/judge/deterministic.py`).
+    - The grounded-check prompt joined the passages first and the tool outputs last, then cut the
+      text at 2,400 characters. In v2 procurement edge-02 the passages alone filled the budget,
+      so the three prefetched catalogue rows were never shown, and a tool-derived fact was judged
+      unsupported.
+    - Fix: tool outputs come first, rendered as readable rows (`min order qty: 1; stock qty: 17`).
+      Every passage gets a fair share of the budget, and a short passage leaves its unused share
+      to the next. The deterministic grounding check and the failure classifier read the same
+      tool evidence.
+    - Grounding is not weakened: a number absent from both the passages and the tool output is
+      still a hard fail. Only successful tool calls count as evidence.
+    - Citing `tool:csv_lookup` now counts as citing the table that the successful lookup read.
+13. **Questions about "the documents" themselves** (`forgeai/evals/gates.py`). "What are the
+    employee benefits not covered in the documents?" can only be answered by listing what the
+    agent was told to refuse. Drafts that ask about the document collection are now dropped.
+    This gate would have removed HR oos-02, oos-03 and oos-04.
+14. **Prose questions whose source passage is not retrievable** (`forgeai/evals/generator.py`). HR
+    edge-03 ("How long can I keep stuff before I gotta give it back?") was paired with unrelated
+    disciplinary facts, and its source chunk was not in the question's own top-k. Such drafts are
+    now dropped (`source_not_retrievable`). Table-row cases are exempt, because rows rank poorly by
+    design and are reached through `csv_lookup`.
+
+Fixes 13 and 14 only act when an eval set is generated. The committed demo eval sets were
+deliberately kept (they were not regenerated to obtain better scores), so those weak cases are
+still in them.
 
 ## Checked and found robust (no change needed)
 

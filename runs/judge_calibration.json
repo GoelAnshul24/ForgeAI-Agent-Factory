@@ -9,7 +9,7 @@
   "llm_used": true,
   "judge_model": "qwen2.5:3b",
   "llm_calls": 9,
-  "seconds": 96.3,
+  "seconds": 98.4,
   "rows": [
     {
       "label": "short_correct",

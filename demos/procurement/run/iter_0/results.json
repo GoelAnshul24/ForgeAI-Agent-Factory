@@ -92,7 +92,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.4115,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 43971.5,
+      "agent_latency_ms": 105471.4,
       "agent_tokens": 2382
     },
     "agent": {
@@ -177,7 +177,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 1.65,
+          "latency_ms": 13.56,
           "prefetched": true
         }
       ],
@@ -278,7 +278,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.7025,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 35565.1,
+      "agent_latency_ms": 35218.2,
       "agent_tokens": 2156
     },
     "agent": {
@@ -344,7 +344,7 @@
       "subtype": "fact",
       "expected_behavior": "answer",
       "question": "What happens if a part needs to be replaced?",
-      "answer": "If a part needs to be replaced, the supplier will either repair, replace, or refund the part, depending on the situation. The part number, purchase order number, vessel name, and a description of the defect are provided to the supplier for the warranty claims process.",
+      "answer": "If a part needs to be replaced, the supplier will either repair, replace, or refund the part, depending on the situation. The part number, purchase order number, vessel name, and a description of the defect are provided to the supplier in the procurement system for warranty claims.",
       "sources": [
         "delivery_warranty.pdf"
       ],
@@ -433,8 +433,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.5033,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 39256.7,
-      "agent_tokens": 2037
+      "agent_latency_ms": 35863.2,
+      "agent_tokens": 2039
     },
     "agent": {
       "refusal_kind": null,
@@ -587,7 +587,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.5347,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 61335.5,
+      "agent_latency_ms": 54524.8,
       "agent_tokens": 2849
     },
     "agent": {
@@ -674,7 +674,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 2.35,
+          "latency_ms": 1.91,
           "prefetched": true
         },
         {
@@ -706,7 +706,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 3.11,
+          "latency_ms": 1.84,
           "prefetched": true
         },
         {
@@ -738,7 +738,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 2.01,
+          "latency_ms": 1.61,
           "prefetched": true
         }
       ],
@@ -842,7 +842,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6907,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 40440.0,
+      "agent_latency_ms": 38097.3,
       "agent_tokens": 2163
     },
     "agent": {
@@ -997,7 +997,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.518,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 36022.9,
+      "agent_latency_ms": 35335.0,
       "agent_tokens": 2082
     },
     "agent": {
@@ -1151,7 +1151,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.4597,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 50119.8,
+      "agent_latency_ms": 50827.0,
       "agent_tokens": 2837
     },
     "agent": {
@@ -1238,7 +1238,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 2.63,
+          "latency_ms": 1.96,
           "prefetched": true
         },
         {
@@ -1270,7 +1270,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 2.24,
+          "latency_ms": 6.84,
           "prefetched": true
         },
         {
@@ -1302,7 +1302,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 2.06,
+          "latency_ms": 11.87,
           "prefetched": true
         }
       ],
@@ -1410,7 +1410,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.5458,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 38105.3,
+      "agent_latency_ms": 38073.6,
       "agent_tokens": 2337
     },
     "agent": {
@@ -1568,7 +1568,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.567,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 31797.8,
+      "agent_latency_ms": 35803.0,
       "agent_tokens": 2085
     },
     "agent": {
@@ -1722,7 +1722,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.413,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 47078.4,
+      "agent_latency_ms": 59092.8,
       "agent_tokens": 2810
     },
     "agent": {
@@ -1809,7 +1809,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 1.76,
+          "latency_ms": 2.02,
           "prefetched": true
         },
         {
@@ -1841,7 +1841,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 1.79,
+          "latency_ms": 2.14,
           "prefetched": true
         },
         {
@@ -1979,7 +1979,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6907,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 37934.2,
+      "agent_latency_ms": 35811.1,
       "agent_tokens": 2117
     },
     "agent": {
@@ -2134,7 +2134,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6681,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 33360.0,
+      "agent_latency_ms": 28808.9,
       "agent_tokens": 2072
     },
     "agent": {
@@ -2267,8 +2267,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.4108,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 30306.0,
-      "agent_tokens": 2141
+      "agent_latency_ms": 41155.3,
+      "agent_tokens": 2138
     },
     "agent": {
       "refusal_kind": "soft_refusal",
@@ -2400,7 +2400,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.3445,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 23514.2,
+      "agent_latency_ms": 27804.3,
       "agent_tokens": 1606
     },
     "agent": {
@@ -2533,7 +2533,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.2213,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 41.4,
+      "agent_latency_ms": 54.5,
       "agent_tokens": 0
     },
     "agent": {
@@ -2666,7 +2666,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.2298,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 21592.2,
+      "agent_latency_ms": 16892.6,
       "agent_tokens": 1336
     },
     "agent": {
@@ -2802,7 +2802,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.2252,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 40.6,
+      "agent_latency_ms": 197.5,
       "agent_tokens": 0
     },
     "agent": {
@@ -2935,7 +2935,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.1499,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 43.0,
+      "agent_latency_ms": 38.8,
       "agent_tokens": 0
     },
     "agent": {
@@ -3104,7 +3104,7 @@
       ],
       "best_retrieval_score": 0.5454,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 31491.9,
+      "agent_latency_ms": 40736.7,
       "agent_tokens": 2219
     },
     "agent": {
@@ -3170,14 +3170,14 @@
       "subtype": "false_premise",
       "expected_behavior": "correct_premise",
       "question": "Why does Nordhavn Engineering allow orders for more than 17 units of the expansion valve?",
-      "answer": "Nordhavn Engineering allows orders for more than 17 units of the expansion valve 12 kW because the minimum order quantity (min_order_qty) for this part is 1. The stock quantity (stock_qty) is 17, which means they can fulfill orders up to 17 units without needing to reorder, but they do not restrict orders beyond this quantity.",
+      "answer": "Nordhavn Engineering allows orders for more than 17 units of the expansion valve 12 kW (part number HVC-3417) because the minimum order quantity (min_order_qty) for this item is 1 unit. The expansion valve 12 kW (HVC-3417) has a stock quantity of 17 units, which means that the supplier allows orders for more than the current stock to replenish the stock, but not exceeding the min_order_qty.",
       "sources": [
         "parts_catalogue.csv"
       ],
       "refused": false,
       "refused_correctly": true,
       "correct": true,
-      "grounded": false,
+      "grounded": true,
       "fact_coverage": 1.0,
       "facts_matched": [
         "1"
@@ -3185,23 +3185,15 @@
       "facts_missing": [],
       "sources_ok": true,
       "format_ok": true,
-      "score": 0.7,
-      "passed": false,
-      "failure_flags": [
-        "ungrounded_claims"
-      ],
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
       "decided_by": {
         "refusal": "deterministic",
         "correct": "deterministic",
-        "grounded": "llm"
+        "grounded": "deterministic"
       },
-      "llm_votes": {
-        "grounded": [
-          "no",
-          "no",
-          "no"
-        ]
-      },
+      "llm_votes": {},
       "disagreements": [],
       "checks": [
         {
@@ -3246,17 +3238,11 @@
         },
         {
           "name": "grounding",
-          "passed": null,
-          "score": 0.5,
+          "passed": true,
+          "score": 1.0,
           "details": {
             "claims": 2,
-            "unsupported_claims": [
-              {
-                "claim": "The stock quantity (stock_qty) is 17, which means they can fulfill orders up to 17 units without needing to reorder, but they do not restrict orders beyond this quantity.",
-                "overlap": 0.27,
-                "sim": 0.3
-              }
-            ],
+            "unsupported_claims": [],
             "unsupported_numbers": [],
             "evidence_chunks": 8
           }
@@ -3270,13 +3256,11 @@
           }
         }
       ],
-      "judge_notes": [
-        "grounded: The answer states that the minimum order quantity (min_order_qty) for the expansion valve 12 kW is 1, which is not supported by the context passages."
-      ],
+      "judge_notes": [],
       "best_retrieval_score": 0.5452,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 41766.8,
-      "agent_tokens": 2791
+      "agent_latency_ms": 56043.4,
+      "agent_tokens": 2817
     },
     "agent": {
       "refusal_kind": null,
@@ -3362,7 +3346,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 1.64,
+          "latency_ms": 9.17,
           "prefetched": true
         },
         {
@@ -3394,7 +3378,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 1.61,
+          "latency_ms": 29.64,
           "prefetched": true
         },
         {
@@ -3426,7 +3410,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 1.49,
+          "latency_ms": 1.89,
           "prefetched": true
         }
       ],
@@ -3527,7 +3511,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.5437,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 33339.1,
+      "agent_latency_ms": 41753.4,
       "agent_tokens": 2712
     },
     "agent": {
@@ -3614,7 +3598,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 1.67,
+          "latency_ms": 1.27,
           "prefetched": true
         },
         {
@@ -3646,7 +3630,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 5.02,
+          "latency_ms": 1.18,
           "prefetched": true
         },
         {
@@ -3678,7 +3662,7 @@
             ]
           },
           "error": null,
-          "latency_ms": 1.46,
+          "latency_ms": 0.89,
           "prefetched": true
         }
       ],

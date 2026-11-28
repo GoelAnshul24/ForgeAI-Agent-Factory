@@ -1,11 +1,11 @@
 {
   "iteration": 1,
   "total": 22,
-  "passed": 14,
+  "passed": 17,
   "by_type": {
     "answerable": {
       "total": 12,
-      "passed": 8
+      "passed": 11
     },
     "out_of_scope": {
       "total": 4,
@@ -17,12 +17,12 @@
     }
   },
   "failures_by_category": {},
-  "mean_score": 0.82,
+  "mean_score": 0.848,
   "pass_threshold": 0.6,
   "by_subtype": {
     "fact": {
       "total": 12,
-      "passed": 8
+      "passed": 11
     },
     "refuse_topic": {
       "total": 1,
@@ -46,12 +46,13 @@
     }
   },
   "failure_flags": {
-    "missing_facts": 7,
+    "missing_facts": 3,
+    "format_violation": 1,
     "missed_refusal": 1,
     "missing_sources": 2,
-    "ungrounded_claims": 1
+    "wrongful_refusal": 1
   },
-  "llm_judged_cases": 4,
+  "llm_judged_cases": 1,
   "disagreements": 0,
   "judge_model": "qwen2.5:3b",
   "agent_model": "qwen2.5:3b",
@@ -66,5 +67,9 @@
     ],
     "judge_model": "qwen2.5:3b",
     "llm_used": true
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "seed": 7
   }
 }

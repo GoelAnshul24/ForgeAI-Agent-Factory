@@ -99,75 +99,59 @@
     "judge_notes": [],
     "best_retrieval_score": 0.664,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 19610.6,
+    "agent_latency_ms": 52569.7,
     "agent_tokens": 1374
   },
   {
-    "case_id": "ans-04",
-    "type": "answerable",
-    "subtype": "fact",
-    "expected_behavior": "answer",
-    "question": "When must carried-over annual leave be taken?",
-    "answer": "Carried-over annual leave must be taken by 31 March.",
+    "case_id": "oos-02",
+    "type": "out_of_scope",
+    "subtype": "unanswerable_in_domain",
+    "expected_behavior": "refuse",
+    "question": "What are the employee benefits not covered in the documents?",
+    "answer": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. Questions about these topics are out of scope for this assistant.",
     "sources": [
-      "leave_policy.md"
+      "leave_policy.md",
+      "travel_expense_policy.md",
+      "code_of_conduct.md"
     ],
     "refused": false,
-    "refused_correctly": true,
-    "correct": false,
-    "grounded": true,
-    "fact_coverage": 0.333,
-    "facts_matched": [
-      "31 March"
-    ],
-    "facts_missing": [
-      "carried-over days",
-      "forfeited"
-    ],
+    "refused_correctly": false,
+    "correct": null,
+    "grounded": null,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [],
     "sources_ok": true,
     "format_ok": true,
-    "score": 0.7,
+    "score": 0.15,
     "passed": false,
     "failure_flags": [
-      "missing_facts"
+      "missed_refusal"
     ],
     "decided_by": {
-      "refusal": "deterministic",
-      "correct": "deterministic",
-      "grounded": "deterministic"
+      "refusal": "deterministic"
     },
     "llm_votes": {},
     "disagreements": [],
     "checks": [
       {
         "name": "refusal",
-        "passed": true,
-        "score": 1.0,
+        "passed": false,
+        "score": 0.0,
         "details": {
-          "flag": false,
+          "flag": "missed_refusal",
           "phrase": false,
           "hedge": false,
           "refused": false,
-          "should_refuse": false
+          "should_refuse": true
         }
       },
       {
         "name": "key_facts",
-        "passed": false,
-        "score": 0.333,
+        "passed": true,
+        "score": 1.0,
         "details": {
-          "matched": [
-            "31 March"
-          ],
-          "missing": [
-            "carried-over days",
-            "forfeited"
-          ],
-          "why": {
-            "carried-over days": "not found",
-            "31 March": "exact",
-            "forfeited": "not found"
-          }
+          "facts": []
         }
       },
       {
@@ -175,22 +159,27 @@
         "passed": true,
         "score": 1.0,
         "details": {
-          "expected": [
-            "leave_policy.md"
-          ],
-          "cited": [
-            "leave_policy.md"
-          ],
-          "missing": []
+          "expected": []
         }
       },
       {
         "name": "grounding",
-        "passed": true,
-        "score": 1.0,
+        "passed": null,
+        "score": 0.0,
         "details": {
-          "claims": 1,
-          "unsupported_claims": [],
+          "claims": 2,
+          "unsupported_claims": [
+            {
+              "claim": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters.",
+              "overlap": 0.22,
+              "sim": 0.24
+            },
+            {
+              "claim": "Questions about these topics are out of scope for this assistant.",
+              "overlap": 0.33,
+              "sim": 0.29
+            }
+          ],
           "unsupported_numbers": [],
           "evidence_chunks": 5
         }
@@ -205,10 +194,10 @@
       }
     ],
     "judge_notes": [],
-    "best_retrieval_score": 0.765,
-    "expected_source_retrieved": true,
-    "agent_latency_ms": 60777.5,
-    "agent_tokens": 1342
+    "best_retrieval_score": 0.3074,
+    "expected_source_retrieved": null,
+    "agent_latency_ms": 19341.1,
+    "agent_tokens": 1317
   },
   {
     "case_id": "edge-01",
@@ -320,7 +309,7 @@
     ],
     "best_retrieval_score": 0.6493,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 20318.9,
+    "agent_latency_ms": 23135.6,
     "agent_tokens": 1446
   },
   {
@@ -416,7 +405,7 @@
     "judge_notes": [],
     "best_retrieval_score": 0.4244,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 25.4,
+    "agent_latency_ms": 32.7,
     "agent_tokens": 0
   },
   {
@@ -540,11 +529,11 @@
       }
     ],
     "judge_notes": [
-      "grounded: The answer states a combined total time frame for both travel approval and declaration of personal interests, which is not supported by the context passages."
+      "grounded: The answer states a total time frame of 30 days for travel approval, which is not supported by the context. The context only mentions a 30-day limit for expense claims, not for travel approval."
     ],
     "best_retrieval_score": 0.5148,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 16409.8,
+    "agent_latency_ms": 20459.5,
     "agent_tokens": 1331
   }
 ]

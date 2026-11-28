@@ -17,7 +17,7 @@
     }
   },
   "failures_by_category": {},
-  "mean_score": 0.887,
+  "mean_score": 0.895,
   "pass_threshold": 0.6,
   "by_subtype": {
     "fact": {
@@ -42,8 +42,8 @@
     }
   },
   "failure_flags": {
-    "missing_sources": 2,
     "missing_facts": 3,
+    "missing_sources": 1,
     "missed_refusal": 1
   },
   "llm_judged_cases": 1,
@@ -61,5 +61,9 @@
     ],
     "judge_model": "qwen2.5:3b",
     "llm_used": true
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "seed": 7
   }
 }

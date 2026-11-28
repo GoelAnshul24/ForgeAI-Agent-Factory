@@ -66,5 +66,9 @@
     ],
     "judge_model": "qwen2.5:3b",
     "llm_used": true
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "seed": 7
   }
 }

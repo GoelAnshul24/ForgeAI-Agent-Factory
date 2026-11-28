@@ -1,0 +1,15 @@
+[forgeai] run hr-v2 resumed
+[forgeai]    intake skipped (already done)
+[forgeai]    generate skipped (already done)
+[forgeai]    evalgen skipped (already done)
+[forgeai] -> eval ...
+[forgeai]    eval done in 1076.7s, 27 LLM calls {'passed': 17, 'total': 22}
+[forgeai] -> optimize ...
+[forgeai]    optimize done in 1909.8s, 55 LLM calls {'final_pass_rate': 0.7727272727272727, 'stop': 'two consecutive changes did not improve the score', 'iterations': 2}
+[forgeai] -> report ...
+[forgeai]    report done in 0.1s, 0 LLM calls
+[forgeai] finished: completed; budget {'calls': 82, 'max_calls': 600, 'elapsed_s': 2986.6, 'max_seconds': 10800.0, 'exhausted': False, 'reason': None, 'tokens': 97024}
+
+Run folder: runs/hr-v2
+Report:     runs/hr-v2/final_report.md
+Final pass rate: 77%

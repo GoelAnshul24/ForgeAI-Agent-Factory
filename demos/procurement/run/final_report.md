@@ -1,6 +1,6 @@
 # Final report: PartPurchaser
 
-**Result: 18/21 eval cases passed (86%), mean score 0.942** on a generated eval set of 21 cases (target 24, shortfall {'edge_case': 3}).
+**Result: 19/21 eval cases passed (90%), mean score 0.956** on a generated eval set of 21 cases (target 24, shortfall {'edge_case': 3}).
 This number measures this eval set with this judge; read the limitations below before relying on it.
 
 > **Why this score may be inflated:** the eval set was generated from the same documents by the same small model family; the cases are short single-fact questions more often than real user questions are; the judge is the same model as the agent (self-preference); and with 21 cases one case is 5% of the score.
@@ -48,15 +48,17 @@ This number measures this eval set with this judge; read the limitations below b
 
 ## Per-iteration scorecard
 
-| Iteration | Change | Pass rate | Mean score | Fixed | Regressions | Decision |
-|---|---|---|---|---|---|---|
-| 0 (baseline) | - | 86% (18/21) | 0.942 | - | - | - |
-| 1 | widen_retrieval: more and looser retrieval (top_k +2, floor -0.05) | 86% -> 81% | 0.942 -> 0.887 | 1 | 2 | REVERTED |
-| 2 | keyword_query: add a keyword re-query merged with the semantic one | 86% -> 86% | 0.942 -> 0.935 | 0 | 0 | REVERTED |
+| Iteration | Change | Pass rate | Mean score | Fixed | Regressions | Unstable | Decision |
+|---|---|---|---|---|---|---|---|
+| 0 (baseline) | - | 90% (19/21) | 0.956 | - | - | - | - |
+| 1 | widen_retrieval: more and looser retrieval (top_k +2, floor -0.05) | 90% -> 81% | 0.956 -> 0.895 | 0 | 2 | 0 | REVERTED |
+| 2 | keyword_query: add a keyword re-query merged with the semantic one | 90% -> 90% | 0.956 -> 0.956 | 0 | 0 | 0 | REVERTED |
 
 Loop stopped: two consecutive changes did not improve the score.
 
-Final by type: answerable 11/12, out_of_scope 6/6, edge_case 1/3.
+Every eval ran with reproducible agent decoding (temperature 0.0, seed 7); flipped cases were re-run under both configs and only reproduced flips decided accept / revert (non-reproducing flips are 'Unstable').
+
+Final by type: answerable 11/12, out_of_scope 6/6, edge_case 2/3.
 
 ## What still fails, and why
 
@@ -78,24 +80,15 @@ Why: the passages the agent received did not contain the needed facts, so a grou
   - missing facts: 13; flags: missing_facts
   - evidence: best retrieval score 0.5454, expected source retrieved: True; missing facts present in the given passages: 0/1
 
-### hallucination (1)
-
-Why: the answer contains numbers or claims that are not in the retrieved passages, although relevant passages were retrieved.
-
-- `edge-02` (false_premise): "Why does Nordhavn Engineering allow orders for more than 17 units of the expansion valve?"
-  - answer: "Nordhavn Engineering allows orders for more than 17 units of the expansion valve 12 kW because the minimum order quantity (min_order_qty) for this part is 1. The stock quantity (stock_qty) is 17, whic"
-  - missing facts: -; flags: ungrounded_claims
-  - evidence: best retrieval score 0.5452, expected source retrieved: True; claims/numbers not in the retrieved passages while retrieval was fine
-
 ## How reliable is the judge?
 
 - Calibration: the judge agreed with the known verdict on 8/10 labelled answers (80%); misses: verbose_correct, paraphrased_correct.
 - Judge model `qwen2.5:3b`, agent model `qwen2.5:3b`: **the same model** (self-preference risk).
-- 2 final cases were decided by the LLM judge (gray zones); 0 judge/deterministic disagreements were logged.
+- 1 final cases were decided by the LLM judge (gray zones); 0 judge/deterministic disagreements were logged.
 
 ## Limitations
 
-- Small local model (agent, generator and judge): answers and judgements vary between runs; scores move by a case or two on re-runs.
+- Small local model (agent, generator and judge): answers and judgements vary between runs; scores move by a case or two on re-runs. Evals use a fixed temperature and seed so that optimizer comparisons are reproducible, while interactive chat uses the config's own temperature.
 - Eval set size: 21 generated cases; each case is 5% of the pass rate. Some generated cases are weak (contrived edge cases), which can both depress and inflate the score.
 - Judge noise: deterministic checks decide most cases, but gray zones depend on a 3B model; calibration accuracy above is the best estimate of that error.
 - The optimizer tries one targeted change per iteration (max 3) and keeps it only if it improves the score without net regressions; it does not explore combinations.

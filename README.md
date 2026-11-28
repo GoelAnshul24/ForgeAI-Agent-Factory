@@ -186,7 +186,7 @@ The documents are fictional, synthesized from the committed prompts in
 ```
 
 `--target 0.95` raises the optimizer's stop target above the 0.85 default. Procurement's baseline
-(86%) already met 0.85, so with the default the loop would have stopped without trying a fix. The
+(90%) already met 0.85, so with the default the loop would have stopped without trying a fix. The
 iteration cap stays at 3, and every change is still accepted or reverted on measured results.
 
 | Demo | Documents | Planted test | Tools chosen |
@@ -197,54 +197,85 @@ iteration cap stays at 3, and every change is still accepted or reverted on meas
 ### Results
 
 These are real single runs. qwen2.5:3b is both the agent and the judge, and `same_model` is
-flagged.
+flagged. Every eval ran with reproducible agent decoding (temperature 0, seed 7). Every case whose
+verdict flipped between two configs was re-run under both configs, and only reproduced flips
+counted.
 
 | Demo | Eval cases (target 24) | Baseline `iter_0` | Iteration 1 | Iteration 2 | Final accepted |
 |---|---|---|---|---|---|
-| HR | **22**: 12 answerable, 4 out-of-scope, 6 edge (3 ambiguous, 2 cross-document, 1 false premise); shortfall out-of-scope 2 | **17/22 (77%)**, mean 0.86 | `llm_prompt_patch` ("read all passages … avoid omissions"): 14/22, fixed 1, broke 4 → **reverted** | `question_support` (refuse below 34% question-term coverage): 17/22, fixed oos-02, broke ans-04 → **reverted** | **17/22 (77%)** = baseline config |
-| Procurement | **21**: 12 answerable, 6 out-of-scope, 3 edge (ambiguous, false premise, numeric lookup); shortfall edge 3 | **18/21 (86%)**, mean 0.94 | `widen_retrieval` (top_k 5→7, floor 0.25→0.20): 17/21, fixed 1, broke 2 → **reverted** | `keyword_query`: 18/21, no case changed → **reverted** | **18/21 (86%)** = baseline config |
+| HR | **22**: 12 answerable, 4 out-of-scope, 6 edge (3 ambiguous, 2 cross-document, 1 false premise); shortfall out-of-scope 2 | **17/22 (77%)**, mean 0.86 | `llm_prompt_patch` ("consider all relevant cases and scenarios…"): 17/22, fixed oos-02, broke oos-03 (both reproduced) → **reverted** | `question_support` (refuse below 34% question-term coverage): 17/22, no case changed → **reverted** | **17/22 (77%)** = baseline config |
+| Procurement | **21**: 12 answerable, 6 out-of-scope, 3 edge (ambiguous, false premise, numeric lookup); shortfall edge 3 | **19/21 (90%)**, mean 0.96 | `widen_retrieval` (top_k 5→7, floor 0.25→0.20): 17/21, broke ans-05 and oos-04 (both reproduced) → **reverted** | `keyword_query`: 19/21, no case changed → **reverted** | **19/21 (90%)** = baseline config |
 
 How to read this table:
 - **Both loops stopped after two consecutive reverts**, which is the designed stop rule. Neither
   reached a third iteration.
 - No proposed change was a net improvement, so each final config (`final_agent_config.json`) is the
   generated agent, unchanged.
-- The loop did its job: it measured each fix case by case and refused to keep changes that traded
-  passing cases for failing ones.
+- No flip was "unstable" in these runs. With reproducible decoding, the re-check reproduced every
+  flip, so each decision rests on behaviour that repeats, not on one sampled answer.
 - `iterations.md` lists every change: what, why, failures addressed, config diff, pass rate and
-  mean before/after, cases fixed and regressed, and the decision.
-- Procurement's 86% is above the report's 85% inflation threshold, so its `final_report.md`
+  mean before/after, cases fixed, regressed and unstable, and the decision.
+- Procurement's 90% is above the report's 85% inflation threshold, so its `final_report.md`
   explains why the number may be inflated.
+
+### Before and after the audit fixes
+
+The eval and optimize stages were re-run after the remaining-failure audit (fixes 11–14 in
+`stress_test_report.md`). Intake, agents and eval sets were kept unchanged: the eval sets were not
+regenerated to improve scores.
+
+| Demo | Previous v2 baseline → final | After audit fixes: baseline → final |
+|---|---|---|
+| HR | 17/22 → 17/22 | 17/22 → 17/22 (same 5 failures) |
+| Procurement | 18/21 → 18/21 | 19/21 → 19/21 (edge-02 now passes) |
+
+- **Procurement edge-02** now passes, but the result needs a caveat.
+  - Reproducible decoding produced a slightly different answer.
+  - The tool rows now reach the judge as readable evidence, so every number in the answer was
+    verified against them.
+  - The answer's last clause is still muddled ("…but not exceeding the min_order_qty").
+    Word-overlap grounding cannot catch a logic error like that, so this pass is partly lenient.
+- **HR's previous iteration-2 "fix" of oos-02 was noise.** It was not a pre-LLM refusal: the
+  sampled answer was worded slightly differently and the judge accepted it. With reproducible
+  decoding, `question_support` changes no case.
 
 ### What still fails, and why
 
-The full evidence for each failure is in `final_report.md`.
+The full evidence for each failure is in `final_report.md`. Category letters are from the audit:
+A = ForgeAI defect, B = small-model limitation, C = weak generated eval case, D = acceptable.
 
-**HR (5):**
-- 2 incomplete answers with the right passage in context (`prompt_defect`). For example, it gave
-  only one of the two leave-notice rules.
-- 1 cross-document question answered with an unsupported "30 days" (`hallucination`).
-- 2 weak generated cases:
-  - edge-03, "How long can I keep stuff before I gotta give it back?", expects unrelated
-    disciplinary facts.
-  - oos-02, "employee benefits not covered in the documents", invites a list of what the documents
-    lack, which the agent half-answered.
+**HR (5): none is a ForgeAI defect.**
+- ans-01 **(C)**: "minimum notice for leave requests". The agent gave the correct 3-working-day
+  rule, but the expected answer covers only the other notice rule.
+- oos-02 **(C)**: "employee benefits not covered in the documents" asks about the documents
+  themselves. The agent listed its refused topics. The new eval-gen gate (fix 13) rejects such
+  questions.
+- edge-01 **(B)**: the model put grandparents, in-laws, aunts and uncles in the 5-day
+  bereavement tier, contradicting the passage it had.
+- edge-03 **(C)**: "How long can I keep stuff before I gotta give it back?" expects unrelated
+  disciplinary facts, and its source is not retrievable for the question. Fix 14 drops such drafts.
+- edge-04 **(C, with B)**: asks for a "total time frame" that does not exist. The agent also gave
+  travel approval a wrong "30 days".
 
-**Procurement (3):**
-- ans-11: the right passage was in context, but the answer gave the wrong approval tier
-  (`prompt_defect`).
-- edge-01: "How long does it take to get a part from Kestrel?" is ambiguous, because lead time
-  varies by part (`retrieval_miss`).
-- edge-02: a false-premise case, answered with a stock figure that wasn't in the passages
-  (`hallucination`).
+**Procurement (2):**
+- ans-11 **(B)**: the "procurement officers, up to 15,000 EUR" sentence was in the top passage, but
+  the answer gave only the other two approval tiers.
+- edge-01 **(C, with B)**: "How long does it take to get a part from Kestrel?" has no single
+  answer, because lead time varies by part. The expected "13" is one row's value; the agent gave
+  another Kestrel part's 5 days as if general.
 
 **Model limits, not pipeline defects:**
-- The model still never *initiates* a tool call. Table answers come from the runtime's
-  deterministic `csv_lookup` prefetch (6/21 procurement cases), and arithmetic is done by the
-  model itself rather than the calculator.
-- Soft-refusal detection turned 3 hedged non-answers into structured refusals, all on
-  out-of-scope cases: procurement oos-01 and HR oos-03/oos-04.
-- The judge is the same 3B model. It agrees with labelled calibration answers 8 times out of 10.
+- The model still never *initiates* a tool call, and it does arithmetic itself rather than calling
+  the calculator.
+- The runtime's deterministic `csv_lookup` prefetch ran on 6 procurement cases, and all 6 passed.
+  Its contribution is not isolated, though:
+  - each expected fact also occurs somewhere in the retrieved passages;
+  - several expected facts are single small numbers ("1", "5") that many rows share;
+  - the model cited `parts_catalogue.csv`, not the tool.
+- Soft-refusal detection turned 2 hedged non-answers into structured refusals, both on
+  out-of-scope cases (procurement oos-01, HR oos-04).
+- The judge is the same 3B model. It agrees with labelled calibration answers 8 times out of 10,
+  unchanged after the evidence fix.
 
 ### Groundability in the demos
 
@@ -261,13 +292,21 @@ The full evidence for each failure is in `final_report.md`.
 
 - **v1** (commit `e3609f1`): the original submission. Its optimizer runs were cut short by
   the submission deadline.
-- **v2** (these artifacts): fresh runs after the v2 hardening (fixes 6–10 in
-  `stress_test_report.md`).
-  - Intake, generation and eval generation ran once.
-  - The eval, optimize and report stages were re-run once, through the pipeline's own resume,
-    after the soft-refusal fix (fix 7). This keeps the committed scores consistent with the
-    committed runtime.
-  - `logs/console_part1_*` and `logs/console_part2_*` cover the two parts.
+  - v1 procurement scored 11/22 on a different eval set, with a different agent.
+- **v2** (commit `fdc6f06`): fresh runs after the v2 hardening (fixes 6–10 in
+  `stress_test_report.md`). Procurement reached 18/21.
+  - That is **not** a controlled comparison with v1: the eval set was regenerated, intake and the
+    agent were new, and the runtime changed.
+  - Replaying the v2 runtime fixes on v1's 11 failures shows what they can explain:
+    - soft refusals would turn 1 failure into a pass;
+    - the prefetch supplies the expected rows for 3 more;
+    - nothing in v2 addresses the other 7.
+  - So, measured on the v1 questions, the fixes account for at most about 15/22. Most of the
+    v1 → v2 jump comes from the new eval set and agent.
+- **v2 + audit fixes** (these artifacts): eval, optimize and report were re-run through the
+  pipeline's resume after fixes 11–14. Intake, generation and eval generation were not re-run.
+  - `logs/console_part1_*` (intake → evalgen), `console_part2_*` (first v2 eval → report) and
+    `console_part3_*` (this re-run) cover the three parts.
 - **No results were hand-edited.** The only change was rewriting absolute machine paths in a few
   files written before the path fix (fix 10) to repo-relative ones.
 
@@ -296,14 +335,15 @@ The full evidence for each failure is in `final_report.md`.
 ## Known limitations
 
 - **Small local model.**
-  - `qwen2.5:3b` writes some contrived ambiguous or cross-document eval questions (two of HR's
-    five remaining failures are such cases).
+  - `qwen2.5:3b` writes some contrived ambiguous or cross-document eval questions (four of HR's
+    five remaining failures are weak generated cases; fixes 13–14 now reject two of those kinds).
   - It is a strict judge of paraphrases ("five days" vs "5 days").
   - A bigger or cloud model is one `.env` change away.
 - **Judge = agent model** with a single local model. Self-preference is flagged, not eliminated.
-- **Scores carry run-to-run variance.** Eval sets have about 20–24 generated cases, and both
-  evalgen and the agent are sampled. A few points of difference is noise. The report says so and
-  never states a bare 100%.
+- **Scores carry run-to-run variance.** Eval sets have about 20–24 generated cases, and evalgen
+  is sampled. Evals decode the agent reproducibly (temperature 0, fixed seed), and the optimizer
+  re-checks every flipped case. Still, a different eval set or model version moves scores by a
+  case or two. The report says so and never states a bare 100%.
 - **Prompt rules from the optimizer** can shift behaviour across many cases. That is why every
   change is re-evaluated per case and reverted on net regressions, so many iterations end
   "REVERTED".
@@ -320,7 +360,7 @@ The full evidence for each failure is in `final_report.md`.
   refusal still catches the questions.
 - **The question-support check is off by default.** It separates most out-of-scope questions but
   would also refuse loosely paraphrased ones, so only the optimizer turns it on, when measured to
-  help. In both demos it didn't, and it was reverted.
+  help. In both demos it changed no case, and it was reverted.
 - Stress-test findings and fixes are in `stress_test_report.md`.
 
 ## How to run at the review (cheat sheet)

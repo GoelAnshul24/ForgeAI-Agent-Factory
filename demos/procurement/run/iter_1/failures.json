@@ -96,7 +96,7 @@
     "judge_notes": [],
     "best_retrieval_score": 0.6907,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 31317.0,
+    "agent_latency_ms": 46059.9,
     "agent_tokens": 2588
   },
   {
@@ -196,7 +196,7 @@
     "judge_notes": [],
     "best_retrieval_score": 0.6907,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 39383.2,
+    "agent_latency_ms": 53177.4,
     "agent_tokens": 2461
   },
   {
@@ -280,7 +280,7 @@
     "judge_notes": [],
     "best_retrieval_score": 0.2298,
     "expected_source_retrieved": null,
-    "agent_latency_ms": 30815.1,
+    "agent_latency_ms": 35985.6,
     "agent_tokens": 2014
   },
   {
@@ -393,7 +393,7 @@
     ],
     "best_retrieval_score": 0.5454,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 40416.2,
+    "agent_latency_ms": 46101.8,
     "agent_tokens": 2593
   }
 ]

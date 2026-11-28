@@ -3,7 +3,7 @@
   "baseline": {
     "iteration": 0,
     "total": 21,
-    "passed": 18,
+    "passed": 19,
     "by_type": {
       "answerable": {
         "total": 12,
@@ -15,11 +15,11 @@
       },
       "edge_case": {
         "total": 3,
-        "passed": 1
+        "passed": 2
       }
     },
     "failures_by_category": {},
-    "mean_score": 0.942,
+    "mean_score": 0.956,
     "pass_threshold": 0.6,
     "by_subtype": {
       "fact": {
@@ -36,7 +36,7 @@
       },
       "false_premise": {
         "total": 1,
-        "passed": 0
+        "passed": 1
       },
       "numeric_lookup": {
         "total": 1,
@@ -45,10 +45,9 @@
     },
     "failure_flags": {
       "missing_sources": 1,
-      "missing_facts": 2,
-      "ungrounded_claims": 1
+      "missing_facts": 2
     },
-    "llm_judged_cases": 2,
+    "llm_judged_cases": 1,
     "disagreements": 0,
     "judge_model": "qwen2.5:3b",
     "agent_model": "qwen2.5:3b",
@@ -63,12 +62,16 @@
       ],
       "judge_model": "qwen2.5:3b",
       "llm_used": true
+    },
+    "decoding": {
+      "temperature": 0.0,
+      "seed": 7
     }
   },
   "final": {
     "iteration": 0,
     "total": 21,
-    "passed": 18,
+    "passed": 19,
     "by_type": {
       "answerable": {
         "total": 12,
@@ -80,11 +83,11 @@
       },
       "edge_case": {
         "total": 3,
-        "passed": 1
+        "passed": 2
       }
     },
     "failures_by_category": {},
-    "mean_score": 0.942,
+    "mean_score": 0.956,
     "pass_threshold": 0.6,
     "by_subtype": {
       "fact": {
@@ -101,7 +104,7 @@
       },
       "false_premise": {
         "total": 1,
-        "passed": 0
+        "passed": 1
       },
       "numeric_lookup": {
         "total": 1,
@@ -110,10 +113,9 @@
     },
     "failure_flags": {
       "missing_sources": 1,
-      "missing_facts": 2,
-      "ungrounded_claims": 1
+      "missing_facts": 2
     },
-    "llm_judged_cases": 2,
+    "llm_judged_cases": 1,
     "disagreements": 0,
     "judge_model": "qwen2.5:3b",
     "agent_model": "qwen2.5:3b",
@@ -128,22 +130,31 @@
       ],
       "judge_model": "qwen2.5:3b",
       "llm_used": true
+    },
+    "decoding": {
+      "temperature": 0.0,
+      "seed": 7
     }
   },
   "stop_reason": "two consecutive changes did not improve the score",
   "final_iteration": 0,
+  "decoding": {
+    "temperature": 0.0,
+    "seed": 7
+  },
+  "recheck": true,
   "entries": [
     {
       "iteration": 1,
       "what_changed": "more and looser retrieval (top_k +2, floor -0.05)",
-      "why": "1 of 3 failures classified as retrieval_miss/right_source_wrong_chunk; operator 'widen_retrieval' (top_k +2, similarity floor -0.05)",
+      "why": "1 of 2 failures classified as retrieval_miss/right_source_wrong_chunk; operator 'widen_retrieval' (top_k +2, similarity floor -0.05)",
       "target_category": "retrieval_miss",
       "failures_addressed": [
         "edge-01"
       ],
-      "score_before": 0.8571428571428571,
+      "score_before": 0.9047619047619048,
       "score_after": 0.8095238095238095,
-      "timestamp": "2026-11-28T10:11:24.770538Z",
+      "timestamp": "2026-11-28T12:39:39.549393Z",
       "operator": "widen_retrieval",
       "failure_subtype": "right_source_wrong_chunk",
       "config_diff": [
@@ -152,28 +163,29 @@
         "version: 1 -> 2"
       ],
       "accepted": false,
-      "decision_reason": "pass rate 86% -> 81%, mean 0.942 -> 0.887; fixed 1, regressions 2; REVERTED: no score improvement",
-      "fixed": [
-        "edge-02"
-      ],
+      "decision_reason": "pass rate 90% -> 81% (confirmed 81%), mean 0.956 -> 0.895; fixed 0, regressions 2, unstable (did not reproduce on re-check) 0; REVERTED: no confirmed score improvement",
+      "fixed": [],
       "regressions": [
         "ans-05",
         "oos-04"
       ],
-      "mean_score_before": 0.942,
-      "mean_score_after": 0.887
+      "mean_score_before": 0.956,
+      "mean_score_after": 0.895,
+      "rechecked": true,
+      "unstable": [],
+      "score_after_confirmed": 0.8095
     },
     {
       "iteration": 2,
       "what_changed": "add a keyword re-query merged with the semantic one",
-      "why": "1 of 3 failures classified as retrieval_miss/right_source_wrong_chunk; operator 'keyword_query' (keyword re-query merged in)",
+      "why": "1 of 2 failures classified as retrieval_miss/right_source_wrong_chunk; operator 'keyword_query' (keyword re-query merged in)",
       "target_category": "retrieval_miss",
       "failures_addressed": [
         "edge-01"
       ],
-      "score_before": 0.8571428571428571,
-      "score_after": 0.8571428571428571,
-      "timestamp": "2026-11-28T10:23:31.395339Z",
+      "score_before": 0.9047619047619048,
+      "score_after": 0.9047619047619048,
+      "timestamp": "2026-11-28T12:53:18.414909Z",
       "operator": "keyword_query",
       "failure_subtype": "right_source_wrong_chunk",
       "config_diff": [
@@ -181,11 +193,14 @@
         "version: 1 -> 2"
       ],
       "accepted": false,
-      "decision_reason": "pass rate 86% -> 86%, mean 0.942 -> 0.935; fixed 0, regressions 0; REVERTED: no score improvement",
+      "decision_reason": "pass rate 90% -> 90% (confirmed 90%), mean 0.956 -> 0.956; fixed 0, regressions 0; REVERTED: no confirmed score improvement",
       "fixed": [],
       "regressions": [],
-      "mean_score_before": 0.942,
-      "mean_score_after": 0.935
+      "mean_score_before": 0.956,
+      "mean_score_after": 0.956,
+      "rechecked": false,
+      "unstable": [],
+      "score_after_confirmed": 0.9048
     }
   ],
   "classifications": {
@@ -209,17 +224,6 @@
           "flags: ['missing_facts']",
           "best retrieval score 0.5454, expected source retrieved: True",
           "missing facts present in the given passages: 0/1"
-        ],
-        "decided_by": "deterministic"
-      },
-      {
-        "case_id": "edge-02",
-        "category": "hallucination",
-        "subtype": null,
-        "evidence": [
-          "flags: ['ungrounded_claims']",
-          "best retrieval score 0.5452, expected source retrieved: True",
-          "claims/numbers not in the retrieved passages while retrieval was fine"
         ],
         "decided_by": "deterministic"
       }
@@ -246,23 +250,11 @@
           "missing facts present in the given passages: 0/1"
         ],
         "decided_by": "deterministic"
-      },
-      {
-        "case_id": "edge-02",
-        "category": "hallucination",
-        "subtype": null,
-        "evidence": [
-          "flags: ['ungrounded_claims']",
-          "best retrieval score 0.5452, expected source retrieved: True",
-          "claims/numbers not in the retrieved passages while retrieval was fine"
-        ],
-        "decided_by": "deterministic"
       }
     ]
   },
   "final_failures": [
     "ans-11",
-    "edge-01",
-    "edge-02"
+    "edge-01"
   ]
 }

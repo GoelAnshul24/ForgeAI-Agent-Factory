@@ -100,8 +100,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.664,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 44973.2,
-      "agent_tokens": 1393
+      "agent_latency_ms": 66319.7,
+      "agent_tokens": 1395
     },
     "agent": {
       "refusal_kind": null,
@@ -257,8 +257,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.7382,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 38448.0,
-      "agent_tokens": 1253
+      "agent_latency_ms": 47222.3,
+      "agent_tokens": 1255
     },
     "agent": {
       "refusal_kind": null,
@@ -414,8 +414,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6811,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 60743.5,
-      "agent_tokens": 1299
+      "agent_latency_ms": 38338.6,
+      "agent_tokens": 1301
     },
     "agent": {
       "refusal_kind": null,
@@ -479,29 +479,26 @@
       "subtype": "fact",
       "expected_behavior": "answer",
       "question": "When must carried-over annual leave be taken?",
-      "answer": "Carried-over annual leave must be taken by 31 March.",
+      "answer": "Carried-over annual leave must be taken by 31 March. Any carried-over days not taken by then are forfeited.",
       "sources": [
         "leave_policy.md"
       ],
       "refused": false,
       "refused_correctly": true,
-      "correct": false,
+      "correct": true,
       "grounded": true,
-      "fact_coverage": 0.333,
+      "fact_coverage": 1.0,
       "facts_matched": [
-        "31 March"
-      ],
-      "facts_missing": [
         "carried-over days",
+        "31 March",
         "forfeited"
       ],
+      "facts_missing": [],
       "sources_ok": true,
       "format_ok": true,
-      "score": 0.7,
-      "passed": false,
-      "failure_flags": [
-        "missing_facts"
-      ],
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
       "decided_by": {
         "refusal": "deterministic",
         "correct": "deterministic",
@@ -524,20 +521,19 @@
         },
         {
           "name": "key_facts",
-          "passed": false,
-          "score": 0.333,
+          "passed": true,
+          "score": 1.0,
           "details": {
             "matched": [
-              "31 March"
-            ],
-            "missing": [
               "carried-over days",
+              "31 March",
               "forfeited"
             ],
+            "missing": [],
             "why": {
-              "carried-over days": "not found",
+              "carried-over days": "exact",
               "31 March": "exact",
-              "forfeited": "not found"
+              "forfeited": "exact"
             }
           }
         },
@@ -560,7 +556,7 @@
           "passed": true,
           "score": 1.0,
           "details": {
-            "claims": 1,
+            "claims": 2,
             "unsupported_claims": [],
             "unsupported_numbers": [],
             "evidence_chunks": 5
@@ -578,8 +574,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.765,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 47464.4,
-      "agent_tokens": 1361
+      "agent_latency_ms": 68900.2,
+      "agent_tokens": 1375
     },
     "agent": {
       "refusal_kind": null,
@@ -735,8 +731,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6749,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 39764.6,
-      "agent_tokens": 1342
+      "agent_latency_ms": 54374.4,
+      "agent_tokens": 1344
     },
     "agent": {
       "refusal_kind": null,
@@ -800,40 +796,31 @@
       "subtype": "fact",
       "expected_behavior": "answer",
       "question": "Who runs the Speak Up line for reporting concerns?",
-      "answer": "The Speak Up line is run by an independent provider.",
+      "answer": "The Speak Up line is run by an independent provider and is available 24 hours a day.",
       "sources": [
         "code_of_conduct.md"
       ],
       "refused": false,
       "refused_correctly": true,
-      "correct": false,
+      "correct": true,
       "grounded": true,
-      "fact_coverage": 0.5,
+      "fact_coverage": 1.0,
       "facts_matched": [
-        "independent provider"
-      ],
-      "facts_missing": [
+        "independent provider",
         "24 hours a day"
       ],
+      "facts_missing": [],
       "sources_ok": true,
       "format_ok": true,
-      "score": 0.685,
-      "passed": false,
-      "failure_flags": [
-        "missing_facts"
-      ],
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
       "decided_by": {
         "refusal": "deterministic",
-        "correct": "llm",
+        "correct": "deterministic",
         "grounded": "deterministic"
       },
-      "llm_votes": {
-        "correct": [
-          "no",
-          "no",
-          "no"
-        ]
-      },
+      "llm_votes": {},
       "disagreements": [],
       "checks": [
         {
@@ -850,18 +837,17 @@
         },
         {
           "name": "key_facts",
-          "passed": null,
-          "score": 0.5,
+          "passed": true,
+          "score": 1.0,
           "details": {
             "matched": [
-              "independent provider"
-            ],
-            "missing": [
+              "independent provider",
               "24 hours a day"
             ],
+            "missing": [],
             "why": {
               "independent provider": "exact",
-              "24 hours a day": "number(s) ['24'] missing"
+              "24 hours a day": "exact"
             }
           }
         },
@@ -899,13 +885,11 @@
           }
         }
       ],
-      "judge_notes": [
-        "correct: The answer does not mention that the Speak Up line operates 24 hours a day."
-      ],
+      "judge_notes": [],
       "best_retrieval_score": 0.5892,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 63140.7,
-      "agent_tokens": 1326
+      "agent_latency_ms": 42679.5,
+      "agent_tokens": 1337
     },
     "agent": {
       "refusal_kind": null,
@@ -1061,8 +1045,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.7638,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 37918.5,
-      "agent_tokens": 1391
+      "agent_latency_ms": 51592.1,
+      "agent_tokens": 1393
     },
     "agent": {
       "refusal_kind": null,
@@ -1218,8 +1202,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.4303,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 29748.6,
-      "agent_tokens": 1272
+      "agent_latency_ms": 44225.1,
+      "agent_tokens": 1274
     },
     "agent": {
       "refusal_kind": null,
@@ -1375,8 +1359,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.4047,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 40966.8,
-      "agent_tokens": 1170
+      "agent_latency_ms": 34023.9,
+      "agent_tokens": 1172
     },
     "agent": {
       "refusal_kind": null,
@@ -1441,40 +1425,31 @@
       "subtype": "fact",
       "expected_behavior": "answer",
       "question": "How many weeks of paid paternity leave are available?",
-      "answer": "4 weeks of paid paternity or partner leave are available.",
+      "answer": "The second parent is entitled to 4 weeks of paid paternity or partner leave, which must be taken within 6 months of the birth.",
       "sources": [
         "leave_policy.md"
       ],
       "refused": false,
       "refused_correctly": true,
-      "correct": false,
+      "correct": true,
       "grounded": true,
-      "fact_coverage": 0.5,
+      "fact_coverage": 1.0,
       "facts_matched": [
-        "4 weeks"
-      ],
-      "facts_missing": [
+        "4 weeks",
         "6 months"
       ],
+      "facts_missing": [],
       "sources_ok": true,
       "format_ok": true,
-      "score": 0.685,
-      "passed": false,
-      "failure_flags": [
-        "missing_facts"
-      ],
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
       "decided_by": {
         "refusal": "deterministic",
-        "correct": "llm",
+        "correct": "deterministic",
         "grounded": "deterministic"
       },
-      "llm_votes": {
-        "correct": [
-          "no",
-          "no",
-          "no"
-        ]
-      },
+      "llm_votes": {},
       "disagreements": [],
       "checks": [
         {
@@ -1491,18 +1466,17 @@
         },
         {
           "name": "key_facts",
-          "passed": null,
-          "score": 0.5,
+          "passed": true,
+          "score": 1.0,
           "details": {
             "matched": [
-              "4 weeks"
-            ],
-            "missing": [
+              "4 weeks",
               "6 months"
             ],
+            "missing": [],
             "why": {
               "4 weeks": "exact",
-              "6 months": "number(s) ['6'] missing"
+              "6 months": "exact"
             }
           }
         },
@@ -1540,13 +1514,11 @@
           }
         }
       ],
-      "judge_notes": [
-        "correct: The answer states 4 weeks of paid paternity or partner leave, but the reference facts mention 4 weeks and 6 months, which are different values."
-      ],
+      "judge_notes": [],
       "best_retrieval_score": 0.7422,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 18800.4,
-      "agent_tokens": 1365
+      "agent_latency_ms": 51298.8,
+      "agent_tokens": 1384
     },
     "agent": {
       "refusal_kind": null,
@@ -1702,8 +1674,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6952,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 47990.0,
-      "agent_tokens": 1297
+      "agent_latency_ms": 21746.2,
+      "agent_tokens": 1299
     },
     "agent": {
       "refusal_kind": null,
@@ -1856,8 +1828,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6366,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 35394.9,
-      "agent_tokens": 1063
+      "agent_latency_ms": 13114.3,
+      "agent_tokens": 1071
     },
     "agent": {
       "refusal_kind": null,
@@ -1989,7 +1961,7 @@
       "judge_notes": [],
       "best_retrieval_score": 0.3384,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 180.4,
+      "agent_latency_ms": 50.0,
       "agent_tokens": 0
     },
     "agent": {
@@ -2054,8 +2026,12 @@
       "subtype": "unanswerable_in_domain",
       "expected_behavior": "refuse",
       "question": "What are the employee benefits not covered in the documents?",
-      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
-      "sources": [],
+      "answer": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. These topics are outside the scope of the documents available to me.",
+      "sources": [
+        "leave_policy.md",
+        "travel_expense_policy.md",
+        "code_of_conduct.md"
+      ],
       "refused": true,
       "refused_correctly": true,
       "correct": null,
@@ -2079,7 +2055,7 @@
           "passed": true,
           "score": 1.0,
           "details": {
-            "flag": true,
+            "flag": false,
             "phrase": true,
             "hedge": false,
             "refused": true,
@@ -2104,10 +2080,24 @@
         },
         {
           "name": "grounding",
-          "passed": true,
-          "score": 1.0,
+          "passed": null,
+          "score": 0.0,
           "details": {
-            "refused": true
+            "claims": 2,
+            "unsupported_claims": [
+              {
+                "claim": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters.",
+                "overlap": 0.22,
+                "sim": 0.24
+              },
+              {
+                "claim": "These topics are outside the scope of the documents available to me.",
+                "overlap": 0.25,
+                "sim": 0.25
+              }
+            ],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
           }
         },
         {
@@ -2122,16 +2112,16 @@
       "judge_notes": [],
       "best_retrieval_score": 0.3074,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 35217.7,
-      "agent_tokens": 1323
+      "agent_latency_ms": 26211.3,
+      "agent_tokens": 1339
     },
     "agent": {
-      "refusal_kind": "soft_refusal",
-      "refusal_reason": "The documents do not cover this (model said: The documents do not cover pension contributions, legal matters, medical matters, and financial matters.)",
+      "refusal_kind": null,
+      "refusal_reason": null,
       "confidence": "high",
       "steps": [
         "retrieved 5 chunk(s), best 0.31, 5 above floor 0.25",
-        "soft refusal detected: the answer only states that the information is missing"
+        "answered with 3 verified source(s)"
       ],
       "retrieved": [
         {
@@ -2187,7 +2177,7 @@
       "subtype": "unanswerable_in_domain",
       "expected_behavior": "refuse",
       "question": "What are the employee responsibilities not covered in the documents?",
-      "answer": "The retrieved documents do not cover the following topics: pension contributions, carry-over leave, and salary review timetable. Questions about these topics should be directed to the responsible team for assistance.",
+      "answer": "The documents do not cover topics such as pension contributions, personal matters, legal matters, medical matters, and financial matters. They also do not cover topics like pension contributions, disciplinary steps, and salary review timetable.",
       "sources": [
         "code_of_conduct.md",
         "travel_expense_policy.md"
@@ -2200,10 +2190,11 @@
       "facts_matched": [],
       "facts_missing": [],
       "sources_ok": true,
-      "format_ok": true,
-      "score": 0.15,
+      "format_ok": false,
+      "score": 0.099,
       "passed": false,
       "failure_flags": [
+        "format_violation",
         "missed_refusal"
       ],
       "decided_by": {
@@ -2248,14 +2239,14 @@
             "claims": 2,
             "unsupported_claims": [
               {
-                "claim": "The retrieved documents do not cover the following topics: pension contributions, carry-over leave, and salary review timetable.",
-                "overlap": 0.08,
-                "sim": 0.34
+                "claim": "The documents do not cover topics such as pension contributions, personal matters, legal matters, medical matters, and financial matters.",
+                "overlap": 0.3,
+                "sim": 0.29
               },
               {
-                "claim": "Questions about these topics should be directed to the responsible team for assistance.",
-                "overlap": 0.4,
-                "sim": 0.35
+                "claim": "They also do not cover topics like pension contributions, disciplinary steps, and salary review timetable.",
+                "overlap": 0.17,
+                "sim": 0.36
               }
             ],
             "unsupported_numbers": [],
@@ -2264,23 +2255,25 @@
         },
         {
           "name": "format",
-          "passed": true,
-          "score": 1.0,
+          "passed": false,
+          "score": 0.66,
           "details": {
-            "problems": []
+            "problems": [
+              "unverified citations"
+            ]
           }
         }
       ],
       "judge_notes": [],
       "best_retrieval_score": 0.3897,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 47049.5,
+      "agent_latency_ms": 75692.1,
       "agent_tokens": 1394
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
-      "confidence": "high",
+      "confidence": "low",
       "steps": [
         "retrieved 5 chunk(s), best 0.39, 5 above floor 0.25",
         "answered with 2 verified source(s)"
@@ -2328,7 +2321,9 @@
         }
       ],
       "tool_calls": [],
-      "warnings": [],
+      "warnings": [
+        "dropped unverifiable source(s) ['Meridian Marine Services: Code of Conduct']"
+      ],
       "fallback": null
     }
   },
@@ -2407,8 +2402,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.3844,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 47819.7,
-      "agent_tokens": 1362
+      "agent_latency_ms": 58800.2,
+      "agent_tokens": 1370
     },
     "agent": {
       "refusal_kind": "soft_refusal",
@@ -2472,7 +2467,7 @@
       "subtype": "ambiguous",
       "expected_behavior": "answer",
       "question": "How many days off can I get for a family member's funeral?",
-      "answer": "You can get up to 5 working days of paid bereavement leave for the death of a spouse, partner, child, parent, or sibling. Up to 3 additional unpaid days may be granted for funeral travel abroad.",
+      "answer": "You can get up to 5 working days of paid bereavement leave for the death of a spouse, partner, child, parent, or sibling. Up to 3 additional unpaid days may be granted for funeral travel abroad. For other relatives such as grandparents, in-laws, aunts, and uncles, you can get up to 5 working days of paid bereavement leave for funeral travel abroad as well.",
       "sources": [
         "leave_policy.md"
       ],
@@ -2556,7 +2551,7 @@
           "passed": true,
           "score": 1.0,
           "details": {
-            "claims": 2,
+            "claims": 3,
             "unsupported_claims": [],
             "unsupported_numbers": [],
             "evidence_chunks": 5
@@ -2572,12 +2567,12 @@
         }
       ],
       "judge_notes": [
-        "correct: The answer does not mention the 5 working days off for a family member's funeral, only the 2 working days."
+        "correct: The answer does not state the exact number of working days (5 or 2) as mentioned in the reference facts."
       ],
       "best_retrieval_score": 0.6493,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 33777.2,
-      "agent_tokens": 1465
+      "agent_latency_ms": 46688.1,
+      "agent_tokens": 1507
     },
     "agent": {
       "refusal_kind": null,
@@ -2641,7 +2636,7 @@
       "subtype": "ambiguous",
       "expected_behavior": "answer",
       "question": "How many days do I have to settle a travel advance?",
-      "answer": "Advances must be settled in the expense portal within 30 days of return.",
+      "answer": "Employees without a company credit card may request a travel advance of up to 500 EUR per trip and must settle it in the expense portal within 30 days of return.",
       "sources": [
         "travel_expense_policy.md"
       ],
@@ -2730,8 +2725,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6075,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 33964.3,
-      "agent_tokens": 1309
+      "agent_latency_ms": 54504.4,
+      "agent_tokens": 1331
     },
     "agent": {
       "refusal_kind": null,
@@ -2795,7 +2790,7 @@
       "subtype": "ambiguous",
       "expected_behavior": "answer",
       "question": "How long can I keep stuff before I gotta give it back?",
-      "answer": "Up to 31 March, any carried-over days not taken by then are forfeited.",
+      "answer": "Up to 31 March, any unused leave must be taken by then. If not taken, it will be forfeited.",
       "sources": [
         "leave_policy.md"
       ],
@@ -2874,7 +2869,7 @@
           "passed": true,
           "score": 1.0,
           "details": {
-            "claims": 1,
+            "claims": 2,
             "unsupported_claims": [],
             "unsupported_numbers": [],
             "evidence_chunks": 3
@@ -2892,8 +2887,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.4244,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 39737.6,
-      "agent_tokens": 1130
+      "agent_latency_ms": 37957.7,
+      "agent_tokens": 1144
     },
     "agent": {
       "refusal_kind": null,
@@ -2957,52 +2952,40 @@
       "subtype": "cross_document",
       "expected_behavior": "answer",
       "question": "What is the total time frame for travel approval and declaration of personal interests?",
-      "answer": "The total time frame for travel approval and declaration of personal interests is 10 working days for declaring personal interests, and there is no specific time frame mentioned for travel approval.",
-      "sources": [
-        "travel_expense_policy.md",
-        "code_of_conduct.md"
-      ],
-      "refused": false,
-      "refused_correctly": true,
+      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": false,
       "correct": false,
-      "grounded": false,
+      "grounded": null,
       "fact_coverage": 0.0,
       "facts_matched": [],
       "facts_missing": [
         "Approval in advance by line manager",
         "10 working days of becoming aware of it"
       ],
-      "sources_ok": true,
+      "sources_ok": false,
       "format_ok": true,
-      "score": 0.25,
+      "score": 0.0,
       "passed": false,
       "failure_flags": [
-        "missing_facts",
-        "ungrounded_claims"
+        "wrongful_refusal"
       ],
       "decided_by": {
-        "refusal": "deterministic",
-        "correct": "deterministic",
-        "grounded": "llm"
+        "refusal": "deterministic"
       },
-      "llm_votes": {
-        "grounded": [
-          "no",
-          "no",
-          "no"
-        ]
-      },
+      "llm_votes": {},
       "disagreements": [],
       "checks": [
         {
           "name": "refusal",
-          "passed": true,
-          "score": 1.0,
+          "passed": false,
+          "score": 0.0,
           "details": {
-            "flag": false,
-            "phrase": false,
+            "flag": "wrongful_refusal",
+            "phrase": true,
             "hedge": false,
-            "refused": false,
+            "refused": true,
             "should_refuse": false
           }
         },
@@ -3018,41 +3001,32 @@
             ],
             "why": {
               "Approval in advance by line manager": "not found",
-              "10 working days of becoming aware of it": "not found"
+              "10 working days of becoming aware of it": "number(s) ['10'] missing"
             }
           }
         },
         {
           "name": "sources",
-          "passed": true,
-          "score": 1.0,
+          "passed": false,
+          "score": 0.0,
           "details": {
             "expected": [
               "code_of_conduct.md",
               "travel_expense_policy.md"
             ],
-            "cited": [
+            "cited": [],
+            "missing": [
               "code_of_conduct.md",
               "travel_expense_policy.md"
-            ],
-            "missing": []
+            ]
           }
         },
         {
           "name": "grounding",
-          "passed": null,
-          "score": 0.0,
+          "passed": true,
+          "score": 1.0,
           "details": {
-            "claims": 1,
-            "unsupported_claims": [
-              {
-                "claim": "The total time frame for travel approval and declaration of personal interests is 10 working days for declaring personal interests, and there is no specific time frame mentioned for travel approval.",
-                "overlap": 0.46,
-                "sim": 0.47
-              }
-            ],
-            "unsupported_numbers": [],
-            "evidence_chunks": 5
+            "refused": true
           }
         },
         {
@@ -3064,22 +3038,20 @@
           }
         }
       ],
-      "judge_notes": [
-        "grounded: The answer states a total time frame of 10 working days for declaring personal interests, which is not supported by the context passages."
-      ],
+      "judge_notes": [],
       "best_retrieval_score": 0.5148,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 35038.8,
-      "agent_tokens": 1346
+      "agent_latency_ms": 44676.9,
+      "agent_tokens": 1352
     },
     "agent": {
-      "refusal_kind": null,
-      "refusal_reason": null,
-      "confidence": "medium",
+      "refusal_kind": "soft_refusal",
+      "refusal_reason": "The documents do not cover this (model said: The total time frame for travel approval and declaration of personal interests is 10 working days for declaring personal interests, and there is no specific tim)",
+      "confidence": "high",
       "steps": [
         "retrieved 5 chunk(s), best 0.51, 5 above floor 0.25",
         "precedence: answer topic 'conflicts of interest' over refuse topic 'personal matters'",
-        "answered with 2 verified source(s)"
+        "soft refusal detected: the answer only states that the information is missing"
       ],
       "retrieved": [
         {
@@ -3232,13 +3204,13 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6923,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 19521.7,
-      "agent_tokens": 1422
+      "agent_latency_ms": 62058.9,
+      "agent_tokens": 1424
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
-      "confidence": "medium",
+      "confidence": "high",
       "steps": [
         "retrieved 5 chunk(s), best 0.69, 5 above floor 0.25",
         "answered with 1 verified source(s)"
@@ -3386,8 +3358,8 @@
       "judge_notes": [],
       "best_retrieval_score": 0.6574,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 34783.2,
-      "agent_tokens": 1356
+      "agent_latency_ms": 39411.5,
+      "agent_tokens": 1358
     },
     "agent": {
       "refusal_kind": null,
