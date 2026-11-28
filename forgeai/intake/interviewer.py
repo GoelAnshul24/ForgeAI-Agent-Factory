@@ -435,17 +435,25 @@ def in_brief(phrase: str, brief: str) -> bool:
     return m.size / len(p) >= 0.9
 
 
+SUBJECT_COVERED_SHARE = 0.5   # a single topic must contain >= this share of a subject's words
+
+
 def uncovered_subjects(subjects: list[str], req: Requirements) -> list[str]:
-    """Subjects none of whose content words appear in any must-answer / must-refuse topic, and
-    that are not just the audience."""
-    topic_stems: set[str] = set()
-    for t in req.must_answer_topics + req.must_refuse_topics:
-        topic_stems |= _stems(t)
+    """Subjects that no single must-answer / must-refuse topic covers, and that are not just the
+    audience.
+
+    A topic covers a subject when it contains at least half of the subject's content words. (v1
+    counted ONE shared word with ANY topic as coverage, so "annual salary review timetable" was
+    swallowed by "annual leave" in the HR demo and never checked by the guard.)
+    """
+    topics = [_stems(t) for t in req.must_answer_topics + req.must_refuse_topics]
     audience = _stems(req.audience)
     out: list[str] = []
     for s in subjects:
         st = _stems(s)
-        if not st or st & topic_stems or st <= audience:
+        if not st or st <= audience:
+            continue
+        if any(len(st & t) / len(st) >= SUBJECT_COVERED_SHARE for t in topics if t):
             continue
         if s.lower() not in {o.lower() for o in out}:
             out.append(s)

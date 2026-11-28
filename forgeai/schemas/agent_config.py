@@ -122,6 +122,12 @@ class RefusalPolicy(BaseModel):
     min_top_score: float = Field(
         default=0.30, ge=0.0, le=1.0, description="Refuse if the best retrieved chunk is below"
     )
+    min_question_coverage: float = Field(
+        default=0.0, ge=0.0, le=1.0,
+        description="Refuse when fewer than this share of the question's content words occur in "
+                    "the retrieved context (0 = off; set by the optimizer only when it measurably "
+                    "reduces missed refusals)",
+    )
     refuse_topics: list[str] = Field(default_factory=list)
     refuse_topic_reasons: dict[str, str] = Field(default_factory=dict)
     absolute_refuse_topics: list[str] = Field(

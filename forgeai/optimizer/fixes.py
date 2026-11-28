@@ -139,6 +139,26 @@ def _strict_refusal(cfg: AgentConfig, ctx: FixContext) -> tuple[AgentConfig, str
     return patched, f"stricter refusal (min_top_score {rp.min_top_score} -> {new_min}) + rule"
 
 
+QUESTION_SUPPORT_MIN = 0.34   # refuse when < ~1/3 of the question's content words are in context
+
+
+def _question_support(cfg: AgentConfig, ctx: FixContext) -> tuple[AgentConfig, str] | None:
+    """Deterministic out-of-scope check: most of what is asked must appear in the context.
+
+    Targets in-domain out-of-scope questions ("negotiating with suppliers in the maritime
+    industry") whose retrieval scores clear `min_top_score` because the corpus shares their
+    vocabulary. It can also refuse loosely paraphrased answerable questions, so (like every
+    operator) it is kept only if the measured pass rate improves without net regressions.
+    """
+    rp = cfg.refusal_policy
+    if rp.min_question_coverage >= QUESTION_SUPPORT_MIN:
+        return None
+    patched = cfg.model_copy(update={"refusal_policy": rp.model_copy(
+        update={"min_question_coverage": QUESTION_SUPPORT_MIN})})
+    return patched, (f"question-support check on (refuse when < {QUESTION_SUPPORT_MIN:.0%} of the "
+                     f"question's content words occur in the retrieved context)")
+
+
 def _strict_grounding(cfg: AgentConfig, ctx: FixContext) -> tuple[AgentConfig, str] | None:
     patched = append_rule(cfg, load_prompt("optimizer_rule_strict_grounding"))
     patched = patched.model_copy(update={"temperature": 0.0})
@@ -196,6 +216,8 @@ OPERATORS: tuple[FixOperator, ...] = (
     FixOperator("rechunk_smaller", ("retrieval_miss",), _rechunk, "smaller chunks + re-index"),
     FixOperator("relax_refusal", ("wrong_refusal/wrongful_refusal",), _relax_refusal,
                 "lower refusal threshold + 'answer partial context' rule"),
+    FixOperator("question_support", ("wrong_refusal/missed_refusal",), _question_support,
+                "refuse when most question terms are absent from the retrieved context"),
     FixOperator("strict_refusal", ("wrong_refusal/missed_refusal",), _strict_refusal,
                 "higher refusal threshold + 'refuse unless explicit' rule"),
     FixOperator("strict_grounding", ("hallucination",), _strict_grounding,

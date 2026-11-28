@@ -5,10 +5,15 @@ Answer flow:
   2. deterministic pre-checks: absolute must-refuse topic -> refuse; broad (policy) refuse
      topic -> refuse unless the question is about an answer topic (precedence); best score
      below `min_top_score` -> refuse, unless an attached tool can answer (tool trigger words);
-  3. LLM call with system prompt + context; optional tool loop (max 3 tool calls, JSON protocol);
-  4. parse the reply as `AgentAnswer`; invalid -> `generate_json` repair -> plain-text or safe
-     refusal fallback (never crashes);
-  5. citation verification: claimed sources must be in-context chunks or tools actually called.
+  3. table prefetch: with `csv_lookup` attached, rows the question clearly names (identifiers,
+     row-identifying text values) are looked up by the runtime and added as a citable
+     `tool:csv_lookup` passage (`table_prefetch.py`); optional question-support check
+     (`refusal_policy.min_question_coverage`, off by default);
+  4. LLM call with system prompt + context; optional tool loop (max 3 tool calls, JSON protocol);
+  5. parse the reply as `AgentAnswer`; invalid -> `generate_json` repair -> plain-text or safe
+     refusal fallback (never crashes); a "soft refusal" (an answer that only says the documents
+     lack the information) is turned into a structured refusal;
+  6. citation verification: claimed sources must be in-context chunks or tools actually called.
 """
 
 from __future__ import annotations
@@ -38,6 +43,7 @@ from forgeai.intake.groundability import content_words, light_stem
 from forgeai.llm.base import LLMClient, LLMError, Message, extract_json_text
 from forgeai.prompts import load_prompt
 from forgeai.runtime.models import AgentResponse, ToolCallTrace, Trace, TraceChunk
+from forgeai.runtime.table_prefetch import plan_csv_lookups
 from forgeai.schemas.agent_config import AgentAnswer, AgentConfig
 
 
@@ -68,6 +74,18 @@ _FOLLOW_UP = re.compile(
     r"^\s*(?:and|but|also|so|then|what about|how about)\b|\b(?:it|its|it's|that|those|these|"
     r"they|them|there|this one|the same|instead)\b", re.IGNORECASE)
 _RAW_KEEP = 2000
+# an answer sentence that only states the documents lack the information
+_NO_INFO = re.compile(
+    r"\b(?:(?:do(?:es)?|did) not|don't|doesn't|didn't|cannot|can't|unable to|no|not)\b[^.!?]{0,60}?"
+    r"\b(?:contain|include|mention|provide|cover|specify|say|state|address|discuss|find|"
+    r"information|details|data|available|answer)\w*", re.IGNORECASE)
+_NO_INFO_SUBJECT = re.compile(
+    r"\b(?:document|documents|context|contexts|passage|passages|source|sources|text|"
+    r"information|details|data|records|i)\b", re.IGNORECASE)
+_REDIRECT = re.compile(
+    r"\b(?:contact|consult|refer to|check with|reach out|ask (?:your|the)|speak (?:to|with)|"
+    r"recommend (?:contacting|checking|consulting))\b", re.IGNORECASE)
+_SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
 Retriever = Callable[[str, int], list[RetrievedChunk]]
 
 
@@ -77,6 +95,31 @@ class AgentLoadError(RuntimeError):
 
 def _stems(text: str) -> set[str]:
     return {light_stem(w) for w in content_words(text)}
+
+
+def _no_info(sentence: str) -> bool:
+    return bool(_NO_INFO.search(sentence) and _NO_INFO_SUBJECT.search(sentence))
+
+
+def is_soft_refusal(text: str) -> bool:
+    """True when EVERY sentence of an answer only says the information is missing (or redirects).
+
+    "The documents do not contain any information about training programs." -> True;
+    "The documents do not specify the colour. The warranty is 12 months." -> False (it answers).
+    """
+    sents = [x.strip() for x in _SENTENCES.split(text.strip()) if x.strip()]
+    if not sents or not _no_info(sents[0]):
+        return False
+    return all(_no_info(x) or _REDIRECT.search(x) for x in sents)
+
+
+def question_coverage(question: str, passages: list[str]) -> float:
+    """Share of the question's (stemmed) content words that occur in the passages."""
+    words = _stems(question)
+    if not words:
+        return 1.0
+    found = {light_stem(w) for p in passages for w in content_words(p)}
+    return round(len(words & found) / len(words), 3)
 
 
 def topic_hits(question: str, topics: list[str], min_coverage: float = 1.0) -> list[str]:
@@ -333,6 +376,9 @@ class Agent:
                     return self._refusal(trace, "must_refuse_topic",
                                          f"Questions about '{t}' are outside this assistant's scope.")
         tool_reason = self._tool_trigger(question)
+        prefetched = self._prefetch_tables(question, trace)
+        if prefetched and not tool_reason:
+            tool_reason = "csv_lookup prefetch found matching rows"
         if tool_reason:
             trace.steps.append(f"tool path available: {tool_reason}")
         low = trace.best_score < rp.min_top_score
@@ -342,7 +388,16 @@ class Agent:
                                  f"No relevant information was found in the documents (best match "
                                  f"{trace.best_score:.2f} < {rp.min_top_score:.2f}).")
 
-        context_text = self._format_context(context)
+        if rp.min_question_coverage > 0 and not tool_reason:
+            cov = question_coverage(question, [h.chunk.text for h in context])
+            trace.question_coverage = cov
+            if cov < rp.min_question_coverage:
+                return self._refusal(trace, "low_question_support",
+                                     f"Most of what the question asks about does not appear in "
+                                     f"the retrieved documents (coverage {cov:.2f} < "
+                                     f"{rp.min_question_coverage:.2f}).")
+
+        context_text = self._format_context(context, prefetched)
         messages: list[Message] = [{"role": "system", "content": self.system_message}, *history,
                                    {"role": "user", "content": load_prompt(
                                        "runtime_user_turn", context=context_text,
@@ -369,15 +424,39 @@ class Agent:
                 return f"{name} ('{rx.search(question).group(0)}')"
         return None
 
+    def _prefetch_tables(self, question: str, trace: Trace) -> list[ToolCallTrace]:
+        """Run the csv_lookup calls the question clearly calls for (see `table_prefetch`)."""
+        if "csv_lookup" not in self.config.tools or not self.tables:
+            return []
+        done: list[ToolCallTrace] = []
+        for args in plan_csv_lookups(question, self.tables):
+            result = self.tools.execute(ToolCall(tool="csv_lookup", args=args),
+                                        allowed=self.config.tools)
+            tc = ToolCallTrace(tool="csv_lookup", args=args, ok=result.ok,
+                               output=result.output if result.ok else None, error=result.error,
+                               latency_ms=result.latency_ms, prefetched=True)
+            trace.tool_calls.append(tc)
+            trace.steps.append(f"table prefetch: csv_lookup {args.get('key_column')}="
+                               f"{args.get('key_value')!r} -> {'ok' if result.ok else 'error'}")
+            if result.ok:
+                done.append(tc)
+        return done
+
     @staticmethod
-    def _format_context(context: list[RetrievedChunk]) -> str:
-        if not context:
-            return "(no relevant passages were retrieved)"
+    def _format_context(context: list[RetrievedChunk],
+                        prefetched: list[ToolCallTrace] | None = None) -> str:
         parts = []
         for i, h in enumerate(context, 1):
             c = h.chunk
             loc = (f", page {c.page}" if c.page else "") + (f", section: {c.section}" if c.section else "")
             parts.append(f"[{i}] source: {c.source}{loc}\n{c.text.strip()}")
+        for j, tc in enumerate(prefetched or [], 1):
+            rows = json.dumps(tc.output, ensure_ascii=False, default=str)
+            parts.append(f"[T{j}] source: tool:csv_lookup (exact table rows for "
+                         f"{tc.args.get('key_column')} = {tc.args.get('key_value')!r}; prefer "
+                         f"these values over other passages)\n{rows}")
+        if not parts:
+            return "(no relevant passages were retrieved)"
         return "\n\n".join(parts)
 
     # --- LLM conversation ----------------------------------------------------------
@@ -491,6 +570,14 @@ class Agent:
     def _finalize(self, ans: AgentAnswer, context: list[RetrievedChunk],
                   trace: Trace) -> AgentResponse:
         trace.claimed_sources = list(ans.sources)
+        if not ans.refused and is_soft_refusal(ans.answer):
+            trace.steps.append("soft refusal detected: the answer only states that the "
+                               "information is missing")
+            return AgentResponse(answer=self.config.refusal_policy.refusal_message, sources=[],
+                                 confidence="high", refused=True,
+                                 refusal_reason=f"The documents do not cover this "
+                                                f"(model said: {ans.answer[:160]})",
+                                 refusal_kind="soft_refusal", trace=trace)
         if ans.refused:
             trace.steps.append("model refused")
             return AgentResponse(answer=ans.answer or self.config.refusal_policy.refusal_message,

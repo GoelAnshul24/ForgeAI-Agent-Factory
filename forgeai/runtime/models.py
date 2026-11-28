@@ -8,7 +8,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from forgeai.schemas.agent_config import Confidence
 
-RefusalKind = Literal["low_retrieval_score", "must_refuse_topic", "model", "fallback"]
+RefusalKind = Literal["low_retrieval_score", "must_refuse_topic", "model", "fallback",
+                      "soft_refusal", "low_question_support"]
 Fallback = Literal["repaired", "plain_text", "safe_refusal", "incomplete_object"]
 
 
@@ -37,6 +38,9 @@ class ToolCallTrace(BaseModel):
     output: Any = None
     error: str | None = None
     latency_ms: float = 0.0
+    prefetched: bool = Field(
+        default=False, description="Executed by the runtime before the LLM call (table prefetch)"
+    )
 
 
 class Trace(BaseModel):
@@ -48,6 +52,9 @@ class Trace(BaseModel):
     retrieval_query: str
     retrieved: list[TraceChunk] = Field(default_factory=list)
     best_score: float = 0.0
+    question_coverage: float | None = Field(
+        default=None, description="Share of the question's content words found in the context"
+    )
     steps: list[str] = Field(default_factory=list, description="Decision path, in order")
     tool_calls: list[ToolCallTrace] = Field(default_factory=list)
     llm_calls: int = 0
