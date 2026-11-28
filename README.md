@@ -56,7 +56,7 @@ Every LLM call logs its tokens and latency.
 | 5 | Judge with bias defenses | `forgeai/judge/` (`deterministic`, `llm_judge`, `scoring`, `calibration`) | `iter_<n>/scorecard.{json,md}`, `results.json`, `runs/judge_calibration.md` |
 | 6 | Critic–optimizer loop | `forgeai/optimizer/` (`classifier`, 8 fix operators in `fixes`, `loop`) | `iter_<n>/agent_config.json`, `iterations.{json,md}`, `final_agent_config.json` |
 | 7 | Honest reporting | `forgeai/reporting/report.py` | `final_report.md` |
-| 8 | Runnable product | `forgeai/runtime/agent.py` + `chat.py` (loads any config), `forgeai/__main__.py`, `forgeai/api/app.py` | — |
+| 8 | Runnable product | `forgeai/runtime/agent.py` + `chat.py` (loads any config), `forgeai/__main__.py`, `forgeai/api/app.py`, Streamlit UI `forgeai/ui/` | — |
 | 9 | Two full demos | `demos/hr/`, `demos/procurement/` (docs, brief, complete run artifacts) | `demos/*/run/` |
 
 ## Setup (Windows / PowerShell)
@@ -137,6 +137,43 @@ Usage:
 - `--debug` shows retrieved chunks with scores, tool calls and the decision path.
 - `-q "question"` (repeatable) asks non-interactively.
 - In the chat, `/reset` clears the conversation and `/quit` exits.
+
+## Web UI (Streamlit)
+
+A dashboard on top of the same factory, runtime and artifacts. It does not re-implement any stage:
+results are read from the run folders, the Factory page starts the existing pipeline, and Chat uses
+the generic runtime.
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m streamlit run forgeai/ui/app.py
+```
+
+The app opens at http://localhost:8501. It binds to localhost only, and Streamlit's usage
+statistics are turned off (`.streamlit/config.toml`).
+
+| Page | What it shows |
+|---|---|
+| **Overview** | What ForgeAI does, the pipeline, and each core capability with the artifact that proves it (checked on disk in both demos) |
+| **Demo results** | The committed HR and procurement runs: metrics, requirements and groundability, agent config and tool decisions, baseline and every optimizer iteration (accepted or reverted), remaining failed cases with their failure category, and the rendered reports |
+| **Agent factory** | Brief + document upload + optional settings (eval target, max iterations, LLM-call and time budgets) → **Build Agent** runs the real pipeline in a background thread, with live stage progress |
+| **Run inspector** | The same results view for any run picked in the sidebar (demo or local `runs/<id>`) |
+| **Chat with an agent** | Loads the run's `final_agent_config.json` (or `agent_config.json`) into the runtime; shows the answer, sources, confidence and refusals. Optional retrieval details: passages, scores, tool calls, decision steps |
+| **Artifact explorer** | Every text artifact of the selected run, rendered or downloadable. Access is confined to that run folder |
+| **System status** | Provider, model, whether the local Ollama model is available, eval decoding. No credential values are shown |
+
+**Without running anything:** pick *HR demo* or *Procurement demo* to see their requirements,
+configuration, scores, optimizer history and final reports. All numbers are read from
+`demos/<name>/run/`. Demo results need no model; Chat needs Ollama with `qwen2.5:3b`.
+
+**Factory:**
+- Runs unattended (`--auto`): clarifying questions are answered with recorded assumptions.
+- A full run takes roughly 45–90 minutes on CPU with the 3B model.
+- The worker lives in the Streamlit process. If the app restarts, resume the run with
+  `python -m forgeai run --run-id <id> --auto`.
+
+**Chat:** select a run in the sidebar, then ask questions. The first message builds or loads the
+document index, so it is slower.
 
 ## REST API
 
@@ -380,6 +417,9 @@ notepad runs\review\final_report.md
 
 # 3. talk to the agent it built
 .venv\Scripts\python -m forgeai.runtime.chat --config runs\review\final_agent_config.json --debug
+
+# 4. or explore everything (including runs\review) in the web UI
+.venv\Scripts\python -m streamlit run forgeai/ui/app.py
 
 # if interrupted: the same command with the same --run-id resumes
 # if short on time: add --max-iterations 1 or --max-minutes 45 (the report states what was cut)
