@@ -10,6 +10,9 @@ tzdata>=2024.1  # IANA timezones for zoneinfo on Windows
 fastapi>=0.111
 uvicorn[standard]>=0.30
 
+# Web UI (forgeai/ui, optional: python -m streamlit run forgeai/ui/app.py)
+streamlit>=1.40
+
 # Retrieval stack (used from Step 2 onward)
 chromadb>=0.5
 sentence-transformers>=3.0
