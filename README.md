@@ -136,20 +136,34 @@ copy .env.example .env
 
 ## Interface
 
-The UI has the following pages. Open the [live demo](https://forgeai-anshul.streamlit.app) to see
-them. No screenshots are committed yet; this section is the place to add them (for example
-under `docs/images/`).
+Screenshots of the live public showcase,
+**[forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app)**.
 
-| Page | Purpose |
-|---|---|
-| Overview | pipeline, status from committed artifacts, capability evidence |
-| Demo results | the HR and procurement runs, end to end |
-| Agent factory | brief + documents → a new agent (local full mode) |
-| Run inspector | stages, scores, optimizer timeline, telemetry, checkpoints |
-| Chat with an agent | live chat (local) or recorded evaluation answers (showcase) |
-| Compare runs | two runs side by side, with eval-set compatibility checks |
-| Artifact explorer | every artifact of a run, grouped by stage |
-| System status | mode, model runtime, what is enabled |
+### Overview
+
+The ForgeAI pipeline at a glance: the core-requirement status (9/9), the test suite, the completed
+demo runs, and each capability with the artifact that proves it.
+
+![ForgeAI overview: pipeline, 9/9 core requirements, test status and completed demo runs](docs/images/forgeai-overview.png)
+
+### Real demo results
+
+The real, committed evaluation results of each demo. Tabs cover the requirements and groundability
+verdicts, the agent configuration and tool decisions, the evaluation history (baseline and every
+optimizer decision) and the final reports.
+
+![ForgeAI demo results: HR demo with eval cases, pass rate, baseline, mean score and iterations](docs/images/forgeai-demo-results.png)
+
+### Recorded agent examples
+
+Answers the agents actually gave during their committed evaluation runs, with the judge's verdict,
+confidence and supporting sources (and tool calls, for procurement). No live model is called in
+the public showcase. Live chat is available in local full mode.
+
+![ForgeAI recorded agent examples: recorded answers with judge verdict, confidence and sources](docs/images/forgeai-agent-examples.png)
+
+The UI also includes the Agent factory (local full mode), Run inspector (stages, telemetry,
+checkpoints), Compare runs, Artifact explorer and System status.
 
 ## Repository structure
 
