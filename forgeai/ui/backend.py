@@ -724,3 +724,84 @@ def grouped_artifacts(run_dir: Path) -> dict[str, list[str]]:
     for rel in list_artifacts(run_dir):
         groups[artifact_category(rel)].append(rel)
     return {k: v for k, v in groups.items() if v}
+
+
+# --- Step 12: run comparison, observability, checkpoints ------------------------------------
+
+def compare_run_dirs(a: Path, b: Path) -> dict[str, Any]:
+    """Side-by-side comparison of two runs for the UI.
+
+    Always: headline metrics and config differences. Per-case fixed/regressed only when both
+    runs were judged on the same eval set (same case ids and questions); otherwise
+    `compatible` is False with the reason, and no per-case numbers are produced.
+    """
+    from forgeai.optimizer.fixes import config_diff
+    from forgeai.regression import RegressionError, compare, compatibility, load_results
+    from forgeai.schemas.agent_config import AgentConfig
+
+    sa, sb = load_summary(Path(a), classify=False), load_summary(Path(b), classify=False)
+
+    def head(s: RunSummary) -> dict[str, Any]:
+        sc = s.scorecard
+        return {"agent": s.agent_name, "run_id": s.run_id, "status": s.status,
+                "eval_cases": s.eval_count, "passed": sc["passed"] if sc else None,
+                "total": sc["total"] if sc else None, "pass_rate": pass_rate(sc),
+                "mean_score": sc.get("mean_score") if sc else None,
+                "iterations": len(s.iterations), "tools": s.tools}
+
+    out: dict[str, Any] = {"a": head(sa), "b": head(sb), "config_diff": [],
+                           "compatible": False, "compatibility": "", "regression": None}
+    if sa.config and sb.config:
+        try:
+            out["config_diff"] = relevant_config_diff(
+                config_diff(AgentConfig.model_validate(sa.config),
+                            AgentConfig.model_validate(sb.config)),
+                sa.config, sb.config)
+        except Exception as exc:  # noqa: BLE001 - diff is informative only
+            out["config_diff"] = [f"(configs could not be compared: {type(exc).__name__})"]
+    try:
+        ra, rb = load_results(Path(a), "A"), load_results(Path(b), "B")
+    except RegressionError as exc:
+        out["compatibility"] = f"no judged results to compare ({exc})"
+        return out
+    ok, why = compatibility(ra, rb)
+    out["compatible"], out["compatibility"] = ok, why
+    if ok:
+        out["regression"] = compare(ra, rb)
+    return out
+
+
+_DIFF_SKIP = ("design_notes", "provenance", "description", "knowledge.collection_name",
+              "system_prompt", "name", "version")
+
+
+def relevant_config_diff(diff: list[str], a: dict[str, Any], b: dict[str, Any],
+                         width: int = 160) -> list[str]:
+    """Behaviour-relevant config differences: tools, retrieval, chunking, refusal, output and
+    temperature; bookkeeping fields dropped, long values shortened, prompt changes summarised."""
+    out = [d if len(d) <= width else d[: width - 1] + "…" for d in diff
+           if not d.split(":", 1)[0].strip().startswith(_DIFF_SKIP)]
+    pa, pb = a.get("system_prompt", ""), b.get("system_prompt", "")
+    if pa != pb:
+        out.insert(0, f"system_prompt: changed ({len(pa)} -> {len(pb)} characters)")
+    return out
+
+
+def observability_for(run_dir: Path) -> dict[str, Any] | None:
+    """The run's observability summary (computed on the fly; never written from the UI)."""
+    from forgeai.observability import build_observability
+
+    if not (Path(run_dir) / "logs" / "events.jsonl").is_file():
+        return None
+    return build_observability(Path(run_dir))
+
+
+def checkpoint_decisions(run_dir: Path) -> list[dict[str, Any]]:
+    """Recorded human-checkpoint decisions (empty when the run used none)."""
+    data = _json(Path(run_dir), "checkpoints.json") or {}
+    return list(data.get("decisions", []))
+
+
+def budget_info(run_dir: Path) -> dict[str, Any] | None:
+    """budget.json of the run, if any."""
+    return _json(Path(run_dir), "budget.json")

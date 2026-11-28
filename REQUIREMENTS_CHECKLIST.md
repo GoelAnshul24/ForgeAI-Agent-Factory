@@ -16,6 +16,22 @@ completed every stage: intake, generate, evalgen, eval, optimize and report.
 | 8 | **Runnable product:** generic chat runner (CLI or simple UI) that loads any definition | PASS | `forgeai/runtime/agent.py` + `python -m forgeai.runtime.chat --config <any agent_config.json>` (all 8 committed demo configs load from the repo root); `python -m forgeai run` (one command, resumable); REST API `forgeai/api/app.py` (`/runs/{id}/chat`). Streamlit UI `forgeai/ui/app.py` (demo results, factory, run inspector, chat through the same runtime, artifact explorer). Tests: `tests/test_runtime.py`, `tests/test_runtime_hardening.py`, `tests/test_pipeline_api.py`. |
 | 9 | **Two full demos:** two very different briefs/doc sets, all artifacts committed | PASS | `demos/hr/` (3 markdown policies, prose only, planted unsupported topics) and `demos/procurement/` (160-row CSV + 2 PDFs, needs csv_lookup + calculator). Each has `brief.txt`, `docs/` and a complete `run/` (requirements, groundability, agent, evals, every iteration, final config, final report, logs). Synthesis: `scripts/synthesize_demo_docs.py` + `forgeai/prompts/demo_synthesis/`. |
 
+## Optional stretch capabilities (not mandatory)
+
+The table above is the complete mandatory assessment (9/9). The following were added afterwards
+as optional engineering features; they are not part of the nine requirements. Details:
+`STEP12_STRETCH.md`.
+
+| Capability | Evidence |
+|---|---|
+| Execution budget (calls / minutes / tokens / optimizer iterations, enforced in code) | `forgeai/llm/budget.py`, `pipeline.write_budget`, report section; `tests/test_step12.py` |
+| Opt-in human checkpoints with provenance and resume safety | `forgeai/checkpoints.py`, `pipeline._stage_checkpoint`, optimizer `approve_fn`; tests |
+| Budget-aware prompt tournament (optimizer operator) | `forgeai/optimizer/tournament.py`; tests |
+| Regression command (`forgeai regress`) | `forgeai/regression.py`; tests (incl. the committed HR iterations) |
+| Run comparison in the UI | `forgeai/ui` *Compare runs*; `tests/test_ui.py` |
+| Reviewer package (`forgeai package`) | `forgeai/review_package.py`; tests |
+| Per-run observability summary (`forgeai observe`) | `forgeai/observability.py`; Run inspector panel; tests |
+
 ## Committed prompts
 
 All LLM prompts are versioned files; none are inline in pipeline code. They live in
@@ -38,4 +54,4 @@ prefetch's own contribution is not isolated.
 
 ## Tests
 
-`.venv\Scripts\python -m pytest -q` → **466 passed** (mocked LLM, no network; includes `tests/stress/`, `tests/test_runtime_hardening.py`, `tests/test_audit_fixes.py` and `tests/test_ui.py`).
+`.venv\Scripts\python -m pytest -q` → **503 passed** (mocked LLM, no network; includes `tests/stress/`, `tests/test_runtime_hardening.py`, `tests/test_audit_fixes.py`, `tests/test_ui.py` and the Step 12 stretch tests `tests/test_step12.py`).

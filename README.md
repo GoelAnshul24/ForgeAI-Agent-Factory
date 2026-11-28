@@ -175,6 +175,21 @@ configuration, scores, optimizer history and final reports. All numbers are read
 **Chat:** select a run in the sidebar, then ask questions. The first message builds or loads the
 document index, so it is slower.
 
+## Stretch / advanced features (optional, Step 12)
+
+These go beyond the nine mandatory requirements; the unattended `run ... --auto` path above is
+unchanged. Details, design and limits: [STEP12_STRETCH.md](STEP12_STRETCH.md).
+
+| Feature | How to use | Output |
+|---|---|---|
+| **Execution budget** (calls, minutes, tokens, optimizer iterations; enforced on every LLM call) | `run ... --max-llm-calls 300 --max-minutes 60 --max-tokens 500000 --max-iterations 2` | `budget.json`, "Execution budget" in `final_report.md`; exit 4 when exhausted |
+| **Human checkpoints** (opt-in: requirements, agent config, optimizer proposals) | `run ... --checkpoints requirements,agent_config` (terminal) or `--checkpoint-file decisions.json` | `checkpoints.json` with provenance; exit 5 when rejected |
+| **Prompt tournament** (≤ 3 candidates on a fixed case subset, budget-aware) | automatic optimizer operator for prompt defects; or `python -m forgeai tournament runs\<id>` | `iter_<n>/tournament/tournament.{json,md}` |
+| **Regression command** | `python -m forgeai regress --baseline <run/iter/results/config> --candidate <...> [--evals E]` | `regression.{json,md}`; exit 0 accept, 6 reject, 2 not comparable |
+| **Run comparison** | Web UI → *Compare runs* | side-by-side metrics, config diff, per-case changes (same eval set only) |
+| **Review package** | `python -m forgeai package <run> [--zip]` | curated `review/` folder (+ reproducible zip), no secrets, caches or vector store |
+| **Observability summary** | automatic at the end of each run; `python -m forgeai observe <run>` | `observability.{json,md}`; *Run telemetry* panel in the Run inspector |
+
 ## REST API
 
 ```powershell

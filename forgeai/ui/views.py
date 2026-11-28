@@ -458,7 +458,60 @@ def inspector_page() -> None:
     cfg = B.agent_config_path(ref.path)
     st.caption("Final agent: " + (f"available (`{cfg.name}`), open it in Chat" if cfg else
                                   "not generated yet"))
+    _engineering_panels(ref)
     render_summary(s, key=ref.key)
+
+
+def _engineering_panels(ref: B.RunRef) -> None:
+    """Budget, observability and human-checkpoint panels (only what the run recorded)."""
+    budget = B.budget_info(ref.path)
+    obs = B.observability_for(ref.path)
+    decisions = B.checkpoint_decisions(ref.path)
+    if not (budget or obs or decisions):
+        return
+    with st.expander("Run telemetry: budget, LLM usage, checkpoints"):
+        if budget:
+            c, u = budget.get("configured", {}), budget.get("used", {})
+            with st.container(horizontal=True, gap="small", vertical_alignment="center"):
+                T.badge("STOPPED BY BUDGET" if budget.get("stopped_by_budget") else
+                        "WITHIN BUDGET")
+                st.caption(f"limits: calls {c.get('max_llm_calls') or 'none'}, minutes "
+                           f"{c.get('max_minutes') or 'none'}, tokens "
+                           f"{c.get('max_tokens') or 'none'}, optimizer iterations "
+                           f"{c.get('max_optimizer_iterations')} · token accounting: "
+                           f"{budget.get('token_accounting')}")
+        if obs:
+            t = obs["totals"]
+
+            def v(x: Any) -> str:
+                return "–" if x is None else str(x)
+
+            T.metrics([
+                ("LLM calls", v(t["llm_calls"]), "All stages and attempts"),
+                ("Tokens", v(t["total_tokens"]), "Finished attempts (provider-reported)"),
+                ("Failed calls", v(t["failed_calls"]), None),
+                ("Judge calls", obs["judge"]["llm_judge_calls"], "Gray-zone LLM judge votes"),
+                ("Tool calls", obs["tools"]["calls"], "In evaluation answers"),
+                ("Attempts", obs["attempts"], "Pipeline starts (resumes count)"),
+            ])
+            if obs["per_stage"]:
+                st.dataframe(pd.DataFrame([{
+                    "Stage": k, "Runs": d["runs"], "Seconds": d["seconds"],
+                    "LLM calls": d["llm_calls"],
+                    "Tokens": None if d.get("prompt_tokens") is None else
+                    d["prompt_tokens"] + d["completion_tokens"],
+                    "Failed": d.get("failed_calls")} for k, d in obs["per_stage"].items()]),
+                    hide_index=True, width="stretch")
+            if obs["not_recorded"]:
+                st.caption("Not recorded for this run: " + "; ".join(obs["not_recorded"]))
+        if decisions:
+            st.markdown("**Human checkpoints**")
+            st.dataframe(pd.DataFrame([{
+                "Checkpoint": d["name"], "Key": d["key"], "Decision": d["action"].upper(),
+                "By": d["decided_by"], "Changed fields": ", ".join(d.get("changed_fields")
+                                                                    or []) or "–",
+                "Note": d.get("note") or "–"} for d in decisions]),
+                hide_index=True, width="stretch")
 
 
 # --- Factory ----------------------------------------------------------------------------------
@@ -682,6 +735,75 @@ def _render_turn(turn: dict[str, Any], show_debug: bool) -> None:
                                  min_value=0, max_value=1, format="%.2f")})
                 for w in d.get("warnings", []):
                     st.caption(f"warning: {w}")
+
+
+# --- Compare runs ---------------------------------------------------------------------------
+
+def compare_page() -> None:
+    """Two runs side by side; per-case changes only when they share an eval set."""
+    T.header("Compare runs", "Headline results and configuration differences of two runs. "
+             "Per-case changes are shown only when both were judged on the same eval set.",
+             eyebrow="Inspect")
+    runs = _runs()
+    if len(runs) < 2:
+        T.empty_state("Need two runs", "Commit or build at least two runs to compare.")
+        return
+    keys = [r.key for r in runs]
+    labels = {r.key: (r.label if r.is_demo else f"Run · {r.label}") for r in runs}
+    a_col, b_col = st.columns(2)
+    a = a_col.selectbox("Baseline (A)", keys, index=0, format_func=lambda k: labels[k],
+                        key="cmp_a")
+    b = b_col.selectbox("Candidate (B)", keys, index=1, format_func=lambda k: labels[k],
+                        key="cmp_b")
+    if a == b:
+        st.info("Pick two different runs.")
+        return
+    by = {r.key: r for r in runs}
+    c = _comparison(str(by[a].path), str(by[b].path))
+    A, Bd = c["a"], c["b"]
+
+    def pct(x: Any) -> str:
+        return _pct(x) if isinstance(x, float) else "–"
+
+    st.dataframe(pd.DataFrame([
+        {"": "Agent", "A": A["agent"], "B": Bd["agent"]},
+        {"": "Status", "A": A["status"], "B": Bd["status"]},
+        {"": "Eval cases", "A": A["eval_cases"], "B": Bd["eval_cases"]},
+        {"": "Passed", "A": f"{A['passed']}/{A['total']}" if A["total"] else "–",
+         "B": f"{Bd['passed']}/{Bd['total']}" if Bd["total"] else "–"},
+        {"": "Pass rate", "A": pct(A["pass_rate"]), "B": pct(Bd["pass_rate"])},
+        {"": "Mean score", "A": A["mean_score"], "B": Bd["mean_score"]},
+        {"": "Optimizer iterations", "A": A["iterations"], "B": Bd["iterations"]},
+        {"": "Tools", "A": ", ".join(A["tools"]) or "none",
+         "B": ", ".join(Bd["tools"]) or "none"},
+    ]).astype(str), hide_index=True, width="stretch")
+    st.markdown("##### Configuration differences (A → B)")
+    if c["config_diff"]:
+        st.markdown("\n".join(f"- `{d}`" for d in c["config_diff"][:40]))
+    else:
+        st.caption("No differences in the compared configuration fields.")
+    st.markdown("##### Per-case changes")
+    if not c["compatible"]:
+        st.warning(f"Not comparable case by case: {c['compatibility']}. Pass rates on "
+                   "different eval sets measure different things, so no fixed / regressed "
+                   "cases are shown.")
+        return
+    r = c["regression"]
+    s = r["summary"]
+    st.caption(c["compatibility"])
+    T.metrics([("Fixed", len(s["fixed"]), ", ".join(s["fixed"]) or None),
+               ("Regressed", len(s["regressed"]), ", ".join(s["regressed"]) or None),
+               ("Unchanged", len(s["unchanged_pass"]) + len(s["unchanged_fail"]), None),
+               ("Score delta", f"{s['mean_score_delta']:+.3f}", "Mean score B − A")])
+    with st.container(horizontal=True, gap="small", vertical_alignment="center"):
+        T.badge("ACCEPTED" if r["verdict"]["accept"] else "REVERTED",
+                help=r["verdict"]["policy"])
+        st.caption(f"Regression policy verdict for B over A: {r['verdict']['reason']}")
+
+
+@st.cache_data(show_spinner=False, ttl=30)
+def _comparison(a: str, b: str) -> dict[str, Any]:
+    return B.compare_run_dirs(Path(a), Path(b))
 
 
 # --- Artifact explorer ------------------------------------------------------------------------

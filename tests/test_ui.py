@@ -341,3 +341,49 @@ def test_factory_form_rejects_a_bad_submission() -> None:
     at.button[0].click().run()          # the form's "Build Agent" submit
     assert not at.exception
     assert any("at least 20 characters" in e.value for e in at.error)
+
+
+# --- Step 12 UI additions -----------------------------------------------------------------------
+
+def test_compare_run_dirs_refuses_different_eval_sets() -> None:
+    c = B.compare_run_dirs(DEMOS / "hr" / "run", DEMOS / "procurement" / "run")
+    assert c["compatible"] is False and c["regression"] is None
+    assert "different eval cases" in c["compatibility"]
+    assert c["a"]["eval_cases"] == 22 or c["a"]["eval_cases"] == len(json.loads(
+        (DEMOS / "hr" / "run" / "evals.json").read_text("utf-8"))["cases"])
+    assert any(d.startswith("tools") or d.startswith("chunking") for d in c["config_diff"])
+
+
+def test_compare_run_dirs_on_the_same_eval_set(tmp_path: Path) -> None:
+    import shutil
+
+    src = DEMOS / "hr" / "run"
+    cand = tmp_path / "cand"
+    shutil.copytree(src, cand, ignore=shutil.ignore_patterns("logs"))
+    (cand / "iterations.json").unlink()                      # -> compares iter_0 results
+    shutil.copyfile(src / "iter_1" / "results.json", cand / "iter_0" / "results.json")
+    shutil.copyfile(src / "iter_1" / "agent_config.json", cand / "final_agent_config.json")
+    c = B.compare_run_dirs(src, cand)
+    e1 = _iterations("hr")["entries"][0]
+    assert c["compatible"] and c["regression"]["summary"]["fixed"] == e1["fixed"]
+    assert c["regression"]["summary"]["regressed"] == e1["regressions"]
+    assert c["config_diff"]                                  # the iteration-1 prompt rule
+
+
+def test_compare_page_and_inspector_panels_render() -> None:
+    at = _page("compare_page").run()
+    assert not at.exception, at.exception
+    assert at.title[0].value == "Compare runs"
+    at = _page("inspector_page").run()                       # HR demo: events -> telemetry
+    assert not at.exception, at.exception
+    assert any("Run telemetry" in e.label for e in at.expander)
+
+
+def test_engineering_panel_data_helpers(tmp_path: Path) -> None:
+    assert B.observability_for(tmp_path) is None and B.budget_info(tmp_path) is None
+    assert B.checkpoint_decisions(tmp_path) == []
+    (tmp_path / "checkpoints.json").write_text(json.dumps({"decisions": [
+        {"name": "requirements", "key": "intake", "action": "approve"}]}), "utf-8")
+    assert B.checkpoint_decisions(tmp_path)[0]["action"] == "approve"
+    o = B.observability_for(DEMOS / "hr" / "run")
+    assert o is not None and o["optimizer"]["iterations"] == len(_iterations("hr")["entries"])

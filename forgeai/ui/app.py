@@ -37,11 +37,13 @@ def main() -> None:
         "Inspect": [
             st.Page(views.inspector_page, title="Run inspector", url_path="inspector"),
             st.Page(views.chat_page, title="Chat with an agent", url_path="chat"),
+            st.Page(views.compare_page, title="Compare runs", url_path="compare"),
             st.Page(views.artifacts_page, title="Artifact explorer", url_path="artifacts"),
             st.Page(views.system_page, title="System status", url_path="system"),
         ],
     }
-    names = ["overview", "demos", "factory", "inspector", "chat", "artifacts", "system"]
+    names = ["overview", "demos", "factory", "inspector", "chat", "compare", "artifacts",
+             "system"]
     views.PAGES.update(zip(names, [pg for group in pages.values() for pg in group]))
     nav = st.navigation(pages)
     views.sidebar()
