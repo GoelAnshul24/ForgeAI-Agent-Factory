@@ -2,7 +2,7 @@
 
 Each case runs `run_factory` end to end and checks it never crashes, never attaches an irrelevant
 tool, reports eval shortfalls honestly instead of padding, and writes a report. Results are
-summarised in `stress_test_report.md` at the repo root.
+summarised in `docs/stress_test_report.md`.
 
 1. brief mostly unsupported by the documents
 2. very few / tiny documents

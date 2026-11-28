@@ -41,3 +41,25 @@ runs/_regressions/
 runs/_review/
 runs/*/review/
 runs/*/tournament/
+
+# Any other local run output (CLI / UI runs: runs/<id>/). The few runs/ files that are part of
+# the repository stay tracked: the judge calibration and the early sample-ferry runs.
+runs/*
+!runs/.gitkeep
+!runs/judge_calibration.json
+!runs/judge_calibration.md
+!runs/sample-ferry/
+!runs/sample-ferry-v2/
+!runs/sample-ferry-v3/
+
+# Local secrets variants (the template .env.example stays tracked)
+.env.*
+!.env.example
+
+# Tool caches, coverage, generated archives
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.zip
+.cursor/

@@ -675,13 +675,13 @@ def system_status(timeout_s: float = 2.0) -> dict[str, Any]:
 
 # --- presentation data (read from committed files, never hard-coded) -------------------------
 
-CHECKLIST = PROJECT_ROOT / "REQUIREMENTS_CHECKLIST.md"
+CHECKLIST = PROJECT_ROOT / "docs" / "REQUIREMENTS_CHECKLIST.md"
 _CHECK_ROW = re.compile(r"^\|\s*(\d+)\s*\|[^|]*\|\s*([A-Z]+)")
 _TESTS = re.compile(r"\*\*(\d+)\s+passed\*\*")
 
 
 def checklist_status(path: Path | None = None) -> dict[str, Any]:
-    """Core-requirement verdicts and the documented test count from REQUIREMENTS_CHECKLIST.md.
+    """Core-requirement verdicts and the documented test count from docs/REQUIREMENTS_CHECKLIST.md.
 
     Returns `{"passed": n, "total": n, "tests_passed": n | None}`; zeros when the file is absent.
     """

@@ -121,9 +121,9 @@ def overview_page() -> None:
         "Ollama" if sysinfo["provider"] == "ollama" else "Cloud")
     T.metrics([
         ("Core requirements", f"{chk['passed']}/{chk['total']} PASS" if chk["total"] else "–",
-         "Verdicts from REQUIREMENTS_CHECKLIST.md"),
+         "Verdicts from docs/REQUIREMENTS_CHECKLIST.md"),
         ("Test suite", f"{chk['tests_passed']} passing" if chk["tests_passed"] else "–",
-         "Documented in REQUIREMENTS_CHECKLIST.md; re-check with "
+         "Documented in docs/REQUIREMENTS_CHECKLIST.md; re-check with "
          ".venv\\Scripts\\python -m pytest -q (no LLM, no network)"),
         ("Real demo runs", f"{done}/{len(demos)} done",
          "Committed, unattended end-to-end runs in demos/<name>/run/"),
@@ -1012,7 +1012,7 @@ def _system_showcase() -> None:
                                   "answers are shown instead"),
         ("Committed demos", "AVAILABLE" if done else "PARTIAL",
          ", ".join(d.label for d in demos) or "none"),
-        ("Documented tests", "", f"{chk['tests_passed']} passing (REQUIREMENTS_CHECKLIST.md)"
+        ("Documented tests", "", f"{chk['tests_passed']} passing (docs/REQUIREMENTS_CHECKLIST.md)"
          if chk["tests_passed"] else "–"),
         ("Full mode", "", "run locally without FORGEAI_SHOWCASE_MODE (see README)"),
     ]
@@ -1063,7 +1063,7 @@ def system_page() -> None:
          ", ".join(d.label for d in demos) or "none"),
         ("Local runs", "", f"{len(local)} under runs/"),
         ("Selected run", "", f"{ref.label} (`{_where(ref)}`)" if ref else "none"),
-        ("Documented tests", "", f"{chk['tests_passed']} passing (REQUIREMENTS_CHECKLIST.md)"
+        ("Documented tests", "", f"{chk['tests_passed']} passing (docs/REQUIREMENTS_CHECKLIST.md)"
          if chk["tests_passed"] else "–"),
     ]
     with st.container(border=True):

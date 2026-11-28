@@ -8,15 +8,15 @@ an honest report of what still fails.
 ### [▶ Live demo: forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app)
 
 [Quick start](#quick-start) · [How it works](#how-it-works) ·
-[Demo results](#demos-core-requirement-9) · [Requirements checklist](REQUIREMENTS_CHECKLIST.md) ·
-[Advanced features](STEP12_STRETCH.md) ·
+[Demo results](#demos-core-requirement-9) · [Requirements checklist](docs/REQUIREMENTS_CHECKLIST.md) ·
+[Advanced features](docs/STEP12_STRETCH.md) ·
 [Source on GitHub](https://github.com/GoelAnshul24/ForgeAI-Agent-Factory)
 
 ## Project status
 
 | | |
 |---|---|
-| Core requirements | **9/9 PASS** ([checklist with evidence](REQUIREMENTS_CHECKLIST.md)) |
+| Core requirements | **9/9 PASS** ([checklist with evidence](docs/REQUIREMENTS_CHECKLIST.md)) |
 | Automated tests | **525 passing** (`pytest`, mocked LLM, no network) |
 | Real demos | **2 completed** unattended end-to-end runs: HR and ship-spares procurement |
 | Public showcase | **Live**, read-only: [forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app) |
@@ -175,7 +175,8 @@ demos/              the two committed demos: brief, documents, complete run arti
 showcase/           public showcase entry point + lightweight requirements
 tests/              525 tests (mocked LLM), incl. stress, UI and showcase tests
 scripts/            stage-by-stage utilities (setup check, eval, optimize, report, ...)
-docs/               assignment PDF and design overview
+docs/               requirements checklist, Step 12 design, stress-test report, design
+                    overview, assignment PDF, README screenshots (images/)
 runs/               local runs (gitignored), plus the judge calibration and early sample runs
 ```
 
@@ -267,7 +268,7 @@ optimizer (≤ 3 iterations) → report. Progress prints live, and everything la
 | `--eval-target N` | number of eval cases to aim for |
 | `--max-iterations N` | optimizer iterations (≤ 3) |
 | `--max-llm-calls N --max-minutes M --max-tokens T` | execution budget (tokens enforced when the provider reports usage) |
-| `--checkpoints ... --checkpoint-file F` | optional human checkpoints (see [STEP12_STRETCH.md](STEP12_STRETCH.md)) |
+| `--checkpoints ... --checkpoint-file F` | optional human checkpoints (see [docs/STEP12_STRETCH.md](docs/STEP12_STRETCH.md)) |
 | `--skip-optimize` | stop after the baseline eval |
 
 **Exit codes:** 0 completed, 2 failed (a partial report is written), 3 blocked by the groundability
@@ -408,7 +409,7 @@ runs. None of that is part of the showcase.
 ## Stretch / advanced features (optional, Step 12)
 
 These go beyond the nine mandatory requirements; the unattended `run ... --auto` path above is
-unchanged. Details, design and limits: [STEP12_STRETCH.md](STEP12_STRETCH.md).
+unchanged. Details, design and limits: [docs/STEP12_STRETCH.md](docs/STEP12_STRETCH.md).
 
 | Feature | How to use | Output |
 |---|---|---|
@@ -503,7 +504,7 @@ How to read this table:
 ### Before and after the audit fixes
 
 The eval and optimize stages were re-run after the remaining-failure audit (fixes 11–14 in
-`stress_test_report.md`). Intake, agents and eval sets were kept unchanged: the eval sets were not
+[docs/stress_test_report.md](docs/stress_test_report.md)). Intake, agents and eval sets were kept unchanged: the eval sets were not
 regenerated to improve scores.
 
 | Demo | Previous v2 baseline → final | After audit fixes: baseline → final |
@@ -564,7 +565,7 @@ A = ForgeAI defect, B = small-model limitation, C = weak generated eval case, D 
 - **HR:** "pension contributions" was flagged unsupported and refused, as planned. "Salary review
   timetable" was judged *partial*, not unsupported:
   - "basic salary" and "reviewed individually" both appear in the Sick Leave section.
-  - The guard's scattered-word limitation is described in `stress_test_report.md`.
+  - The guard's scattered-word limitation is described in [docs/stress_test_report.md](docs/stress_test_report.md).
   - At runtime, "When is the annual salary review?" is still refused (checked live, as
     `soft_refusal`).
 - **Procurement:** all 11 requested topics were kept. Lead time, stock level and payment terms were
@@ -576,7 +577,7 @@ A = ForgeAI defect, B = small-model limitation, C = weak generated eval case, D 
   the submission deadline.
   - v1 procurement scored 11/22 on a different eval set, with a different agent.
 - **v2** (commit `fdc6f06`): fresh runs after the v2 hardening (fixes 6–10 in
-  `stress_test_report.md`). Procurement reached 18/21.
+  [docs/stress_test_report.md](docs/stress_test_report.md)). Procurement reached 18/21.
   - That is **not** a controlled comparison with v1: the eval set was regenerated, intake and the
     agent were new, and the runtime changed.
   - Replaying the v2 runtime fixes on v1's 11 failures shows what they can explain:
@@ -643,7 +644,7 @@ A = ForgeAI defect, B = small-model limitation, C = weak generated eval case, D 
 - **The question-support check is off by default.** It separates most out-of-scope questions but
   would also refuse loosely paraphrased ones, so only the optimizer turns it on, when measured to
   help. In both demos it changed no case, and it was reverted.
-- Stress-test findings and fixes are in `stress_test_report.md`.
+- Stress-test findings and fixes are in [docs/stress_test_report.md](docs/stress_test_report.md).
 
 ## How to run at the review (cheat sheet)
 
@@ -670,5 +671,5 @@ notepad runs\review\final_report.md
 # if short on time: add --max-iterations 1 or --max-minutes 45 (the report states what was cut)
 ```
 
-The 9-requirement PASS/FAIL checklist with file evidence is in `REQUIREMENTS_CHECKLIST.md`. The
-stress cases, and the bugs they found and fixed, are in `stress_test_report.md`.
+The 9-requirement PASS/FAIL checklist with file evidence is in [docs/REQUIREMENTS_CHECKLIST.md](docs/REQUIREMENTS_CHECKLIST.md). The
+stress cases, and the bugs they found and fixed, are in [docs/stress_test_report.md](docs/stress_test_report.md).
