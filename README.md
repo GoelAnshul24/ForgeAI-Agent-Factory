@@ -1,20 +1,169 @@
-# ForgeAI: The Agent That Builds Agents
+# ForgeAI
 
-ForgeAI turns a one-paragraph brief plus a folder of documents into a working, tested retrieval
-agent. One command, unattended, does all of this:
+**The Agent That Builds Agents.** ForgeAI takes a one-paragraph brief and a folder of documents
+and builds a grounded retrieval agent, unattended. It then generates the agent's own evaluation
+set, judges every answer, improves the agent with a regression-safe critic–optimizer, and writes
+an honest report of what still fails.
 
-- interviews the requester (≤ 5 questions);
-- checks which requested topics the documents can actually support;
-- generates a **declarative** agent definition: system prompt, chunking/retrieval parameters, only
-  the tools it needs, and an output contract;
-- generates its own eval set (≥ 20 cases);
-- judges the agent with deterministic checks plus a bias-hardened LLM judge;
-- improves it with a critic–optimizer loop (max 3 iterations, each change kept only if it helps);
-- writes an honest final report.
+### [▶ Live demo: forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app)
 
-Agents are validated JSON configs run by one shared runtime. ForgeAI never generates executable
-code. Everything runs locally on a small model (Ollama, `qwen2.5:3b`). An OpenAI-compatible cloud
-model can be used instead, with automatic fallback to Ollama.
+[Quick start](#quick-start) · [How it works](#how-it-works) ·
+[Demo results](#demos-core-requirement-9) · [Requirements checklist](REQUIREMENTS_CHECKLIST.md) ·
+[Advanced features](STEP12_STRETCH.md) ·
+[Source on GitHub](https://github.com/GoelAnshul24/ForgeAI-Agent-Factory)
+
+## Project status
+
+| | |
+|---|---|
+| Core requirements | **9/9 PASS** ([checklist with evidence](REQUIREMENTS_CHECKLIST.md)) |
+| Automated tests | **524 passing** (`pytest`, mocked LLM, no network) |
+| Real demos | **2 completed** unattended end-to-end runs: HR and ship-spares procurement |
+| Public showcase | **Live**, read-only: [forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app) |
+| Local full runtime | Ollama (`qwen2.5:3b`), or an OpenAI-compatible cloud model |
+
+The demo pass rates are measured on ForgeAI's own generated eval sets (22 and 21 cases):
+- **HR:** 17/22 final.
+- **Procurement:** 19/21 final.
+
+A small local 3B model is both the agent and the judge, so these are honest measurements of these
+runs, not a claim of general accuracy. Every remaining failure is explained in the reports.
+
+## How it works
+
+```text
+Brief + Documents
+  → Intake          up to 5 clarifying questions → structured requirements
+  → Groundability   which requested topics can the documents actually support?
+  → Agent generation  declarative config: prompt, retrieval, only the tools it needs, output contract
+  → Eval generation   20+ cases: answerable, out-of-scope refusals, edge cases
+  → Judge           deterministic checks first, bias-hardened LLM judge for gray zones
+  → Critic/Optimizer  classify failures → one targeted fix → re-evaluate → keep or revert (max 3)
+  → Final agent + honest report
+```
+
+**Design principles:**
+- Agents are validated JSON configurations run by one shared runtime. ForgeAI never generates
+  executable code.
+- Every LLM output that feeds the pipeline is schema-validated.
+- Every prompt is a versioned file.
+- Every change the optimizer keeps has to survive a per-case regression check.
+
+The detailed component diagram is under [Architecture](#architecture).
+
+## Features
+
+**The agent factory (the 9 core requirements):**
+- **Unattended generation:** one command from brief + documents to a tested agent, resumable and
+  budgeted.
+- **Groundability guard:** flags requested topics the documents can't support and turns them into
+  refusals, before anything is built.
+- **Declarative agent configs:** prompt, chunking/retrieval parameters, an output contract, and
+  tools from a 4-tool registry. The two tool-selection layers attach only the tools the evidence
+  supports.
+- **Automatic eval generation:** 20+ cases with verified key facts and sources. Shortfalls are
+  reported, never padded.
+- **Deterministic + LLM judge:** defended against position, verbosity and self-preference bias,
+  calibrated on labelled answers. Tool outputs count as evidence.
+- **Regression-safe critic–optimizer:** reproducible decoding, flipped cases re-checked under both
+  configs, and changes kept only on a confirmed gain.
+
+**Engineering extras:**
+- Hard execution budgets: calls, minutes, tokens and optimizer iterations.
+- Optional human checkpoints with a provenance log.
+- A bounded prompt tournament.
+- A `regress` command for comparing agents.
+- A reviewer package.
+- Per-run observability.
+
+**Interfaces:**
+- A CLI, a REST API, a professional Streamlit UI, and a public read-only showcase.
+
+## Live demo (public showcase)
+
+**[forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app)** is the same Streamlit UI
+in read-only showcase mode. It is built from the real, committed demo runs, and it needs no
+model. Reviewers can explore:
+- **Overview:** the pipeline and each core capability with the artifact that proves it.
+- **Demo results:** the HR and procurement runs with requirements, groundability verdicts, agent
+  configuration, baseline vs final scores, every optimizer decision, remaining failures and the
+  final reports.
+- **Run inspector:** pipeline stages, the telemetry panel (LLM calls, tokens, judge and tool calls)
+  and observability.
+- **Compare runs:** side-by-side metrics and configuration differences. Per-case changes appear
+  only when the eval sets match.
+- **Artifact explorer:** every text artifact of a run, path-restricted.
+- **Chat:** answers the agents actually gave during their evaluation, labelled as recorded.
+- **System status:** shows the mode and what is disabled.
+
+**What's disabled in the showcase, and why:**
+- Running the Agent factory (45–90 minutes of model time per agent) and live chat both need a model
+  provider and would accept public input.
+- So in the showcase they're shown but disabled, enforced in code.
+- Both are fully available when you run ForgeAI locally with a configured model. See
+  [Public showcase / deployment](#public-showcase--deployment).
+
+## Quick start
+
+### Local full mode: factory, live chat, everything
+
+Requirements: Python 3.11+ and [Ollama](https://ollama.com/download). Full details are in
+[Setup](#setup-windows--powershell).
+
+```powershell
+ollama pull qwen2.5:3b
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+copy .env.example .env
+
+# build an agent from a brief and a document folder (unattended)
+.venv\Scripts\python -m forgeai run --brief-file brief.txt --docs path\to\docs --auto
+
+# talk to the agent it built
+.venv\Scripts\python -m forgeai.runtime.chat --config runs\<run_id>\final_agent_config.json
+
+# or use the web UI (factory, inspector, live chat, comparison)
+.venv\Scripts\python -m streamlit run forgeai/ui/app.py --server.address localhost
+```
+
+### Public showcase mode: read-only, no model needed
+
+- Hosted: [forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app)
+- Locally:
+  `.venv\Scripts\python -m streamlit run showcase/streamlit_app.py --server.address localhost`
+  (it sets `FORGEAI_SHOWCASE_MODE=true`). The showcase alone only needs
+  `showcase/requirements.txt`.
+
+## Interface
+
+The UI has the following pages. Open the [live demo](https://forgeai-anshul.streamlit.app) to see
+them. No screenshots are committed yet; this section is the place to add them (for example
+under `docs/images/`).
+
+| Page | Purpose |
+|---|---|
+| Overview | pipeline, status from committed artifacts, capability evidence |
+| Demo results | the HR and procurement runs, end to end |
+| Agent factory | brief + documents → a new agent (local full mode) |
+| Run inspector | stages, scores, optimizer timeline, telemetry, checkpoints |
+| Chat with an agent | live chat (local) or recorded evaluation answers (showcase) |
+| Compare runs | two runs side by side, with eval-set compatibility checks |
+| Artifact explorer | every artifact of a run, grouped by stage |
+| System status | mode, model runtime, what is enabled |
+
+## Repository structure
+
+```text
+forgeai/            the factory: intake, generator, evals, judge, optimizer, runtime,
+                    tools, reporting, pipeline, CLI (__main__), REST API (api/), web UI (ui/)
+  prompts/          every LLM prompt as a versioned file
+demos/              the two committed demos: brief, documents, complete run artifacts
+showcase/           public showcase entry point + lightweight requirements
+tests/              524 tests (mocked LLM), incl. stress, UI and showcase tests
+scripts/            stage-by-stage utilities (setup check, eval, optimize, report, ...)
+docs/               assignment PDF and design overview
+runs/               local runs (gitignored), plus the judge calibration and early sample runs
+```
 
 ## Architecture
 
@@ -54,7 +203,7 @@ Every LLM call logs its tokens and latency.
 | 3 | Agent generator | `forgeai/generator/` (heuristics, two-layer `tool_selection`, hybrid `system_prompt`, `conflicts`, `validator`); schema `forgeai/schemas/agent_config.py` | `agent_config.{json,md}`, `generation_log.json` |
 | 4 | Eval generator (≥ 20) | `forgeai/evals/` (stratified sampling, fact-verification gates, dedupe, shortfall reporting); prompts `eval_*.v1.md` | `evals.{json,md}`, `eval_generation_log.json` |
 | 5 | Judge with bias defenses | `forgeai/judge/` (`deterministic`, `llm_judge`, `scoring`, `calibration`) | `iter_<n>/scorecard.{json,md}`, `results.json`, `runs/judge_calibration.md` |
-| 6 | Critic–optimizer loop | `forgeai/optimizer/` (`classifier`, 8 fix operators in `fixes`, `loop`) | `iter_<n>/agent_config.json`, `iterations.{json,md}`, `final_agent_config.json` |
+| 6 | Critic–optimizer loop | `forgeai/optimizer/` (`classifier`, 9 fix operators in `fixes` incl. the prompt tournament, `loop`) | `iter_<n>/agent_config.json`, `iterations.{json,md}`, `final_agent_config.json` |
 | 7 | Honest reporting | `forgeai/reporting/report.py` | `final_report.md` |
 | 8 | Runnable product | `forgeai/runtime/agent.py` + `chat.py` (loads any config), `forgeai/__main__.py`, `forgeai/api/app.py`, Streamlit UI `forgeai/ui/` | — |
 | 9 | Two full demos | `demos/hr/`, `demos/procurement/` (docs, brief, complete run artifacts) | `demos/*/run/` |
@@ -103,11 +252,12 @@ optimizer (≤ 3 iterations) → report. Progress prints live, and everything la
 | `--interactive` / `--answers-file answers.json` | instead of `--auto` |
 | `--eval-target N` | number of eval cases to aim for |
 | `--max-iterations N` | optimizer iterations (≤ 3) |
-| `--max-llm-calls N --max-minutes M` | safety budget |
+| `--max-llm-calls N --max-minutes M --max-tokens T` | execution budget (tokens enforced when the provider reports usage) |
+| `--checkpoints ... --checkpoint-file F` | optional human checkpoints (see [STEP12_STRETCH.md](STEP12_STRETCH.md)) |
 | `--skip-optimize` | stop after the baseline eval |
 
 **Exit codes:** 0 completed, 2 failed (a partial report is written), 3 blocked by the groundability
-guard, 4 budget exhausted.
+guard, 4 budget exhausted, 5 stopped at a human checkpoint.
 
 On CPU with `qwen2.5:3b`, a full default run takes about 45–90 minutes.
 
@@ -176,6 +326,8 @@ configuration, scores, optimizer history and final reports. All numbers are read
 document index, so it is slower.
 
 ## Public showcase / deployment
+
+**Deployed at [forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app)** (Streamlit Community Cloud, entry point `showcase/streamlit_app.py`).
 
 The same Streamlit UI runs in two modes, chosen with one environment variable. No source change
 is needed, and no second app exists.
