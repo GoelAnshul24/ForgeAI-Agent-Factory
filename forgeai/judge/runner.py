@@ -20,8 +20,9 @@ from forgeai.judge.deterministic import Embed
 from forgeai.judge.llm_judge import LLMJudge, get_judge_llm
 from forgeai.judge.scoring import build_scorecard, judge_case
 from forgeai.llm import LLMClient, get_llm
+from forgeai.llm.base import set_decoding_seed
 from forgeai.runtime.agent import Agent, Retriever
-from forgeai.schemas.evals import GeneratedEvalSet, Scorecard
+from forgeai.schemas.evals import EvalCase, GeneratedEvalSet, Scorecard
 from forgeai.schemas.judge import CaseResult
 
 
@@ -52,6 +53,72 @@ def load_reliability(path: Path) -> dict[str, Any] | None:
                                       "llm_used")}
 
 
+def eval_decoding(settings=None) -> dict[str, Any]:
+    """Decoding used for the agent in every eval run: a fixed temperature (default 0) and seed,
+    so a baseline and a candidate config are compared on the same footing and an unchanged
+    case gets the same answer in both runs (sampling noise must not decide optimizer changes)."""
+    s = settings or get_settings()
+    return {"temperature": s.eval_temperature, "seed": s.eval_seed}
+
+
+def prepare_eval_agent(agent: Agent, decoding: dict[str, Any]) -> None:
+    """Apply the eval decoding to a loaded agent (in memory only; the config file is untouched)."""
+    if decoding.get("temperature") is not None:
+        agent.config = agent.config.model_copy(update={"temperature": decoding["temperature"]})
+
+
+def _row(res: CaseResult, resp: Any) -> dict[str, Any]:
+    return {"result": res.model_dump(mode="json"), "agent": {
+        "refusal_kind": resp.refusal_kind, "refusal_reason": resp.refusal_reason,
+        "confidence": resp.confidence, "steps": resp.trace.steps,
+        "retrieved": [{"source": c.source, "section": c.section, "score": c.score,
+                       "in_context": c.in_context, "chunk_id": c.chunk_id,
+                       "text": c.text[:1500] if c.in_context else ""}
+                      for c in resp.trace.retrieved],
+        "tool_calls": [t.model_dump(mode="json") for t in resp.trace.tool_calls],
+        "warnings": resp.trace.warnings, "fallback": resp.trace.fallback}}
+
+
+def eval_cases(
+    run_dir: str | Path,
+    config_path: str | Path,
+    case_ids: list[str],
+    llm: LLMClient | None = None,
+    judge_llm: LLMClient | None = None,
+    retriever: Retriever | None = None,
+    embed: Embed | None = None,
+    use_llm_judge: bool = True,
+) -> dict[str, CaseResult]:
+    """Answer and judge only `case_ids` with the config at `config_path`, writing nothing.
+
+    Used by the optimizer to re-check cases whose verdict flipped between two configs.
+    """
+    s = get_settings()
+    run_dir = Path(run_dir)
+    evalset = GeneratedEvalSet.model_validate_json((run_dir / "evals.json").read_text("utf-8"))
+    wanted = set(case_ids)
+    cases: list[EvalCase] = [c for c in evalset.cases if c.id in wanted]
+    llm = llm or get_llm()
+    agent = Agent.from_config(config_path, llm=llm, retriever=retriever)
+    decoding = eval_decoding(s)
+    prepare_eval_agent(agent, decoding)
+    jllm = judge_llm or get_judge_llm(llm)
+    judge = LLMJudge(jllm) if use_llm_judge else None
+    emb = embed if embed is not None else _default_embed()
+    previous = llm.seed
+    set_decoding_seed(llm, decoding["seed"])
+    try:
+        out = {}
+        for case in cases:
+            resp = agent.answer(case.question)
+            out[case.id] = judge_case(case, resp, agent.config.output_contract,
+                                      agent.config.refusal_policy.refusal_message, judge=judge,
+                                      embed=emb, pass_threshold=s.judge_pass_threshold)
+        return out
+    finally:
+        set_decoding_seed(llm, previous)
+
+
 def scorecard_markdown(sc: Scorecard, results: list[CaseResult]) -> str:
     """Readable scorecard plus one line per case."""
     lines = [f"# Scorecard: iteration {sc.iteration}", "",
@@ -62,6 +129,9 @@ def scorecard_markdown(sc: Scorecard, results: list[CaseResult]) -> str:
                 else ""),
              f"LLM-decided cases: {sc.llm_judged_cases}; judge/deterministic disagreements: "
              f"{sc.disagreements}"]
+    if sc.decoding:
+        lines.append(f"Agent decoding for this eval: temperature {sc.decoding.get('temperature')}, "
+                     f"seed {sc.decoding.get('seed')} (reproducible evaluation)")
     if sc.judge_reliability:
         jr = sc.judge_reliability
         lines.append(f"Judge reliability (calibration): {jr.get('agree')}/{jr.get('items')} "
@@ -113,6 +183,10 @@ def run_eval(
     cases = evalset.cases[:limit] if limit else evalset.cases
     llm = llm or get_llm()
     agent = Agent.from_config(cfg_path, llm=llm, retriever=retriever)
+    decoding = eval_decoding(s)
+    prepare_eval_agent(agent, decoding)
+    previous_seed = llm.seed
+    set_decoding_seed(llm, decoding["seed"])
     jllm = judge_llm or get_judge_llm(llm)
     judge = LLMJudge(jllm) if use_llm_judge else None
     emb = embed if embed is not None else _default_embed()
@@ -133,21 +207,14 @@ def run_eval(
                              judge=judge, embed=emb, pass_threshold=s.judge_pass_threshold,
                              audit=audit)
             results.append(res)
-            rows.append({"result": res.model_dump(mode="json"), "agent": {
-                "refusal_kind": resp.refusal_kind, "refusal_reason": resp.refusal_reason,
-                "confidence": resp.confidence, "steps": resp.trace.steps,
-                "retrieved": [{"source": c.source, "section": c.section, "score": c.score,
-                               "in_context": c.in_context, "chunk_id": c.chunk_id,
-                               "text": c.text[:1500] if c.in_context else ""}
-                              for c in resp.trace.retrieved],
-                "tool_calls": [t.model_dump(mode="json") for t in resp.trace.tool_calls],
-                "warnings": resp.trace.warnings, "fallback": resp.trace.fallback}})
+            rows.append(_row(res, resp))
         reliability = load_reliability(calibration_path or (s.runs_dir / "judge_calibration.json"))
         sc = build_scorecard(iteration, results, s.judge_pass_threshold,
                              judge_model=jllm.model if judge else "(deterministic only)",
                              agent_model=llm.model, judge_reliability=reliability)
         if judge is not None and jllm is llm:
             sc.same_model = True
+        sc.decoding = decoding
         artifacts = {
             "results": write_json(out_dir / "results.json", rows),
             "scorecard": write_json(out_dir / "scorecard.json", sc),
@@ -167,4 +234,5 @@ def run_eval(
         db.update_run_status(conn, run_id, "failed")
         raise
     finally:
+        set_decoding_seed(llm, previous_seed)
         conn.close()

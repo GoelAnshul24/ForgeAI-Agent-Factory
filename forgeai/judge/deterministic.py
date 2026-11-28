@@ -144,6 +144,9 @@ def source_check(case: EvalCase, resp: AgentResponse) -> CheckResult:
     if not expected or case.should_refuse:
         return CheckResult(name="sources", passed=True, score=1.0, details={"expected": []})
     cited = {_base(s) for s in resp.sources}
+    if "tool:csv_lookup" in {s.strip().lower() for s in resp.sources}:
+        # citing the lookup tool cites the table file(s) its successful calls read
+        cited |= tool_tables(resp)
     hit = expected & cited
     share = len(hit) / len(expected)
     return CheckResult(name="sources", passed=share == 1.0, score=round(share, 3),
@@ -153,12 +156,50 @@ def source_check(case: EvalCase, resp: AgentResponse) -> CheckResult:
 
 # --- grounding -----------------------------------------------------------------------------------
 
-def evidence_texts(resp: AgentResponse) -> list[str]:
-    """What the agent was allowed to use: in-context chunks + successful tool outputs."""
-    ev = [c.text for c in resp.trace.retrieved if c.in_context]
+def _label(key: str) -> str:
+    """'min_order_qty' -> 'min order qty' (so column names share words with prose claims)."""
+    return str(key).replace("_", " ").strip()
+
+
+def render_tool_output(tool: str, output: object) -> str:
+    """A successful tool result as readable evidence text.
+
+    Table rows become one line each (`column: value; ...`, underscores as spaces) so that
+    word-overlap grounding and the LLM judge can read them like a passage; other outputs are
+    `key: value` lines. Every value of the output is kept: nothing the agent saw is dropped.
+    """
+    head = f"[tool:{tool}]"
+    if isinstance(output, dict) and isinstance(output.get("rows"), list):
+        table = output.get("table")
+        lines = [f"{head} exact rows from table {table}:" if table else f"{head} rows:"]
+        for row in output["rows"]:
+            if isinstance(row, dict):
+                lines.append("; ".join(f"{_label(k)}: {v}" for k, v in row.items()
+                                       if not str(k).startswith("_")) + ".")
+            else:
+                lines.append(str(row))
+        return "\n".join(lines)
+    if isinstance(output, dict):
+        return head + "\n" + "\n".join(f"{_label(k)}: {v}" for k, v in output.items())
+    return f"{head} {output}"
+
+
+def tool_tables(resp: AgentResponse) -> set[str]:
+    """Basenames of the tables successful csv_lookup calls actually read."""
+    out = set()
     for tc in resp.trace.tool_calls:
-        if tc.ok:
-            ev.append(str(tc.output))
+        if tc.ok and tc.tool == "csv_lookup" and isinstance(tc.output, dict) and \
+                tc.output.get("table"):
+            out.add(_base(str(tc.output["table"])))
+    return out
+
+
+def evidence_texts(resp: AgentResponse) -> list[str]:
+    """What the agent was allowed to use: successful tool outputs FIRST (they are the most
+    specific evidence and must never be cut off when the judge's prompt is budgeted), then the
+    in-context chunks."""
+    ev = [render_tool_output(tc.tool, tc.output) for tc in resp.trace.tool_calls if tc.ok]
+    ev += [c.text for c in resp.trace.retrieved if c.in_context]
     return ev
 
 

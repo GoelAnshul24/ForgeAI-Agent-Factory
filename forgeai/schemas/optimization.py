@@ -43,6 +43,14 @@ class ChangeLogEntry(BaseModel):
                                    description="Previously passing, now failing")
     mean_score_before: float | None = None
     mean_score_after: float | None = None
+    # Reproducibility re-check: every flipped case is re-run with both configs; only flips that
+    # reproduce count as fixed / regressions, the rest are listed here as unstable (noise).
+    rechecked: bool = False
+    unstable: list[str] = Field(default_factory=list,
+                                description="Flipped once but did not reproduce on re-check")
+    score_after_confirmed: float | None = Field(
+        default=None, ge=0.0, le=1.0,
+        description="Pass rate before + confirmed fixed - confirmed regressions (the decision)")
 
     @property
     def delta(self) -> float | None:

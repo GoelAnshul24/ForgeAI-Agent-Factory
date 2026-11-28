@@ -58,6 +58,15 @@ class Settings(BaseSettings):
     judge_pass_threshold: float = Field(default=0.6, ge=0, le=1)
     judge_votes: int = Field(default=3, ge=1, le=7, description="LLM runs per gray-zone criterion")
 
+    # Reproducible evaluation (optimizer comparisons must not be decided by sampling noise)
+    eval_temperature: float | None = Field(
+        default=0.0, ge=0.0, le=2.0,
+        description="Agent temperature during eval runs (None = the config's own temperature)")
+    eval_seed: int | None = Field(default=7, description="Sampling seed for eval runs (None = off)")
+    optimizer_recheck: bool = Field(
+        default=True, description="Re-run every case whose verdict flipped, with both configs, "
+                                  "and count only flips that reproduce")
+
     # Tools
     tool_timezone: str = Field(default="UTC", description="Default IANA zone for current_date")
 

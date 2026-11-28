@@ -29,6 +29,8 @@ from forgeai.schemas.optimization import (
 )
 
 EvalFn = Callable[[Path, int], tuple[Scorecard, list[CaseResult], list[dict[str, Any]]]]
+# (config path, case ids) -> {case id: passed}; re-runs single cases without writing artifacts
+RecheckFn = Callable[[Path, list[str]], dict[str, bool]]
 CATEGORY_PRIORITY = [F.WRONG_REFUSAL, F.RETRIEVAL_MISS, F.HALLUCINATION, F.PROMPT_DEFECT]
 
 
@@ -66,6 +68,64 @@ def default_eval_fn(run_dir: Path, llm: LLMClient | None) -> EvalFn:
     return _fn
 
 
+def default_recheck_fn(run_dir: Path, llm: LLMClient | None) -> RecheckFn:
+    """Real re-check: answer and judge only the given cases with the given config."""
+    from forgeai.judge.runner import eval_cases
+
+    def _fn(config_path: Path, case_ids: list[str]) -> dict[str, bool]:
+        res = eval_cases(run_dir, config_path, case_ids, llm=llm)
+        return {k: v.passed for k, v in res.items()}
+    return _fn
+
+
+def compare_runs(
+    before: list[CaseResult], after: list[CaseResult],
+    base_cfg: Path, cand_cfg: Path, recheck_fn: RecheckFn | None,
+) -> tuple[list[str], list[str], list[str], bool]:
+    """Per-case comparison of two eval runs: `(fixed, regressions, unstable, rechecked)`.
+
+    Without `recheck_fn` every flip counts. With it, every flipped case is answered and judged
+    again under BOTH configs; a fix counts only if the candidate passes again and the baseline
+    fails again, a regression only if the baseline passes again and the candidate fails again.
+    Flips that do not reproduce are sampling noise and are reported as `unstable`, so neither an
+    accept nor a revert can be decided by one lucky or unlucky answer.
+    """
+    b = {r.case_id: r.passed for r in before}
+    a = {r.case_id: r.passed for r in after}
+    raw_fixed = sorted(k for k, v in a.items() if v and not b.get(k, False))
+    raw_regr = sorted(k for k, v in a.items() if not v and b.get(k, False))
+    flips = raw_fixed + raw_regr
+    if recheck_fn is None or not flips:
+        return raw_fixed, raw_regr, [], False
+    base_again = recheck_fn(base_cfg, flips)
+    cand_again = recheck_fn(cand_cfg, flips)
+    fixed = [k for k in raw_fixed if cand_again.get(k) is True and base_again.get(k) is False]
+    regr = [k for k in raw_regr if cand_again.get(k) is False and base_again.get(k) is True]
+    unstable = sorted(set(flips) - set(fixed) - set(regr))
+    return fixed, regr, unstable, True
+
+
+def decide(sc: Scorecard, new_sc: Scorecard, fixed: list[str], regressions: list[str],
+           unstable: list[str], tolerance: float) -> tuple[bool, float, str]:
+    """Accept/revert on CONFIRMED per-case changes. Returns `(accepted, confirmed rate, why)`.
+
+    Confirmed rate = (passed before + confirmed fixed - confirmed regressions) / total. Accept
+    iff it rises by more than `tolerance` and regressions < fixed; with no flips at all, a mean
+    score gain > 0.02 is enough (no case changed, the answers just got better on average).
+    """
+    total = sc.total or 1
+    confirmed = (sc.passed + len(fixed) - len(regressions)) / total
+    better = confirmed > sc.pass_rate + tolerance or (
+        abs(confirmed - sc.pass_rate) <= tolerance and not regressions and not unstable
+        and (new_sc.mean_score or 0) > (sc.mean_score or 0) + 0.02)
+    net_ok = len(regressions) < len(fixed) or (not regressions and not fixed)
+    accepted = better and net_ok
+    why = ("kept" if accepted else
+           "REVERTED: " + ("no confirmed score improvement" if not better else
+                           "it broke as many previously passing cases as it fixed"))
+    return accepted, confirmed, why
+
+
 def pick_fix(classified: list[ClassifiedFailure], cfg: AgentConfig, ctx: FixContext,
              tried: set[str]):
     """Most common category first (ties by CATEGORY_PRIORITY), first untried applicable operator."""
@@ -84,6 +144,12 @@ def pick_fix(classified: list[ClassifiedFailure], cfg: AgentConfig, ctx: FixCont
     return None
 
 
+def _decoding() -> dict[str, Any]:
+    from forgeai.judge.runner import eval_decoding
+
+    return eval_decoding()
+
+
 def iterations_markdown(baseline: Scorecard, entries: list[ChangeLogEntry], stop: str,
                         final: Scorecard) -> str:
     """Readable change log."""
@@ -91,15 +157,18 @@ def iterations_markdown(baseline: Scorecard, entries: list[ChangeLogEntry], stop
              f"Baseline: {baseline.passed}/{baseline.total} ({baseline.pass_rate:.0%}), mean "
              f"{baseline.mean_score}. Final: {final.passed}/{final.total} ({final.pass_rate:.0%}), "
              f"mean {final.mean_score}. Stop: {stop}.", "",
+             "Every eval ran with reproducible agent decoding (fixed temperature and seed). Cases "
+             "whose verdict flipped were re-run under both configs; only flips that reproduced "
+             "count as fixed / regressions, the rest are listed as unstable.", "",
              "| Iter | Category | Operator | Pass before -> after | Mean before -> after | Fixed | "
-             "Regressions | Decision |", "|---|---|---|---|---|---|---|---|"]
+             "Regressions | Unstable | Decision |", "|---|---|---|---|---|---|---|---|---|"]
     for e in entries:
         after = f"{e.score_after:.0%}" if e.score_after is not None else "-"
         lines.append(f"| {e.iteration} | {e.target_category.value}"
                      f"{'/' + e.failure_subtype if e.failure_subtype else ''} | {e.operator} | "
                      f"{e.score_before:.0%} -> {after} | {e.mean_score_before} -> "
                      f"{e.mean_score_after} | {', '.join(e.fixed) or '-'} | "
-                     f"{', '.join(e.regressions) or '-'} | "
+                     f"{', '.join(e.regressions) or '-'} | {', '.join(e.unstable) or '-'} | "
                      f"{'ACCEPTED' if e.accepted else 'REVERTED'} |")
     for e in entries:
         lines += ["", f"## Iteration {e.iteration}: {e.operator} "
@@ -120,8 +189,14 @@ def run_optimization(
     eval_fn: EvalFn | None = None,
     fresh_baseline: bool = False,
     db_path: str | Path | None = None,
+    recheck_fn: RecheckFn | None = None,
 ) -> LoopOutcome:
-    """Run the critic–optimizer loop on a run folder (needs agent_config.json + evals.json)."""
+    """Run the critic–optimizer loop on a run folder (needs agent_config.json + evals.json).
+
+    Every eval uses the reproducible eval decoding (`judge.runner.eval_decoding`). With the
+    real eval function and `FORGEAI_OPTIMIZER_RECHECK` on, flipped cases are re-checked under
+    both configs (`compare_runs`); tests can pass their own `recheck_fn`.
+    """
     max_iterations = min(max_iterations, MAX_ITERATIONS)  # hard cap
     run_dir = Path(run_dir)
     run_id = run_dir.name
@@ -130,10 +205,13 @@ def run_optimization(
         llm = llm or get_llm()
         llm_for_fix = llm
         eval_fn = default_eval_fn(run_dir, llm)
+        if recheck_fn is None and get_settings().optimizer_recheck:
+            recheck_fn = default_recheck_fn(run_dir, llm)
     evalset = GeneratedEvalSet.model_validate_json((run_dir / "evals.json").read_text("utf-8"))
     cases = {c.id: c for c in evalset.cases}
     base_path = run_dir / "agent_config.json"
     cfg = AgentConfig.model_validate_json(base_path.read_text("utf-8"))
+    cur_path = base_path  # file of the currently accepted config
 
     it0 = run_dir / "iter_0"
     if not fresh_baseline and (it0 / "results.json").is_file() and (it0 / "scorecard.json").is_file():
@@ -176,21 +254,15 @@ def run_optimization(
         write_json(cfg_path, new_cfg)
         new_sc, new_results, new_rows = eval_fn(cfg_path, it)
 
-        before = {r.case_id: r.passed for r in results}
-        after = {r.case_id: r.passed for r in new_results}
-        fixed = sorted(k for k, v in after.items() if v and not before.get(k, False))
-        regressions = sorted(k for k, v in after.items() if not v and before.get(k, False))
-        better = new_sc.pass_rate > sc.pass_rate + tolerance or (
-            abs(new_sc.pass_rate - sc.pass_rate) <= tolerance
-            and (new_sc.mean_score or 0) > (sc.mean_score or 0) + 0.02)
-        net_ok = len(regressions) < len(fixed) or (not regressions and not fixed)
-        accepted = better and net_ok
-        reason = (f"pass rate {sc.pass_rate:.0%} -> {new_sc.pass_rate:.0%}, mean "
-                  f"{sc.mean_score} -> {new_sc.mean_score}; fixed {len(fixed)}, "
-                  f"regressions {len(regressions)}; "
-                  + ("kept" if accepted else
-                     "REVERTED: " + ("no score improvement" if not better else
-                                     "it broke as many previously passing cases as it fixed")))
+        fixed, regressions, unstable, rechecked = compare_runs(
+            results, new_results, cur_path, cfg_path, recheck_fn)
+        accepted, confirmed, verdict = decide(sc, new_sc, fixed, regressions, unstable,
+                                              tolerance)
+        reason = (f"pass rate {sc.pass_rate:.0%} -> {new_sc.pass_rate:.0%} (confirmed "
+                  f"{confirmed:.0%}), mean {sc.mean_score} -> {new_sc.mean_score}; fixed "
+                  f"{len(fixed)}, regressions {len(regressions)}"
+                  + (f", unstable (did not reproduce on re-check) {len(unstable)}"
+                     if rechecked else "") + f"; {verdict}")
         entries.append(ChangeLogEntry(
             iteration=it, what_changed=desc,
             why=f"{len(addressed)} of {len(failed)} failures classified as {cat.value}"
@@ -199,9 +271,11 @@ def run_optimization(
             score_before=sc.pass_rate, score_after=new_sc.pass_rate, operator=op.name,
             config_diff=config_diff(cfg, new_cfg) + [f"note: {n}" for n in ctx.notes],
             accepted=accepted, decision_reason=reason, fixed=fixed, regressions=regressions,
-            mean_score_before=sc.mean_score, mean_score_after=new_sc.mean_score))
+            mean_score_before=sc.mean_score, mean_score_after=new_sc.mean_score,
+            rechecked=rechecked, unstable=unstable, score_after_confirmed=round(confirmed, 4)))
         if accepted:
             cfg, sc, results, rows = new_cfg, new_sc, new_results, new_rows
+            cur_path = cfg_path
             rejected_in_a_row = 0
             final_iter = it
         else:
@@ -216,6 +290,8 @@ def run_optimization(
             "run_id": run_id, "baseline": baseline.model_dump(mode="json"),
             "final": sc.model_dump(mode="json"), "stop_reason": stop,
             "final_iteration": final_iter,
+            "decoding": _decoding(),
+            "recheck": recheck_fn is not None,
             "entries": [e.model_dump(mode="json") for e in entries],
             "classifications": {str(k): [c.model_dump(mode="json") for c in v]
                                 for k, v in classifications.items()},

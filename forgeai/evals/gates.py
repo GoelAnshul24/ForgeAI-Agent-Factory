@@ -24,6 +24,19 @@ _CONTEXT_REFS = re.compile(
     r"\b(?:the|this|that|above|given|provided|following)\s+(?:text|passage|excerpt|document|"
     r"paragraph|section|chunk|context|snippet)\b|\baccording to the (?:text|document|excerpt)\b",
     re.IGNORECASE)
+# Questions about the document collection itself ("what is not covered in the documents?",
+# "which topics do your files mention?"). A user of the agent never sees "the documents", and such
+# questions cannot be scored fairly: the agent can only list what it was told to refuse.
+_CORPUS_REFS = re.compile(
+    r"\b(?:in|from|by|within|outside|beyond|according to|across)\s+(?:the|these|those|your|our|"
+    r"this|provided|available|given|supplied)\s+(?:\w+\s+)?(?:documents|docs|documentation|"
+    r"files|materials|knowledge base|sources|corpus)\b"
+    r"|\b(?:documents|docs|documentation|files|materials)\s+(?:you\s+have|provided|available|"
+    r"given|supplied)\b"
+    r"|\b(?:not|n't|never)\s+(?:be\s+)?(?:covered|mentioned|included|addressed|discussed|"
+    r"described|documented)\s+(?:in|by)\s+(?:the|these|your|any)\s+(?:\w+\s+)?(?:documents|"
+    r"docs|documentation|files|materials|sources)\b",
+    re.IGNORECASE)
 _QUESTION_START = re.compile(
     r"^\s*(?:what|which|who|whom|whose|when|where|why|how|is|are|was|were|do|does|did|can|"
     r"could|should|would|will|may|must|has|have|had|am|list|name|explain|describe|tell|give|"
@@ -264,6 +277,8 @@ def trivially_bad(question: str) -> str | None:
         return "too long"
     if _CONTEXT_REFS.search(q):
         return "refers to unseen context (e.g. 'the text')"
+    if _CORPUS_REFS.search(q):
+        return "asks about the document collection itself (e.g. 'not covered in the documents')"
     if not (q.endswith("?") or _QUESTION_START.match(q)):
         return "not a question or request"
     return None

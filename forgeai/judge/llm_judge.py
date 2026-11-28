@@ -33,7 +33,27 @@ from forgeai.schemas.judge import Criterion, JudgeVerdict
 logger = logging.getLogger(__name__)
 
 CRITERION_NAMES = {"correct": "CORRECT", "grounded": "GROUNDED", "refusal": "REFUSAL"}
-_MAX_EVIDENCE_CHARS = 2400
+_MAX_EVIDENCE_CHARS = 3200
+_MIN_PASSAGE_CHARS = 200
+
+
+def budget_passages(evidence: list[str], limit: int = _MAX_EVIDENCE_CHARS) -> list[str]:
+    """Fit every passage into `limit` characters with a fair share each, in order.
+
+    Each passage gets `remaining budget // passages left` (at least `_MIN_PASSAGE_CHARS`), so a
+    short passage leaves its unused share to the next ones and no passage is dropped because
+    earlier ones were long. (A single cut of the joined text used to drop the tool outputs that
+    came last, and the judge then called tool-derived facts unsupported.)
+    """
+    out: list[str] = []
+    left = limit
+    items = [t.strip() for t in evidence if t and t.strip()]
+    for i, t in enumerate(items):
+        share = max(_MIN_PASSAGE_CHARS, left // (len(items) - i))
+        piece = t if len(t) <= share else t[:share].rstrip() + " ..."
+        out.append(piece)
+        left = max(0, left - len(piece))
+    return out
 
 
 @dataclass
@@ -73,9 +93,9 @@ def get_judge_llm(agent_llm: LLMClient | None = None, settings: Settings | None 
 
 def _reference(case: EvalCase, criterion: Criterion, facts: list[str], evidence: list[str]) -> str:
     if criterion == "grounded":
-        text = "\n\n".join(f"[{i}] {t.strip()}" for i, t in enumerate(evidence, 1))
-        return ("Context passages the assistant was given (the ONLY allowed information):\n"
-                f'"""\n{text[:_MAX_EVIDENCE_CHARS] or "(none)"}\n"""')
+        text = "\n\n".join(f"[{i}] {t}" for i, t in enumerate(budget_passages(evidence), 1))
+        return ("Context passages and tool results the assistant was given (the ONLY allowed "
+                f'information):\n"""\n{text or "(none)"}\n"""')
     if criterion == "refusal":
         return "Reference: the documents do NOT contain the answer to this question."
     lines = "\n".join(f"- {f}" for f in facts) or "- (none given)"

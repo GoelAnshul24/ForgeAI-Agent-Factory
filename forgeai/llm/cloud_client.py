@@ -44,6 +44,8 @@ class CloudClient(LLMClient):
             "messages": messages,
             "temperature": temperature,
         }
+        if self.seed is not None:
+            payload["seed"] = self.seed  # OpenAI-compatible; best effort on other providers
         if json_schema is not None:
             payload["response_format"] = {"type": "json_object"}
         try:

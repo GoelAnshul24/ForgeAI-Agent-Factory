@@ -421,6 +421,13 @@ class EvalGenerator:
                                   f"no distinct facts per source (A: {fa}, B: {fb})")
         c.rank, c.best_score = source_rank(c.question, [r.chunk_id for r in c.refs],
                                            self.retriever, self.top_k)
+        # 6. a question built from PROSE must retrieve its own source passage: otherwise the
+        #    expected facts may not answer it at all (a vague draft paired with unrelated facts).
+        #    Table rows are exempt: they rank poorly by design and are reached by csv_lookup.
+        if c.rank is None and not any(r.file_type == "csv" for r in c.refs):
+            return self._drop(c, "source_not_retrievable",
+                              f"none of {[r.source for r in c.refs]} is in the question's own "
+                              f"top {self.top_k} (best score {c.best_score:.2f})")
         return True
 
     def _gate_oos(self, c: Candidate) -> bool:

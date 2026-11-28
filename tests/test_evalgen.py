@@ -44,7 +44,8 @@ def _fact_of(text: str) -> str:
 
 
 class Retr:
-    """Fake retriever: a chunk scores 0.8 if the query shares 3+ words with it, else 0.1."""
+    """Fake retriever: a chunk scores 0.8 if the query shares 3+ words with it, else 0.1.
+    Equal scores are ranked by word overlap, so a question naming its subject retrieves it."""
 
     def __init__(self, chunks: list[Chunk]) -> None:
         self.chunks = chunks
@@ -54,8 +55,9 @@ class Retr:
         scored = []
         for c in self.chunks:
             overlap = len(q & set(re.findall(r"[a-z]{4,}", c.text.lower())))
-            scored.append(RetrievedChunk(chunk=c, score=0.8 if overlap >= 3 else 0.1))
-        return sorted(scored, key=lambda h: -h.score)[:k]
+            scored.append((overlap, RetrievedChunk(chunk=c, score=0.8 if overlap >= 3 else 0.1)))
+        scored.sort(key=lambda x: (-x[1].score, -x[0]))
+        return [h for _, h in scored][:k]
 
 
 class SmartLLM:
@@ -84,12 +86,15 @@ class SmartLLM:
         if self.hallucinate:
             facts = ["Departures run every 99 minutes."]
         n = self.n
+        # name the subject (first long word of the first fact) so the question retrieves its
+        # own source passage, as a real drafted question would
+        subject = next((w for w in re.findall(r"[A-Za-z]{4,}", facts[0] if facts else "")), "")
         if "FALSE PREMISE" in prompt:
-            q = f"Why is the rule different on route number {n} for everyone?"
+            q = f"Why is the {subject.lower()} rule different on route number {n} for everyone?"
         elif "TWO-SOURCE" in prompt:
-            q = f"How do the two rules compare for passengers on trip {n}?"
+            q = f"How do the two {subject.lower()} rules compare for passengers on trip {n}?"
         else:
-            q = f"What does policy item {n} say for travellers?"
+            q = f"What does policy item {n} say about {subject.lower()} for travellers?"
         return model(question=q, expected_key_facts=facts, answer=" ".join(facts))
 
 
@@ -366,7 +371,7 @@ def test_echo_facts_are_removed_but_real_leaks_still_drop() -> None:
         def generate_json(self, prompt, model, system=None, temperature=0.1):
             r = super().generate_json(prompt, model, system, temperature)
             if model.__name__ == "QADraft" and "TWO-SOURCE" not in prompt:
-                r.question = f"What is the rule for all routes, case {self.n}?"
+                r.question = r.question.rstrip("?") + f" on all routes, case {self.n}?"
                 r.expected_key_facts.append("all routes")  # in the chunk AND echoed by the question
                 r.answer += " It applies to all routes."
             return r

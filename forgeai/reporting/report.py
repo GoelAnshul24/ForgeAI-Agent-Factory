@@ -125,21 +125,29 @@ def build_report(run_dir: str | Path) -> str:
                  f"{d.reason.replace('|', '/')} |")
     # iterations
     L += ["", "## Per-iteration scorecard", "",
-          "| Iteration | Change | Pass rate | Mean score | Fixed | Regressions | Decision |",
-          "|---|---|---|---|---|---|---|"]
+          "| Iteration | Change | Pass rate | Mean score | Fixed | Regressions | Unstable | "
+          "Decision |", "|---|---|---|---|---|---|---|---|"]
     base = its.get("baseline")
     if base:
         b = Scorecard.model_validate(base)
         L.append(f"| 0 (baseline) | - | {_pct(b.pass_rate)} ({b.passed}/{b.total}) | "
-                 f"{b.mean_score} | - | - | - |")
+                 f"{b.mean_score} | - | - | - | - |")
     for e in its.get("entries", []):
         L.append(f"| {e['iteration']} | {e['operator']}: {e['what_changed'][:70]} | "
                  f"{_pct(e['score_before'])} -> {_pct(e['score_after'])} | "
                  f"{e['mean_score_before']} -> {e['mean_score_after']} | "
                  f"{len(e['fixed'])} | {len(e['regressions'])} | "
+                 f"{len(e.get('unstable') or [])} | "
                  f"{'accepted' if e['accepted'] else 'REVERTED'} |")
     if its.get("stop_reason"):
         L += ["", f"Loop stopped: {its['stop_reason']}."]
+    dec = its.get("decoding")
+    if dec:
+        L += ["", f"Every eval ran with reproducible agent decoding (temperature "
+                  f"{dec.get('temperature')}, seed {dec.get('seed')})"
+              + ("; flipped cases were re-run under both configs and only reproduced flips "
+                 "decided accept / revert (non-reproducing flips are 'Unstable')."
+                 if its.get("recheck") else ".")]
     by_type = ", ".join(f"{k} {v['passed']}/{v['total']}" for k, v in final_sc.by_type.items())
     L += ["", f"Final by type: {by_type}."]
     # remaining failures
@@ -181,7 +189,9 @@ def build_report(run_dir: str | Path) -> str:
     # limitations
     L += ["## Limitations", "",
           "- Small local model (agent, generator and judge): answers and judgements vary between "
-          "runs; scores move by a case or two on re-runs.",
+          "runs; scores move by a case or two on re-runs. Evals use a fixed temperature and seed "
+          "so that optimizer comparisons are reproducible, while interactive chat uses the "
+          "config's own temperature.",
           f"- Eval set size: {final_sc.total} generated cases; each case is "
           f"{1 / max(1, final_sc.total):.0%} of the pass rate. Some generated cases are weak "
           "(contrived edge cases), which can both depress and inflate the score.",

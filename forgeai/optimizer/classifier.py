@@ -43,9 +43,16 @@ class TieBreak(BaseModel):
 
 
 def context_texts(agent_row: dict[str, Any]) -> list[str]:
-    """Texts of the passages the agent saw (stored by the runner since Step 9)."""
-    return [r["text"] for r in agent_row.get("retrieved", [])
-            if r.get("in_context") and r.get("text")]
+    """Texts the agent saw: successful tool outputs (rendered like the judge's evidence) and
+    in-context passages (stored by the runner since Step 9). A fact found only in a tool result
+    was available to the agent, so missing it is a prompt defect, not a retrieval miss."""
+    from forgeai.judge.deterministic import render_tool_output
+
+    tools = [render_tool_output(t.get("tool", ""), t.get("output"))
+             for t in agent_row.get("tool_calls", []) if t.get("ok")]
+    chunks = [r["text"] for r in agent_row.get("retrieved", [])
+              if r.get("in_context") and r.get("text")]
+    return tools + chunks
 
 
 def classify_failure(

@@ -56,6 +56,8 @@ class OllamaClient(LLMClient):
             "stream": False,
             "options": {"temperature": temperature},
         }
+        if self.seed is not None:
+            payload["options"]["seed"] = self.seed
         if json_schema is not None:
             payload["format"] = json_schema
         try:

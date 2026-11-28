@@ -194,6 +194,8 @@ class Scorecard(BaseModel):
     agent_model: str = ""
     same_model: bool = False
     judge_reliability: dict[str, Any] | None = None
+    # Decoding used for the agent during this eval (reproducible evaluation)
+    decoding: dict[str, Any] | None = None
 
     @property
     def pass_rate(self) -> float:

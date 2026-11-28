@@ -108,6 +108,21 @@ def _schema_hint(model: type[BaseModel]) -> str:
     return json.dumps(model.model_json_schema(), indent=2)
 
 
+def set_decoding_seed(client: "LLMClient | None", seed: int | None) -> None:
+    """Set the sampling seed on `client` and every client it wraps (`inner`, `primary`,
+    `fallback`), so reproducible evaluation also works through the budget/fallback wrappers."""
+    stack: list[Any] = [client]
+    seen: set[int] = set()
+    while stack:
+        c = stack.pop()
+        if c is None or id(c) in seen:
+            continue
+        seen.add(id(c))
+        if isinstance(c, LLMClient):
+            c.seed = seed
+        stack += [getattr(c, attr, None) for attr in ("inner", "primary", "fallback")]
+
+
 class LLMClient(ABC):
     """Abstract chat-completion client. Subclasses implement `_chat_raw` only."""
 
@@ -125,6 +140,9 @@ class LLMClient(ABC):
         self.timeout_s = timeout_s
         self.max_retries = max_retries
         self.usage = UsageTracker()
+        # Sampling seed sent to providers that support one (None = provider default). Set
+        # through `set_decoding_seed` so wrapped clients (fallback, budget) get it too.
+        self.seed: int | None = None
 
     @abstractmethod
     def _chat_raw(
