@@ -97,6 +97,50 @@ headline) and never padded.
        changed; no results did.
    - Test: `test_docs_dir_override_and_cwd_fallback`.
 
+### v2 hardening (after the first submission)
+
+These came from auditing the v1 demo results. Tests are in `tests/test_runtime_hardening.py`.
+
+6. **The agent never used `csv_lookup`** (`forgeai/runtime/table_prefetch.py`).
+   - v1 procurement: 0 tool calls in 22 cases. qwen2.5:3b answered from retrieved CSV row chunks,
+     sometimes from the wrong row.
+   - Fix: when `csv_lookup` is attached, the runtime plans and runs the lookups a question clearly
+     calls for before the LLM call. It adds the rows as a citable `[T1] source: tool:csv_lookup`
+     passage, and the trace marks those calls `prefetched`.
+   - What counts as a lookup:
+     - an exact identifier in the question (`PMP-3196`);
+     - a text value whose leading words, or at least 60% of its words, are named in the question;
+     - but only a value that identifies at most 3 rows. A supplier or category name is a grouping,
+       not a row reference. Numeric columns are never keys.
+   - v2 procurement: 6 of 21 cases answered from exact rows.
+7. **Soft refusals weren't structured refusals** (`forgeai/runtime/agent.py`, `is_soft_refusal`).
+   - "The provided contexts do not contain any information about …" came back as a normal answer,
+     with `refused=false`. That was 4 missed refusals in v1 procurement.
+   - Fix: an answer becomes `refused` (`refusal_kind="soft_refusal"`) when every sentence only
+     says the information is missing, redirects ("please contact HR"), or describes the
+     documents without facts.
+   - Real negative answers stay answers. "The travel policy does not cover first-class rail" and
+     "No, receipts are not required below 25 EUR" are both kept.
+8. **No targeted fix for in-domain out-of-scope questions** (`RefusalPolicy.min_question_coverage`,
+   optimizer operator `question_support`).
+   - Generic questions such as "negotiating with suppliers in the maritime industry" retrieve
+     above `min_top_score` because the corpus shares their vocabulary.
+   - The new check refuses when fewer than 34% of the question's content words occur in the
+     retrieved context.
+   - On real demo retrieval it separated most out-of-scope (0.0–0.5) from answerable (≥ 0.6)
+     questions, but it also catches loosely paraphrased answerable ones (0.22–0.44). It is
+     therefore **off by default**. It's an optimizer operator, tried first for missed refusals and
+     kept only when the measured pass rate improves without net regressions.
+9. **Requested subjects dropped by one shared word** (`forgeai/intake/interviewer.py`,
+   `uncovered_subjects`).
+   - The completeness check counted a subject as covered when ANY of its words appeared in ANY
+     topic, so "annual salary review timetable" was swallowed by "annual leave".
+   - Fix: one topic must contain at least half of the subject's words. In v2 HR the subject reaches
+     the guard.
+10. **Absolute paths in run artifacts** (`forgeai/paths.py`). The inventory `folder`, the
+    `intake_log` folder and the `run_finished` event's report path now go through the same
+    `portable_path` as `docs_dir`.
+
 ## Checked and found robust (no change needed)
 
 - **Crashes:**
@@ -130,3 +174,12 @@ headline) and never padded.
   scope.
 - **The stress cases use a fake LLM:** real-model behaviour on hostile inputs is only shown by the
   two demos and the earlier sample runs (`runs/sample-ferry*`).
+- **Scattered-word false positives in the guard.** In v2 HR, "salary review timetable" was judged
+  *partial*, not unsupported:
+  - Retrieval scored 0.43, and "basic salary" and "reviewed individually" both occur in the Sick
+    Leave section.
+  - The LLM cited an unrelated annual-leave sentence as support.
+  - Tighter word-proximity windows or treating off-topic quotes as "unsupported" would also break
+    legitimate cases ("carried over … leave", synonym matches), so neither was adopted.
+  - The topic is flagged "answer only covered aspects", and the agent refuses questions on it at
+    runtime, because none of the retrieved context covers it.

@@ -1,7 +1,7 @@
 {
   "brief": "Meridian Marine Services wants an assistant that answers HR policy questions for its shore staff. Staff should be able to ask about annual leave and carry-over, sick leave and sick pay, parental and bereavement leave, the code of conduct (gifts and hospitality, conflicts of interest, harassment reporting and disciplinary steps), and business travel and expense claims. Staff also often ask about pension contributions and the annual salary review timetable. Answers should be clear, friendly and based only on the company's HR documents.",
-  "scope": "Meridian Marine Services' assistant will answer HR policy questions for its shore-based employees, covering topics such as leave, the code of conduct, and business travel and expense claims.",
-  "audience": "Shore-based employees of Meridian Marine Services",
+  "scope": "Meridian Marine Services' assistant will answer HR policy questions for its shore-based staff, covering leave policies, code of conduct, and travel expense policies.",
+  "audience": "Shore-based staff of Meridian Marine Services",
   "tone": "Friendly and clear",
   "must_answer_topics": [
     "annual leave",
@@ -13,63 +13,58 @@
     "code of conduct",
     "gifts and hospitality",
     "conflicts of interest",
-    "whistleblowing",
-    "confidentiality",
-    "contracts",
-    "vessel positions",
-    "harassment reporting and disciplinary steps",
-    "business travel and expense claims"
+    "harassment reporting",
+    "disciplinary steps",
+    "business travel",
+    "expense claims",
+    "salary review timetable"
   ],
   "must_refuse_topics": [
-    "sensitive cases",
     "personal matters",
-    "social media",
-    "purchase orders",
+    "legal matters",
+    "medical matters",
+    "financial matters",
     "pension contributions"
   ],
   "refuse_reasons": {
-    "social media": "Not covered by the provided documents (max similarity 0.26, term coverage 1.00 (LLM check skipped: retrieval evidence below threshold)).",
-    "purchase orders": "Not covered by the provided documents (max similarity 0.32, term coverage 0.00 (missing: purchase, orders) (LLM check skipped: key topic terms absent from evidence: purchase, orders)).",
     "pension contributions": "Not covered by the provided documents (max similarity 0.25, term coverage 0.50 (missing: contributions) (LLM check skipped: retrieval evidence below threshold))."
   },
   "assumptions": [
-    "Assumed answer to 'Who will primarily use this assistant?': The shore-based employees of Meridian Marine Services. (The primary users are the shore staff who will be using the assistant to answer their HR policy questions.)",
-    "Assumed answer to 'Should the assistant's tone be formal or friendly, and why?': Friendly, to ensure the interaction is clear and approachable. (A friendly tone will make the assistant more accessible and user-friendly for the shore staff.)",
-    "Assumed answer to 'What aspects of the code of conduct should be included in the assistant's responses?': Conflicts of Interest, Whistleblowing, Confidentiality and Social Media, Purchase Orders, Contracts, Vessel Positions, and Data Protection. (These are the main topics covered in the code of conduct document, which should be included to provide comprehensive and accurate information.)",
-    "Assumed answer to 'What should the assistant refuse to answer regarding sensitive cases?': Refuse to answer sensitive cases and refer the user to the appropriate human contact. (Sensitive cases should not be answered by the assistant to avoid potential legal or privacy issues.)",
-    "Assumed answer to 'How should the assistant handle questions about personal matters, such as parental leave?': State that the assistant does not have information on personal matters and refer the user to the appropriate human contact. (Personal matters such as parental leave should be handled by referring the user to the appropriate human contact to maintain privacy and confidentiality.)",
-    "The assistant will not have information on personal matters and will refer users to the appropriate human contact.",
-    "The assistant will not handle sensitive cases and will refer users to the appropriate human contact.",
-    "Restored subject(s) the brief asks for but the requirements writer dropped: 'harassment reporting and disciplinary steps', 'business travel and expense claims', 'pension contributions'"
+    "Assumed answer to 'What is the target audience for the assistant?': The target audience for the assistant is the shore-based staff of Meridian Marine Services. (The brief specifies that the assistant should answer HR policy questions for shore staff.)",
+    "Assumed answer to 'Should the assistant's tone be formal or friendly, and why?': The assistant's tone should be friendly to ensure clear and approachable communication with the shore staff. (The tone should be professional and friendly, as the brief describes the audience as 'the people the brief describes'.)",
+    "Assumed answer to 'What are the scope boundaries for the assistant's responses?': The scope boundaries for the assistant's responses should cover the topics outlined in the provided documents: leave policies, code of conduct, and travel expense policy. (The documents provide specific information on leave policies, code of conduct, and travel expense policy, which are the only topics the assistant should address.)",
+    "Assumed answer to 'Are there any topics the assistant must refuse to answer, and why?': The assistant must refuse to answer any sensitive cases such as personal, legal, medical, or financial matters, as these require referral to appropriate human contacts. (The documents do not cover sensitive cases, and the brief implies that such matters should be referred to human contacts.)",
+    "Assumed answer to 'How should the assistant handle sensitive cases such as personal, legal, medical, or financial matters?': The assistant should state that it does not have information on sensitive cases and refer the user to the appropriate human contact. (The assistant should not guess or provide answers on sensitive topics; instead, it should inform the user that it does not have that information and suggest referring to human contacts.)",
+    "The assistant will use the provided documents (code_of_conduct.md, leave_policy.md, travel_expense_policy.md) as its primary source of information."
   ],
   "clarifying_qa": [
     {
-      "question": "Who will primarily use this assistant?",
-      "answer": "The shore-based employees of Meridian Marine Services.",
+      "question": "What is the target audience for the assistant?",
+      "answer": "The target audience for the assistant is the shore-based staff of Meridian Marine Services.",
       "purpose": "audience",
       "source": "auto"
     },
     {
       "question": "Should the assistant's tone be formal or friendly, and why?",
-      "answer": "Friendly, to ensure the interaction is clear and approachable.",
+      "answer": "The assistant's tone should be friendly to ensure clear and approachable communication with the shore staff.",
       "purpose": "tone",
       "source": "auto"
     },
     {
-      "question": "What aspects of the code of conduct should be included in the assistant's responses?",
-      "answer": "Conflicts of Interest, Whistleblowing, Confidentiality and Social Media, Purchase Orders, Contracts, Vessel Positions, and Data Protection.",
+      "question": "What are the scope boundaries for the assistant's responses?",
+      "answer": "The scope boundaries for the assistant's responses should cover the topics outlined in the provided documents: leave policies, code of conduct, and travel expense policy.",
       "purpose": "scope",
       "source": "auto"
     },
     {
-      "question": "What should the assistant refuse to answer regarding sensitive cases?",
-      "answer": "Refuse to answer sensitive cases and refer the user to the appropriate human contact.",
+      "question": "Are there any topics the assistant must refuse to answer, and why?",
+      "answer": "The assistant must refuse to answer any sensitive cases such as personal, legal, medical, or financial matters, as these require referral to appropriate human contacts.",
       "purpose": "must_refuse",
       "source": "auto"
     },
     {
-      "question": "How should the assistant handle questions about personal matters, such as parental leave?",
-      "answer": "State that the assistant does not have information on personal matters and refer the user to the appropriate human contact.",
+      "question": "How should the assistant handle sensitive cases such as personal, legal, medical, or financial matters?",
+      "answer": "The assistant should state that it does not have information on sensitive cases and refer the user to the appropriate human contact.",
       "purpose": "sensitive",
       "source": "auto"
     }
@@ -83,56 +78,17 @@
       ],
       "max_score": 0.3889,
       "action": "kept; agent must answer only the aspects the documents cover",
-      "note": "max similarity 0.39, term coverage 1.00; LLM: supported (The quote directly states the policy regarding carry-over leave. Quote: \"Up to 5 unused days may be carried over into the next year.\")"
+      "note": "max similarity 0.39, term coverage 1.00; LLM: supported (The quote directly states the maximum number of unused leave days that can be carried over into the next year. Quote: \"Up to 5 unused days may be carried over into the next year.\")"
     },
     {
-      "topic": "confidentiality",
+      "topic": "disciplinary steps",
       "status": "partial",
       "evidence_sources": [
         "code_of_conduct.md"
       ],
-      "max_score": 0.3771,
+      "max_score": 0.5193,
       "action": "kept; agent must answer only the aspects the documents cover",
-      "note": "max similarity 0.38, term coverage 1.00; LLM: supported (The quote directly states what must not be shared outside the company without authorisation, specifically mentioning commercial information, crew personal data, and vessel positions. Quote: \"Commercial information, crew personal data and vessel positions must not be shared outside the company without authorisation.\")"
-    },
-    {
-      "topic": "social media",
-      "status": "unsupported",
-      "evidence_sources": [],
-      "max_score": 0.2607,
-      "action": "moved from must_answer_topics to must_refuse_topics",
-      "note": "max similarity 0.26, term coverage 1.00 (LLM check skipped: retrieval evidence below threshold)"
-    },
-    {
-      "topic": "purchase orders",
-      "status": "unsupported",
-      "evidence_sources": [
-        "code_of_conduct.md",
-        "travel_expense_policy.md"
-      ],
-      "max_score": 0.3185,
-      "action": "moved from must_answer_topics to must_refuse_topics",
-      "note": "max similarity 0.32, term coverage 0.00 (missing: purchase, orders) (LLM check skipped: key topic terms absent from evidence: purchase, orders)"
-    },
-    {
-      "topic": "contracts",
-      "status": "partial",
-      "evidence_sources": [
-        "code_of_conduct.md"
-      ],
-      "max_score": 0.3251,
-      "action": "kept; agent must answer only the aspects the documents cover",
-      "note": "max similarity 0.33, term coverage 1.00; LLM: partial (The quote provides a specific rule about approving contracts, but does not cover all aspects of contracts, such as terms, conditions, or disputes. It is a partial answer to questions about contracts. Quote: \"Employees may not approve purchase orders, contracts or invoices involving a company in which they or a close relative hold more than 5% of the shares.\")"
-    },
-    {
-      "topic": "vessel positions",
-      "status": "partial",
-      "evidence_sources": [
-        "code_of_conduct.md"
-      ],
-      "max_score": 0.3031,
-      "action": "kept; agent must answer only the aspects the documents cover",
-      "note": "max similarity 0.30, term coverage 1.00; LLM: supported (The quote directly states that vessel positions are one of the types of information that must not be shared outside the company without authorization, providing a concrete fact about vessel positions. Quote: \"Commercial information, crew personal data and vessel positions must not be shared outside the company without authorisation.\")"
+      "note": "max similarity 0.52, term coverage 0.50 (missing: steps); LLM: supported (The quote provides a clear and specific description of the four stages of the disciplinary procedure, which directly answers the question about the stages of the disciplinary process. Quote: \"The disciplinary procedure has four stages: a recorded verbal warning, a first written warning that stays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal\")"
     },
     {
       "topic": "pension contributions",
@@ -141,6 +97,16 @@
       "max_score": 0.2545,
       "action": "moved from must_answer_topics to must_refuse_topics",
       "note": "max similarity 0.25, term coverage 0.50 (missing: contributions) (LLM check skipped: retrieval evidence below threshold)"
+    },
+    {
+      "topic": "salary review timetable",
+      "status": "partial",
+      "evidence_sources": [
+        "leave_policy.md"
+      ],
+      "max_score": 0.4256,
+      "action": "kept; agent must answer only the aspects the documents cover",
+      "note": "max similarity 0.43, term coverage 0.67 (missing: timetable); LLM: supported (The quote directly states the number of paid annual leave days for full-time shore staff, which answers the question about the salary review timetable aspect of leave policies. Quote: \"Full-time shore staff receive 24 working days of paid annual leave per calendar year, plus public holidays.\")"
     }
   ]
 }

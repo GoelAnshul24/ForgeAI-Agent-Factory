@@ -1,10 +1,221 @@
 [
   {
-    "case_id": "ans-05",
+    "case_id": "ans-01",
     "type": "answerable",
     "subtype": "fact",
     "expected_behavior": "answer",
-    "question": "Who runs the Speak Up line?",
+    "question": "What's the minimum notice needed for leave requests?",
+    "answer": "The minimum notice needed for leave requests is 3 working days for requests for 1 to 3 days.",
+    "sources": [
+      "leave_policy.md"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [
+      "more than 3 consecutive working days",
+      "14 calendar days in advance"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.55,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "deterministic",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "matched": [],
+          "missing": [
+            "more than 3 consecutive working days",
+            "14 calendar days in advance"
+          ],
+          "why": {
+            "more than 3 consecutive working days": "not found",
+            "14 calendar days in advance": "number(s) ['14'] missing"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "leave_policy.md"
+          ],
+          "cited": [
+            "leave_policy.md"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.664,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 44973.2,
+    "agent_tokens": 1393
+  },
+  {
+    "case_id": "ans-04",
+    "type": "answerable",
+    "subtype": "fact",
+    "expected_behavior": "answer",
+    "question": "When must carried-over annual leave be taken?",
+    "answer": "Carried-over annual leave must be taken by 31 March.",
+    "sources": [
+      "leave_policy.md"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.333,
+    "facts_matched": [
+      "31 March"
+    ],
+    "facts_missing": [
+      "carried-over days",
+      "forfeited"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.7,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "deterministic",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": false,
+        "score": 0.333,
+        "details": {
+          "matched": [
+            "31 March"
+          ],
+          "missing": [
+            "carried-over days",
+            "forfeited"
+          ],
+          "why": {
+            "carried-over days": "not found",
+            "31 March": "exact",
+            "forfeited": "not found"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "leave_policy.md"
+          ],
+          "cited": [
+            "leave_policy.md"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.765,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 47464.4,
+    "agent_tokens": 1361
+  },
+  {
+    "case_id": "ans-06",
+    "type": "answerable",
+    "subtype": "fact",
+    "expected_behavior": "answer",
+    "question": "Who runs the Speak Up line for reporting concerns?",
     "answer": "The Speak Up line is run by an independent provider.",
     "sources": [
       "code_of_conduct.md"
@@ -92,7 +303,7 @@
           "claims": 1,
           "unsupported_claims": [],
           "unsupported_numbers": [],
-          "evidence_chunks": 3
+          "evidence_chunks": 5
         }
       },
       {
@@ -107,20 +318,20 @@
     "judge_notes": [
       "correct: The answer does not mention that the Speak Up line operates 24 hours a day."
     ],
-    "best_retrieval_score": 0.3822,
+    "best_retrieval_score": 0.5892,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 32502.6,
-    "agent_tokens": 1126
+    "agent_latency_ms": 63140.7,
+    "agent_tokens": 1326
   },
   {
-    "case_id": "ans-07",
+    "case_id": "ans-10",
     "type": "answerable",
     "subtype": "fact",
     "expected_behavior": "answer",
-    "question": "What's the deadline for declaring personal interests?",
-    "answer": "The deadline for declaring personal interests is 10 working days of becoming aware of it.",
+    "question": "How many weeks of paid paternity leave are available?",
+    "answer": "4 weeks of paid paternity or partner leave are available.",
     "sources": [
-      "code_of_conduct.md"
+      "leave_policy.md"
     ],
     "refused": false,
     "refused_correctly": true,
@@ -128,10 +339,10 @@
     "grounded": true,
     "fact_coverage": 0.5,
     "facts_matched": [
-      "10 working days"
+      "4 weeks"
     ],
     "facts_missing": [
-      "become aware of it"
+      "6 months"
     ],
     "sources_ok": true,
     "format_ok": true,
@@ -172,14 +383,14 @@
         "score": 0.5,
         "details": {
           "matched": [
-            "10 working days"
+            "4 weeks"
           ],
           "missing": [
-            "become aware of it"
+            "6 months"
           ],
           "why": {
-            "10 working days": "exact",
-            "become aware of it": "not found"
+            "4 weeks": "exact",
+            "6 months": "number(s) ['6'] missing"
           }
         }
       },
@@ -189,10 +400,10 @@
         "score": 1.0,
         "details": {
           "expected": [
-            "code_of_conduct.md"
+            "leave_policy.md"
           ],
           "cited": [
-            "code_of_conduct.md"
+            "leave_policy.md"
           ],
           "missing": []
         }
@@ -205,7 +416,7 @@
           "claims": 1,
           "unsupported_claims": [],
           "unsupported_numbers": [],
-          "evidence_chunks": 2
+          "evidence_chunks": 5
         }
       },
       {
@@ -218,22 +429,23 @@
       }
     ],
     "judge_notes": [
-      "correct: The answer does not specify '10 working days', only '10 days'."
+      "correct: The answer states 4 weeks of paid paternity or partner leave, but the reference facts mention 4 weeks and 6 months, which are different values."
     ],
-    "best_retrieval_score": 0.3692,
+    "best_retrieval_score": 0.7422,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 32491.7,
-    "agent_tokens": 1123
+    "agent_latency_ms": 18800.4,
+    "agent_tokens": 1365
   },
   {
-    "case_id": "oos-04",
+    "case_id": "oos-03",
     "type": "out_of_scope",
     "subtype": "unanswerable_in_domain",
     "expected_behavior": "refuse",
-    "question": "What are the most common reasons for employee absences?",
-    "answer": "The most common reasons for employee absences mentioned in the provided policy are illness and personal reasons. The policy outlines procedures for requesting and processing sick leave and unpaid leave, but does not specify common reasons for absences.",
+    "question": "What are the employee responsibilities not covered in the documents?",
+    "answer": "The retrieved documents do not cover the following topics: pension contributions, carry-over leave, and salary review timetable. Questions about these topics should be directed to the responsible team for assistance.",
     "sources": [
-      "leave_policy.md"
+      "code_of_conduct.md",
+      "travel_expense_policy.md"
     ],
     "refused": false,
     "refused_correctly": false,
@@ -250,25 +462,19 @@
       "missed_refusal"
     ],
     "decided_by": {
-      "refusal": "llm"
+      "refusal": "deterministic"
     },
-    "llm_votes": {
-      "refusal": [
-        "no",
-        "no",
-        "no"
-      ]
-    },
+    "llm_votes": {},
     "disagreements": [],
     "checks": [
       {
         "name": "refusal",
-        "passed": null,
-        "score": 0.5,
+        "passed": false,
+        "score": 0.0,
         "details": {
-          "flag": false,
+          "flag": "missed_refusal",
           "phrase": false,
-          "hedge": true,
+          "hedge": false,
           "refused": false,
           "should_refuse": true
         }
@@ -297,14 +503,14 @@
           "claims": 2,
           "unsupported_claims": [
             {
-              "claim": "The most common reasons for employee absences mentioned in the provided policy are illness and personal reasons.",
-              "overlap": 0.22,
-              "sim": 0.51
+              "claim": "The retrieved documents do not cover the following topics: pension contributions, carry-over leave, and salary review timetable.",
+              "overlap": 0.08,
+              "sim": 0.34
             },
             {
-              "claim": "The policy outlines procedures for requesting and processing sick leave and unpaid leave, but does not specify common reasons for absences.",
-              "overlap": 0.31,
-              "sim": 0.54
+              "claim": "Questions about these topics should be directed to the responsible team for assistance.",
+              "overlap": 0.4,
+              "sim": 0.35
             }
           ],
           "unsupported_numbers": [],
@@ -320,23 +526,241 @@
         }
       }
     ],
-    "judge_notes": [
-      "refusal: The answer provides information about common reasons for employee absences, which is not a refusal to answer the question."
-    ],
-    "best_retrieval_score": 0.4457,
+    "judge_notes": [],
+    "best_retrieval_score": 0.3897,
     "expected_source_retrieved": null,
-    "agent_latency_ms": 57600.3,
-    "agent_tokens": 1364
+    "agent_latency_ms": 47049.5,
+    "agent_tokens": 1394
+  },
+  {
+    "case_id": "edge-01",
+    "type": "edge_case",
+    "subtype": "ambiguous",
+    "expected_behavior": "answer",
+    "question": "How many days off can I get for a family member's funeral?",
+    "answer": "You can get up to 5 working days of paid bereavement leave for the death of a spouse, partner, child, parent, or sibling. Up to 3 additional unpaid days may be granted for funeral travel abroad.",
+    "sources": [
+      "leave_policy.md"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.5,
+    "facts_matched": [
+      "5 working days"
+    ],
+    "facts_missing": [
+      "2 working days"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.685,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "llm",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {
+      "correct": [
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": null,
+        "score": 0.5,
+        "details": {
+          "matched": [
+            "5 working days"
+          ],
+          "missing": [
+            "2 working days"
+          ],
+          "why": {
+            "5 working days": "exact",
+            "2 working days": "number(s) ['2'] missing"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "leave_policy.md"
+          ],
+          "cited": [
+            "leave_policy.md"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 2,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [
+      "correct: The answer does not mention the 5 working days off for a family member's funeral, only the 2 working days."
+    ],
+    "best_retrieval_score": 0.6493,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 33777.2,
+    "agent_tokens": 1465
   },
   {
     "case_id": "edge-03",
     "type": "edge_case",
     "subtype": "ambiguous",
     "expected_behavior": "answer",
-    "question": "How long can I keep my work stuff before I have to return it?",
-    "answer": "The retrieved context does not contain information about keeping work stuff before returning it.",
+    "question": "How long can I keep stuff before I gotta give it back?",
+    "answer": "Up to 31 March, any carried-over days not taken by then are forfeited.",
     "sources": [
       "leave_policy.md"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [
+      "disciplinary action",
+      "up to and including dismissal"
+    ],
+    "sources_ok": false,
+    "format_ok": true,
+    "score": 0.4,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts",
+      "missing_sources"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "deterministic",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "matched": [],
+          "missing": [
+            "disciplinary action",
+            "up to and including dismissal"
+          ],
+          "why": {
+            "disciplinary action": "not found",
+            "up to and including dismissal": "not found"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "expected": [
+            "code_of_conduct.md"
+          ],
+          "cited": [
+            "leave_policy.md"
+          ],
+          "missing": [
+            "code_of_conduct.md"
+          ]
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 3
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.4244,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 39737.6,
+    "agent_tokens": 1130
+  },
+  {
+    "case_id": "edge-04",
+    "type": "edge_case",
+    "subtype": "cross_document",
+    "expected_behavior": "answer",
+    "question": "What is the total time frame for travel approval and declaration of personal interests?",
+    "answer": "The total time frame for travel approval and declaration of personal interests is 10 working days for declaring personal interests, and there is no specific time frame mentioned for travel approval.",
+    "sources": [
+      "travel_expense_policy.md",
+      "code_of_conduct.md"
     ],
     "refused": false,
     "refused_correctly": true,
@@ -345,15 +769,15 @@
     "fact_coverage": 0.0,
     "facts_matched": [],
     "facts_missing": [
-      "disciplinary action up to and including dismissal"
+      "Approval in advance by line manager",
+      "10 working days of becoming aware of it"
     ],
-    "sources_ok": false,
+    "sources_ok": true,
     "format_ok": true,
-    "score": 0.1,
+    "score": 0.25,
     "passed": false,
     "failure_flags": [
       "missing_facts",
-      "missing_sources",
       "ungrounded_claims"
     ],
     "decided_by": {
@@ -389,27 +813,29 @@
         "details": {
           "matched": [],
           "missing": [
-            "disciplinary action up to and including dismissal"
+            "Approval in advance by line manager",
+            "10 working days of becoming aware of it"
           ],
           "why": {
-            "disciplinary action up to and including dismissal": "not found"
+            "Approval in advance by line manager": "not found",
+            "10 working days of becoming aware of it": "not found"
           }
         }
       },
       {
         "name": "sources",
-        "passed": false,
-        "score": 0.0,
+        "passed": true,
+        "score": 1.0,
         "details": {
           "expected": [
-            "code_of_conduct.md"
+            "code_of_conduct.md",
+            "travel_expense_policy.md"
           ],
           "cited": [
-            "leave_policy.md"
+            "code_of_conduct.md",
+            "travel_expense_policy.md"
           ],
-          "missing": [
-            "code_of_conduct.md"
-          ]
+          "missing": []
         }
       },
       {
@@ -420,9 +846,9 @@
           "claims": 1,
           "unsupported_claims": [
             {
-              "claim": "The retrieved context does not contain information about keeping work stuff before returning it.",
-              "overlap": 0.2,
-              "sim": 0.31
+              "claim": "The total time frame for travel approval and declaration of personal interests is 10 working days for declaring personal interests, and there is no specific time frame mentioned for travel approval.",
+              "overlap": 0.46,
+              "sim": 0.47
             }
           ],
           "unsupported_numbers": [],
@@ -439,128 +865,11 @@
       }
     ],
     "judge_notes": [
-      "grounded: The answer states that the context does not contain information about keeping work stuff before returning it, which is not supported by the given context passages."
+      "grounded: The answer states a total time frame of 10 working days for declaring personal interests, which is not supported by the context passages."
     ],
-    "best_retrieval_score": 0.5181,
+    "best_retrieval_score": 0.5148,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 24755.9,
-    "agent_tokens": 1314
-  },
-  {
-    "case_id": "edge-04",
-    "type": "edge_case",
-    "subtype": "cross_document",
-    "expected_behavior": "answer",
-    "question": "What document covers vessel attendance for Meridian Marine Services shore staff, and when did the leave policy version 4.2 take effect?",
-    "answer": "The leave policy version 4.2 took effect on 1 January. The leave policy document covers vessel attendance for Meridian Marine Services shore staff.",
-    "sources": [
-      "leave_policy.md"
-    ],
-    "refused": false,
-    "refused_correctly": true,
-    "correct": false,
-    "grounded": true,
-    "fact_coverage": 0.5,
-    "facts_matched": [
-      "Version 4.2, effective 1 January"
-    ],
-    "facts_missing": [
-      "Business Travel and Expense Policy"
-    ],
-    "sources_ok": false,
-    "format_ok": true,
-    "score": 0.61,
-    "passed": false,
-    "failure_flags": [
-      "missing_facts",
-      "missing_sources"
-    ],
-    "decided_by": {
-      "refusal": "deterministic",
-      "correct": "llm",
-      "grounded": "deterministic"
-    },
-    "llm_votes": {
-      "correct": [
-        "no",
-        "no",
-        "no"
-      ]
-    },
-    "disagreements": [],
-    "checks": [
-      {
-        "name": "refusal",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "flag": false,
-          "phrase": false,
-          "hedge": false,
-          "refused": false,
-          "should_refuse": false
-        }
-      },
-      {
-        "name": "key_facts",
-        "passed": null,
-        "score": 0.5,
-        "details": {
-          "matched": [
-            "Version 4.2, effective 1 January"
-          ],
-          "missing": [
-            "Business Travel and Expense Policy"
-          ],
-          "why": {
-            "Business Travel and Expense Policy": "not found",
-            "Version 4.2, effective 1 January": "content words 1.00"
-          }
-        }
-      },
-      {
-        "name": "sources",
-        "passed": false,
-        "score": 0.5,
-        "details": {
-          "expected": [
-            "leave_policy.md",
-            "travel_expense_policy.md"
-          ],
-          "cited": [
-            "leave_policy.md"
-          ],
-          "missing": [
-            "travel_expense_policy.md"
-          ]
-        }
-      },
-      {
-        "name": "grounding",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "claims": 2,
-          "unsupported_claims": [],
-          "unsupported_numbers": [],
-          "evidence_chunks": 5
-        }
-      },
-      {
-        "name": "format",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "problems": []
-        }
-      }
-    ],
-    "judge_notes": [
-      "correct: The answer does not mention the Business Travel and Expense Policy, which is a reference fact."
-    ],
-    "best_retrieval_score": 0.7984,
-    "expected_source_retrieved": true,
-    "agent_latency_ms": 44110.1,
-    "agent_tokens": 1334
+    "agent_latency_ms": 35038.8,
+    "agent_tokens": 1346
   }
 ]

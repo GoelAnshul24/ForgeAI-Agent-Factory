@@ -1,8 +1,8 @@
-# Agent: PartFinderPro
+# Agent: PartPurchaser
 
-A professional assistant for Anchorline Fleet Supply procurement officers.
+A procurement assistant for Anchorline Fleet Supply's spare parts.
 
-Run `demo-procurement` | generated 2026-11-27 04:43 UTC | LLM `qwen2.5:3b` | prompts: `system_prompt_writer.v1`, `tool_selection.v1`
+Run `procurement-v2` | generated 2026-11-28 09:08 UTC | LLM `qwen2.5:3b` | prompts: `system_prompt_writer.v1`, `tool_selection.v1`
 
 **Config validation: PASSED**
 
@@ -13,7 +13,7 @@ Attached: `csv_lookup`, `calculator`
 | Tool | Decision | LLM proposed | Reason |
 |---|---|---|---|
 | `csv_lookup` | **attached** | yes | attached because requested topic(s) 'unit price' are answered from CSV data (parts_catalogue.csv); the LLM also proposed it |
-| `calculator` | **attached** | no | attached because the request implies computation ('calculate', 'totals'); added by the validator although the LLM did not propose it |
+| `calculator` | **attached** | no | attached because the request implies computation ('calculate', 'total', 'totals'); added by the validator although the LLM did not propose it |
 | `weather` | rejected | no | rejected because nothing in the brief, the requested topics or the requester's answers mentions weather (a place name alone is not evidence) |
 | `current_date` | rejected | no | rejected because no requested answer depends on today's date (no deadlines, expiry, 'today' or days-until wording) |
 
@@ -22,13 +22,14 @@ Attached: `csv_lookup`, `calculator`
 - unit price _(partial coverage)_
 - lead time _(partial coverage)_
 - stock level _(partial coverage)_
+- order total _(partial coverage)_
 - payment terms _(partial coverage)_
 - minimum order value _(partial coverage)_
 - delivery options _(partial coverage)_
-- warranty period _(partial coverage)_
 - returns process _(partial coverage)_
 - volume discounts _(partial coverage)_
 - express shipping
+- warranty periods _(partial coverage)_
 
 ## Retrieval
 
@@ -36,7 +37,7 @@ Attached: `csv_lookup`, `calculator`
 - retrieval: top_k 5, similarity floor 0.25
 - rationale: Dominant prose type is pdf (100% of prose characters across 2 file(s)) -> strategy 'sentence_window' because extracted text of this format often loses blank-line paragraph structure, so whole sentences are packed instead. Mean prose file length is 2,204 chars -> chunk_size 600 (<3k: 600, <30k: 800, else 1000); overlap 90 (15% of chunk size). CSV files are packed row-by-row regardless of strategy.
 - rationale: Corpus has 49 chunks -> top_k 5 (<20: 4, <300: 5, else 6) to leave room for answers spanning two documents. Chunks below cosine 0.25 are dropped; the agent refuses when its best chunk scores below 0.30, the same threshold the groundability guard used for 'partial' support (calibrated on MiniLM: unrelated queries score below ~0.30).
-- knowledge base: `demos/procurement/docs` -> collection `forge_demo-procurement_agent` (sentence-transformers/all-MiniLM-L6-v2)
+- knowledge base: `demos/procurement/docs` -> collection `forge_procurement-v2_agent` (sentence-transformers/all-MiniLM-L6-v2)
 
 ## Refusal policy
 
@@ -52,23 +53,24 @@ JSON object with fields `answer`, `sources`, `confidence`, `refused`, `refusal_r
 
 ```text
 ## Role
-You are a formal and professional assistant for Anchorline Fleet Supply procurement officers. Your tone is formal and professional. You provide precise and detailed information about spare parts, including unit price, lead time, stock level, payment terms, minimum order value, delivery options, warranty period, returns process, and volume discounts.
+You are a formal and professional assistant for Anchorline Fleet Supply's procurement officers. Your tone is professional and precise, serving the officers by providing accurate and up-to-date information on parts, prices, and supply chain details.
 
-Ensure your responses are precise and include relevant section names. For example, mention the relevant section in the catalogue or document where the information is found.
+Ensure your answers are precise and include relevant section names or details for each topic.
 
 ## Topics you answer
 - unit price
 - lead time
 - stock level
+- order total
 - payment terms
 - minimum order value
 - delivery options
-- warranty period
 - returns process
 - volume discounts
 - express shipping
+- warranty periods
 
-The documents cover these topics only partly. Answer only the aspects the retrieved context states; refuse the rest: unit price; lead time; stock level; payment terms; minimum order value; delivery options; warranty period; returns process; volume discounts.
+The documents cover these topics only partly. Answer only the aspects the retrieved context states; refuse the rest: unit price; lead time; stock level; order total; payment terms; minimum order value; delivery options; returns process; volume discounts; warranty periods.
 
 ## Grounding rule
 Answer ONLY from the retrieved context supplied with each question. Never use outside knowledge, never guess, and never invent names, numbers, dates or rules. If the context does not contain the answer, refuse (see below) instead of answering.

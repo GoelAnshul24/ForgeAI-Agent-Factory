@@ -1,9 +1,9 @@
 {
-  "run_id": "demo-procurement",
+  "run_id": "procurement-v2",
   "mode": "auto",
   "policy": "downgrade_to_refuse",
   "folder": "demos\\procurement\\docs",
-  "collection": "forge_demo-procurement_docs",
+  "collection": "forge_procurement-v2_docs",
   "prompts": [
     "intake_questions.v1",
     "intake_auto_answers.v1",
@@ -17,29 +17,29 @@
     "model": "qwen2.5:3b"
   },
   "usage": {
-    "calls": 14,
+    "calls": 15,
     "failed_calls": 0,
-    "prompt_tokens": 13743,
-    "completion_tokens": 1863,
-    "total_tokens": 15606,
-    "total_latency_s": 418.423
+    "prompt_tokens": 14595,
+    "completion_tokens": 1977,
+    "total_tokens": 16572,
+    "total_latency_s": 658.351
   },
   "timings_s": {
-    "load": 0.44,
-    "inventory": 66.27,
-    "interview": 116.65,
-    "index": 38.53,
-    "groundability": 236.18
+    "load": 0.57,
+    "inventory": 97.88,
+    "interview": 221.17,
+    "index": 26.85,
+    "groundability": 340.06
   },
   "warnings": [
     "dropped topic(s) that are only CSV column names: part number, description, supplier",
-    "Restored subject(s) the brief asks for but the requirements writer dropped: 'volume discounts', 'express shipping'",
+    "Restored subject(s) the brief asks for but the requirements writer dropped: 'volume discounts', 'express shipping', 'warranty periods'",
     "Dropped the assumed refusal of 'sensitive information related to parts and suppliers': the documents cover it (partial; max similarity 0.37, term coverage 0.67) and the requester did not ask for it to be refused."
   ],
   "blocked": false,
   "verdicts": {
     "supported": 1,
-    "partial": 9,
+    "partial": 10,
     "unsupported": 0
   }
 }

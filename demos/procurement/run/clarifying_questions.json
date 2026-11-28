@@ -42,19 +42,19 @@
     },
     {
       "question": "What are the scope boundaries for the assistant's functionality?",
-      "answer": "The scope boundaries for the assistant's functionality should include looking up parts by part number or description, calculating order totals, understanding payment terms, minimum order values, delivery options, warranty periods, and the returns process for the parts listed in the parts_catalogue.csv file.",
+      "answer": "The scope boundaries for the assistant's functionality should include looking up parts by part number or description, calculating order totals, understanding supplier payment terms, minimum order values, delivery options, and the returns process.",
       "purpose": "scope",
       "source": "auto"
     },
     {
       "question": "Are there any specific topics or categories of parts that should be excluded from the assistant's scope?",
-      "answer": "There are no specific topics or categories of parts that should be excluded from the assistant's scope based on the provided documents.",
+      "answer": "There are no specific topics or categories of parts that should be excluded from the assistant's scope.",
       "purpose": "must_refuse",
       "source": "auto"
     },
     {
       "question": "How should the assistant handle sensitive or personal information related to the parts and suppliers?",
-      "answer": "The assistant should not handle any sensitive or personal information related to the parts and suppliers, as per the brief's instructions to refer users to appropriate human contacts for such matters.",
+      "answer": "The assistant should not handle any sensitive or personal information related to the parts and suppliers.",
       "purpose": "sensitive",
       "source": "auto"
     }

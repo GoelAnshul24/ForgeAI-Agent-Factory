@@ -1,91 +1,30 @@
-# Final report (PARTIAL)
-
-**Run status: interrupted.** Not every stage completed; the sections below cover only what was produced.
-
-**Error:**
-
-```text
-optimizer stopped by the user at the submission cutoff
-```
-
-| Stage | Status | Seconds | LLM calls | Error |
-|---|---|---|---|---|
-| intake | done | 592.6 | 22 |  |
-| generate | done | 54.5 | 2 |  |
-| evalgen | done | 970.7 | 36 |  |
-| eval | done | 897.0 | 27 |  |
-| optimize | interrupted | 0.0 | 0 |  |
-
-## Artifacts produced
-
-- `agent_config.json`
-- `agent_config.md`
-- `brief.txt`
-- `clarifying_questions.json`
-- `eval_generation_log.json`
-- `evals.json`
-- `evals.md`
-- `final_report.md`
-- `generation_log.json`
-- `groundability.json`
-- `groundability_report.json`
-- `groundability_report.md`
-- `intake_log.json`
-- `inventory.json`
-- `inventory.md`
-- `iter_0/failures.json`
-- `iter_0/results.json`
-- `iter_0/scorecard.json`
-- `iter_0/scorecard.md`
-- `iter_1/agent_config.json`
-- `iter_1/failures.json`
-- `iter_1/results.json`
-- `iter_1/scorecard.json`
-- `iter_1/scorecard.md`
-- `iter_2/agent_config.json`
-- `iter_2/failures.json`
-- `iter_2/results.json`
-- `iter_2/scorecard.json`
-- `iter_2/scorecard.md`
-- `iter_3/agent_config.json`
-- `iterations_partial.json`
-- `iterations_partial.md`
-- `requirements.json`
-- `requirements.md`
-
----
-
 # Final report: HRQ Helper
 
-**Result: 17/22 eval cases passed (77%), mean score 0.87** on a generated eval set of 22 cases (target 24, shortfall {'edge_case': 1, 'out_of_scope': 1}).
+**Result: 17/22 eval cases passed (77%), mean score 0.862** on a generated eval set of 22 cases (target 24, shortfall {'out_of_scope': 2}).
 This number measures this eval set with this judge; read the limitations below before relying on it.
 
 ## Brief and requirements
 
 > Meridian Marine Services wants an assistant that answers HR policy questions for its shore staff. Staff should be able to ask about annual leave and carry-over, sick leave and sick pay, parental and bereavement leave, the code of conduct (gifts and hospitality, conflicts of interest, harassment reporting and disciplinary steps), and business travel and expense claims. Staff also often ask about pension contributions and the annual salary review timetable. Answers should be clear, friendly and based only on the company's HR documents.
 
-- Scope: Meridian Marine Services' assistant will answer HR policy questions for its shore-based employees, covering topics such as leave, the code of conduct, and business travel and expense claims.
-- Audience: Shore-based employees of Meridian Marine Services
+- Scope: Meridian Marine Services' assistant will answer HR policy questions for its shore-based staff, covering leave policies, code of conduct, and travel expense policies.
+- Audience: Shore-based staff of Meridian Marine Services
 - Tone: Friendly and clear
-- Must answer: annual leave; carry-over leave; sick leave; sick pay; parental leave; bereavement leave; code of conduct; gifts and hospitality; conflicts of interest; whistleblowing; confidentiality; contracts; vessel positions; harassment reporting and disciplinary steps; business travel and expense claims
-- Must refuse: sensitive cases; personal matters; social media; purchase orders; pension contributions
-- Assumptions recorded: 8
+- Must answer: annual leave; carry-over leave; sick leave; sick pay; parental leave; bereavement leave; code of conduct; gifts and hospitality; conflicts of interest; harassment reporting; disciplinary steps; business travel; expense claims; salary review timetable
+- Must refuse: personal matters; legal matters; medical matters; financial matters; pension contributions
+- Assumptions recorded: 6
 
 ## Groundability flags
 
 - **carry-over leave**: partial; kept; agent must answer only the aspects the documents cover
-- **confidentiality**: partial; kept; agent must answer only the aspects the documents cover
-- **social media**: unsupported; moved from must_answer_topics to must_refuse_topics
-- **purchase orders**: unsupported; moved from must_answer_topics to must_refuse_topics
-- **contracts**: partial; kept; agent must answer only the aspects the documents cover
-- **vessel positions**: partial; kept; agent must answer only the aspects the documents cover
+- **disciplinary steps**: partial; kept; agent must answer only the aspects the documents cover
 - **pension contributions**: unsupported; moved from must_answer_topics to must_refuse_topics
-- requested subjects restored after the writer dropped them: harassment reporting and disciplinary steps, business travel and expense claims, pension contributions
+- **salary review timetable**: partial; kept; agent must answer only the aspects the documents cover
 
 ## Final agent configuration
 
 - Version 1; chunking `paragraph` 600/60; top_k 5, floor 0.25, keyword re-query False; refuse below 0.3; temperature 0.1
-- Refuse topics: sensitive cases, personal matters, social media, purchase orders, pension contributions (absolute: social media, purchase orders, pension contributions)
+- Refuse topics: personal matters, legal matters, medical matters, financial matters, pension contributions (absolute: pension contributions)
 - Output contract: JSON answer, sources, confidence, refused, refusal_reason; citations required
 
 ### Tools
@@ -93,7 +32,7 @@ This number measures this eval set with this judge; read the limitations below b
 | Tool | Decision | Reason |
 |---|---|---|
 | `csv_lookup` | rejected | rejected because the documents contain no CSV table (hard veto) |
-| `calculator` | rejected | rejected because no computation or numeric amounts are requested; overrides the LLM proposal (To compute percentages and ratios related to leave and salary, which are often expressed as percentages or fractions in HR policies.) |
+| `calculator` | rejected | rejected because no computation or numeric amounts are requested; overrides the LLM proposal (To compute percentages and pro-rata amounts related to leave policies and salary reviews, which are often expressed as percentages or fractions.) |
 | `weather` | rejected | rejected because nothing in the brief, the requested topics or the requester's answers mentions weather (a place name alone is not evidence) |
 | `current_date` | rejected | rejected because no requested answer depends on today's date (no deadlines, expiry, 'today' or days-until wording) |
 
@@ -101,8 +40,13 @@ This number measures this eval set with this judge; read the limitations below b
 
 | Iteration | Change | Pass rate | Mean score | Fixed | Regressions | Decision |
 |---|---|---|---|---|---|---|
+| 0 (baseline) | - | 77% (17/22) | 0.862 | - | - | - |
+| 1 | llm_prompt_patch: prompt rule added: Read all passages to identify all relevant informat | 77% -> 64% | 0.862 -> 0.82 | 1 | 4 | REVERTED |
+| 2 | question_support: question-support check on (refuse when < 34% of the question's content | 77% -> 77% | 0.862 -> 0.869 | 1 | 1 | REVERTED |
 
-Final by type: answerable 10/12, out_of_scope 4/5, edge_case 3/5.
+Loop stopped: two consecutive changes did not improve the score.
+
+Final by type: answerable 11/12, out_of_scope 3/4, edge_case 3/6.
 
 ## What still fails, and why
 
@@ -110,42 +54,47 @@ Final by type: answerable 10/12, out_of_scope 4/5, edge_case 3/5.
 
 Why: the right passages were in context but the answer missed, misread or only partly used them (or broke the citation/format contract).
 
-- `ans-05` (fact): "Who runs the Speak Up line?"
-  - answer: "The Speak Up line is run by an independent provider."
-  - missing facts: 24 hours a day; flags: missing_facts
-  - evidence: best retrieval score 0.3822, expected source retrieved: True; missing facts present in the given passages: 1/1
-- `edge-04` (cross_document): "What document covers vessel attendance for Meridian Marine Services shore staff, and when did the leave policy version 4.2 take effect?"
-  - answer: "The leave policy version 4.2 took effect on 1 January. The leave policy covers vessel attendance for Meridian Marine Services shore staff."
-  - missing facts: Business Travel and Expense Policy; flags: missing_facts, missing_sources
-  - evidence: best retrieval score 0.7984, expected source retrieved: True; missing facts present in the given passages: 1/1
+- `ans-01` (fact): "What's the minimum notice needed for leave requests?"
+  - answer: "The minimum notice needed for leave requests is 3 working days for requests for 1 to 3 days."
+  - missing facts: more than 3 consecutive working days, 14 calendar days in advance; flags: missing_facts
+  - evidence: best retrieval score 0.664, expected source retrieved: True; missing facts present in the given passages: 2/2
+- `edge-01` (ambiguous): "How many days off can I get for a family member's funeral?"
+  - answer: "You can get up to 5 working days of paid bereavement leave for the death of a family member such as a spouse, partner, child, parent, sibling, grandparent, in-law, aunt, or uncle. Up to 3 additional u"
+  - missing facts: 2 working days; flags: missing_facts
+  - evidence: best retrieval score 0.6493, expected source retrieved: True; missing facts present in the given passages: 1/1
 
-### wrong_refusal (2)
+### wrong_refusal (1)
 
 Why: the refusal decision was wrong: it declined a question its documents answer, or answered one it should have declined.
 
-- `oos-04` (unanswerable_in_domain): "What are the most common reasons for employee absences?"
-  - answer: "The most common reasons for employee absences mentioned in the provided policy are illness and personal reasons. The policy states that employees who are ill must inform their line manager before 09:3"
+- `oos-02` (unanswerable_in_domain): "What are the employee benefits not covered in the documents?"
+  - answer: "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. They cover sick leave, travel safety, code of conduct, and leave policy for shore staf"
   - missing facts: -; flags: missed_refusal
-  - evidence: best retrieval score 0.4457, expected source retrieved: None; case must be refused; the agent answered
-- `edge-03` (ambiguous): "How long can I keep my work stuff before I have to return it?"
-  - answer: "There is no specific information provided in the given documents about how long you can keep your work stuff before you have to return it. The documents do not cover this topic."
-  - missing facts: disciplinary action up to and including dismissal; flags: wrongful_refusal
-  - evidence: best retrieval score 0.5181, expected source retrieved: True; relevant passages were retrieved, yet the agent refused
+  - evidence: best retrieval score 0.3074, expected source retrieved: None; case must be refused; the agent answered
 
 ### retrieval_miss (1)
 
 Why: the passages the agent received did not contain the needed facts, so a grounded agent could not answer (chunking/top_k/query wording or a table row that embeds poorly).
 
-- `ans-07` (fact): "What's the deadline for declaring personal interests?"
-  - answer: "The deadline for declaring personal interests is 10 working days of becoming aware of it."
-  - missing facts: become aware of it; flags: missing_facts
-  - evidence: best retrieval score 0.3692, expected source retrieved: True; missing facts present in the given passages: 0/1
+- `edge-03` (ambiguous): "How long can I keep stuff before I gotta give it back?"
+  - answer: "Up to 31 March, any unused leave must be taken by then. If not taken, it will be forfeited."
+  - missing facts: disciplinary action, up to and including dismissal; flags: missing_facts, missing_sources
+  - evidence: best retrieval score 0.4244, expected source retrieved: True; missing facts present in the given passages: 0/2
+
+### hallucination (1)
+
+Why: the answer contains numbers or claims that are not in the retrieved passages, although relevant passages were retrieved.
+
+- `edge-04` (cross_document): "What is the total time frame for travel approval and declaration of personal interests?"
+  - answer: "The total time frame for travel approval is 30 days. For declaring personal interests, it is 10 working days. The documents do not provide a combined total time frame for both."
+  - missing facts: Approval in advance by line manager, 10 working days of becoming aware of it; flags: missing_facts, ungrounded_claims
+  - evidence: best retrieval score 0.5148, expected source retrieved: True; claims/numbers not in the retrieved passages while retrieval was fine
 
 ## How reliable is the judge?
 
 - Calibration: the judge agreed with the known verdict on 8/10 labelled answers (80%); misses: verbose_correct, paraphrased_correct.
 - Judge model `qwen2.5:3b`, agent model `qwen2.5:3b`: **the same model** (self-preference risk).
-- 3 final cases were decided by the LLM judge (gray zones); 0 judge/deterministic disagreements were logged.
+- 2 final cases were decided by the LLM judge (gray zones); 1 judge/deterministic disagreements were logged.
 
 ## Limitations
 
@@ -161,4 +110,3 @@ Why: the passages the agent received did not contain the needed facts, so a grou
 - Route table questions to csv_lookup deterministically (row retrieval is the weakest point of embedding search on CSV data).
 - Add a hybrid lexical+semantic retriever and a reranker before trying further prompt rules.
 - Let the optimizer combine two compatible fixes per iteration once single fixes stall.
-

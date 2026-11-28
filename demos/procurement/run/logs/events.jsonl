@@ -1,10 +1,25 @@
-{"ts": 1795754110.423, "type": "run_started", "run_id": "demo-procurement", "resumed": true}
-{"ts": 1795754110.432, "type": "stage_started", "stage": "intake"}
-{"ts": 1795754568.818, "type": "stage_finished", "stage": "intake", "seconds": 458.4, "llm_calls": 14, "blocked": false, "warnings": 3}
-{"ts": 1795754568.827, "type": "stage_started", "stage": "generate"}
-{"ts": 1795754637.854, "type": "stage_finished", "stage": "generate", "seconds": 69.0, "llm_calls": 2}
-{"ts": 1795754637.864, "type": "stage_started", "stage": "evalgen"}
-{"ts": 1795755721.117, "type": "stage_finished", "stage": "evalgen", "seconds": 1083.2, "llm_calls": 41, "cases": 22, "shortfall": {"edge_case": 2}}
-{"ts": 1795755721.126, "type": "stage_started", "stage": "eval"}
-{"ts": 1795756766.574, "type": "stage_finished", "stage": "eval", "seconds": 1045.4, "llm_calls": 33, "passed": 11, "total": 22}
-{"ts": 1795756766.583, "type": "stage_started", "stage": "optimize"}
+{"ts": 1795856139.762, "type": "run_started", "run_id": "procurement-v2", "resumed": false}
+{"ts": 1795856139.775, "type": "stage_started", "stage": "intake"}
+{"ts": 1795856826.623, "type": "stage_finished", "stage": "intake", "seconds": 686.9, "llm_calls": 15, "blocked": false, "warnings": 3}
+{"ts": 1795856826.636, "type": "stage_started", "stage": "generate"}
+{"ts": 1795856914.972, "type": "stage_finished", "stage": "generate", "seconds": 88.3, "llm_calls": 2}
+{"ts": 1795856914.982, "type": "stage_started", "stage": "evalgen"}
+{"ts": 1795858146.271, "type": "stage_finished", "stage": "evalgen", "seconds": 1231.4, "llm_calls": 39, "cases": 21, "shortfall": {"edge_case": 3}}
+{"ts": 1795858146.28, "type": "stage_started", "stage": "eval"}
+{"ts": 1795858902.907, "type": "stage_finished", "stage": "eval", "seconds": 756.7, "llm_calls": 21, "passed": 18, "total": 21}
+{"ts": 1795858902.917, "type": "stage_started", "stage": "optimize"}
+{"ts": 1795858903.034, "type": "stage_finished", "stage": "optimize", "seconds": 0.1, "llm_calls": 0, "final_pass_rate": 0.8571428571428571, "stop": "target pass rate 85% reached", "iterations": 0}
+{"ts": 1795858903.042, "type": "stage_started", "stage": "report"}
+{"ts": 1795858903.133, "type": "stage_finished", "stage": "report", "seconds": 0.1, "llm_calls": 0}
+{"ts": 1795858903.147, "type": "run_finished", "status": "completed", "error": null, "budget": {"calls": 77, "max_calls": 600, "elapsed_s": 2763.6, "max_seconds": 10800.0, "exhausted": false, "reason": null, "tokens": 95615}, "report": "runs/procurement-v2/final_report.md"}
+{"ts": 1795859081.819, "type": "run_started", "run_id": "procurement-v2", "resumed": true}
+{"ts": 1795859081.82, "type": "stage_skipped", "stage": "intake", "reason": "already done"}
+{"ts": 1795859081.822, "type": "stage_skipped", "stage": "generate", "reason": "already done"}
+{"ts": 1795859081.823, "type": "stage_skipped", "stage": "evalgen", "reason": "already done"}
+{"ts": 1795859081.831, "type": "stage_started", "stage": "eval"}
+{"ts": 1795859877.955, "type": "stage_finished", "stage": "eval", "seconds": 796.1, "llm_calls": 24, "passed": 18, "total": 21}
+{"ts": 1795859877.965, "type": "stage_started", "stage": "optimize"}
+{"ts": 1795861411.44, "type": "stage_finished", "stage": "optimize", "seconds": 1533.5, "llm_calls": 45, "final_pass_rate": 0.8571428571428571, "stop": "two consecutive changes did not improve the score", "iterations": 2}
+{"ts": 1795861411.446, "type": "stage_started", "stage": "report"}
+{"ts": 1795861411.615, "type": "stage_finished", "stage": "report", "seconds": 0.2, "llm_calls": 0}
+{"ts": 1795861411.625, "type": "run_finished", "status": "completed", "error": null, "budget": {"calls": 69, "max_calls": 600, "elapsed_s": 2329.9, "max_seconds": 10800.0, "exhausted": false, "reason": null, "tokens": 142933}, "report": "runs/procurement-v2/final_report.md"}

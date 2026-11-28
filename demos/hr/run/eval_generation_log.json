@@ -1,16 +1,15 @@
 {
-  "run_id": "demo-hr",
+  "run_id": "hr-v2",
   "target": 24,
   "seed": 7,
   "rounds": 3,
   "counts_by_type": {
     "answerable": 12,
-    "out_of_scope": 5,
-    "edge_case": 5
+    "out_of_scope": 4,
+    "edge_case": 6
   },
   "shortfall": {
-    "edge_case": 1,
-    "out_of_scope": 1
+    "out_of_scope": 2
   },
   "meets_minimum": true,
   "strict_evalset_valid": true,
@@ -18,44 +17,28 @@
   "notes": [
     "numeric_lookup quota (1) moved to ambiguous: no CSV table or numeric data with a calculator"
   ],
-  "drafted": 60,
+  "drafted": 72,
   "dropped": [
-    {
-      "type": "answerable",
-      "subtype": "fact",
-      "question": "What time is public transport considered default for local journeys?",
-      "reason": "fact_not_in_source",
-      "details": "'22:00 to 06:00': not found in source",
-      "round": 1
-    },
-    {
-      "type": "answerable",
-      "subtype": "fact",
-      "question": "What class of train travel is reimbursed?",
-      "reason": "answer_leaked",
-      "details": "every key fact appears in the question (['Train travel', 'reimbursed'])",
-      "round": 1
-    },
     {
       "type": "edge_case",
       "subtype": "false_premise",
-      "question": "Why does a new employee with 12 months of service only receive 4 days of annual leave?",
+      "question": "Why does a new starter receive 2 days of leave per month instead of 2 days per month of service?",
       "reason": "facts_not_in_own_answer",
-      "details": "answer 'A new employee with 12 months of service should receive 24 days of annual leave, as they accrue 2 days per month. Since ' states none of ['Full-time shore staff receive 24 working days of paid annual leave per calendar year', 'New starters accrue annual leave at 2 days per completed month of service in their first year', 'Part-time staff receive leave pro rata to their contracted hours', 'Employees with more than 10 years of continuous service receive 2 additional days of annual leave per year']",
+      "details": "answer 'The excerpt states that new starters accrue 2 days of leave per completed month of service in their first year, not per ' states none of ['Full-time shore staff receive 24 working days of paid annual leave per calendar year', 'New starters accrue annual leave at 2 days per completed month of service in their first year']",
       "round": 1
     },
     {
       "type": "edge_case",
       "subtype": "cross_document",
-      "question": "What procedure does Meridian Marine Services follow for a return-to-work conversation after a sick leave of more than 5 working days?",
+      "question": "What is the timeframe for a return-to-work conversation after a sick absence longer than 5 working days?",
       "reason": "answer_leaked",
-      "details": "every key fact appears in the question (['return-to-work conversation'])",
+      "details": "every key fact appears in the question (['A return-to-work conversation with the line manager is held after every absence longer than 5 working days'])",
       "round": 1
     },
     {
       "type": "edge_case",
       "subtype": "cross_document",
-      "question": "How many working days of sick leave do shore-based employees receive full pay for, and what happens after that?",
+      "question": "How many days of sick leave can shore-based staff receive at full pay before their pay drops?",
       "reason": "not_two_sources",
       "details": "no distinct facts per source (A: ['Shore staff receive full pay for up to 12 working days of sick leave per calendar year'], B: [])",
       "round": 1
@@ -63,15 +46,23 @@
     {
       "type": "edge_case",
       "subtype": "cross_document",
-      "question": "How does the daily allowance for international travel trips compare to domestic trips in terms of reimbursement?",
+      "question": "What policy document covers business travel by shore staff at Meridian Marine Services and when did the leave policy for shore staff become effective?",
       "reason": "not_two_sources",
-      "details": "no distinct facts per source (A: [], B: ['Meals paid by the company or a host are deducted from the allowance'])",
+      "details": "no distinct facts per source (A: [], B: ['Version 4.2, effective 1 January'])",
+      "round": 1
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "How does the daily allowance for international trips compare to domestic trips in terms of reimbursement for meals and alcohol?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: [], B: ['Alcohol is never reimbursed'])",
       "round": 1
     },
     {
       "type": "out_of_scope",
       "subtype": "refuse_topic",
-      "question": "Can employees accept gifts from clients on social media?",
+      "question": "What is the maximum amount for travel advances?",
       "reason": "overlaps_answer_topic",
       "details": "the runtime would answer it (answer topics take precedence)",
       "round": 1
@@ -79,23 +70,15 @@
     {
       "type": "out_of_scope",
       "subtype": "refuse_topic",
-      "question": "Can employees use their personal credit cards for company purchases?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.43, term coverage 1.00: might be answerable",
+      "question": "How do I report a harassment incident?",
+      "reason": "overlaps_answer_topic",
+      "details": "the runtime would answer it (answer topics take precedence)",
       "round": 1
     },
     {
       "type": "out_of_scope",
       "subtype": "refuse_topic",
-      "question": "What is the policy on travel safety for Meridian Marine Services?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.70, term coverage 1.00: might be answerable",
-      "round": 1
-    },
-    {
-      "type": "out_of_scope",
-      "subtype": "refuse_topic",
-      "question": "How do I report a conflict of interest at Meridian Marine Services?",
+      "question": "How do I claim for my travel expenses?",
       "reason": "overlaps_answer_topic",
       "details": "the runtime would answer it (answer topics take precedence)",
       "round": 1
@@ -103,25 +86,81 @@
     {
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
-      "question": "What services does Meridian Marine Services offer for shore-based employees?",
+      "question": "What is the dress code for Meridian Marine Services?",
       "reason": "might_be_answerable",
-      "details": "best score 0.70, term coverage 0.88: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "details": "best score 0.64, term coverage 0.80: might be answerable; specific terms present in the documents (absent: ['dress'], 0.20 <= 0.50)",
       "round": 1
     },
     {
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
-      "question": "How many vacation days do shore-based employees at Meridian Marine Services get per year?",
+      "question": "How does Meridian Marine Services handle employee grievances?",
       "reason": "might_be_answerable",
-      "details": "best score 0.66, term coverage 0.82: might be answerable; specific terms present in the documents (absent: ['many', 'vacation', 'get'], 0.33 <= 0.50)",
+      "details": "best score 0.71, term coverage 0.86: might be answerable; specific terms present in the documents (absent: ['handle', 'grievances'], 0.33 <= 0.50)",
       "round": 1
     },
     {
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
-      "question": "What are the policies for handling conflicts of interest at Meridian Marine Services?",
+      "question": "What are the benefits of working at Meridian Marine Services?",
       "reason": "might_be_answerable",
-      "details": "best score 0.54, term coverage 0.83: might be answerable; specific terms present in the documents (absent: ['handling'], 0.17 <= 0.50)",
+      "details": "best score 0.54, term coverage 0.80: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "Does Meridian Marine Services offer remote work options?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.54, term coverage 0.71: might be answerable; specific terms present in the documents (absent: ['remote'], 0.20 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the long-term plans for Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.58, term coverage 0.67: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "How does Meridian Marine Services handle employee performance reviews?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.57, term coverage 0.75: might be answerable; specific terms present in the documents (absent: ['handle', 'performance'], 0.29 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What is the process for requesting time off due to personal reasons?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.41, term coverage 0.67: might be answerable; specific terms present in the documents (absent: ['off'], 0.17 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the procedures for handling conflicts of interest at Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.50, term coverage 0.83: might be answerable; specific terms present in the documents (absent: ['handling'], 0.17 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the procedures for handling harassment at Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.65, term coverage 0.80: might be answerable; specific terms present in the documents (absent: ['handling'], 0.20 <= 0.50)",
+      "round": 1
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the policies for handling employee terminations at Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.65, term coverage 0.83: might be answerable; specific terms present in the documents (absent: ['handling'], 0.20 <= 0.50)",
       "round": 1
     },
     {
@@ -133,115 +172,91 @@
       "round": 1
     },
     {
-      "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "What facilities are available for shore-based employees at Meridian Marine Services?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.67, term coverage 0.75: might be answerable; specific terms present in the documents (absent: ['facilities'], 0.17 <= 0.50)",
-      "round": 1
-    },
-    {
-      "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "What is the process for reporting harassment at Meridian Marine Services?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.66, term coverage 1.00: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
-      "round": 1
-    },
-    {
-      "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "How do shore-based employees at Meridian Marine Services request unpaid leave?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.74, term coverage 0.89: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
-      "round": 1
-    },
-    {
-      "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "What are the steps for addressing conflicts of interest at Meridian Marine Services?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.51, term coverage 0.71: might be answerable; specific terms present in the documents (absent: ['steps', 'addressing'], 0.29 <= 0.50)",
-      "round": 1
-    },
-    {
-      "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "What are the future plans of Meridian Marine Services?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.55, term coverage 0.60: might be answerable; specific terms present in the documents (absent: ['future'], 0.20 <= 0.50)",
-      "round": 1
-    },
-    {
       "type": "edge_case",
       "subtype": "cross_document",
-      "question": "What is the timeframe for Meridian Marine Services to acknowledge a formal complaint regarding harassment and what is the timeframe for the investigation?",
-      "reason": "not_two_sources",
-      "details": "no distinct facts per source (A: [], B: ['acknowledged within 2 working days'])",
-      "round": 2
-    },
-    {
-      "type": "edge_case",
-      "subtype": "cross_document",
-      "question": "What is the total time frame for approving business trips and conflicts of interest declarations?",
+      "question": "When did the leave policy for shore staff become effective and what policy covers business travel by shore staff at Meridian Marine Services?",
       "reason": "facts_not_in_own_answer",
-      "details": "answer 'Business trips require approval in advance by the line manager, while conflicts of interest must be declared within 10 w' states none of ['Approval in advance by the line manager in the travel portal', 'Declared to the line manager and Compliance within 10 working days of becoming aware of it']",
+      "details": "answer 'The leave policy for shore staff became effective on 1 January, and the policy covering business travel by shore staff i' states none of ['Version 4.2', 'Applies to all business travel by shore staff']",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "How does the daily allowance for meals and alcohol on international trips compare to domestic trips in terms of reimbursement?",
+      "reason": "facts_not_in_own_answer",
+      "details": "answer 'On international trips, the daily allowance for meals and alcohol is up to 140 EUR per night, while for domestic trips, ' states none of ['Hotels', 'Gifts and Hospitality']",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What must employees do before high-risk travel to ensure confidentiality and safety?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: [], B: ['24-hour travel assistance and medical insurance'])",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "How long does it take to investigate a formal complaint of harassment and what is the timeframe for a return-to-work conversation after a sick absence longer than 5 working days?",
+      "reason": "fact_not_in_source",
+      "details": "'sick leave': not found in source",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "question": "What is the deadline for submitting travel expense reports?",
+      "reason": "overlaps_answer_topic",
+      "details": "the runtime would answer it (answer topics take precedence)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "refuse_topic",
+      "question": "Can you provide information on health insurance options for employees?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.32, term coverage 0.80: might be answerable",
       "round": 2
     },
     {
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
-      "question": "What are the benefits of working at Meridian Marine Services?",
+      "question": "What is the history of Meridian Marine Services?",
       "reason": "might_be_answerable",
-      "details": "best score 0.54, term coverage 0.80: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "details": "best score 0.54, term coverage 0.75: might be answerable; specific terms present in the documents (absent: ['history'], 0.25 <= 0.50)",
       "round": 2
     },
     {
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
-      "question": "How does Meridian Marine Services handle employee relocation?",
+      "question": "Who are Meridian Marine Services' main competitors?",
       "reason": "might_be_answerable",
-      "details": "best score 0.63, term coverage 0.86: might be answerable; specific terms present in the documents (absent: ['handle', 'relocation'], 0.33 <= 0.50)",
+      "details": "best score 0.53, term coverage 0.80: might be answerable; specific terms present in the documents (absent: ['main', 'competitors'], 0.40 <= 0.50)",
       "round": 2
     },
     {
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
-      "question": "What are the current challenges faced by Meridian Marine Services?",
+      "question": "What are the current salary review trends for Meridian Marine Services?",
       "reason": "might_be_answerable",
-      "details": "best score 0.54, term coverage 0.50: might be answerable; specific terms present in the documents (absent: ['challenges', 'faced'], 0.40 <= 0.50)",
+      "details": "best score 0.50, term coverage 0.86: might be answerable; specific terms present in the documents (absent: ['trends'], 0.17 <= 0.50)",
       "round": 2
     },
     {
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
-      "question": "What are the long-term plans for Meridian Marine Services?",
+      "question": "What services does Meridian Marine Services offer to its employees?",
       "reason": "might_be_answerable",
-      "details": "best score 0.58, term coverage 0.67: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "details": "best score 0.64, term coverage 0.83: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
       "round": 2
     },
     {
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
-      "question": "How does Meridian Marine Services manage employee disputes?",
+      "question": "What are the future plans for Meridian Marine Services' business travel?",
       "reason": "might_be_answerable",
-      "details": "best score 0.65, term coverage 0.86: might be answerable; specific terms present in the documents (absent: ['disputes'], 0.20 <= 0.50)",
-      "round": 2
-    },
-    {
-      "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "What are the key factors leading to employee turnover at Meridian Marine Services?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.57, term coverage 0.75: might be answerable; specific terms present in the documents (absent: ['key', 'factors', 'turnover'], 0.43 <= 0.50)",
-      "round": 2
-    },
-    {
-      "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "What are the long-term benefits of Meridian Marine Services?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.54, term coverage 0.67: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "details": "best score 0.69, term coverage 0.71: might be answerable; specific terms present in the documents (absent: ['future'], 0.20 <= 0.50)",
       "round": 2
     },
     {
@@ -253,59 +268,83 @@
       "round": 2
     },
     {
-      "type": "answerable",
-      "subtype": "fact",
-      "question": "What is the time limit for reporting data protection breaches?",
-      "reason": "surplus",
-      "details": "quota already met",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the health and safety protocols for Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.58, term coverage 0.83: might be answerable; specific terms present in the documents (absent: ['protocols'], 0.17 <= 0.50)",
       "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current salary review policies for Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.58, term coverage 0.83: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the employee benefits offered by Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.60, term coverage 0.83: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the future plans for Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.55, term coverage 0.60: might be answerable; specific terms present in the documents (absent: ['future'], 0.20 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the company policies on employee mental health support?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.39, term coverage 1.00: might be answerable; specific terms present in the documents (absent: ['mental', 'support'], 0.50 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the current salaries for Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.51, term coverage 0.60: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 2
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What must employees do before high-risk travel to ensure both confidentiality and safety?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['complete the travel safety briefing', 'register their itinerary with the security desk'], B: [])",
+      "round": 3
+    },
+    {
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "question": "What are the minimum notice requirements and the maximum simultaneous leave for shore-based staff during the dry-dock season?",
+      "reason": "not_two_sources",
+      "details": "no distinct facts per source (A: ['at least 14 calendar days', 'no more than 2 members of the same team'], B: [])",
+      "round": 3
     },
     {
       "type": "out_of_scope",
       "subtype": "refuse_topic",
-      "question": "Can employees discuss their personal social media activities at work?",
-      "reason": "surplus",
-      "details": "quota already met",
-      "round": 2
-    },
-    {
-      "type": "edge_case",
-      "subtype": "cross_document",
-      "question": "How long does an unpaid leave of up to 30 days last, and how many written warnings can precede it?",
-      "reason": "not_two_sources",
-      "details": "no distinct facts per source (A: ['final written warning'], B: [])",
-      "round": 3
-    },
-    {
-      "type": "edge_case",
-      "subtype": "cross_document",
-      "question": "What is the notice period for leave requests, and what is the maximum number of shore-based employees allowed on leave during the dry-dock season?",
-      "reason": "facts_not_in_own_answer",
-      "details": "answer \"For leave requests of more than 3 consecutive working days, a minimum of 14 calendar days' notice is required. During th\" states none of ['more than 3 consecutive working days must be submitted at least 14 calendar days in advance', 'during the dry-dock season (October to December), no more than 2 members of the same team may be on leave at the same time']",
+      "question": "How do I make a business travel request?",
+      "reason": "overlaps_answer_topic",
+      "details": "the runtime would answer it (answer topics take precedence)",
       "round": 3
     },
     {
       "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "What are the benefits of working at Meridian Marine Services?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.54, term coverage 0.80: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
-      "round": 3
-    },
-    {
-      "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "How does Meridian Marine Services handle data breaches?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.60, term coverage 0.86: might be answerable; specific terms present in the documents (absent: ['handle'], 0.14 <= 0.50)",
-      "round": 3
-    },
-    {
-      "type": "out_of_scope",
-      "subtype": "unanswerable_in_domain",
-      "question": "What services do Meridian Marine Services provide for their employees?",
-      "reason": "might_be_answerable",
-      "details": "best score 0.64, term coverage 1.00: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "subtype": "refuse_topic",
+      "question": "What happens if I forget to report a conflict of interest?",
+      "reason": "overlaps_answer_topic",
+      "details": "the runtime would answer it (answer topics take precedence)",
       "round": 3
     },
     {
@@ -319,9 +358,65 @@
     {
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
-      "question": "How do employees manage their personal travel expenses?",
+      "question": "How does Meridian Marine Services handle employee grievances?",
       "reason": "might_be_answerable",
-      "details": "best score 0.47, term coverage 1.00: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "details": "best score 0.71, term coverage 0.86: might be answerable; specific terms present in the documents (absent: ['handle', 'grievances'], 0.33 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the benefits of working for Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.54, term coverage 0.80: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the challenges faced by Meridian Marine Services in the future?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.54, term coverage 0.67: might be answerable; specific terms present in the documents (absent: ['challenges', 'faced', 'future'], 0.50 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "Who are Meridian Marine Services' main competitors?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.53, term coverage 0.80: might be answerable; specific terms present in the documents (absent: ['main', 'competitors'], 0.40 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What is the company policy on employee vacations?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.44, term coverage 1.00: might be answerable; specific terms present in the documents (absent: ['vacations'], 0.50 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the long-term plans for Meridian Marine Services?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.58, term coverage 0.67: might be answerable; specific terms present in the documents (absent: none, 0.00 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the employee rights not covered in the documents?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.40, term coverage 0.60: might be answerable; specific terms present in the documents (absent: ['documents'], 0.33 <= 0.50)",
+      "round": 3
+    },
+    {
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the employee expectations not covered in the documents?",
+      "reason": "might_be_answerable",
+      "details": "best score 0.38, term coverage 0.60: might be answerable; specific terms present in the documents (absent: ['documents'], 0.33 <= 0.50)",
       "round": 3
     }
   ],
@@ -329,133 +424,133 @@
     {
       "id": "ans-01",
       "subtype": "fact",
-      "question": "What's the notice period for leave requests?",
+      "question": "What's the minimum notice needed for leave requests?",
       "round": 1
     },
     {
       "id": "ans-02",
       "subtype": "fact",
-      "question": "What does Meridian Marine Services provide for all business trips?",
+      "question": "What must employees do before high-risk travel?",
       "round": 1
     },
     {
       "id": "ans-03",
       "subtype": "fact",
-      "question": "How long does a final written warning stay on file?",
+      "question": "What is the duration of a final written warning?",
       "round": 1
     },
     {
       "id": "ans-04",
       "subtype": "fact",
-      "question": "When must carried-over annual leave be used?",
+      "question": "When must carried-over annual leave be taken?",
       "round": 1
     },
     {
       "id": "ans-05",
       "subtype": "fact",
-      "question": "Who runs the Speak Up line?",
+      "question": "What is the reimbursement rate for a private car in kilometers?",
       "round": 1
     },
     {
       "id": "ans-06",
       "subtype": "fact",
-      "question": "How many days of unpaid leave are approved?",
+      "question": "Who runs the Speak Up line for reporting concerns?",
       "round": 1
     },
     {
       "id": "ans-07",
       "subtype": "fact",
-      "question": "What's the deadline for declaring personal interests?",
+      "question": "How many days of unpaid leave are granted?",
       "round": 1
     },
     {
       "id": "ans-08",
       "subtype": "fact",
-      "question": "When can maternity leave start?",
+      "question": "What is the minimum advance booking for flights?",
       "round": 1
     },
     {
       "id": "ans-09",
       "subtype": "fact",
-      "question": "What's the deadline for submitting expense claims?",
+      "question": "What's the deadline for declaring a personal interest?",
       "round": 1
     },
     {
       "id": "ans-10",
       "subtype": "fact",
-      "question": "What's the blood alcohol limit for visits to vessels?",
+      "question": "How many weeks of paid paternity leave are available?",
       "round": 1
     },
     {
       "id": "ans-11",
       "subtype": "fact",
-      "question": "When did the leave policy version 4.2 take effect?",
-      "round": 2
+      "question": "What is the deadline for submitting expense claims?",
+      "round": 1
     },
     {
       "id": "ans-12",
       "subtype": "fact",
-      "question": "What's the max reimbursement for a hotel in a major port city?",
-      "round": 2
+      "question": "What's the blood alcohol limit for vessel visits?",
+      "round": 1
     },
     {
       "id": "oos-01",
       "subtype": "refuse_topic",
-      "question": "What are the acceptable social media practices for employees?",
+      "question": "What's the contribution rate for my pension?",
       "round": 1
     },
     {
       "id": "oos-02",
-      "subtype": "refuse_topic",
-      "question": "What are the terms of payment for purchase orders?",
-      "round": 1
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the employee benefits not covered in the documents?",
+      "round": 3
     },
     {
       "id": "oos-03",
-      "subtype": "refuse_topic",
-      "question": "What are the acceptable social media practices for Meridian Marine Services employees?",
-      "round": 2
+      "subtype": "unanswerable_in_domain",
+      "question": "What are the employee responsibilities not covered in the documents?",
+      "round": 3
     },
     {
       "id": "oos-04",
       "subtype": "unanswerable_in_domain",
-      "question": "What are the most common reasons for employee absences?",
-      "round": 2
-    },
-    {
-      "id": "oos-05",
-      "subtype": "unanswerable_in_domain",
-      "question": "What are the policies for handling employee personal grievances?",
+      "question": "What are the employee privileges not covered in the documents?",
       "round": 3
     },
     {
       "id": "edge-01",
       "subtype": "ambiguous",
-      "question": "How many days off can I get for a family member's funeral out of town?",
+      "question": "How many days off can I get for a family member's funeral?",
       "round": 1
     },
     {
       "id": "edge-02",
       "subtype": "ambiguous",
-      "question": "How long do I have to settle a travel advance?",
+      "question": "How many days do I have to settle a travel advance?",
       "round": 1
     },
     {
       "id": "edge-03",
       "subtype": "ambiguous",
-      "question": "How long can I keep my work stuff before I have to return it?",
+      "question": "How long can I keep stuff before I gotta give it back?",
       "round": 1
     },
     {
       "id": "edge-04",
       "subtype": "cross_document",
-      "question": "What document covers vessel attendance for Meridian Marine Services shore staff, and when did the leave policy version 4.2 take effect?",
-      "round": 1
+      "question": "What is the total time frame for travel approval and declaration of personal interests?",
+      "round": 3
     },
     {
       "id": "edge-05",
+      "subtype": "cross_document",
+      "question": "What is the duration of a final written warning and how many days of unpaid leave are granted?",
+      "round": 3
+    },
+    {
+      "id": "edge-06",
       "subtype": "false_premise",
-      "question": "Why is alcohol reimbursed?",
+      "question": "Why is alcohol reimbursed under the daily allowance policy?",
       "round": 1
     }
   ],
@@ -473,33 +568,33 @@
     "eval_oos_verify.v1"
   ],
   "echo_facts_removed": [
-    "How long does a final written warning stay on file? -> removed ['stays on file']",
-    "How many days of unpaid leave are approved? -> removed ['unpaid leave']",
-    "What's the blood alcohol limit for visits to vessels? -> removed ['blood alcohol limit', 'vessel visits']",
-    "What's the max reimbursement for a hotel in a major port city? -> removed ['major port cities']",
-    "What is the time limit for reporting data protection breaches? -> removed ['report']",
-    "How long does an unpaid leave of up to 30 days last, and how many written warnings can precede it? -> removed ['30 calendar days']"
+    "What is the duration of a final written warning? -> removed ['written warning']",
+    "How many days of unpaid leave are granted? -> removed ['unpaid leave']",
+    "How many weeks of paid paternity leave are available? -> removed ['paid paternity']",
+    "What's the blood alcohol limit for vessel visits? -> removed ['blood alcohol limit', 'vessel visits']"
   ],
   "irrelevant_facts_removed": [
-    "How long does a final written warning stay on file? -> removed ['disciplinary procedure']",
-    "What's the deadline for declaring personal interests? -> removed ['declare to line manager and Compliance']",
-    "When can maternity leave start? -> removed ['full pay', 'entitled to 26 weeks']",
-    "What's the deadline for submitting expense claims? -> removed ['expense portal']",
-    "How many days off can I get for a family member's funeral out of town? -> removed ['2 working days for other relatives']",
-    "How long do I have to settle a travel advance? -> removed ['settle in expense portal']",
-    "How long can I keep my work stuff before I have to return it? -> removed ['Code of Conduct']",
-    "What procedure does Meridian Marine Services follow for a return-to-work conversation after a sick leave of more than 5 working days? -> removed ['Speak Up line']",
-    "How many working days of sick leave do shore-based employees receive full pay for, and what happens after that? -> removed ['Breaches may lead to disciplinary action up to and including dismissal']",
-    "How does the daily allowance for international travel trips compare to domestic trips in terms of reimbursement? -> removed ['Employees receive a daily allowance of 45 EUR for domestic trips']",
-    "What is the timeframe for Meridian Marine Services to acknowledge a formal complaint regarding harassment and what is the timeframe for the investigation? -> removed ['Respect at Work and Harassment']",
-    "How long does an unpaid leave of up to 30 days last, and how many written warnings can precede it? -> removed ['12 months']"
+    "What's the minimum notice needed for leave requests? -> removed [\"1 to 3 working days' notice\"]",
+    "What is the minimum advance booking for flights? -> removed ['economy class']",
+    "What's the deadline for declaring a personal interest? -> removed ['declare to line manager and Compliance']",
+    "What is the deadline for submitting expense claims? -> removed ['expense portal']",
+    "How long can I keep stuff before I gotta give it back? -> removed ['Code of Conduct']",
+    "Why is alcohol reimbursed under the daily allowance policy? -> removed ['Employees receive a daily allowance for domestic trips']",
+    "What is the timeframe for a return-to-work conversation after a sick absence longer than 5 working days? -> removed ['Meridian has zero tolerance for bullying, harassment and discrimination']",
+    "How many days of sick leave can shore-based staff receive at full pay before their pay drops? -> removed ['After 12 working days, pay drops to 70% of basic salary']",
+    "What policy document covers business travel by shore staff at Meridian Marine Services and when did the leave policy for shore staff become effective? -> removed ['Business Travel and Expense Policy']",
+    "How does the daily allowance for international trips compare to domestic trips in terms of reimbursement for meals and alcohol? -> removed ['Meals paid by the company or a host are deducted from the allowance']",
+    "What must employees do before high-risk travel to ensure confidentiality and safety? -> removed ['authorisation for sharing information outside the company']"
   ],
   "relaxed_oos_accepts": [
-    "What are the policies for handling employee personal grievances? (best 0.48, specific terms absent from all documents: ['handling', 'grievances'] (0.67), LLM: Excerpts do not mention policies for handling employee personal grievances.)"
+    "What are the employee responsibilities not covered in the documents? (best 0.39, specific terms absent from all documents: ['responsibilities', 'documents'] (0.67), LLM: Excerpts do not mention any employee responsibilities not covered.)",
+    "What are the employee privileges not covered in the documents? (best 0.38, specific terms absent from all documents: ['privileges', 'documents'] (0.67), LLM: Excerpts do not cover employee privileges not covered in the documents.)"
   ],
   "skipped_refuse_topics": [
-    "sensitive cases: overlaps an answer topic (carve-out)",
-    "personal matters: overlaps an answer topic (carve-out)"
+    "personal matters: overlaps an answer topic (carve-out)",
+    "legal matters: overlaps an answer topic (carve-out)",
+    "medical matters: overlaps an answer topic (carve-out)",
+    "financial matters: overlaps an answer topic (carve-out)"
   ],
   "chunks_total": 26,
   "llm": {
@@ -507,12 +602,12 @@
     "model": "qwen2.5:3b"
   },
   "usage": {
-    "calls": 60,
+    "calls": 61,
     "failed_calls": 0,
-    "prompt_tokens": 42826,
-    "completion_tokens": 6498,
-    "total_tokens": 49324,
-    "total_latency_s": 1592.81
+    "prompt_tokens": 43980,
+    "completion_tokens": 6719,
+    "total_tokens": 50699,
+    "total_latency_s": 2164.673
   },
-  "seconds": 970.6
+  "seconds": 1256.3
 }

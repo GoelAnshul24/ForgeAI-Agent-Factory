@@ -1,5 +1,5 @@
 {
-  "run_id": "demo-procurement",
+  "run_id": "procurement-v2",
   "ok": true,
   "tools": [
     "csv_lookup",
@@ -28,9 +28,10 @@
     {
       "tool": "calculator",
       "attached": true,
-      "reason": "attached because the request implies computation ('calculate', 'totals'); added by the validator although the LLM did not propose it",
+      "reason": "attached because the request implies computation ('calculate', 'total', 'totals'); added by the validator although the LLM did not propose it",
       "evidence": [
         "calculate",
+        "total",
         "totals"
       ],
       "llm_proposed": false
@@ -53,7 +54,7 @@
   "llm_tool_proposal": [
     {
       "name": "csv_lookup",
-      "reason": "To find the unit price, supplier, lead time, stock level, payment terms, minimum order value, delivery options, warranty period, returns process, volume discounts, and express shipping information for parts in the parts_catalogue.csv table."
+      "reason": "To find the unit price, supplier, lead time and stock level of a part, which requires searching a CSV table."
     }
   ],
   "persona_source": "llm",
@@ -64,7 +65,7 @@
     "warnings": []
   },
   "indexed_chunks": 67,
-  "collection": "forge_demo-procurement_agent",
+  "collection": "forge_procurement-v2_agent",
   "prompts": [
     "system_prompt_writer.v1",
     "tool_selection.v1"
@@ -74,12 +75,12 @@
     "model": "qwen2.5:3b"
   },
   "usage": {
-    "calls": 16,
+    "calls": 17,
     "failed_calls": 0,
-    "prompt_tokens": 15565,
-    "completion_tokens": 2069,
-    "total_tokens": 17634,
-    "total_latency_s": 480.306
+    "prompt_tokens": 16427,
+    "completion_tokens": 2131,
+    "total_tokens": 18558,
+    "total_latency_s": 742.274
   },
-  "seconds": 68.8
+  "seconds": 88.12
 }

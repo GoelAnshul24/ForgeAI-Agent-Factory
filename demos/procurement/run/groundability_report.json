@@ -14,7 +14,7 @@
       "verdict": "partial",
       "deterministic_verdict": "partial",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides the unit price (438.64 EUR) for a specific compressor contactor (HVC-4728) from Nordhavn Engineering, which is directly relevant to the topic of unit price. Quote: \"part_number: HVC-4728; description: compressor contactor 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 438.64;\"",
+      "llm_reason": "The quote provides the unit price (438.64 EUR) for a specific compressor contactor (HVC-4728) from Nordhavn Engineering. Quote: \"part_number: HVC-4728; description: compressor contactor 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 438.64;\"",
       "disagreement": true,
       "max_score": 0.3419,
       "supporting_chunks": 5,
@@ -163,6 +163,58 @@
       "action": "kept; agent must answer only the aspects the documents cover"
     },
     {
+      "topic": "order total",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides specific information about the minimum order value for Kestrel Industrial, which is 150 EUR. Quote: \"Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineerin\"",
+      "disagreement": true,
+      "max_score": 0.4042,
+      "supporting_chunks": 3,
+      "lexical_coverage": 0.5,
+      "missing_terms": [
+        "total"
+      ],
+      "evidence": [
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.4042,
+          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.3942,
+          "text": "ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices. The discount is applied per purchase order, not per line item. Urgent Orders Orders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the Head of Procurement. Price Validity Catalogue prices are valid until 31 December and are qu"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.361,
+          "text": "Orders between 15,000 EUR and 50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval by the Technical Director."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2923,
+          "text": "part_number: ELE-9927; description: battery charger 32 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 2348.75; lead_time_days: 15; stock_qty: 12; min_order_qty: 1 part_number: NAV-9519; description: AIS transponder type B; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2038.68; lead_time_days: 42; stock_qty: 10; min_order_qty: 1 part_number: DCK-9911; description: fairlead roller 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1765.6"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2831,
+          "text": "part_number: NAV-8914; description: echo sounder transducer standard; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2014.77; lead_time_days: 40; stock_qty: 0; min_order_qty: 1 part_number: DCK-1911; description: hatch cover seal 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1757.33; lead_time_days: 13; stock_qty: 13; min_order_qty: 1 part_number: SAF-3136; description: lifejacket 9 kg; category: safety; supplier: Portside Spares; unit_price_eur: 728.99; "
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
+    },
+    {
       "topic": "payment terms",
       "verdict": "partial",
       "deterministic_verdict": "partial",
@@ -268,9 +320,9 @@
       "topic": "delivery options",
       "verdict": "partial",
       "deterministic_verdict": "partial",
-      "llm_verdict": "partial",
-      "llm_reason": "The quote provides a specific timeframe for standard delivery within the EU, which is a concrete fact about delivery options. [quote not found in evidence; LLM verdict 'supported' downgraded to 'partial']",
-      "disagreement": false,
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides information about the standard delivery process for Standard Delivery Parts, including the delivery locations and the lead time. Quote: \"Standard Delivery Parts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the next port of call. The lead time shown in the catalogue is the number of c\"",
+      "disagreement": true,
       "max_score": 0.3909,
       "supporting_chunks": 4,
       "lexical_coverage": 1.0,
@@ -315,63 +367,11 @@
       "action": "kept; agent must answer only the aspects the documents cover"
     },
     {
-      "topic": "warranty period",
-      "verdict": "partial",
-      "deterministic_verdict": "partial",
-      "llm_verdict": "supported",
-      "llm_reason": "The quote provides a specific warranty period of 12 months for mechanical parts, which is a concrete fact about the warranty period. Quote: \"with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and seals, or damage caused by incorrect installation.\"",
-      "disagreement": true,
-      "max_score": 0.4931,
-      "supporting_chunks": 3,
-      "lexical_coverage": 0.5,
-      "missing_terms": [
-        "period"
-      ],
-      "evidence": [
-        {
-          "source": "delivery_warranty.pdf",
-          "page": 1,
-          "section": null,
-          "score": 0.4931,
-          "text": "with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and seals, or damage caused by incorrect installation. Returns Unused parts in their original packaging can be returned within 30 days of delivery. Returns require a return authorisation number from the supplier. A restocking fee of 10% of the item value applies, unless the supplier delivered the wrong part, in which case the return is free and the supplier collects the item. Custom-made and cut-to-lengt"
-        },
-        {
-          "source": "delivery_warranty.pdf",
-          "page": 1,
-          "section": null,
-          "score": 0.475,
-          "text": "of the defect. The supplier must respond within 5 working days and either repair, replace or refund the part. Replacement parts under warranty are shipped free of charge."
-        },
-        {
-          "source": "delivery_warranty.pdf",
-          "page": 1,
-          "section": null,
-          "score": 0.4093,
-          "text": "t for a flat fee of 120 EUR per shipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days. Express shipping is only available for items that are in stock at the supplier. Receiving and Damage Claims Goods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of delivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted. Warranty Mechanical parts (engine, pump, valve and"
-        },
-        {
-          "source": "supplier_terms.pdf",
-          "page": 1,
-          "section": null,
-          "score": 0.2448,
-          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
-        },
-        {
-          "source": "parts_catalogue.csv",
-          "page": null,
-          "section": null,
-          "score": 0.2387,
-          "text": "part_number: DCK-1253; description: fairlead roller 32 mm; category: deck; supplier: Portside Spares; unit_price_eur: 239.20; lead_time_days: 3; stock_qty: 69; min_order_qty: 1 part_number: SAF-9161; description: smoke detector adult; category: safety; supplier: Portside Spares; unit_price_eur: 603.31; lead_time_days: 9; stock_qty: 92; min_order_qty: 1 part_number: MEN-7618; description: piston ring set MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 2582.03; lead"
-        }
-      ],
-      "action": "kept; agent must answer only the aspects the documents cover"
-    },
-    {
       "topic": "returns process",
       "verdict": "partial",
       "deterministic_verdict": "partial",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides specific information about the return process duration for unused parts. Quote: \"Returns Unused parts in their original packaging can be returned within 30 days of delivery. Returns require a return authorisation number from the supplier. A restocking fee of 10% of the item value \"",
+      "llm_reason": "The quote provides a timeframe for returning unused parts (within 30 days of delivery). Quote: \"Returns Unused parts in their original packaging can be returned within 30 days of delivery. Returns require a return authorisation number from the supplier. A restocking fee of 10% of the item value \"",
       "disagreement": true,
       "max_score": 0.3576,
       "supporting_chunks": 1,
@@ -421,7 +421,7 @@
       "verdict": "partial",
       "deterministic_verdict": "partial",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides specific volume discount rates for orders above 2,000 EUR and 10,000 EUR, which is a concrete fact about volume discounts. Quote: \"ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices.\"",
+      "llm_reason": "The quote provides specific volume discount tiers and their percentages, which directly answers questions about volume discounts. Quote: \"ers of 2,000 EUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional prices.\"",
       "disagreement": true,
       "max_score": 0.4481,
       "supporting_chunks": 2,
@@ -471,7 +471,7 @@
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides a cost and delivery time for express shipping outside the EU, which is a specific piece of information about express shipping. Quote: \"Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days. Express shipping is only available for items that are in stock at the supplier.\"",
+      "llm_reason": "The quote provides a cost and delivery time for express shipping outside the EU, which directly answers the question about the cost of express shipping. Quote: \"Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days. Express shipping is only available for items that are in stock at the supplier.\"",
       "disagreement": false,
       "max_score": 0.6126,
       "supporting_chunks": 3,
@@ -515,6 +515,58 @@
         }
       ],
       "action": "kept"
+    },
+    {
+      "topic": "warranty periods",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote provides a specific warranty period of 12 months for mechanical parts. Quote: \"with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and seals, or damage caused by incorrect installation.\"",
+      "disagreement": true,
+      "max_score": 0.4556,
+      "supporting_chunks": 3,
+      "lexical_coverage": 0.5,
+      "missing_terms": [
+        "periods"
+      ],
+      "evidence": [
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.4556,
+          "text": "with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and seals, or damage caused by incorrect installation. Returns Unused parts in their original packaging can be returned within 30 days of delivery. Returns require a return authorisation number from the supplier. A restocking fee of 10% of the item value applies, unless the supplier delivered the wrong part, in which case the return is free and the supplier collects the item. Custom-made and cut-to-lengt"
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.4313,
+          "text": "of the defect. The supplier must respond within 5 working days and either repair, replace or refund the part. Replacement parts under warranty are shipped free of charge."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.4022,
+          "text": "t for a flat fee of 120 EUR per shipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days. Express shipping is only available for items that are in stock at the supplier. Receiving and Damage Claims Goods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of delivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted. Warranty Mechanical parts (engine, pump, valve and"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "page": 1,
+          "section": null,
+          "score": 0.23,
+          "text": "30 days of invoice, with a 2% early payment discount if paid within 10 days. Portside Spares: payment within 14 days of invoice. Invoices must quote the Anchorline purchase order number. Invoices without a purchase order number are returned to the supplier unpaid. Minimum Order Values Baltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order. Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value. Orders bel"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "page": null,
+          "section": null,
+          "score": 0.2122,
+          "text": "part_number: PMP-4384; description: mechanical seal kit DN150; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1266.34; lead_time_days: 29; stock_qty: 112; min_order_qty: 1 part_number: VLV-5674; description: ball valve DN50; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 1257.38; lead_time_days: 18; stock_qty: 74; min_order_qty: 1 part_number: HVC-1954; description: air handling filter 25 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 185"
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
     }
   ],
   "blocked": false,
@@ -526,7 +578,8 @@
   ],
   "restored_topics": [
     "volume discounts",
-    "express shipping"
+    "express shipping",
+    "warranty periods"
   ],
   "llm_check_prompt": "groundability_check.v1"
 }

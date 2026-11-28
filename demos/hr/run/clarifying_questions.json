@@ -1,7 +1,7 @@
 {
   "asked": [
     {
-      "question": "Who will primarily use this assistant?",
+      "question": "What is the target audience for the assistant?",
       "purpose": "audience",
       "why": ""
     },
@@ -11,50 +11,50 @@
       "why": ""
     },
     {
-      "question": "What aspects of the code of conduct should be included in the assistant's responses?",
+      "question": "What are the scope boundaries for the assistant's responses?",
       "purpose": "scope",
-      "why": "To ensure the assistant covers all relevant topics as per the brief."
+      "why": ""
     },
     {
-      "question": "What should the assistant refuse to answer regarding sensitive cases?",
+      "question": "Are there any topics the assistant must refuse to answer, and why?",
       "purpose": "must_refuse",
-      "why": "To comply with the brief and maintain confidentiality."
+      "why": ""
     },
     {
-      "question": "How should the assistant handle questions about personal matters, such as parental leave?",
+      "question": "How should the assistant handle sensitive cases such as personal, legal, medical, or financial matters?",
       "purpose": "sensitive",
-      "why": "To provide appropriate and respectful responses."
+      "why": ""
     }
   ],
   "dropped": [],
   "answers": [
     {
-      "question": "Who will primarily use this assistant?",
-      "answer": "The shore-based employees of Meridian Marine Services.",
+      "question": "What is the target audience for the assistant?",
+      "answer": "The target audience for the assistant is the shore-based staff of Meridian Marine Services.",
       "purpose": "audience",
       "source": "auto"
     },
     {
       "question": "Should the assistant's tone be formal or friendly, and why?",
-      "answer": "Friendly, to ensure the interaction is clear and approachable.",
+      "answer": "The assistant's tone should be friendly to ensure clear and approachable communication with the shore staff.",
       "purpose": "tone",
       "source": "auto"
     },
     {
-      "question": "What aspects of the code of conduct should be included in the assistant's responses?",
-      "answer": "Conflicts of Interest, Whistleblowing, Confidentiality and Social Media, Purchase Orders, Contracts, Vessel Positions, and Data Protection.",
+      "question": "What are the scope boundaries for the assistant's responses?",
+      "answer": "The scope boundaries for the assistant's responses should cover the topics outlined in the provided documents: leave policies, code of conduct, and travel expense policy.",
       "purpose": "scope",
       "source": "auto"
     },
     {
-      "question": "What should the assistant refuse to answer regarding sensitive cases?",
-      "answer": "Refuse to answer sensitive cases and refer the user to the appropriate human contact.",
+      "question": "Are there any topics the assistant must refuse to answer, and why?",
+      "answer": "The assistant must refuse to answer any sensitive cases such as personal, legal, medical, or financial matters, as these require referral to appropriate human contacts.",
       "purpose": "must_refuse",
       "source": "auto"
     },
     {
-      "question": "How should the assistant handle questions about personal matters, such as parental leave?",
-      "answer": "State that the assistant does not have information on personal matters and refer the user to the appropriate human contact.",
+      "question": "How should the assistant handle sensitive cases such as personal, legal, medical, or financial matters?",
+      "answer": "The assistant should state that it does not have information on sensitive cases and refer the user to the appropriate human contact.",
       "purpose": "sensitive",
       "source": "auto"
     }

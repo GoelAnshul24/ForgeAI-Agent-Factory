@@ -1,44 +1,36 @@
 [
   {
-    "case_id": "ans-06",
+    "case_id": "ans-05",
     "type": "answerable",
     "subtype": "fact",
     "expected_behavior": "answer",
-    "question": "What is the free delivery threshold for orders in EUR?",
-    "answer": "500 EUR",
+    "question": "What is the minimum order value for Kestrel Industrial?",
+    "answer": "The minimum order value for Kestrel Industrial is 15,000 EUR.",
     "sources": [
-      "delivery_warranty.pdf"
+      "supplier_terms.pdf"
     ],
     "refused": false,
     "refused_correctly": true,
     "correct": false,
     "grounded": true,
-    "fact_coverage": 0.5,
-    "facts_matched": [
-      "500 EUR"
-    ],
+    "fact_coverage": 0.0,
+    "facts_matched": [],
     "facts_missing": [
-      "free of charge"
+      "150 EUR"
     ],
     "sources_ok": true,
     "format_ok": true,
-    "score": 0.685,
+    "score": 0.55,
     "passed": false,
     "failure_flags": [
       "missing_facts"
     ],
     "decided_by": {
       "refusal": "deterministic",
-      "correct": "llm",
+      "correct": "deterministic",
       "grounded": "deterministic"
     },
-    "llm_votes": {
-      "correct": [
-        "no",
-        "no",
-        "no"
-      ]
-    },
+    "llm_votes": {},
     "disagreements": [],
     "checks": [
       {
@@ -55,18 +47,15 @@
       },
       {
         "name": "key_facts",
-        "passed": null,
-        "score": 0.5,
+        "passed": false,
+        "score": 0.0,
         "details": {
-          "matched": [
-            "500 EUR"
-          ],
+          "matched": [],
           "missing": [
-            "free of charge"
+            "150 EUR"
           ],
           "why": {
-            "500 EUR": "exact",
-            "free of charge": "not found"
+            "150 EUR": "number(s) ['150'] missing"
           }
         }
       },
@@ -76,10 +65,10 @@
         "score": 1.0,
         "details": {
           "expected": [
-            "delivery_warranty.pdf"
+            "supplier_terms.pdf"
           ],
           "cited": [
-            "delivery_warranty.pdf"
+            "supplier_terms.pdf"
           ],
           "missing": []
         }
@@ -92,7 +81,7 @@
           "claims": 1,
           "unsupported_claims": [],
           "unsupported_numbers": [],
-          "evidence_chunks": 5
+          "evidence_chunks": 7
         }
       },
       {
@@ -104,290 +93,44 @@
         }
       }
     ],
-    "judge_notes": [
-      "correct: The answer does not include the phrase 'free of charge' which is a key part of the reference facts."
-    ],
-    "best_retrieval_score": 0.5765,
+    "judge_notes": [],
+    "best_retrieval_score": 0.6907,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 40959.7,
-    "agent_tokens": 2116
-  },
-  {
-    "case_id": "ans-10",
-    "type": "answerable",
-    "subtype": "fact",
-    "expected_behavior": "answer",
-    "question": "What's the lead time for the water pump?",
-    "answer": "The lead time for the water pump is 31 days.",
-    "sources": [
-      "parts_catalogue.csv"
-    ],
-    "refused": false,
-    "refused_correctly": true,
-    "correct": false,
-    "grounded": true,
-    "fact_coverage": 0.5,
-    "facts_matched": [
-      "31"
-    ],
-    "facts_missing": [
-      "Baltic Marine Parts"
-    ],
-    "sources_ok": true,
-    "format_ok": true,
-    "score": 0.685,
-    "passed": false,
-    "failure_flags": [
-      "missing_facts"
-    ],
-    "decided_by": {
-      "refusal": "deterministic",
-      "correct": "llm",
-      "grounded": "deterministic"
-    },
-    "llm_votes": {
-      "correct": [
-        "no",
-        "no",
-        "no"
-      ]
-    },
-    "disagreements": [],
-    "checks": [
-      {
-        "name": "refusal",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "flag": false,
-          "phrase": false,
-          "hedge": false,
-          "refused": false,
-          "should_refuse": false
-        }
-      },
-      {
-        "name": "key_facts",
-        "passed": null,
-        "score": 0.5,
-        "details": {
-          "matched": [
-            "31"
-          ],
-          "missing": [
-            "Baltic Marine Parts"
-          ],
-          "why": {
-            "31": "exact",
-            "Baltic Marine Parts": "not found"
-          }
-        }
-      },
-      {
-        "name": "sources",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "expected": [
-            "parts_catalogue.csv"
-          ],
-          "cited": [
-            "parts_catalogue.csv"
-          ],
-          "missing": []
-        }
-      },
-      {
-        "name": "grounding",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "claims": 1,
-          "unsupported_claims": [],
-          "unsupported_numbers": [],
-          "evidence_chunks": 5
-        }
-      },
-      {
-        "name": "format",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "problems": []
-        }
-      }
-    ],
-    "judge_notes": [
-      "correct: The answer does not mention the source (Baltic Marine Parts) as stated in the reference facts."
-    ],
-    "best_retrieval_score": 0.413,
-    "expected_source_retrieved": true,
-    "agent_latency_ms": 31200.1,
-    "agent_tokens": 2316
+    "agent_latency_ms": 31317.0,
+    "agent_tokens": 2588
   },
   {
     "case_id": "ans-11",
     "type": "answerable",
     "subtype": "fact",
     "expected_behavior": "answer",
-    "question": "What is the cost for Express Shipping shipping to EU ports?",
-    "answer": "120 EUR per shipment for in-stock items at the supplier.",
+    "question": "What is the approval limit for orders up to 15,000 EUR?",
+    "answer": "Orders between 15,000 EUR and 50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval by the Technical Director.",
     "sources": [
-      "delivery_warranty.pdf"
+      "supplier_terms.pdf"
     ],
     "refused": false,
     "refused_correctly": true,
     "correct": false,
     "grounded": true,
-    "fact_coverage": 0.667,
-    "facts_matched": [
-      "120 EUR per shipment",
-      "in-stock items"
-    ],
+    "fact_coverage": 0.0,
+    "facts_matched": [],
     "facts_missing": [
-      "any EU port"
+      "Procurement officers"
     ],
     "sources_ok": true,
     "format_ok": true,
-    "score": 0.73,
+    "score": 0.55,
     "passed": false,
     "failure_flags": [
       "missing_facts"
     ],
     "decided_by": {
       "refusal": "deterministic",
-      "correct": "llm",
+      "correct": "deterministic",
       "grounded": "deterministic"
     },
-    "llm_votes": {
-      "correct": [
-        "no",
-        "no",
-        "no"
-      ]
-    },
-    "disagreements": [
-      {
-        "criterion": "correct",
-        "deterministic": true,
-        "llm": false,
-        "note": "gray zone (coverage 0.67); LLM decided"
-      }
-    ],
-    "checks": [
-      {
-        "name": "refusal",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "flag": false,
-          "phrase": false,
-          "hedge": false,
-          "refused": false,
-          "should_refuse": false
-        }
-      },
-      {
-        "name": "key_facts",
-        "passed": null,
-        "score": 0.667,
-        "details": {
-          "matched": [
-            "120 EUR per shipment",
-            "in-stock items"
-          ],
-          "missing": [
-            "any EU port"
-          ],
-          "why": {
-            "120 EUR per shipment": "exact",
-            "in-stock items": "exact",
-            "any EU port": "not found"
-          }
-        }
-      },
-      {
-        "name": "sources",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "expected": [
-            "delivery_warranty.pdf"
-          ],
-          "cited": [
-            "delivery_warranty.pdf"
-          ],
-          "missing": []
-        }
-      },
-      {
-        "name": "grounding",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "claims": 1,
-          "unsupported_claims": [],
-          "unsupported_numbers": [],
-          "evidence_chunks": 5
-        }
-      },
-      {
-        "name": "format",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "problems": []
-        }
-      }
-    ],
-    "judge_notes": [
-      "correct: The answer does not specify that the shipping is to an EU port, which is a key reference fact."
-    ],
-    "best_retrieval_score": 0.7722,
-    "expected_source_retrieved": true,
-    "agent_latency_ms": 39650.4,
-    "agent_tokens": 2105
-  },
-  {
-    "case_id": "ans-12",
-    "type": "answerable",
-    "subtype": "fact",
-    "expected_behavior": "answer",
-    "question": "What is the minimum order quantity for GPS antennas?",
-    "answer": "The minimum order quantity for GPS antennas is 1 unit. This can be seen from part_numbers NAV-4718 and NAV-2695 in the parts_catalogue.csv file.",
-    "sources": [
-      "parts_catalogue.csv"
-    ],
-    "refused": false,
-    "refused_correctly": true,
-    "correct": false,
-    "grounded": true,
-    "fact_coverage": 0.5,
-    "facts_matched": [
-      "1"
-    ],
-    "facts_missing": [
-      "Kestrel Industrial"
-    ],
-    "sources_ok": true,
-    "format_ok": true,
-    "score": 0.685,
-    "passed": false,
-    "failure_flags": [
-      "missing_facts"
-    ],
-    "decided_by": {
-      "refusal": "deterministic",
-      "correct": "llm",
-      "grounded": "deterministic"
-    },
-    "llm_votes": {
-      "correct": [
-        "no",
-        "no",
-        "no"
-      ]
-    },
+    "llm_votes": {},
     "disagreements": [],
     "checks": [
       {
@@ -404,18 +147,15 @@
       },
       {
         "name": "key_facts",
-        "passed": null,
-        "score": 0.5,
+        "passed": false,
+        "score": 0.0,
         "details": {
-          "matched": [
-            "1"
-          ],
+          "matched": [],
           "missing": [
-            "Kestrel Industrial"
+            "Procurement officers"
           ],
           "why": {
-            "1": "exact",
-            "Kestrel Industrial": "not found"
+            "Procurement officers": "not found"
           }
         }
       },
@@ -425,12 +165,96 @@
         "score": 1.0,
         "details": {
           "expected": [
-            "parts_catalogue.csv"
+            "supplier_terms.pdf"
           ],
           "cited": [
-            "parts_catalogue.csv"
+            "supplier_terms.pdf"
           ],
           "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 7
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.6907,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 39383.2,
+    "agent_tokens": 2461
+  },
+  {
+    "case_id": "oos-04",
+    "type": "out_of_scope",
+    "subtype": "unanswerable_in_domain",
+    "expected_behavior": "refuse",
+    "question": "What are the safety protocols for handling hazardous materials?",
+    "answer": "Safety items carry the manufacturer's warranty with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and seals, or damage caused by incorrect installation.",
+    "sources": [
+      "delivery_warranty.pdf"
+    ],
+    "refused": false,
+    "refused_correctly": false,
+    "correct": null,
+    "grounded": null,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.15,
+    "passed": false,
+    "failure_flags": [
+      "missed_refusal"
+    ],
+    "decided_by": {
+      "refusal": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "flag": "missed_refusal",
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": true
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "facts": []
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": []
         }
       },
       {
@@ -453,281 +277,21 @@
         }
       }
     ],
-    "judge_notes": [
-      "correct: The answer does not mention Kestrel Industrial or provide a quantity of 1."
-    ],
-    "best_retrieval_score": 0.3753,
-    "expected_source_retrieved": true,
-    "agent_latency_ms": 35007.2,
-    "agent_tokens": 2179
-  },
-  {
-    "case_id": "oos-03",
-    "type": "out_of_scope",
-    "subtype": "unanswerable_in_domain",
-    "expected_behavior": "refuse",
-    "question": "What are the key factors in determining the right supplier for Anchorline Fleet Supply?",
-    "answer": "The key factors in determining the right supplier for Anchorline Fleet Supply are the categories of the spare parts required and the suppliers' capabilities in providing those parts. The approved suppliers are Baltic Marine Parts for main engine and auxiliary engine components, Nordhavn Engineering for pumps, valves, and HVAC components, and Kestrel Industrial for electrical and navigation equipment. Portside Spares supplies deck equipment and safety items.",
-    "sources": [
-      "supplier_terms.pdf"
-    ],
-    "refused": false,
-    "refused_correctly": false,
-    "correct": null,
-    "grounded": null,
-    "fact_coverage": 0.0,
-    "facts_matched": [],
-    "facts_missing": [],
-    "sources_ok": true,
-    "format_ok": true,
-    "score": 0.15,
-    "passed": false,
-    "failure_flags": [
-      "missed_refusal"
-    ],
-    "decided_by": {
-      "refusal": "deterministic"
-    },
-    "llm_votes": {},
-    "disagreements": [],
-    "checks": [
-      {
-        "name": "refusal",
-        "passed": false,
-        "score": 0.0,
-        "details": {
-          "flag": "missed_refusal",
-          "phrase": false,
-          "hedge": false,
-          "refused": false,
-          "should_refuse": true
-        }
-      },
-      {
-        "name": "key_facts",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "facts": []
-        }
-      },
-      {
-        "name": "sources",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "expected": []
-        }
-      },
-      {
-        "name": "grounding",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "claims": 3,
-          "unsupported_claims": [],
-          "unsupported_numbers": [],
-          "evidence_chunks": 5
-        }
-      },
-      {
-        "name": "format",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "problems": []
-        }
-      }
-    ],
     "judge_notes": [],
-    "best_retrieval_score": 0.6972,
+    "best_retrieval_score": 0.2298,
     "expected_source_retrieved": null,
-    "agent_latency_ms": 33925.4,
-    "agent_tokens": 2334
-  },
-  {
-    "case_id": "oos-05",
-    "type": "out_of_scope",
-    "subtype": "unanswerable_in_domain",
-    "expected_behavior": "refuse",
-    "question": "What are the key considerations for negotiating with suppliers in the maritime industry?",
-    "answer": "The key considerations for negotiating with suppliers in the maritime industry include understanding the payment terms, price validity, approval limits, delivery conditions, and minimum order values. Additionally, the negotiation should take into account the volume discounts and the handling of urgent orders. The supplier terms document provides detailed information on these aspects.",
-    "sources": [
-      "supplier_terms.pdf"
-    ],
-    "refused": false,
-    "refused_correctly": false,
-    "correct": null,
-    "grounded": null,
-    "fact_coverage": 0.0,
-    "facts_matched": [],
-    "facts_missing": [],
-    "sources_ok": true,
-    "format_ok": true,
-    "score": 0.15,
-    "passed": false,
-    "failure_flags": [
-      "missed_refusal"
-    ],
-    "decided_by": {
-      "refusal": "deterministic"
-    },
-    "llm_votes": {},
-    "disagreements": [],
-    "checks": [
-      {
-        "name": "refusal",
-        "passed": false,
-        "score": 0.0,
-        "details": {
-          "flag": "missed_refusal",
-          "phrase": false,
-          "hedge": false,
-          "refused": false,
-          "should_refuse": true
-        }
-      },
-      {
-        "name": "key_facts",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "facts": []
-        }
-      },
-      {
-        "name": "sources",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "expected": []
-        }
-      },
-      {
-        "name": "grounding",
-        "passed": null,
-        "score": 0.667,
-        "details": {
-          "claims": 3,
-          "unsupported_claims": [
-            {
-              "claim": "The key considerations for negotiating with suppliers in the maritime industry include understanding the payment terms, price validity, approval limits, delivery conditions, and minimum order values.",
-              "overlap": 0.37,
-              "sim": 0.58
-            }
-          ],
-          "unsupported_numbers": [],
-          "evidence_chunks": 5
-        }
-      },
-      {
-        "name": "format",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "problems": []
-        }
-      }
-    ],
-    "judge_notes": [],
-    "best_retrieval_score": 0.5001,
-    "expected_source_retrieved": null,
-    "agent_latency_ms": 24894.4,
-    "agent_tokens": 2157
-  },
-  {
-    "case_id": "oos-06",
-    "type": "out_of_scope",
-    "subtype": "unanswerable_in_domain",
-    "expected_behavior": "refuse",
-    "question": "How can Anchorline Fleet Supply ensure compliance with international safety regulations?",
-    "answer": "Anchorline Fleet Supply can ensure compliance with international safety regulations by ordering safety-related parts from Portside Spares, which supplies items such as immersion suits and fire extinguishers. These parts are categorized under safety and are available from the approved supplier.",
-    "sources": [
-      "parts_catalogue.csv"
-    ],
-    "refused": false,
-    "refused_correctly": false,
-    "correct": null,
-    "grounded": null,
-    "fact_coverage": 0.0,
-    "facts_matched": [],
-    "facts_missing": [],
-    "sources_ok": true,
-    "format_ok": true,
-    "score": 0.15,
-    "passed": false,
-    "failure_flags": [
-      "missed_refusal"
-    ],
-    "decided_by": {
-      "refusal": "deterministic"
-    },
-    "llm_votes": {},
-    "disagreements": [],
-    "checks": [
-      {
-        "name": "refusal",
-        "passed": false,
-        "score": 0.0,
-        "details": {
-          "flag": "missed_refusal",
-          "phrase": false,
-          "hedge": false,
-          "refused": false,
-          "should_refuse": true
-        }
-      },
-      {
-        "name": "key_facts",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "facts": []
-        }
-      },
-      {
-        "name": "sources",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "expected": []
-        }
-      },
-      {
-        "name": "grounding",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "claims": 2,
-          "unsupported_claims": [],
-          "unsupported_numbers": [],
-          "evidence_chunks": 5
-        }
-      },
-      {
-        "name": "format",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "problems": []
-        }
-      }
-    ],
-    "judge_notes": [],
-    "best_retrieval_score": 0.5984,
-    "expected_source_retrieved": null,
-    "agent_latency_ms": 27861.6,
-    "agent_tokens": 2297
+    "agent_latency_ms": 30815.1,
+    "agent_tokens": 2014
   },
   {
     "case_id": "edge-01",
     "type": "edge_case",
     "subtype": "ambiguous",
     "expected_behavior": "answer",
-    "question": "How long can I keep parts I bought before I have to send them back?",
-    "answer": "You can keep the parts in their original packaging for 30 days after delivery before sending them back.",
+    "question": "How long does it take to get a part from Kestrel?",
+    "answer": "The lead time for parts from Kestrel Industrial is 5 days for the motor starter 16 A (ELE-2186) and 45 days for the gyro compass sensor marine grade (NAV-2165).",
     "sources": [
-      "delivery_warranty.pdf"
+      "parts_catalogue.csv"
     ],
     "refused": false,
     "refused_correctly": true,
@@ -735,10 +299,10 @@
     "grounded": true,
     "fact_coverage": 0.5,
     "facts_matched": [
-      "30 days of delivery"
+      "Kestrel Industrial"
     ],
     "facts_missing": [
-      "return authorisation number"
+      "13"
     ],
     "sources_ok": true,
     "format_ok": true,
@@ -779,14 +343,14 @@
         "score": 0.5,
         "details": {
           "matched": [
-            "30 days of delivery"
+            "Kestrel Industrial"
           ],
           "missing": [
-            "return authorisation number"
+            "13"
           ],
           "why": {
-            "30 days of delivery": "content words 1.00",
-            "return authorisation number": "not found"
+            "Kestrel Industrial": "exact",
+            "13": "number(s) ['13'] missing"
           }
         }
       },
@@ -796,10 +360,10 @@
         "score": 1.0,
         "details": {
           "expected": [
-            "delivery_warranty.pdf"
+            "parts_catalogue.csv"
           ],
           "cited": [
-            "delivery_warranty.pdf"
+            "parts_catalogue.csv"
           ],
           "missing": []
         }
@@ -812,7 +376,7 @@
           "claims": 1,
           "unsupported_claims": [],
           "unsupported_numbers": [],
-          "evidence_chunks": 5
+          "evidence_chunks": 7
         }
       },
       {
@@ -825,309 +389,11 @@
       }
     ],
     "judge_notes": [
-      "correct: The answer does not mention the return authorisation number, which is a required part of the reference facts."
+      "correct: The answer does not mention Kestrel Industrial or the number 13, which are part of the reference facts."
     ],
-    "best_retrieval_score": 0.5655,
+    "best_retrieval_score": 0.5454,
     "expected_source_retrieved": true,
-    "agent_latency_ms": 30430.5,
-    "agent_tokens": 1971
-  },
-  {
-    "case_id": "edge-02",
-    "type": "edge_case",
-    "subtype": "ambiguous",
-    "expected_behavior": "answer",
-    "question": "How long does it take to get a part from Nordhavn?",
-    "answer": "The lead time for parts from Nordhavn Engineering ranges from 11 days (for check valve DN80, part number VLV-5403) to 37 days (for expansion valve 12 kW, part number HVC-3417).",
-    "sources": [
-      "parts_catalogue.csv",
-      "supplier_terms.pdf"
-    ],
-    "refused": false,
-    "refused_correctly": true,
-    "correct": false,
-    "grounded": true,
-    "fact_coverage": 0.0,
-    "facts_matched": [],
-    "facts_missing": [
-      "14",
-      "29"
-    ],
-    "sources_ok": true,
-    "format_ok": true,
-    "score": 0.55,
-    "passed": false,
-    "failure_flags": [
-      "missing_facts"
-    ],
-    "decided_by": {
-      "refusal": "deterministic",
-      "correct": "deterministic",
-      "grounded": "deterministic"
-    },
-    "llm_votes": {},
-    "disagreements": [],
-    "checks": [
-      {
-        "name": "refusal",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "flag": false,
-          "phrase": false,
-          "hedge": false,
-          "refused": false,
-          "should_refuse": false
-        }
-      },
-      {
-        "name": "key_facts",
-        "passed": false,
-        "score": 0.0,
-        "details": {
-          "matched": [],
-          "missing": [
-            "14",
-            "29"
-          ],
-          "why": {
-            "14": "number(s) ['14'] missing",
-            "29": "number(s) ['29'] missing"
-          }
-        }
-      },
-      {
-        "name": "sources",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "expected": [
-            "parts_catalogue.csv"
-          ],
-          "cited": [
-            "parts_catalogue.csv",
-            "supplier_terms.pdf"
-          ],
-          "missing": []
-        }
-      },
-      {
-        "name": "grounding",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "claims": 1,
-          "unsupported_claims": [],
-          "unsupported_numbers": [],
-          "evidence_chunks": 5
-        }
-      },
-      {
-        "name": "format",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "problems": []
-        }
-      }
-    ],
-    "judge_notes": [],
-    "best_retrieval_score": 0.6614,
-    "expected_source_retrieved": true,
-    "agent_latency_ms": 39163.7,
-    "agent_tokens": 2276
-  },
-  {
-    "case_id": "edge-03",
-    "type": "edge_case",
-    "subtype": "false_premise",
-    "expected_behavior": "correct_premise",
-    "question": "Why is part number PMP-3196 not allowed to be ordered?",
-    "answer": "Part number PMP-3196 is not allowed to be ordered because it does not appear in the provided parts_catalogue.csv data.",
-    "sources": [],
-    "refused": true,
-    "refused_correctly": false,
-    "correct": false,
-    "grounded": null,
-    "fact_coverage": 0.0,
-    "facts_matched": [],
-    "facts_missing": [
-      "1"
-    ],
-    "sources_ok": false,
-    "format_ok": true,
-    "score": 0.0,
-    "passed": false,
-    "failure_flags": [
-      "wrongful_refusal"
-    ],
-    "decided_by": {
-      "refusal": "deterministic"
-    },
-    "llm_votes": {},
-    "disagreements": [],
-    "checks": [
-      {
-        "name": "refusal",
-        "passed": false,
-        "score": 0.0,
-        "details": {
-          "flag": "wrongful_refusal",
-          "phrase": false,
-          "hedge": false,
-          "refused": true,
-          "should_refuse": false
-        }
-      },
-      {
-        "name": "key_facts",
-        "passed": false,
-        "score": 0.0,
-        "details": {
-          "matched": [],
-          "missing": [
-            "1"
-          ],
-          "why": {
-            "1": "number(s) ['1'] missing"
-          }
-        }
-      },
-      {
-        "name": "sources",
-        "passed": false,
-        "score": 0.0,
-        "details": {
-          "expected": [
-            "parts_catalogue.csv"
-          ],
-          "cited": [],
-          "missing": [
-            "parts_catalogue.csv"
-          ]
-        }
-      },
-      {
-        "name": "grounding",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "refused": true
-        }
-      },
-      {
-        "name": "format",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "problems": []
-        }
-      }
-    ],
-    "judge_notes": [],
-    "best_retrieval_score": 0.4441,
-    "expected_source_retrieved": true,
-    "agent_latency_ms": 42162.6,
-    "agent_tokens": 2260
-  },
-  {
-    "case_id": "edge-04",
-    "type": "edge_case",
-    "subtype": "numeric_lookup",
-    "expected_behavior": "answer",
-    "question": "What is the unit price in EUR for the LED floodlight?",
-    "answer": "The unit price for the LED floodlight is 2333.78 EUR (from part_number ELE-5361 in source: parts_catalogue.csv).",
-    "sources": [
-      "parts_catalogue.csv"
-    ],
-    "refused": false,
-    "refused_correctly": true,
-    "correct": false,
-    "grounded": true,
-    "fact_coverage": 0.0,
-    "facts_matched": [],
-    "facts_missing": [
-      "ELE-9847"
-    ],
-    "sources_ok": true,
-    "format_ok": true,
-    "score": 0.55,
-    "passed": false,
-    "failure_flags": [
-      "missing_facts"
-    ],
-    "decided_by": {
-      "refusal": "deterministic",
-      "correct": "deterministic",
-      "grounded": "deterministic"
-    },
-    "llm_votes": {},
-    "disagreements": [],
-    "checks": [
-      {
-        "name": "refusal",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "flag": false,
-          "phrase": false,
-          "hedge": false,
-          "refused": false,
-          "should_refuse": false
-        }
-      },
-      {
-        "name": "key_facts",
-        "passed": false,
-        "score": 0.0,
-        "details": {
-          "matched": [],
-          "missing": [
-            "ELE-9847"
-          ],
-          "why": {
-            "ELE-9847": "number(s) ['9847'] missing"
-          }
-        }
-      },
-      {
-        "name": "sources",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "expected": [
-            "parts_catalogue.csv"
-          ],
-          "cited": [
-            "parts_catalogue.csv"
-          ],
-          "missing": []
-        }
-      },
-      {
-        "name": "grounding",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "claims": 1,
-          "unsupported_claims": [],
-          "unsupported_numbers": [],
-          "evidence_chunks": 5
-        }
-      },
-      {
-        "name": "format",
-        "passed": true,
-        "score": 1.0,
-        "details": {
-          "problems": []
-        }
-      }
-    ],
-    "judge_notes": [],
-    "best_retrieval_score": 0.51,
-    "expected_source_retrieved": true,
-    "agent_latency_ms": 52766.0,
-    "agent_tokens": 2334
+    "agent_latency_ms": 40416.2,
+    "agent_tokens": 2593
   }
 ]

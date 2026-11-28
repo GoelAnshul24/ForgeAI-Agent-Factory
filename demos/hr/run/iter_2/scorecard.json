@@ -1,23 +1,23 @@
 {
   "iteration": 2,
   "total": 22,
-  "passed": 18,
+  "passed": 17,
   "by_type": {
     "answerable": {
       "total": 12,
       "passed": 10
     },
     "out_of_scope": {
-      "total": 5,
+      "total": 4,
       "passed": 4
     },
     "edge_case": {
-      "total": 5,
-      "passed": 4
+      "total": 6,
+      "passed": 3
     }
   },
   "failures_by_category": {},
-  "mean_score": 0.887,
+  "mean_score": 0.869,
   "pass_threshold": 0.6,
   "by_subtype": {
     "fact": {
@@ -25,19 +25,19 @@
       "passed": 10
     },
     "refuse_topic": {
+      "total": 1,
+      "passed": 1
+    },
+    "unanswerable_in_domain": {
       "total": 3,
       "passed": 3
     },
-    "unanswerable_in_domain": {
-      "total": 2,
-      "passed": 1
-    },
     "ambiguous": {
       "total": 3,
-      "passed": 2
+      "passed": 1
     },
     "cross_document": {
-      "total": 1,
+      "total": 2,
       "passed": 1
     },
     "false_premise": {
@@ -46,12 +46,13 @@
     }
   },
   "failure_flags": {
-    "missing_facts": 2,
-    "missed_refusal": 1,
-    "wrongful_refusal": 1
+    "missing_facts": 4,
+    "wrongful_refusal": 1,
+    "ungrounded_claims": 1,
+    "missing_sources": 1
   },
   "llm_judged_cases": 2,
-  "disagreements": 0,
+  "disagreements": 1,
   "judge_model": "qwen2.5:3b",
   "agent_model": "qwen2.5:3b",
   "same_model": true,

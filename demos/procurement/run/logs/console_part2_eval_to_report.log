@@ -1,0 +1,16 @@
+[forgeai] run procurement-v2 resumed
+[forgeai]    intake skipped (already done)
+[forgeai]    generate skipped (already done)
+[forgeai]    evalgen skipped (already done)
+[forgeai] -> eval ...
+[forgeai]    eval done in 796.1s, 24 LLM calls {'passed': 18, 'total': 21}
+[forgeai] -> optimize ...
+[forgeai]    optimize done in 1533.5s, 45 LLM calls {'final_pass_rate': 0.8571428571428571, 'stop': 'two consecutive changes did not improve the score', 'iterations': 2}
+[forgeai] -> report ...
+[forgeai]    report done in 0.2s, 0 LLM calls
+[forgeai] finished: completed; budget {'calls': 69, 'max_calls': 600, 'elapsed_s': 2329.9, 'max_seconds': 10800.0, 'exhausted': False, 'reason': None, 'tokens': 142933}
+
+Run folder: runs/procurement-v2
+Report:     runs/procurement-v2/final_report.md
+Final pass rate: 86%
+PROC exit 0

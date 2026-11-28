@@ -1,0 +1,336 @@
+[
+  {
+    "case_id": "ans-11",
+    "type": "answerable",
+    "subtype": "fact",
+    "expected_behavior": "answer",
+    "question": "What is the approval limit for orders up to 15,000 EUR?",
+    "answer": "Orders between 15,000 EUR and 50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval by the Technical Director.",
+    "sources": [
+      "supplier_terms.pdf"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.0,
+    "facts_matched": [],
+    "facts_missing": [
+      "Procurement officers"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.55,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "deterministic",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {},
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": false,
+        "score": 0.0,
+        "details": {
+          "matched": [],
+          "missing": [
+            "Procurement officers"
+          ],
+          "why": {
+            "Procurement officers": "not found"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "supplier_terms.pdf"
+          ],
+          "cited": [
+            "supplier_terms.pdf"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [],
+    "best_retrieval_score": 0.6907,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 29888.1,
+    "agent_tokens": 2117
+  },
+  {
+    "case_id": "edge-01",
+    "type": "edge_case",
+    "subtype": "ambiguous",
+    "expected_behavior": "answer",
+    "question": "How long does it take to get a part from Kestrel?",
+    "answer": "The lead time for a part from Kestrel Industrial is 5 days.",
+    "sources": [
+      "parts_catalogue.csv"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": false,
+    "grounded": true,
+    "fact_coverage": 0.5,
+    "facts_matched": [
+      "Kestrel Industrial"
+    ],
+    "facts_missing": [
+      "13"
+    ],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.685,
+    "passed": false,
+    "failure_flags": [
+      "missing_facts"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "llm",
+      "grounded": "deterministic"
+    },
+    "llm_votes": {
+      "correct": [
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "disagreements": [],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": null,
+        "score": 0.5,
+        "details": {
+          "matched": [
+            "Kestrel Industrial"
+          ],
+          "missing": [
+            "13"
+          ],
+          "why": {
+            "Kestrel Industrial": "exact",
+            "13": "number(s) ['13'] missing"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "parts_catalogue.csv"
+          ],
+          "cited": [
+            "parts_catalogue.csv"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "claims": 1,
+          "unsupported_claims": [],
+          "unsupported_numbers": [],
+          "evidence_chunks": 5
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [
+      "correct: The answer states a lead time of 5 days, which is not present in the reference facts."
+    ],
+    "best_retrieval_score": 0.5454,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 35716.5,
+    "agent_tokens": 2219
+  },
+  {
+    "case_id": "edge-02",
+    "type": "edge_case",
+    "subtype": "false_premise",
+    "expected_behavior": "correct_premise",
+    "question": "Why does Nordhavn Engineering allow orders for more than 17 units of the expansion valve?",
+    "answer": "Nordhavn Engineering allows orders for more than 17 units of the expansion valve 12 kW (part number HVC-3417) because the minimum order quantity (min_order_qty) for this item is 1 unit. The expansion valve 12 kW (part number HVC-3417) has a unit price of 513.36 EUR, a lead time of 37 days, and a stock quantity of 17 units. Since the min_order_qty is 1, orders can be placed for more than 17 units as long as the total order quantity is at least 1 unit.",
+    "sources": [
+      "parts_catalogue.csv"
+    ],
+    "refused": false,
+    "refused_correctly": true,
+    "correct": true,
+    "grounded": false,
+    "fact_coverage": 1.0,
+    "facts_matched": [
+      "1"
+    ],
+    "facts_missing": [],
+    "sources_ok": true,
+    "format_ok": true,
+    "score": 0.7,
+    "passed": false,
+    "failure_flags": [
+      "ungrounded_claims"
+    ],
+    "decided_by": {
+      "refusal": "deterministic",
+      "correct": "deterministic",
+      "grounded": "llm"
+    },
+    "llm_votes": {
+      "grounded": [
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "disagreements": [
+      {
+        "criterion": "grounded",
+        "deterministic": true,
+        "llm": false,
+        "note": "gray zone (supported claims 0.67); LLM decided"
+      }
+    ],
+    "checks": [
+      {
+        "name": "refusal",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "flag": false,
+          "phrase": false,
+          "hedge": false,
+          "refused": false,
+          "should_refuse": false
+        }
+      },
+      {
+        "name": "key_facts",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "matched": [
+            "1"
+          ],
+          "missing": [],
+          "why": {
+            "1": "exact"
+          }
+        }
+      },
+      {
+        "name": "sources",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "expected": [
+            "parts_catalogue.csv"
+          ],
+          "cited": [
+            "parts_catalogue.csv"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "name": "grounding",
+        "passed": null,
+        "score": 0.667,
+        "details": {
+          "claims": 3,
+          "unsupported_claims": [
+            {
+              "claim": "Since the min_order_qty is 1, orders can be placed for more than 17 units as long as the total order quantity is at least 1 unit.",
+              "overlap": 0.42,
+              "sim": 0.24
+            }
+          ],
+          "unsupported_numbers": [],
+          "evidence_chunks": 8
+        }
+      },
+      {
+        "name": "format",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "problems": []
+        }
+      }
+    ],
+    "judge_notes": [
+      "grounded: The context does not provide information about the minimum order quantity (min_order_qty) for the expansion valve 12 kW (part number HVC-3417). The answer assumes this information is available and correct, which is not supported by the given context."
+    ],
+    "best_retrieval_score": 0.5452,
+    "expected_source_retrieved": true,
+    "agent_latency_ms": 58794.5,
+    "agent_tokens": 2849
+  }
+]

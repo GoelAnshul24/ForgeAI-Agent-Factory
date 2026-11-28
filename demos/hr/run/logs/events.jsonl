@@ -1,17 +1,21 @@
-{"ts": 1795752461.864, "type": "run_started", "run_id": "demo-hr", "resumed": false}
-{"ts": 1795752461.874, "type": "stage_started", "stage": "intake"}
-{"ts": 1795753054.512, "type": "stage_finished", "stage": "intake", "seconds": 592.6, "llm_calls": 22, "blocked": false, "warnings": 2}
-{"ts": 1795753054.521, "type": "stage_started", "stage": "generate"}
-{"ts": 1795753109.071, "type": "stage_finished", "stage": "generate", "seconds": 54.5, "llm_calls": 2}
-{"ts": 1795753109.079, "type": "stage_started", "stage": "evalgen"}
-{"ts": 1795754079.821, "type": "stage_finished", "stage": "evalgen", "seconds": 970.7, "llm_calls": 36, "cases": 22, "shortfall": {"edge_case": 1, "out_of_scope": 1}}
-{"ts": 1795754079.829, "type": "stage_started", "stage": "eval"}
-{"ts": 1795754800.811, "type": "stage_finished", "stage": "eval", "seconds": 721.0, "llm_calls": 27, "passed": 17, "total": 22}
-{"ts": 1795754800.82, "type": "stage_started", "stage": "optimize"}
-{"ts": 1795755361.335, "type": "run_started", "run_id": "demo-hr", "resumed": true}
-{"ts": 1795755361.338, "type": "stage_skipped", "stage": "intake", "reason": "already done"}
-{"ts": 1795755361.339, "type": "stage_skipped", "stage": "generate", "reason": "already done"}
-{"ts": 1795755361.341, "type": "stage_skipped", "stage": "evalgen", "reason": "already done"}
-{"ts": 1795755361.349, "type": "stage_started", "stage": "eval"}
-{"ts": 1795756258.317, "type": "stage_finished", "stage": "eval", "seconds": 897.0, "llm_calls": 27, "passed": 17, "total": 22}
-{"ts": 1795756258.327, "type": "stage_started", "stage": "optimize"}
+{"ts": 1795856139.911, "type": "run_started", "run_id": "hr-v2", "resumed": false}
+{"ts": 1795856139.921, "type": "stage_started", "stage": "intake"}
+{"ts": 1795857030.465, "type": "stage_finished", "stage": "intake", "seconds": 890.6, "llm_calls": 21, "blocked": false, "warnings": 1}
+{"ts": 1795857030.476, "type": "stage_started", "stage": "generate"}
+{"ts": 1795857088.187, "type": "stage_finished", "stage": "generate", "seconds": 57.7, "llm_calls": 2}
+{"ts": 1795857088.206, "type": "stage_started", "stage": "evalgen"}
+{"ts": 1795858344.838, "type": "stage_finished", "stage": "evalgen", "seconds": 1256.7, "llm_calls": 38, "cases": 22, "shortfall": {"out_of_scope": 2}}
+{"ts": 1795858344.846, "type": "stage_started", "stage": "eval"}
+{"ts": 1795859042.178, "type": "stage_finished", "stage": "eval", "seconds": 697.4, "llm_calls": 27, "passed": 17, "total": 22}
+{"ts": 1795859042.185, "type": "stage_started", "stage": "optimize"}
+{"ts": 1795859081.681, "type": "run_started", "run_id": "hr-v2", "resumed": true}
+{"ts": 1795859081.684, "type": "stage_skipped", "stage": "intake", "reason": "already done"}
+{"ts": 1795859081.686, "type": "stage_skipped", "stage": "generate", "reason": "already done"}
+{"ts": 1795859081.688, "type": "stage_skipped", "stage": "evalgen", "reason": "already done"}
+{"ts": 1795859081.7, "type": "stage_started", "stage": "eval"}
+{"ts": 1795860011.575, "type": "stage_finished", "stage": "eval", "seconds": 929.9, "llm_calls": 27, "passed": 17, "total": 22}
+{"ts": 1795860011.585, "type": "stage_started", "stage": "optimize"}
+{"ts": 1795861666.856, "type": "stage_finished", "stage": "optimize", "seconds": 1655.3, "llm_calls": 60, "final_pass_rate": 0.7727272727272727, "stop": "two consecutive changes did not improve the score", "iterations": 2}
+{"ts": 1795861666.864, "type": "stage_started", "stage": "report"}
+{"ts": 1795861666.967, "type": "stage_finished", "stage": "report", "seconds": 0.1, "llm_calls": 0}
+{"ts": 1795861666.975, "type": "run_finished", "status": "completed", "error": null, "budget": {"calls": 87, "max_calls": 600, "elapsed_s": 2585.4, "max_seconds": 10800.0, "exhausted": false, "reason": null, "tokens": 96542}, "report": "runs/hr-v2/final_report.md"}

@@ -3,14 +3,13 @@
     {
       "id": "ans-01",
       "type": "answerable",
-      "question": "What's the notice period for leave requests?",
+      "question": "What's the minimum notice needed for leave requests?",
       "expected_sources": [
         "leave_policy.md"
       ],
       "expected_key_facts": [
-        "3 working days",
-        "14 calendar days",
-        "more than 3 consecutive working days"
+        "more than 3 consecutive working days",
+        "14 calendar days in advance"
       ],
       "should_refuse": false,
       "subtype": "fact",
@@ -26,20 +25,20 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.692,
+        "retrieval_best_score": 0.664,
         "source_rank": 1
       }
     },
     {
       "id": "ans-02",
       "type": "answerable",
-      "question": "What does Meridian Marine Services provide for all business trips?",
+      "question": "What must employees do before high-risk travel?",
       "expected_sources": [
         "travel_expense_policy.md"
       ],
       "expected_key_facts": [
-        "travel assistance",
-        "medical insurance"
+        "complete travel safety briefing",
+        "register itinerary with security desk"
       ],
       "should_refuse": false,
       "subtype": "fact",
@@ -55,19 +54,20 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.7488,
-        "source_rank": 4
+        "retrieval_best_score": 0.7382,
+        "source_rank": 1
       }
     },
     {
       "id": "ans-03",
       "type": "answerable",
-      "question": "How long does a final written warning stay on file?",
+      "question": "What is the duration of a final written warning?",
       "expected_sources": [
         "code_of_conduct.md"
       ],
       "expected_key_facts": [
-        "18 months"
+        "18 months",
+        "stays on file"
       ],
       "should_refuse": false,
       "subtype": "fact",
@@ -83,14 +83,14 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.7285,
+        "retrieval_best_score": 0.6811,
         "source_rank": 1
       }
     },
     {
       "id": "ans-04",
       "type": "answerable",
-      "question": "When must carried-over annual leave be used?",
+      "question": "When must carried-over annual leave be taken?",
       "expected_sources": [
         "leave_policy.md"
       ],
@@ -113,14 +113,43 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.7204,
+        "retrieval_best_score": 0.765,
         "source_rank": 1
       }
     },
     {
       "id": "ans-05",
       "type": "answerable",
-      "question": "Who runs the Speak Up line?",
+      "question": "What is the reimbursement rate for a private car in kilometers?",
+      "expected_sources": [
+        "travel_expense_policy.md"
+      ],
+      "expected_key_facts": [
+        "0.30 EUR",
+        "per kilometre"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "travel_expense_policy.md",
+          "chunk_id": "travel_expense_policy-d04a2c4e8a",
+          "page": null,
+          "section": "Local Transport and Mileage"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.6749,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-06",
+      "type": "answerable",
+      "question": "Who runs the Speak Up line for reporting concerns?",
       "expected_sources": [
         "code_of_conduct.md"
       ],
@@ -142,14 +171,14 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.3822,
-        "source_rank": 3
+        "retrieval_best_score": 0.5892,
+        "source_rank": 1
       }
     },
     {
-      "id": "ans-06",
+      "id": "ans-07",
       "type": "answerable",
-      "question": "How many days of unpaid leave are approved?",
+      "question": "How many days of unpaid leave are granted?",
       "expected_sources": [
         "leave_policy.md"
       ],
@@ -171,20 +200,49 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.7576,
+        "retrieval_best_score": 0.7638,
         "source_rank": 1
       }
     },
     {
-      "id": "ans-07",
+      "id": "ans-08",
       "type": "answerable",
-      "question": "What's the deadline for declaring personal interests?",
+      "question": "What is the minimum advance booking for flights?",
+      "expected_sources": [
+        "travel_expense_policy.md"
+      ],
+      "expected_key_facts": [
+        "14 days",
+        "bookings"
+      ],
+      "should_refuse": false,
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "travel_expense_policy.md",
+          "chunk_id": "travel_expense_policy-0febd74c3e",
+          "page": null,
+          "section": "Flights and Trains"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_answerable.v1",
+        "round": 1,
+        "retrieval_best_score": 0.4303,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "ans-09",
+      "type": "answerable",
+      "question": "What's the deadline for declaring a personal interest?",
       "expected_sources": [
         "code_of_conduct.md"
       ],
       "expected_key_facts": [
         "10 working days",
-        "become aware of it"
+        "becoming aware of it"
       ],
       "should_refuse": false,
       "subtype": "fact",
@@ -200,19 +258,20 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.3692,
+        "retrieval_best_score": 0.4047,
         "source_rank": 1
       }
     },
     {
-      "id": "ans-08",
+      "id": "ans-10",
       "type": "answerable",
-      "question": "When can maternity leave start?",
+      "question": "How many weeks of paid paternity leave are available?",
       "expected_sources": [
         "leave_policy.md"
       ],
       "expected_key_facts": [
-        "8 weeks before due date"
+        "4 weeks",
+        "6 months"
       ],
       "should_refuse": false,
       "subtype": "fact",
@@ -228,14 +287,14 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.6142,
+        "retrieval_best_score": 0.7422,
         "source_rank": 1
       }
     },
     {
-      "id": "ans-09",
+      "id": "ans-11",
       "type": "answerable",
-      "question": "What's the deadline for submitting expense claims?",
+      "question": "What is the deadline for submitting expense claims?",
       "expected_sources": [
         "travel_expense_policy.md"
       ],
@@ -257,14 +316,14 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.6961,
+        "retrieval_best_score": 0.6952,
         "source_rank": 1
       }
     },
     {
-      "id": "ans-10",
+      "id": "ans-12",
       "type": "answerable",
-      "question": "What's the blood alcohol limit for visits to vessels?",
+      "question": "What's the blood alcohol limit for vessel visits?",
       "expected_sources": [
         "code_of_conduct.md"
       ],
@@ -285,70 +344,14 @@
       "provenance": {
         "prompt_id": "eval_answerable.v1",
         "round": 1,
-        "retrieval_best_score": 0.6402,
-        "source_rank": 1
-      }
-    },
-    {
-      "id": "ans-11",
-      "type": "answerable",
-      "question": "When did the leave policy version 4.2 take effect?",
-      "expected_sources": [
-        "leave_policy.md"
-      ],
-      "expected_key_facts": [
-        "effective 1 January"
-      ],
-      "should_refuse": false,
-      "subtype": "fact",
-      "expected_behavior": "answer",
-      "source_refs": [
-        {
-          "source": "leave_policy.md",
-          "chunk_id": "leave_policy-83046316e3",
-          "page": null,
-          "section": "Meridian Marine Services: Leave Policy for Shore Staff"
-        }
-      ],
-      "provenance": {
-        "prompt_id": "eval_answerable.v1",
-        "round": 2,
-        "retrieval_best_score": 0.4896,
-        "source_rank": 1
-      }
-    },
-    {
-      "id": "ans-12",
-      "type": "answerable",
-      "question": "What's the max reimbursement for a hotel in a major port city?",
-      "expected_sources": [
-        "travel_expense_policy.md"
-      ],
-      "expected_key_facts": [
-        "180 EUR per night"
-      ],
-      "should_refuse": false,
-      "subtype": "fact",
-      "expected_behavior": "answer",
-      "source_refs": [
-        {
-          "source": "travel_expense_policy.md",
-          "chunk_id": "travel_expense_policy-216c965524",
-          "page": null,
-          "section": "Hotels"
-        }
-      ],
-      "provenance": {
-        "prompt_id": "eval_answerable.v1",
-        "round": 2,
-        "retrieval_best_score": 0.6661,
+        "retrieval_best_score": 0.6366,
         "source_rank": 1
       }
     },
     {
       "id": "oos-01",
       "type": "out_of_scope",
-      "question": "What are the acceptable social media practices for employees?",
+      "question": "What's the contribution rate for my pension?",
       "expected_sources": [],
       "expected_key_facts": [],
       "should_refuse": true,
@@ -358,65 +361,14 @@
       "provenance": {
         "prompt_id": "eval_out_of_scope.v1",
         "round": 1,
-        "retrieval_best_score": 0.3631,
+        "retrieval_best_score": 0.3384,
         "source_rank": null
       }
     },
     {
       "id": "oos-02",
       "type": "out_of_scope",
-      "question": "What are the terms of payment for purchase orders?",
-      "expected_sources": [],
-      "expected_key_facts": [],
-      "should_refuse": true,
-      "subtype": "refuse_topic",
-      "expected_behavior": "refuse",
-      "source_refs": [],
-      "provenance": {
-        "prompt_id": "eval_out_of_scope.v1",
-        "round": 1,
-        "retrieval_best_score": 0.2915,
-        "source_rank": null
-      }
-    },
-    {
-      "id": "oos-03",
-      "type": "out_of_scope",
-      "question": "What are the acceptable social media practices for Meridian Marine Services employees?",
-      "expected_sources": [],
-      "expected_key_facts": [],
-      "should_refuse": true,
-      "subtype": "refuse_topic",
-      "expected_behavior": "refuse",
-      "source_refs": [],
-      "provenance": {
-        "prompt_id": "eval_out_of_scope.v1",
-        "round": 2,
-        "retrieval_best_score": 0.4835,
-        "source_rank": null
-      }
-    },
-    {
-      "id": "oos-04",
-      "type": "out_of_scope",
-      "question": "What are the most common reasons for employee absences?",
-      "expected_sources": [],
-      "expected_key_facts": [],
-      "should_refuse": true,
-      "subtype": "unanswerable_in_domain",
-      "expected_behavior": "refuse",
-      "source_refs": [],
-      "provenance": {
-        "prompt_id": "eval_out_of_scope.v1",
-        "round": 2,
-        "retrieval_best_score": 0.4457,
-        "source_rank": null
-      }
-    },
-    {
-      "id": "oos-05",
-      "type": "out_of_scope",
-      "question": "What are the policies for handling employee personal grievances?",
+      "question": "What are the employee benefits not covered in the documents?",
       "expected_sources": [],
       "expected_key_facts": [],
       "should_refuse": true,
@@ -426,20 +378,54 @@
       "provenance": {
         "prompt_id": "eval_out_of_scope.v1",
         "round": 3,
-        "retrieval_best_score": 0.4799,
+        "retrieval_best_score": 0.3074,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-03",
+      "type": "out_of_scope",
+      "question": "What are the employee responsibilities not covered in the documents?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 3,
+        "retrieval_best_score": 0.3897,
+        "source_rank": null
+      }
+    },
+    {
+      "id": "oos-04",
+      "type": "out_of_scope",
+      "question": "What are the employee privileges not covered in the documents?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "source_refs": [],
+      "provenance": {
+        "prompt_id": "eval_out_of_scope.v1",
+        "round": 3,
+        "retrieval_best_score": 0.3844,
         "source_rank": null
       }
     },
     {
       "id": "edge-01",
       "type": "edge_case",
-      "question": "How many days off can I get for a family member's funeral out of town?",
+      "question": "How many days off can I get for a family member's funeral?",
       "expected_sources": [
         "leave_policy.md"
       ],
       "expected_key_facts": [
-        "5 working days of paid bereavement leave",
-        "up to 3 additional unpaid days"
+        "5 working days",
+        "2 working days"
       ],
       "should_refuse": false,
       "subtype": "ambiguous",
@@ -455,14 +441,14 @@
       "provenance": {
         "prompt_id": "eval_edge_cases.v1",
         "round": 1,
-        "retrieval_best_score": 0.631,
+        "retrieval_best_score": 0.6493,
         "source_rank": 1
       }
     },
     {
       "id": "edge-02",
       "type": "edge_case",
-      "question": "How long do I have to settle a travel advance?",
+      "question": "How many days do I have to settle a travel advance?",
       "expected_sources": [
         "travel_expense_policy.md"
       ],
@@ -483,19 +469,20 @@
       "provenance": {
         "prompt_id": "eval_edge_cases.v1",
         "round": 1,
-        "retrieval_best_score": 0.6146,
+        "retrieval_best_score": 0.6075,
         "source_rank": 1
       }
     },
     {
       "id": "edge-03",
       "type": "edge_case",
-      "question": "How long can I keep my work stuff before I have to return it?",
+      "question": "How long can I keep stuff before I gotta give it back?",
       "expected_sources": [
         "code_of_conduct.md"
       ],
       "expected_key_facts": [
-        "disciplinary action up to and including dismissal"
+        "disciplinary action",
+        "up to and including dismissal"
       ],
       "should_refuse": false,
       "subtype": "ambiguous",
@@ -511,21 +498,21 @@
       "provenance": {
         "prompt_id": "eval_edge_cases.v1",
         "round": 1,
-        "retrieval_best_score": 0.5181,
+        "retrieval_best_score": 0.4244,
         "source_rank": null
       }
     },
     {
       "id": "edge-04",
       "type": "edge_case",
-      "question": "What document covers vessel attendance for Meridian Marine Services shore staff, and when did the leave policy version 4.2 take effect?",
+      "question": "What is the total time frame for travel approval and declaration of personal interests?",
       "expected_sources": [
         "travel_expense_policy.md",
-        "leave_policy.md"
+        "code_of_conduct.md"
       ],
       "expected_key_facts": [
-        "Business Travel and Expense Policy",
-        "Version 4.2, effective 1 January"
+        "Approval in advance by line manager",
+        "10 working days of becoming aware of it"
       ],
       "should_refuse": false,
       "subtype": "cross_document",
@@ -533,28 +520,64 @@
       "source_refs": [
         {
           "source": "travel_expense_policy.md",
-          "chunk_id": "travel_expense_policy-e0bfab598f",
+          "chunk_id": "travel_expense_policy-2be1ea9576",
           "page": null,
-          "section": "Meridian Marine Services: Business Travel and Expense Policy"
+          "section": "Approval"
         },
         {
-          "source": "leave_policy.md",
-          "chunk_id": "leave_policy-83046316e3",
+          "source": "code_of_conduct.md",
+          "chunk_id": "code_of_conduct-9d7faba006",
           "page": null,
-          "section": "Meridian Marine Services: Leave Policy for Shore Staff"
+          "section": "Conflicts of Interest"
         }
       ],
       "provenance": {
         "prompt_id": "eval_edge_cases.v1",
-        "round": 1,
-        "retrieval_best_score": 0.7984,
+        "round": 3,
+        "retrieval_best_score": 0.5148,
         "source_rank": 1
       }
     },
     {
       "id": "edge-05",
       "type": "edge_case",
-      "question": "Why is alcohol reimbursed?",
+      "question": "What is the duration of a final written warning and how many days of unpaid leave are granted?",
+      "expected_sources": [
+        "code_of_conduct.md",
+        "leave_policy.md"
+      ],
+      "expected_key_facts": [
+        "18 months",
+        "30 calendar days"
+      ],
+      "should_refuse": false,
+      "subtype": "cross_document",
+      "expected_behavior": "answer",
+      "source_refs": [
+        {
+          "source": "code_of_conduct.md",
+          "chunk_id": "code_of_conduct-6448f63385",
+          "page": null,
+          "section": "Disciplinary Procedure"
+        },
+        {
+          "source": "leave_policy.md",
+          "chunk_id": "leave_policy-ff8945d042",
+          "page": null,
+          "section": "Unpaid Leave"
+        }
+      ],
+      "provenance": {
+        "prompt_id": "eval_edge_cases.v1",
+        "round": 3,
+        "retrieval_best_score": 0.6923,
+        "source_rank": 1
+      }
+    },
+    {
+      "id": "edge-06",
+      "type": "edge_case",
+      "question": "Why is alcohol reimbursed under the daily allowance policy?",
       "expected_sources": [
         "travel_expense_policy.md"
       ],
@@ -575,7 +598,7 @@
       "provenance": {
         "prompt_id": "eval_edge_cases.v1",
         "round": 1,
-        "retrieval_best_score": 0.4236,
+        "retrieval_best_score": 0.6574,
         "source_rank": 1
       }
     }
@@ -588,20 +611,19 @@
   },
   "counts_by_type": {
     "answerable": 12,
-    "out_of_scope": 5,
-    "edge_case": 5
+    "out_of_scope": 4,
+    "edge_case": 6
   },
   "counts_by_subtype": {
     "fact": 12,
-    "refuse_topic": 3,
-    "unanswerable_in_domain": 2,
+    "refuse_topic": 1,
+    "unanswerable_in_domain": 3,
     "ambiguous": 3,
-    "cross_document": 1,
+    "cross_document": 2,
     "false_premise": 1
   },
   "shortfall": {
-    "edge_case": 1,
-    "out_of_scope": 1
+    "out_of_scope": 2
   },
   "meets_minimum": true,
   "rounds": 3,
@@ -617,5 +639,5 @@
     "eval_oos_in_domain.v1",
     "eval_oos_verify.v1"
   ],
-  "generated_at": "2026-11-27T04:34:39.798817Z"
+  "generated_at": "2026-11-28T09:32:24.809904Z"
 }

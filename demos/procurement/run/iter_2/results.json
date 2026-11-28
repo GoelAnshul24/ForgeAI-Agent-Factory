@@ -1,0 +1,3705 @@
+[
+  {
+    "result": {
+      "case_id": "ans-01",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the lead time for SAF-3780?",
+      "answer": "The lead time for SAF-3780 is 5 days.",
+      "sources": [
+        "tool:csv_lookup"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "5"
+      ],
+      "facts_missing": [],
+      "sources_ok": false,
+      "format_ok": true,
+      "score": 0.85,
+      "passed": true,
+      "failure_flags": [
+        "missing_sources"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "5"
+            ],
+            "missing": [],
+            "why": {
+              "5": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "expected": [
+              "parts_catalogue.csv"
+            ],
+            "cited": [
+              "tool:csv_lookup"
+            ],
+            "missing": [
+              "parts_catalogue.csv"
+            ]
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 6
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.5285,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 39487.2,
+      "agent_tokens": 2417
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.53, 5 above floor 0.25",
+        "table prefetch: csv_lookup part_number='SAF-3780' -> ok",
+        "tool path available: csv_lookup (lead~parts_catalogue.csv:lead_time_days, saf~parts_catalogue.csv value 'SAF-3340')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5285,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-f2122b7a9e",
+          "text": "part_number: NAV-2695; description: GPS antenna type B; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2522.93; lead_time_days: 47; stock_qty: 55; min_order_qty: 1\npart_number: DCK-8077; description: fairlead roller 24 mm; category: deck; supplier: Portside Spares; unit_price_eur: 639.82; lead_time_days: 15; stock_qty: 0; min_order_qty: 1\npart_number: SAF-2346; description: SCBA cylinder adult; category: safety; supplier: Portside Spares; unit_price_eur: 88.63; lead_time_days: 5; stock_qty: 81; min_order_qty: 10"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5052,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-0a70ed76e9",
+          "text": "part_number: SAF-4456; description: SCBA cylinder standard; category: safety; supplier: Portside Spares; unit_price_eur: 854.25; lead_time_days: 2; stock_qty: 6; min_order_qty: 1\npart_number: MEN-8954; description: piston ring set MAN 7S60; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 1673.74; lead_time_days: 45; stock_qty: 31; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.502,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-fe5db7e1af",
+          "text": "part_number: ELE-7933; description: LED floodlight 63 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 505.36; lead_time_days: 13; stock_qty: 0; min_order_qty: 1\npart_number: NAV-4620; description: GPS antenna standard; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2694.96; lead_time_days: 9; stock_qty: 24; min_order_qty: 1\npart_number: DCK-9083; description: hatch cover seal 40 mm; category: deck; supplier: Portside Spares; unit_price_eur: 929.22; lead_time_days: 21; stock_qty: 30; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4972,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-a6c6131dd8",
+          "text": "part_number: DCK-1543; description: shackle 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1524.80; lead_time_days: 23; stock_qty: 6; min_order_qty: 1\npart_number: SAF-6824; description: SCBA cylinder 9 kg; category: safety; supplier: Portside Spares; unit_price_eur: 990.80; lead_time_days: 10; stock_qty: 0; min_order_qty: 1\npart_number: MEN-8166; description: fuel injector MAN 7S60; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 2904.90; lead_time_days: 55; stock_qty: 61; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4938,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-4a84ce057d",
+          "text": "part_number: SAF-8821; description: fire extinguisher 9 kg; category: safety; supplier: Portside Spares; unit_price_eur: 953.74; lead_time_days: 20; stock_qty: 14; min_order_qty: 1\npart_number: MEN-4476; description: connecting rod bearing Wartsila 8L46; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 5176.07; lead_time_days: 36; stock_qty: 6; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "part_number",
+            "key_value": "SAF-3780",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 36,
+                "part_number": "SAF-3780",
+                "description": "lifejacket adult",
+                "category": "safety",
+                "supplier": "Portside Spares",
+                "unit_price_eur": "1395.93",
+                "lead_time_days": "5",
+                "stock_qty": "103",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.69,
+          "prefetched": true
+        }
+      ],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-02",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "How many days do you have to pay Baltic Marine Parts?",
+      "answer": "30 days",
+      "sources": [
+        "supplier_terms.pdf"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "30 days"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "30 days"
+            ],
+            "missing": [],
+            "why": {
+              "30 days": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "supplier_terms.pdf"
+            ],
+            "cited": [
+              "supplier_terms.pdf"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 0
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.7025,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 28558.5,
+      "agent_tokens": 2156
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.70, 5 above floor 0.25",
+        "tool path available: csv_lookup (baltic~parts_catalogue.csv value 'Baltic Marine Parts', days~parts_catalogue.csv:lead_time_days)",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.7025,
+          "in_context": true,
+          "chunk_id": "supplier_terms-0245040e05",
+          "text": "Payment Terms\nBaltic Marine Parts: payment within 30 days of invoice. Nordhavn Engineering: payment within 45 days of\ninvoice. Kestrel Industrial: payment within 30 days of invoice, with a 2% early payment discount if paid within\n10 days. Portside Spares: payment within 14 days of invoice.\nInvoices must quote the Anchorline purchase order number. Invoices without a purchase order number are\nreturned to the supplier unpaid.\nMinimum Order Values\nBaltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order."
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.5529,
+          "in_context": true,
+          "chunk_id": "supplier_terms-58a343f433",
+          "text": "Anchorline Fleet Supply: Supplier Terms and Pricing Agreement\nThis document summarises the commercial terms agreed with the four approved spare-parts suppliers. It\napplies to all purchase orders raised by Anchorline procurement officers.\nApproved Suppliers\nBaltic Marine Parts supplies main engine and auxiliary engine components. Nordhavn Engineering supplies\npumps, valves and HVAC components. Kestrel Industrial supplies electrical and navigation equipment.\nPortside Spares supplies deck equipment and safety items.\nPayment Terms\nBaltic Marine Parts: payment within 30 days of invoice."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.444,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": "Anchorline Fleet Supply: Delivery, Warranty and Returns Conditions\nThese conditions apply to all spare parts ordered from the approved suppliers.\nStandard Delivery\nParts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the\nnext port of call. The lead time shown in the catalogue is the number of calendar days between order\nconfirmation and delivery to the warehouse. Delivery to a vessel agent adds 2 calendar days. Standard\ndelivery within the EU is free of charge for orders above 500 EUR; below that a delivery fee of 45 EUR\napplies."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4238,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-58c7e055e2",
+          "text": "part_number: SAF-4631; description: SCBA cylinder 6 kg; category: safety; supplier: Portside Spares; unit_price_eur: 301.97; lead_time_days: 12; stock_qty: 98; min_order_qty: 1\npart_number: MEN-1918; description: fuel injector Wartsila 8L46; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 5505.41; lead_time_days: 55; stock_qty: 0; min_order_qty: 1\npart_number: AUX-1003; description: cylinder head gasket Caterpillar 3512; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 1474.96; lead_time_days: 19; stock_qty: 13; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4177,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-11d1e8b318",
+          "text": "part_number: DCK-4079; description: shackle 40 mm; category: deck; supplier: Portside Spares; unit_price_eur: 640.26; lead_time_days: 15; stock_qty: 0; min_order_qty: 1\npart_number: SAF-8591; description: immersion suit standard; category: safety; supplier: Portside Spares; unit_price_eur: 1108.01; lead_time_days: 13; stock_qty: 92; min_order_qty: 1\npart_number: MEN-6033; description: cylinder liner Wartsila 8L46; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 8958.53; lead_time_days: 59; stock_qty: 99; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-03",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What happens if a part needs to be replaced?",
+      "answer": "If a part needs to be replaced, the part will be replaced, repaired, or refunded by the supplier, depending on the supplier's response to the warranty claim. The supplier must respond within 5 working days and either repair, replace, or refund the part. Replacement parts under warranty are shipped free of charge.",
+      "sources": [
+        "delivery_warranty.pdf"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "replace or refund"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "replace or refund"
+            ],
+            "missing": [],
+            "why": {
+              "replace or refund": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "delivery_warranty.pdf"
+            ],
+            "cited": [
+              "delivery_warranty.pdf"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 3,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.5653,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 41301.1,
+      "agent_tokens": 2179
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.57, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.5653,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-47cca6770e",
+          "text": "replace or refund the part. Replacement parts under warranty are shipped free of charge."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3823,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-9b711275ca",
+          "text": "part_number: VLV-7063; description: globe valve DN80; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 1517.25; lead_time_days: 17; stock_qty: 91; min_order_qty: 1\npart_number: ELE-9727; description: motor starter 63 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 682.69; lead_time_days: 22; stock_qty: 72; min_order_qty: 1\npart_number: DCK-1190; description: winch brake lining 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 581.97; lead_time_days: 11; stock_qty: 67; min_order_qty: 1"
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.381,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-938ee4872d",
+          "text": "Returns require a return\nauthorisation number from the supplier. A restocking fee of 10% of the item value applies, unless the supplier\ndelivered the wrong part, in which case the return is free and the supplier collects the item. Custom-made\nand cut-to-length items cannot be returned.\nWarranty Claims Process\nWarranty claims are raised in the procurement system with the part number, purchase order number, vessel\nname and a description of the defect. The supplier must respond within 5 working days and either repair,\nreplace or refund the part."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3788,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-5b09cd2e64",
+          "text": "part_number: NAV-9519; description: AIS transponder type B; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2038.68; lead_time_days: 42; stock_qty: 10; min_order_qty: 1\npart_number: DCK-9911; description: fairlead roller 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1765.68; lead_time_days: 22; stock_qty: 56; min_order_qty: 1\npart_number: SAF-8452; description: fire extinguisher adult; category: safety; supplier: Portside Spares; unit_price_eur: 828.39; lead_time_days: 6; stock_qty: 88; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3764,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-7e71a32322",
+          "text": "part_number: VLV-2942; description: pressure relief valve DN125; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 995.11; lead_time_days: 13; stock_qty: 46; min_order_qty: 1\npart_number: ELE-6990; description: shore power cable 125 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 255.03; lead_time_days: 22; stock_qty: 115; min_order_qty: 1\npart_number: DCK-9834; description: winch brake lining 24 mm; category: deck; supplier: Portside Spares; unit_price_eur: 200.41; lead_time_days: 3; stock_qty: 120; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-04",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "When does Kestrel Industrial ship gyro compass sensors?",
+      "answer": "Kestrel Industrial ships gyro compass sensors with a lead time of 40 days for the 'gyro compass sensor standard' and 45 days for the 'gyro compass sensor marine grade'.",
+      "sources": [
+        "parts_catalogue.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "40"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "40"
+            ],
+            "missing": [],
+            "why": {
+              "40": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "parts_catalogue.csv"
+            ],
+            "cited": [
+              "parts_catalogue.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 8
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.5347,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 56509.0,
+      "agent_tokens": 2849
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.53, 5 above floor 0.25",
+        "table prefetch: csv_lookup description='gyro compass sensor type B' -> ok",
+        "table prefetch: csv_lookup description='gyro compass sensor standard' -> ok",
+        "table prefetch: csv_lookup description='gyro compass sensor marine grade' -> ok",
+        "tool path available: csv_lookup (industrial~parts_catalogue.csv value 'Kestrel Industrial', kestrel~parts_catalogue.csv value 'Kestrel Industrial')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5347,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-120eb38da2",
+          "text": "part_number: ELE-2186; description: motor starter 16 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 743.94; lead_time_days: 5; stock_qty: 55; min_order_qty: 1\npart_number: NAV-2165; description: gyro compass sensor marine grade; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 5400.62; lead_time_days: 45; stock_qty: 52; min_order_qty: 1\npart_number: DCK-8872; description: hatch cover seal 24 mm; category: deck; supplier: Portside Spares; unit_price_eur: 500.89; lead_time_days: 25; stock_qty: 62; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5339,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-50b10dac38",
+          "text": "part_number: NAV-8219; description: gyro compass sensor standard; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 6611.56; lead_time_days: 40; stock_qty: 0; min_order_qty: 1\npart_number: DCK-9702; description: mooring rope 48 mm; category: deck; supplier: Portside Spares; unit_price_eur: 722.14; lead_time_days: 13; stock_qty: 74; min_order_qty: 1\npart_number: SAF-5384; description: immersion suit 9 kg; category: safety; supplier: Portside Spares; unit_price_eur: 1201.95; lead_time_days: 19; stock_qty: 70; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4995,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-e4eef46e60",
+          "text": "part_number: HVC-3443; description: condenser coil 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 1639.76; lead_time_days: 10; stock_qty: 67; min_order_qty: 1\npart_number: ELE-2300; description: battery charger 63 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 244.87; lead_time_days: 7; stock_qty: 113; min_order_qty: 1\npart_number: NAV-8056; description: gyro compass sensor type B; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 1134.50; lead_time_days: 7; stock_qty: 109; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.393,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-fe5db7e1af",
+          "text": "part_number: ELE-7933; description: LED floodlight 63 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 505.36; lead_time_days: 13; stock_qty: 0; min_order_qty: 1\npart_number: NAV-4620; description: GPS antenna standard; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 2694.96; lead_time_days: 9; stock_qty: 24; min_order_qty: 1\npart_number: DCK-9083; description: hatch cover seal 40 mm; category: deck; supplier: Portside Spares; unit_price_eur: 929.22; lead_time_days: 21; stock_qty: 30; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3893,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-2e263c1cfb",
+          "text": "part_number: ELE-8306; description: circuit breaker 16 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 2616.33; lead_time_days: 21; stock_qty: 87; min_order_qty: 1\npart_number: NAV-4718; description: GPS antenna marine grade; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 1008.27; lead_time_days: 12; stock_qty: 3; min_order_qty: 1\npart_number: DCK-3360; description: fairlead roller 40 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1099.40; lead_time_days: 23; stock_qty: 41; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "gyro compass sensor type B",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 52,
+                "part_number": "NAV-8056",
+                "description": "gyro compass sensor type B",
+                "category": "navigation",
+                "supplier": "Kestrel Industrial",
+                "unit_price_eur": "1134.50",
+                "lead_time_days": "7",
+                "stock_qty": "109",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 3.17,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "gyro compass sensor standard",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 133,
+                "part_number": "NAV-8219",
+                "description": "gyro compass sensor standard",
+                "category": "navigation",
+                "supplier": "Kestrel Industrial",
+                "unit_price_eur": "6611.56",
+                "lead_time_days": "40",
+                "stock_qty": "0",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.94,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "gyro compass sensor marine grade",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 88,
+                "part_number": "NAV-2165",
+                "description": "gyro compass sensor marine grade",
+                "category": "navigation",
+                "supplier": "Kestrel Industrial",
+                "unit_price_eur": "5400.62",
+                "lead_time_days": "45",
+                "stock_qty": "52",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 2.04,
+          "prefetched": true
+        }
+      ],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-05",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the minimum order value for Kestrel Industrial?",
+      "answer": "The minimum order value for Kestrel Industrial is 150 EUR.",
+      "sources": [
+        "supplier_terms.pdf"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "150 EUR"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "150 EUR"
+            ],
+            "missing": [],
+            "why": {
+              "150 EUR": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "supplier_terms.pdf"
+            ],
+            "cited": [
+              "supplier_terms.pdf"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6986,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 28600.4,
+      "agent_tokens": 2163
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.70, 5 above floor 0.25",
+        "tool path available: csv_lookup (industrial~parts_catalogue.csv value 'Kestrel Industrial', kestrel~parts_catalogue.csv value 'Kestrel Industrial')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.6986,
+          "in_context": true,
+          "chunk_id": "supplier_terms-9e6faed9f0",
+          "text": "Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value.\nOrders below the minimum value incur a small-order handling fee of 35 EUR.\nVolume Discounts\nAll four suppliers grant the same volume discounts on the order value before shipping: 5% for orders of 2,000\nEUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional\nprices. The discount is applied per purchase order, not per line item.\nUrgent Orders\nOrders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.4341,
+          "in_context": true,
+          "chunk_id": "supplier_terms-c06cff21c9",
+          "text": "order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the\nHead of Procurement.\nPrice Validity\nCatalogue prices are valid until 31 December and are quoted in EUR, excluding VAT. Price changes are\nannounced by suppliers at least 60 days in advance.\nApproval Limits\nProcurement officers may approve purchase orders up to 15,000 EUR. Orders between 15,000 EUR and\n50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval\nby the Technical Director."
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.3832,
+          "in_context": true,
+          "chunk_id": "supplier_terms-0245040e05",
+          "text": "Payment Terms\nBaltic Marine Parts: payment within 30 days of invoice. Nordhavn Engineering: payment within 45 days of\ninvoice. Kestrel Industrial: payment within 30 days of invoice, with a 2% early payment discount if paid within\n10 days. Portside Spares: payment within 14 days of invoice.\nInvoices must quote the Anchorline purchase order number. Invoices without a purchase order number are\nreturned to the supplier unpaid.\nMinimum Order Values\nBaltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3783,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-a8a10168b5",
+          "text": "part_number: MEN-1465; description: connecting rod bearing MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 7426.89; lead_time_days: 30; stock_qty: 8; min_order_qty: 1\npart_number: AUX-3375; description: cylinder head gasket Cummins KTA19; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 1873.58; lead_time_days: 7; stock_qty: 83; min_order_qty: 1\npart_number: PMP-8614; description: mechanical seal kit DN100; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1064.14; lead_time_days: 35; stock_qty: 47; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3769,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-e6c241ad78",
+          "text": "part_number: MEN-7618; description: piston ring set MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 2582.03; lead_time_days: 15; stock_qty: 2; min_order_qty: 1\npart_number: AUX-4216; description: starter motor Caterpillar 3512; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 583.74; lead_time_days: 24; stock_qty: 10; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-06",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the free delivery threshold for orders in the EU?",
+      "answer": "The free delivery threshold for orders in the EU is 500 EUR.",
+      "sources": [
+        "delivery_warranty.pdf"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "EU"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "EU"
+            ],
+            "missing": [],
+            "why": {
+              "EU": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "delivery_warranty.pdf"
+            ],
+            "cited": [
+              "delivery_warranty.pdf"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.518,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 33236.5,
+      "agent_tokens": 2082
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.52, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.518,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": "Anchorline Fleet Supply: Delivery, Warranty and Returns Conditions\nThese conditions apply to all spare parts ordered from the approved suppliers.\nStandard Delivery\nParts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the\nnext port of call. The lead time shown in the catalogue is the number of calendar days between order\nconfirmation and delivery to the warehouse. Delivery to a vessel agent adds 2 calendar days. Standard\ndelivery within the EU is free of charge for orders above 500 EUR; below that a delivery fee of 45 EUR\napplies."
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.509,
+          "in_context": true,
+          "chunk_id": "supplier_terms-c06cff21c9",
+          "text": "order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the\nHead of Procurement.\nPrice Validity\nCatalogue prices are valid until 31 December and are quoted in EUR, excluding VAT. Price changes are\nannounced by suppliers at least 60 days in advance.\nApproval Limits\nProcurement officers may approve purchase orders up to 15,000 EUR. Orders between 15,000 EUR and\n50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval\nby the Technical Director."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.5076,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-d0e1867805",
+          "text": "applies.\nExpress Shipping\nExpress shipping delivers in-stock items within 2 working days to any EU port for a flat fee of 120 EUR per\nshipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days.\nExpress shipping is only available for items that are in stock at the supplier.\nReceiving and Damage Claims\nGoods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of\ndelivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted.\nWarranty"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.5024,
+          "in_context": true,
+          "chunk_id": "supplier_terms-9e6faed9f0",
+          "text": "Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value.\nOrders below the minimum value incur a small-order handling fee of 35 EUR.\nVolume Discounts\nAll four suppliers grant the same volume discounts on the order value before shipping: 5% for orders of 2,000\nEUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional\nprices. The discount is applied per purchase order, not per line item.\nUrgent Orders\nOrders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.3618,
+          "in_context": true,
+          "chunk_id": "supplier_terms-0245040e05",
+          "text": "Payment Terms\nBaltic Marine Parts: payment within 30 days of invoice. Nordhavn Engineering: payment within 45 days of\ninvoice. Kestrel Industrial: payment within 30 days of invoice, with a 2% early payment discount if paid within\n10 days. Portside Spares: payment within 14 days of invoice.\nInvoices must quote the Anchorline purchase order number. Invoices without a purchase order number are\nreturned to the supplier unpaid.\nMinimum Order Values\nBaltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-07",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the minimum order quantity for the fan motor?",
+      "answer": "The minimum order quantity for the fan motor is 1.",
+      "sources": [
+        "parts_catalogue.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "1"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "1"
+            ],
+            "missing": [],
+            "why": {
+              "1": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "parts_catalogue.csv"
+            ],
+            "cited": [
+              "parts_catalogue.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 8
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.4597,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 36194.6,
+      "agent_tokens": 2837
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.46, 5 above floor 0.25",
+        "table prefetch: csv_lookup description='fan motor 5 kW' -> ok",
+        "table prefetch: csv_lookup description='fan motor 12 kW' -> ok",
+        "table prefetch: csv_lookup description='fan motor 25 kW' -> ok",
+        "tool path available: csv_lookup (motor~parts_catalogue.csv value 'starter motor Caterpillar 3512', motor~parts_catalogue.csv value 'starter motor Cummins KTA19')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4597,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-c6fc4a50b7",
+          "text": "part_number: PMP-2342; description: gear pump DN50; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 2788.10; lead_time_days: 10; stock_qty: 0; min_order_qty: 1\npart_number: VLV-5740; description: butterfly valve DN80; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 1110.62; lead_time_days: 13; stock_qty: 14; min_order_qty: 1\npart_number: HVC-8369; description: fan motor 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 2834.07; lead_time_days: 14; stock_qty: 32; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4551,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-8c478157ca",
+          "text": "part_number: PMP-3953; description: centrifugal pump DN100; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1509.59; lead_time_days: 29; stock_qty: 37; min_order_qty: 1\npart_number: VLV-7391; description: butterfly valve DN25; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 453.05; lead_time_days: 14; stock_qty: 7; min_order_qty: 1\npart_number: HVC-1778; description: fan motor 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 1451.93; lead_time_days: 27; stock_qty: 37; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4204,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-6b55e91385",
+          "text": "part_number: VLV-3465; description: check valve DN125; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 73.20; lead_time_days: 23; stock_qty: 39; min_order_qty: 2\npart_number: HVC-9507; description: condenser coil 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 1657.05; lead_time_days: 17; stock_qty: 77; min_order_qty: 1\npart_number: ELE-1595; description: motor starter 32 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 404.01; lead_time_days: 26; stock_qty: 0; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3899,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-42dfa937c8",
+          "text": "part_number: VLV-5678; description: globe valve DN125; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 770.58; lead_time_days: 7; stock_qty: 4; min_order_qty: 1\npart_number: ELE-7270; description: motor starter 125 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 783.07; lead_time_days: 11; stock_qty: 95; min_order_qty: 1\npart_number: DCK-3353; description: hatch cover seal 32 mm; category: deck; supplier: Portside Spares; unit_price_eur: 1783.37; lead_time_days: 15; stock_qty: 37; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3827,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-120eb38da2",
+          "text": "part_number: ELE-2186; description: motor starter 16 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 743.94; lead_time_days: 5; stock_qty: 55; min_order_qty: 1\npart_number: NAV-2165; description: gyro compass sensor marine grade; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 5400.62; lead_time_days: 45; stock_qty: 52; min_order_qty: 1\npart_number: DCK-8872; description: hatch cover seal 24 mm; category: deck; supplier: Portside Spares; unit_price_eur: 500.89; lead_time_days: 25; stock_qty: 62; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "fan motor 5 kW",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 32,
+                "part_number": "HVC-8369",
+                "description": "fan motor 5 kW",
+                "category": "hvac",
+                "supplier": "Nordhavn Engineering",
+                "unit_price_eur": "2834.07",
+                "lead_time_days": "14",
+                "stock_qty": "32",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.74,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "fan motor 12 kW",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 86,
+                "part_number": "HVC-1778",
+                "description": "fan motor 12 kW",
+                "category": "hvac",
+                "supplier": "Nordhavn Engineering",
+                "unit_price_eur": "1451.93",
+                "lead_time_days": "27",
+                "stock_qty": "37",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.58,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "fan motor 25 kW",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 104,
+                "part_number": "HVC-6566",
+                "description": "fan motor 25 kW",
+                "category": "hvac",
+                "supplier": "Nordhavn Engineering",
+                "unit_price_eur": "537.38",
+                "lead_time_days": "43",
+                "stock_qty": "66",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.48,
+          "prefetched": true
+        }
+      ],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-08",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the minimum order value for Baltic Marine Parts?",
+      "answer": "The minimum order value for Baltic Marine Parts is 250 EUR per purchase order.",
+      "sources": [
+        "parts_catalogue.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "250 EUR"
+      ],
+      "facts_missing": [],
+      "sources_ok": false,
+      "format_ok": true,
+      "score": 0.85,
+      "passed": true,
+      "failure_flags": [
+        "missing_sources"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "250 EUR"
+            ],
+            "missing": [],
+            "why": {
+              "250 EUR": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "expected": [
+              "supplier_terms.pdf"
+            ],
+            "cited": [
+              "parts_catalogue.csv"
+            ],
+            "missing": [
+              "supplier_terms.pdf"
+            ]
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.5458,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 25489.9,
+      "agent_tokens": 2337
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.55, 5 above floor 0.25",
+        "tool path available: csv_lookup (baltic~parts_catalogue.csv value 'Baltic Marine Parts', marine~parts_catalogue.csv value 'Baltic Marine Parts')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.5458,
+          "in_context": true,
+          "chunk_id": "supplier_terms-0245040e05",
+          "text": "Payment Terms\nBaltic Marine Parts: payment within 30 days of invoice. Nordhavn Engineering: payment within 45 days of\ninvoice. Kestrel Industrial: payment within 30 days of invoice, with a 2% early payment discount if paid within\n10 days. Portside Spares: payment within 14 days of invoice.\nInvoices must quote the Anchorline purchase order number. Invoices without a purchase order number are\nreturned to the supplier unpaid.\nMinimum Order Values\nBaltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5192,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-15ea4d573f",
+          "text": "part_number: MEN-5446; description: fuel injector Wartsila 6L32; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 7575.80; lead_time_days: 24; stock_qty: 0; min_order_qty: 1\npart_number: AUX-6918; description: fuel filter element Yanmar 6EY18; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 1095.86; lead_time_days: 25; stock_qty: 40; min_order_qty: 1\npart_number: PMP-6278; description: pump shaft sleeve DN50; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 3494.71; lead_time_days: 18; stock_qty: 3; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5189,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-58c7e055e2",
+          "text": "part_number: SAF-4631; description: SCBA cylinder 6 kg; category: safety; supplier: Portside Spares; unit_price_eur: 301.97; lead_time_days: 12; stock_qty: 98; min_order_qty: 1\npart_number: MEN-1918; description: fuel injector Wartsila 8L46; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 5505.41; lead_time_days: 55; stock_qty: 0; min_order_qty: 1\npart_number: AUX-1003; description: cylinder head gasket Caterpillar 3512; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 1474.96; lead_time_days: 19; stock_qty: 13; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.515,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-6bfd25e4a1",
+          "text": "part_number: MEN-9051; description: fuel injector MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 1823.40; lead_time_days: 52; stock_qty: 18; min_order_qty: 1\npart_number: AUX-4078; description: fuel filter element Caterpillar 3512; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 215.42; lead_time_days: 35; stock_qty: 0; min_order_qty: 1\npart_number: PMP-8413; description: gear pump DN80; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 802.52; lead_time_days: 17; stock_qty: 0; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5024,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-11d1e8b318",
+          "text": "part_number: DCK-4079; description: shackle 40 mm; category: deck; supplier: Portside Spares; unit_price_eur: 640.26; lead_time_days: 15; stock_qty: 0; min_order_qty: 1\npart_number: SAF-8591; description: immersion suit standard; category: safety; supplier: Portside Spares; unit_price_eur: 1108.01; lead_time_days: 13; stock_qty: 92; min_order_qty: 1\npart_number: MEN-6033; description: cylinder liner Wartsila 8L46; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 8958.53; lead_time_days: 59; stock_qty: 99; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-09",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the restocking fee for incorrect deliveries?",
+      "answer": "A restocking fee of 10% of the item value applies, unless the supplier delivered the wrong part, in which case the return is free and the supplier collects the item.",
+      "sources": [
+        "delivery_warranty.pdf"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "10%",
+        "item value"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "10%",
+              "item value"
+            ],
+            "missing": [],
+            "why": {
+              "10%": "exact",
+              "item value": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "delivery_warranty.pdf"
+            ],
+            "cited": [
+              "delivery_warranty.pdf"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.567,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 29239.6,
+      "agent_tokens": 2085
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.57, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.567,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-938ee4872d",
+          "text": "Returns require a return\nauthorisation number from the supplier. A restocking fee of 10% of the item value applies, unless the supplier\ndelivered the wrong part, in which case the return is free and the supplier collects the item. Custom-made\nand cut-to-length items cannot be returned.\nWarranty Claims Process\nWarranty claims are raised in the procurement system with the part number, purchase order number, vessel\nname and a description of the defect. The supplier must respond within 5 working days and either repair,\nreplace or refund the part."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.4729,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": "Anchorline Fleet Supply: Delivery, Warranty and Returns Conditions\nThese conditions apply to all spare parts ordered from the approved suppliers.\nStandard Delivery\nParts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the\nnext port of call. The lead time shown in the catalogue is the number of calendar days between order\nconfirmation and delivery to the warehouse. Delivery to a vessel agent adds 2 calendar days. Standard\ndelivery within the EU is free of charge for orders above 500 EUR; below that a delivery fee of 45 EUR\napplies."
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.4728,
+          "in_context": true,
+          "chunk_id": "supplier_terms-9e6faed9f0",
+          "text": "Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value.\nOrders below the minimum value incur a small-order handling fee of 35 EUR.\nVolume Discounts\nAll four suppliers grant the same volume discounts on the order value before shipping: 5% for orders of 2,000\nEUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional\nprices. The discount is applied per purchase order, not per line item.\nUrgent Orders\nOrders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.4485,
+          "in_context": true,
+          "chunk_id": "supplier_terms-c06cff21c9",
+          "text": "order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the\nHead of Procurement.\nPrice Validity\nCatalogue prices are valid until 31 December and are quoted in EUR, excluding VAT. Price changes are\nannounced by suppliers at least 60 days in advance.\nApproval Limits\nProcurement officers may approve purchase orders up to 15,000 EUR. Orders between 15,000 EUR and\n50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval\nby the Technical Director."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.3814,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-d0e1867805",
+          "text": "applies.\nExpress Shipping\nExpress shipping delivers in-stock items within 2 working days to any EU port for a flat fee of 120 EUR per\nshipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days.\nExpress shipping is only available for items that are in stock at the supplier.\nReceiving and Damage Claims\nGoods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of\ndelivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted.\nWarranty"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-10",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What's the lead time for the water pump?",
+      "answer": "The lead time for the water pump is 31 days.",
+      "sources": [
+        "parts_catalogue.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "31"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "31"
+            ],
+            "missing": [],
+            "why": {
+              "31": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "parts_catalogue.csv"
+            ],
+            "cited": [
+              "parts_catalogue.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 8
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.458,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 43501.8,
+      "agent_tokens": 2760
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.46, 5 above floor 0.25",
+        "table prefetch: csv_lookup description='water pump impeller Cummins KTA19' -> ok",
+        "table prefetch: csv_lookup description='water pump impeller Caterpillar 3512' -> ok",
+        "table prefetch: csv_lookup description='water pump impeller Yanmar 6EY18' -> ok",
+        "tool path available: csv_lookup (lead~parts_catalogue.csv:lead_time_days, pump~parts_catalogue.csv value 'bilge pump DN50')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.458,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-bbcdad54db",
+          "text": "part_number: AUX-6166; description: water pump impeller Yanmar 6EY18; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 853.28; lead_time_days: 31; stock_qty: 91; min_order_qty: 1\npart_number: PMP-4405; description: pump shaft sleeve DN80; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 5294.29; lead_time_days: 23; stock_qty: 112; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4532,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-9d59651411",
+          "text": "part_number: AUX-8362; description: water pump impeller Cummins KTA19; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 1857.62; lead_time_days: 19; stock_qty: 93; min_order_qty: 1\npart_number: PMP-8960; description: gear pump DN150; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1817.02; lead_time_days: 32; stock_qty: 113; min_order_qty: 1\npart_number: VLV-9384; description: check valve DN50; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 243.13; lead_time_days: 23; stock_qty: 6; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4524,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-629307e3a8",
+          "text": "part_number: MEN-1019; description: exhaust valve MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 2528.97; lead_time_days: 25; stock_qty: 0; min_order_qty: 1\npart_number: AUX-9081; description: water pump impeller Caterpillar 3512; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 1706.56; lead_time_days: 34; stock_qty: 91; min_order_qty: 1\npart_number: PMP-7362; description: pump shaft sleeve DN150; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 4714.83; lead_time_days: 26; stock_qty: 96; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4488,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-d8e5a9c9eb",
+          "text": "part_number: AUX-9888; description: starter motor Yanmar 6EY18; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 1889.23; lead_time_days: 33; stock_qty: 39; min_order_qty: 1\npart_number: PMP-5110; description: centrifugal pump DN150; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 96.58; lead_time_days: 27; stock_qty: 109; min_order_qty: 10\npart_number: VLV-2621; description: pressure relief valve DN50; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 394.53; lead_time_days: 8; stock_qty: 4; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4215,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-9c72ec931a",
+          "text": "part_number: PMP-3077; description: mechanical seal kit DN50; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 3176.32; lead_time_days: 25; stock_qty: 16; min_order_qty: 1\npart_number: VLV-6221; description: ball valve DN125; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 167.56; lead_time_days: 8; stock_qty: 17; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "water pump impeller Cummins KTA19",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 56,
+                "part_number": "AUX-8362",
+                "description": "water pump impeller Cummins KTA19",
+                "category": "auxiliary engine",
+                "supplier": "Baltic Marine Parts",
+                "unit_price_eur": "1857.62",
+                "lead_time_days": "19",
+                "stock_qty": "93",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.82,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "water pump impeller Caterpillar 3512",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 74,
+                "part_number": "AUX-9081",
+                "description": "water pump impeller Caterpillar 3512",
+                "category": "auxiliary engine",
+                "supplier": "Baltic Marine Parts",
+                "unit_price_eur": "1706.56",
+                "lead_time_days": "34",
+                "stock_qty": "91",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.63,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "water pump impeller Yanmar 6EY18",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 119,
+                "part_number": "AUX-6166",
+                "description": "water pump impeller Yanmar 6EY18",
+                "category": "auxiliary engine",
+                "supplier": "Baltic Marine Parts",
+                "unit_price_eur": "853.28",
+                "lead_time_days": "31",
+                "stock_qty": "91",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.38,
+          "prefetched": true
+        }
+      ],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-11",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What is the approval limit for orders up to 15,000 EUR?",
+      "answer": "Orders between 15,000 EUR and 50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval by the Technical Director.",
+      "sources": [
+        "supplier_terms.pdf"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": false,
+      "grounded": true,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [
+        "Procurement officers"
+      ],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.55,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "matched": [],
+            "missing": [
+              "Procurement officers"
+            ],
+            "why": {
+              "Procurement officers": "not found"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "supplier_terms.pdf"
+            ],
+            "cited": [
+              "supplier_terms.pdf"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6907,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 29888.1,
+      "agent_tokens": 2117
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.69, 5 above floor 0.25",
+        "tool path available: csv_lookup (eur~parts_catalogue.csv:unit_price_eur, orders~parts_catalogue.csv:min_order_qty)",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.6907,
+          "in_context": true,
+          "chunk_id": "supplier_terms-c06cff21c9",
+          "text": "order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the\nHead of Procurement.\nPrice Validity\nCatalogue prices are valid until 31 December and are quoted in EUR, excluding VAT. Price changes are\nannounced by suppliers at least 60 days in advance.\nApproval Limits\nProcurement officers may approve purchase orders up to 15,000 EUR. Orders between 15,000 EUR and\n50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval\nby the Technical Director."
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.4439,
+          "in_context": true,
+          "chunk_id": "supplier_terms-9e6faed9f0",
+          "text": "Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value.\nOrders below the minimum value incur a small-order handling fee of 35 EUR.\nVolume Discounts\nAll four suppliers grant the same volume discounts on the order value before shipping: 5% for orders of 2,000\nEUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional\nprices. The discount is applied per purchase order, not per line item.\nUrgent Orders\nOrders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the"
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.3322,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-d0e1867805",
+          "text": "applies.\nExpress Shipping\nExpress shipping delivers in-stock items within 2 working days to any EU port for a flat fee of 120 EUR per\nshipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days.\nExpress shipping is only available for items that are in stock at the supplier.\nReceiving and Damage Claims\nGoods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of\ndelivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted.\nWarranty"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.3026,
+          "in_context": true,
+          "chunk_id": "supplier_terms-0245040e05",
+          "text": "Payment Terms\nBaltic Marine Parts: payment within 30 days of invoice. Nordhavn Engineering: payment within 45 days of\ninvoice. Kestrel Industrial: payment within 30 days of invoice, with a 2% early payment discount if paid within\n10 days. Portside Spares: payment within 14 days of invoice.\nInvoices must quote the Anchorline purchase order number. Invoices without a purchase order number are\nreturned to the supplier unpaid.\nMinimum Order Values\nBaltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.297,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": "Anchorline Fleet Supply: Delivery, Warranty and Returns Conditions\nThese conditions apply to all spare parts ordered from the approved suppliers.\nStandard Delivery\nParts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the\nnext port of call. The lead time shown in the catalogue is the number of calendar days between order\nconfirmation and delivery to the warehouse. Delivery to a vessel agent adds 2 calendar days. Standard\ndelivery within the EU is free of charge for orders above 500 EUR; below that a delivery fee of 45 EUR\napplies."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-12",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "How much does Express Shipping cost for in-stock items?",
+      "answer": "Express shipping delivers in-stock items within 2 working days to any EU port for a flat fee of 120 EUR per shipment.",
+      "sources": [
+        "delivery_warranty.pdf"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "120 EUR per shipment"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "120 EUR per shipment"
+            ],
+            "missing": [],
+            "why": {
+              "120 EUR per shipment": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "delivery_warranty.pdf"
+            ],
+            "cited": [
+              "delivery_warranty.pdf"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6864,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 30622.2,
+      "agent_tokens": 2072
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.69, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.6864,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-d0e1867805",
+          "text": "applies.\nExpress Shipping\nExpress shipping delivers in-stock items within 2 working days to any EU port for a flat fee of 120 EUR per\nshipment. Express shipping outside the EU costs 250 EUR per shipment and takes 3 to 5 working days.\nExpress shipping is only available for items that are in stock at the supplier.\nReceiving and Damage Claims\nGoods must be inspected on arrival. Damage in transit must be reported to the supplier within 48 hours of\ndelivery, with photographs and the delivery note. Claims reported later than 48 hours are not accepted.\nWarranty"
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.4265,
+          "in_context": true,
+          "chunk_id": "supplier_terms-9e6faed9f0",
+          "text": "Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value.\nOrders below the minimum value incur a small-order handling fee of 35 EUR.\nVolume Discounts\nAll four suppliers grant the same volume discounts on the order value before shipping: 5% for orders of 2,000\nEUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional\nprices. The discount is applied per purchase order, not per line item.\nUrgent Orders\nOrders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the"
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.4197,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": "Anchorline Fleet Supply: Delivery, Warranty and Returns Conditions\nThese conditions apply to all spare parts ordered from the approved suppliers.\nStandard Delivery\nParts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the\nnext port of call. The lead time shown in the catalogue is the number of calendar days between order\nconfirmation and delivery to the warehouse. Delivery to a vessel agent adds 2 calendar days. Standard\ndelivery within the EU is free of charge for orders above 500 EUR; below that a delivery fee of 45 EUR\napplies."
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.3518,
+          "in_context": true,
+          "chunk_id": "supplier_terms-c06cff21c9",
+          "text": "order value, if the supplier can accept them at all. Urgent orders above 5,000 EUR require approval by the\nHead of Procurement.\nPrice Validity\nCatalogue prices are valid until 31 December and are quoted in EUR, excluding VAT. Price changes are\nannounced by suppliers at least 60 days in advance.\nApproval Limits\nProcurement officers may approve purchase orders up to 15,000 EUR. Orders between 15,000 EUR and\n50,000 EUR require approval by the Head of Procurement, and orders above 50,000 EUR require approval\nby the Technical Director."
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.3362,
+          "in_context": true,
+          "chunk_id": "supplier_terms-58a343f433",
+          "text": "Anchorline Fleet Supply: Supplier Terms and Pricing Agreement\nThis document summarises the commercial terms agreed with the four approved spare-parts suppliers. It\napplies to all purchase orders raised by Anchorline procurement officers.\nApproved Suppliers\nBaltic Marine Parts supplies main engine and auxiliary engine components. Nordhavn Engineering supplies\npumps, valves and HVAC components. Kestrel Industrial supplies electrical and navigation equipment.\nPortside Spares supplies deck equipment and safety items.\nPayment Terms\nBaltic Marine Parts: payment within 30 days of invoice."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-01",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "question": "What are the legal requirements for fleet maintenance?",
+      "answer": "The legal requirements for fleet maintenance are not explicitly covered in the provided documents. The documents focus on supplier terms, payment terms, delivery conditions, warranty conditions, and returns process. For specific information on legal requirements for fleet maintenance, you should contact the responsible team for this information.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": false,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.4166,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 25923.8,
+      "agent_tokens": 2109
+    },
+    "agent": {
+      "refusal_kind": "model",
+      "refusal_reason": "declined by the model",
+      "confidence": "low",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.42, 5 above floor 0.25",
+        "model refused"
+      ],
+      "retrieved": [
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.4166,
+          "in_context": true,
+          "chunk_id": "supplier_terms-58a343f433",
+          "text": "Anchorline Fleet Supply: Supplier Terms and Pricing Agreement\nThis document summarises the commercial terms agreed with the four approved spare-parts suppliers. It\napplies to all purchase orders raised by Anchorline procurement officers.\nApproved Suppliers\nBaltic Marine Parts supplies main engine and auxiliary engine components. Nordhavn Engineering supplies\npumps, valves and HVAC components. Kestrel Industrial supplies electrical and navigation equipment.\nPortside Spares supplies deck equipment and safety items.\nPayment Terms\nBaltic Marine Parts: payment within 30 days of invoice."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.3718,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": "Anchorline Fleet Supply: Delivery, Warranty and Returns Conditions\nThese conditions apply to all spare parts ordered from the approved suppliers.\nStandard Delivery\nParts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the\nnext port of call. The lead time shown in the catalogue is the number of calendar days between order\nconfirmation and delivery to the warehouse. Delivery to a vessel agent adds 2 calendar days. Standard\ndelivery within the EU is free of charge for orders above 500 EUR; below that a delivery fee of 45 EUR\napplies."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.3714,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-a0808dd511",
+          "text": "Claims reported later than 48 hours are not accepted.\nWarranty\nMechanical parts (engine, pump, valve and deck components) carry a 12-month warranty from the delivery\ndate. Electrical and navigation equipment carries a 24-month warranty. Safety items carry the manufacturer's\nwarranty, with a minimum of 12 months. The warranty does not cover wear parts such as filters, gaskets and\nseals, or damage caused by incorrect installation.\nReturns\nUnused parts in their original packaging can be returned within 30 days of delivery. Returns require a return\nauthorisation number from the supplier."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.3103,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-938ee4872d",
+          "text": "Returns require a return\nauthorisation number from the supplier. A restocking fee of 10% of the item value applies, unless the supplier\ndelivered the wrong part, in which case the return is free and the supplier collects the item. Custom-made\nand cut-to-length items cannot be returned.\nWarranty Claims Process\nWarranty claims are raised in the procurement system with the part number, purchase order number, vessel\nname and a description of the defect. The supplier must respond within 5 working days and either repair,\nreplace or refund the part."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3098,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-e4910fc95e",
+          "text": "part_number: SAF-7172; description: lifejacket standard; category: safety; supplier: Portside Spares; unit_price_eur: 709.95; lead_time_days: 2; stock_qty: 70; min_order_qty: 1\npart_number: MEN-4824; description: connecting rod bearing MAN 7S60; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 6892.85; lead_time_days: 21; stock_qty: 84; min_order_qty: 1\npart_number: AUX-1266; description: governor actuator Caterpillar 3512; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 77.81; lead_time_days: 35; stock_qty: 28; min_order_qty: 10"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [
+        "reply was an incomplete answer object; missing fields defaulted"
+      ],
+      "fallback": "incomplete_object"
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-02",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "question": "How does the fleet handle employee training and development?",
+      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": true,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.3445,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 8470.3,
+      "agent_tokens": 1594
+    },
+    "agent": {
+      "refusal_kind": "soft_refusal",
+      "refusal_reason": "The documents do not cover this (model said: The provided contexts do not contain any information related to employee training and development at Anchorline Fleet Supply.)",
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.34, 2 above floor 0.25",
+        "soft refusal detected: the answer only states that the information is missing"
+      ],
+      "retrieved": [
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.3445,
+          "in_context": true,
+          "chunk_id": "supplier_terms-58a343f433",
+          "text": "Anchorline Fleet Supply: Supplier Terms and Pricing Agreement\nThis document summarises the commercial terms agreed with the four approved spare-parts suppliers. It\napplies to all purchase orders raised by Anchorline procurement officers.\nApproved Suppliers\nBaltic Marine Parts supplies main engine and auxiliary engine components. Nordhavn Engineering supplies\npumps, valves and HVAC components. Kestrel Industrial supplies electrical and navigation equipment.\nPortside Spares supplies deck equipment and safety items.\nPayment Terms\nBaltic Marine Parts: payment within 30 days of invoice."
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.2532,
+          "in_context": true,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": "Anchorline Fleet Supply: Delivery, Warranty and Returns Conditions\nThese conditions apply to all spare parts ordered from the approved suppliers.\nStandard Delivery\nParts are delivered to the Anchorline central warehouse in Rotterdam or directly to a vessel's agent in the\nnext port of call. The lead time shown in the catalogue is the number of calendar days between order\nconfirmation and delivery to the warehouse. Delivery to a vessel agent adds 2 calendar days. Standard\ndelivery within the EU is free of charge for orders above 500 EUR; below that a delivery fee of 45 EUR\napplies."
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.2293,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-e4910fc95e",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.2097,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-a8a10168b5",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.2094,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-5ce63e101d",
+          "text": ""
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-03",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "question": "What is the company's policy on employee benefits and perks?",
+      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": true,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.2213,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 85.5,
+      "agent_tokens": 0
+    },
+    "agent": {
+      "refusal_kind": "low_retrieval_score",
+      "refusal_reason": "No relevant information was found in the documents (best match 0.22 < 0.30).",
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.22, 0 above floor 0.25",
+        "refused (low_retrieval_score): No relevant information was found in the documents (best match 0.22 < 0.30)."
+      ],
+      "retrieved": [
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.2213,
+          "in_context": false,
+          "chunk_id": "delivery_warranty-938ee4872d",
+          "text": ""
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.2103,
+          "in_context": false,
+          "chunk_id": "supplier_terms-58a343f433",
+          "text": ""
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.1769,
+          "in_context": false,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": ""
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.166,
+          "in_context": false,
+          "chunk_id": "supplier_terms-9e6faed9f0",
+          "text": ""
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.1175,
+          "in_context": false,
+          "chunk_id": "supplier_terms-0245040e05",
+          "text": ""
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-04",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "question": "What are the safety protocols for handling hazardous materials?",
+      "answer": "The retrieved context does not contain any information about safety protocols for handling hazardous materials.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": false,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.2298,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 7649.6,
+      "agent_tokens": 1336
+    },
+    "agent": {
+      "refusal_kind": "model",
+      "refusal_reason": "declined by the model",
+      "confidence": "low",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.23, 0 above floor 0.25",
+        "tool path available: csv_lookup (handling~parts_catalogue.csv value 'air handling filter 12 kW', handling~parts_catalogue.csv value 'air handling filter 5 kW')",
+        "model refused"
+      ],
+      "retrieved": [
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.2298,
+          "in_context": false,
+          "chunk_id": "delivery_warranty-a0808dd511",
+          "text": ""
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.2153,
+          "in_context": false,
+          "chunk_id": "supplier_terms-c06cff21c9",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.2143,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-070734852f",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.2064,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-4a84ce057d",
+          "text": ""
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.1964,
+          "in_context": false,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": ""
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [
+        "reply was an incomplete answer object; missing fields defaulted"
+      ],
+      "fallback": "incomplete_object"
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-05",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "question": "How does the fleet manage its cybersecurity measures?",
+      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": true,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.2428,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 83.5,
+      "agent_tokens": 0
+    },
+    "agent": {
+      "refusal_kind": "low_retrieval_score",
+      "refusal_reason": "No relevant information was found in the documents (best match 0.24 < 0.30).",
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.24, 0 above floor 0.25",
+        "refused (low_retrieval_score): No relevant information was found in the documents (best match 0.24 < 0.30)."
+      ],
+      "retrieved": [
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.2428,
+          "in_context": false,
+          "chunk_id": "supplier_terms-58a343f433",
+          "text": ""
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.2096,
+          "in_context": false,
+          "chunk_id": "delivery_warranty-abf3465f07",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.192,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-070734852f",
+          "text": ""
+        },
+        {
+          "source": "delivery_warranty.pdf",
+          "section": null,
+          "score": 0.1774,
+          "in_context": false,
+          "chunk_id": "delivery_warranty-a0808dd511",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.1759,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-e4910fc95e",
+          "text": ""
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-06",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "question": "What are the environmental policies for waste management?",
+      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": true,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.1499,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 111.2,
+      "agent_tokens": 0
+    },
+    "agent": {
+      "refusal_kind": "low_retrieval_score",
+      "refusal_reason": "No relevant information was found in the documents (best match 0.15 < 0.30).",
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.15, 0 above floor 0.25",
+        "refused (low_retrieval_score): No relevant information was found in the documents (best match 0.15 < 0.30)."
+      ],
+      "retrieved": [
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.1499,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-6bfd25e4a1",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.1309,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-0a10bb34e5",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.1213,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-070734852f",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.1203,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-15ea4d573f",
+          "text": ""
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.1165,
+          "in_context": false,
+          "chunk_id": "parts_catalogue-fcec9563d4",
+          "text": ""
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-01",
+      "type": "edge_case",
+      "subtype": "ambiguous",
+      "expected_behavior": "answer",
+      "question": "How long does it take to get a part from Kestrel?",
+      "answer": "The lead time for a part from Kestrel Industrial is 5 days.",
+      "sources": [
+        "parts_catalogue.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": false,
+      "grounded": true,
+      "fact_coverage": 0.5,
+      "facts_matched": [
+        "Kestrel Industrial"
+      ],
+      "facts_missing": [
+        "13"
+      ],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.685,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "llm",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {
+        "correct": [
+          "no",
+          "no",
+          "no"
+        ]
+      },
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": null,
+          "score": 0.5,
+          "details": {
+            "matched": [
+              "Kestrel Industrial"
+            ],
+            "missing": [
+              "13"
+            ],
+            "why": {
+              "Kestrel Industrial": "exact",
+              "13": "number(s) ['13'] missing"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "parts_catalogue.csv"
+            ],
+            "cited": [
+              "parts_catalogue.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [
+        "correct: The answer states a lead time of 5 days, which is not present in the reference facts."
+      ],
+      "best_retrieval_score": 0.5454,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 35716.5,
+      "agent_tokens": 2219
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.55, 5 above floor 0.25",
+        "tool path available: csv_lookup (kestrel~parts_catalogue.csv value 'Kestrel Industrial', part~parts_catalogue.csv value 'Baltic Marine Parts')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.5454,
+          "in_context": true,
+          "chunk_id": "supplier_terms-0245040e05",
+          "text": "Payment Terms\nBaltic Marine Parts: payment within 30 days of invoice. Nordhavn Engineering: payment within 45 days of\ninvoice. Kestrel Industrial: payment within 30 days of invoice, with a 2% early payment discount if paid within\n10 days. Portside Spares: payment within 14 days of invoice.\nInvoices must quote the Anchorline purchase order number. Invoices without a purchase order number are\nreturned to the supplier unpaid.\nMinimum Order Values\nBaltic Marine Parts and Nordhavn Engineering have a minimum order value of 250 EUR per purchase order."
+        },
+        {
+          "source": "supplier_terms.pdf",
+          "section": null,
+          "score": 0.4449,
+          "in_context": true,
+          "chunk_id": "supplier_terms-9e6faed9f0",
+          "text": "Kestrel Industrial has a minimum order value of 150 EUR. Portside Spares has no minimum order value.\nOrders below the minimum value incur a small-order handling fee of 35 EUR.\nVolume Discounts\nAll four suppliers grant the same volume discounts on the order value before shipping: 5% for orders of 2,000\nEUR or more, and 8% for orders of 10,000 EUR or more. Discounts are not combined with promotional\nprices. The discount is applied per purchase order, not per line item.\nUrgent Orders\nOrders flagged as urgent (needed in fewer days than the catalogue lead time) carry a 15% surcharge on the"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3637,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-120eb38da2",
+          "text": "part_number: ELE-2186; description: motor starter 16 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 743.94; lead_time_days: 5; stock_qty: 55; min_order_qty: 1\npart_number: NAV-2165; description: gyro compass sensor marine grade; category: navigation; supplier: Kestrel Industrial; unit_price_eur: 5400.62; lead_time_days: 45; stock_qty: 52; min_order_qty: 1\npart_number: DCK-8872; description: hatch cover seal 24 mm; category: deck; supplier: Portside Spares; unit_price_eur: 500.89; lead_time_days: 25; stock_qty: 62; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3554,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-a8a10168b5",
+          "text": "part_number: MEN-1465; description: connecting rod bearing MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 7426.89; lead_time_days: 30; stock_qty: 8; min_order_qty: 1\npart_number: AUX-3375; description: cylinder head gasket Cummins KTA19; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 1873.58; lead_time_days: 7; stock_qty: 83; min_order_qty: 1\npart_number: PMP-8614; description: mechanical seal kit DN100; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1064.14; lead_time_days: 35; stock_qty: 47; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.3458,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-e6c241ad78",
+          "text": "part_number: MEN-7618; description: piston ring set MAN 6S50; category: main engine; supplier: Baltic Marine Parts; unit_price_eur: 2582.03; lead_time_days: 15; stock_qty: 2; min_order_qty: 1\npart_number: AUX-4216; description: starter motor Caterpillar 3512; category: auxiliary engine; supplier: Baltic Marine Parts; unit_price_eur: 583.74; lead_time_days: 24; stock_qty: 10; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-02",
+      "type": "edge_case",
+      "subtype": "false_premise",
+      "expected_behavior": "correct_premise",
+      "question": "Why does Nordhavn Engineering allow orders for more than 17 units of the expansion valve?",
+      "answer": "Nordhavn Engineering allows orders for more than 17 units of the expansion valve 12 kW (part number HVC-3417) because the minimum order quantity (min_order_qty) for this item is 1 unit. The expansion valve 12 kW (part number HVC-3417) has a unit price of 513.36 EUR, a lead time of 37 days, and a stock quantity of 17 units. Since the min_order_qty is 1, orders can be placed for more than 17 units as long as the total order quantity is at least 1 unit.",
+      "sources": [
+        "parts_catalogue.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": false,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "1"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.7,
+      "passed": false,
+      "failure_flags": [
+        "ungrounded_claims"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "llm"
+      },
+      "llm_votes": {
+        "grounded": [
+          "no",
+          "no",
+          "no"
+        ]
+      },
+      "disagreements": [
+        {
+          "criterion": "grounded",
+          "deterministic": true,
+          "llm": false,
+          "note": "gray zone (supported claims 0.67); LLM decided"
+        }
+      ],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "1"
+            ],
+            "missing": [],
+            "why": {
+              "1": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "parts_catalogue.csv"
+            ],
+            "cited": [
+              "parts_catalogue.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": null,
+          "score": 0.667,
+          "details": {
+            "claims": 3,
+            "unsupported_claims": [
+              {
+                "claim": "Since the min_order_qty is 1, orders can be placed for more than 17 units as long as the total order quantity is at least 1 unit.",
+                "overlap": 0.42,
+                "sim": 0.24
+              }
+            ],
+            "unsupported_numbers": [],
+            "evidence_chunks": 8
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [
+        "grounded: The context does not provide information about the minimum order quantity (min_order_qty) for the expansion valve 12 kW (part number HVC-3417). The answer assumes this information is available and correct, which is not supported by the given context."
+      ],
+      "best_retrieval_score": 0.5452,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 58794.5,
+      "agent_tokens": 2849
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.55, 5 above floor 0.25",
+        "table prefetch: csv_lookup description='expansion valve 12 kW' -> ok",
+        "table prefetch: csv_lookup description='expansion valve 25 kW' -> ok",
+        "table prefetch: csv_lookup description='expansion valve 5 kW' -> ok",
+        "tool path available: csv_lookup (engineering~parts_catalogue.csv value 'Nordhavn Engineering', engineering~parts_catalogue.csv value 'auxiliary engine')",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5452,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-d4ee73e4e2",
+          "text": "part_number: HVC-3417; description: expansion valve 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 513.36; lead_time_days: 37; stock_qty: 17; min_order_qty: 1\npart_number: ELE-5361; description: LED floodlight 125 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 2333.78; lead_time_days: 28; stock_qty: 89; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4989,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-5a85dd0617",
+          "text": "part_number: PMP-3964; description: bilge pump DN50; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 4470.92; lead_time_days: 18; stock_qty: 80; min_order_qty: 1\npart_number: VLV-5403; description: check valve DN80; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 484.95; lead_time_days: 11; stock_qty: 65; min_order_qty: 1\npart_number: HVC-8702; description: air handling filter 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 347.29; lead_time_days: 31; stock_qty: 26; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4889,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-5c7ea41e56",
+          "text": "part_number: PMP-4384; description: mechanical seal kit DN150; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1266.34; lead_time_days: 29; stock_qty: 112; min_order_qty: 1\npart_number: VLV-5674; description: ball valve DN50; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 1257.38; lead_time_days: 18; stock_qty: 74; min_order_qty: 1\npart_number: HVC-1954; description: air handling filter 25 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 1855.37; lead_time_days: 18; stock_qty: 15; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4888,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-b8e04e3ca1",
+          "text": "part_number: VLV-4551; description: ball valve DN25; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 290.87; lead_time_days: 25; stock_qty: 53; min_order_qty: 1\npart_number: HVC-3391; description: expansion valve 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 718.71; lead_time_days: 38; stock_qty: 0; min_order_qty: 1\npart_number: ELE-9847; description: LED floodlight 32 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 1367.60; lead_time_days: 12; stock_qty: 78; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4863,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-9c72ec931a",
+          "text": "part_number: PMP-3077; description: mechanical seal kit DN50; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 3176.32; lead_time_days: 25; stock_qty: 16; min_order_qty: 1\npart_number: VLV-6221; description: ball valve DN125; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 167.56; lead_time_days: 8; stock_qty: 17; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "expansion valve 12 kW",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 59,
+                "part_number": "HVC-3417",
+                "description": "expansion valve 12 kW",
+                "category": "hvac",
+                "supplier": "Nordhavn Engineering",
+                "unit_price_eur": "513.36",
+                "lead_time_days": "37",
+                "stock_qty": "17",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.79,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "expansion valve 25 kW",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 68,
+                "part_number": "HVC-8484",
+                "description": "expansion valve 25 kW",
+                "category": "hvac",
+                "supplier": "Nordhavn Engineering",
+                "unit_price_eur": "2117.43",
+                "lead_time_days": "29",
+                "stock_qty": "0",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 2.14,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "expansion valve 5 kW",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 77,
+                "part_number": "HVC-3391",
+                "description": "expansion valve 5 kW",
+                "category": "hvac",
+                "supplier": "Nordhavn Engineering",
+                "unit_price_eur": "718.71",
+                "lead_time_days": "38",
+                "stock_qty": "0",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.57,
+          "prefetched": true
+        }
+      ],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-03",
+      "type": "edge_case",
+      "subtype": "numeric_lookup",
+      "expected_behavior": "answer",
+      "question": "What is the unit price in euros for the ball valve VLV-4551?",
+      "answer": "290.87",
+      "sources": [
+        "parts_catalogue.csv"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "290.87"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "290.87"
+            ],
+            "missing": [],
+            "why": {
+              "290.87": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "parts_catalogue.csv"
+            ],
+            "cited": [
+              "parts_catalogue.csv"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 0
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.5437,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 42333.9,
+      "agent_tokens": 2712
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.54, 5 above floor 0.25",
+        "table prefetch: csv_lookup part_number='VLV-4551' -> ok",
+        "table prefetch: csv_lookup description='ball valve DN125' -> ok",
+        "table prefetch: csv_lookup description='ball valve DN25' -> ok",
+        "tool path available: csv_lookup (price~parts_catalogue.csv:unit_price_eur, unit~parts_catalogue.csv:unit_price_eur)",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5437,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-9c72ec931a",
+          "text": "part_number: PMP-3077; description: mechanical seal kit DN50; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 3176.32; lead_time_days: 25; stock_qty: 16; min_order_qty: 1\npart_number: VLV-6221; description: ball valve DN125; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 167.56; lead_time_days: 8; stock_qty: 17; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5135,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-b8e04e3ca1",
+          "text": "part_number: VLV-4551; description: ball valve DN25; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 290.87; lead_time_days: 25; stock_qty: 53; min_order_qty: 1\npart_number: HVC-3391; description: expansion valve 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 718.71; lead_time_days: 38; stock_qty: 0; min_order_qty: 1\npart_number: ELE-9847; description: LED floodlight 32 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 1367.60; lead_time_days: 12; stock_qty: 78; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5102,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-5c7ea41e56",
+          "text": "part_number: PMP-4384; description: mechanical seal kit DN150; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 1266.34; lead_time_days: 29; stock_qty: 112; min_order_qty: 1\npart_number: VLV-5674; description: ball valve DN50; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 1257.38; lead_time_days: 18; stock_qty: 74; min_order_qty: 1\npart_number: HVC-1954; description: air handling filter 25 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 1855.37; lead_time_days: 18; stock_qty: 15; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.5063,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-d4ee73e4e2",
+          "text": "part_number: HVC-3417; description: expansion valve 12 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 513.36; lead_time_days: 37; stock_qty: 17; min_order_qty: 1\npart_number: ELE-5361; description: LED floodlight 125 A; category: electrical; supplier: Kestrel Industrial; unit_price_eur: 2333.78; lead_time_days: 28; stock_qty: 89; min_order_qty: 1"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "section": null,
+          "score": 0.4947,
+          "in_context": true,
+          "chunk_id": "parts_catalogue-c6fc4a50b7",
+          "text": "part_number: PMP-2342; description: gear pump DN50; category: pumps; supplier: Nordhavn Engineering; unit_price_eur: 2788.10; lead_time_days: 10; stock_qty: 0; min_order_qty: 1\npart_number: VLV-5740; description: butterfly valve DN80; category: valves; supplier: Nordhavn Engineering; unit_price_eur: 1110.62; lead_time_days: 13; stock_qty: 14; min_order_qty: 1\npart_number: HVC-8369; description: fan motor 5 kW; category: hvac; supplier: Nordhavn Engineering; unit_price_eur: 2834.07; lead_time_days: 14; stock_qty: 32; min_order_qty: 1"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "part_number",
+            "key_value": "VLV-4551",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 76,
+                "part_number": "VLV-4551",
+                "description": "ball valve DN25",
+                "category": "valves",
+                "supplier": "Nordhavn Engineering",
+                "unit_price_eur": "290.87",
+                "lead_time_days": "25",
+                "stock_qty": "53",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.73,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "ball valve DN125",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 40,
+                "part_number": "VLV-6221",
+                "description": "ball valve DN125",
+                "category": "valves",
+                "supplier": "Nordhavn Engineering",
+                "unit_price_eur": "167.56",
+                "lead_time_days": "8",
+                "stock_qty": "17",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.83,
+          "prefetched": true
+        },
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "table": "parts_catalogue.csv",
+            "key_column": "description",
+            "key_value": "ball valve DN25",
+            "match": "exact"
+          },
+          "ok": true,
+          "output": {
+            "table": "parts_catalogue.csv",
+            "total_matches": 1,
+            "returned": 1,
+            "truncated": false,
+            "rows": [
+              {
+                "_row": 76,
+                "part_number": "VLV-4551",
+                "description": "ball valve DN25",
+                "category": "valves",
+                "supplier": "Nordhavn Engineering",
+                "unit_price_eur": "290.87",
+                "lead_time_days": "25",
+                "stock_qty": "53",
+                "min_order_qty": "1"
+              }
+            ]
+          },
+          "error": null,
+          "latency_ms": 1.89,
+          "prefetched": true
+        }
+      ],
+      "warnings": [],
+      "fallback": null
+    }
+  }
+]

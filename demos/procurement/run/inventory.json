@@ -47,9 +47,9 @@
         "HVAC",
         "electrical",
         "safety",
-        "main engine",
-        "navigation",
-        "deck",
+        "compressor contactors",
+        "LED floodlights",
+        "radar magnetrons",
         "SCBA cylinders"
       ],
       "warnings": []

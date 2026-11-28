@@ -54,7 +54,7 @@ Every LLM call logs its tokens and latency.
 | 3 | Agent generator | `forgeai/generator/` (heuristics, two-layer `tool_selection`, hybrid `system_prompt`, `conflicts`, `validator`); schema `forgeai/schemas/agent_config.py` | `agent_config.{json,md}`, `generation_log.json` |
 | 4 | Eval generator (≥ 20) | `forgeai/evals/` (stratified sampling, fact-verification gates, dedupe, shortfall reporting); prompts `eval_*.v1.md` | `evals.{json,md}`, `eval_generation_log.json` |
 | 5 | Judge with bias defenses | `forgeai/judge/` (`deterministic`, `llm_judge`, `scoring`, `calibration`) | `iter_<n>/scorecard.{json,md}`, `results.json`, `runs/judge_calibration.md` |
-| 6 | Critic–optimizer loop | `forgeai/optimizer/` (`classifier`, 7 fix operators in `fixes`, `loop`) | `iter_<n>/agent_config.json`, `iterations.{json,md}`, `final_agent_config.json` |
+| 6 | Critic–optimizer loop | `forgeai/optimizer/` (`classifier`, 8 fix operators in `fixes`, `loop`) | `iter_<n>/agent_config.json`, `iterations.{json,md}`, `final_agent_config.json` |
 | 7 | Honest reporting | `forgeai/reporting/report.py` | `final_report.md` |
 | 8 | Runnable product | `forgeai/runtime/agent.py` + `chat.py` (loads any config), `forgeai/__main__.py`, `forgeai/api/app.py` | — |
 | 9 | Two full demos | `demos/hr/`, `demos/procurement/` (docs, brief, complete run artifacts) | `demos/*/run/` |
@@ -114,8 +114,8 @@ On CPU with `qwen2.5:3b`, a full default run takes about 45–90 minutes.
 ## Chat with a generated agent
 
 ```powershell
-.venv\Scripts\python -m forgeai.runtime.chat --config demos\procurement\run\agent_config.json
-.venv\Scripts\python -m forgeai.runtime.chat --config demos\hr\run\iter_2\agent_config.json
+.venv\Scripts\python -m forgeai.runtime.chat --config demos\procurement\run\final_agent_config.json
+.venv\Scripts\python -m forgeai.runtime.chat --config demos\hr\run\final_agent_config.json
 ```
 
 Run these from the repository root. Configs store `docs_dir` relative to it (for example
@@ -124,8 +124,14 @@ Run these from the repository root. Configs store `docs_dir` relative to it (for
 The runtime loads ANY `AgentConfig`:
 - It rebuilds the index if needed.
 - It instantiates only the listed tools.
-- It enforces refusal thresholds in code.
-- It verifies citations.
+- It enforces refusal thresholds and must-refuse topics in code.
+- **Table prefetch:** when `csv_lookup` is attached, rows a question clearly names (an identifier
+  like `PMP-3196`, or a row-identifying description) are looked up deterministically. They are
+  added as a citable `tool:csv_lookup` passage, so table answers don't depend on the model
+  remembering to call the tool.
+- **Soft refusals:** an answer that only says the documents lack the information becomes a
+  structured refusal (`refused: true`).
+- It verifies citations. Claimed sources must be passages it saw or tools it actually ran.
 
 Usage:
 - `--debug` shows retrieved chunks with scores, tool calls and the decision path.
@@ -164,72 +170,106 @@ curl -X POST localhost:8000/runs/$RUN/chat -H "Content-Type: application/json" -
 | `scripts/make_report.py runs/<id>` | rebuild `final_report.md` |
 | `scripts/try_tools.py` | exercise the 4 registry tools |
 | `scripts/synthesize_demo_docs.py` | rebuild the demo catalogue CSV and supplier PDFs |
+| `scripts/summarize_interrupted_run.py runs/<id>` | for a run stopped mid-optimizer: reconstruct the iteration log and write a PARTIAL report (no LLM) |
 
 ## Demos (core requirement 9)
 
-Both demos were run with the commands below and default settings (24-case eval target, 3
-iterations, `--auto`). Their outputs are committed under `demos/<name>/run/`.
+Two very different briefs and document sets, each run end to end by the real pipeline with
+qwen2.5:3b. Every output is committed under `demos/<name>/run/`.
 
-- **Procurement:** the committed run is the second one. The first was aborted at intake after it
-  exposed a groundability bug (fix 3 in `stress_test_report.md`).
-- **HR:** the eval, optimize and report stages were re-run through the pipeline's resume after
-  the runtime citation fix (fix 4). Its intake, agent and eval set come from the original run.
-- **No results were hand-edited.** Only absolute machine paths were rewritten to repo-relative
-  ones (see Known limitations).
-
-The documents are fictional and were synthesized from the committed prompts in
+The documents are fictional, synthesized from the committed prompts in
 `forgeai/prompts/demo_synthesis/` (see the README there).
 
 ```powershell
-.venv\Scripts\python -m forgeai run --brief-file demos\hr\brief.txt --docs demos\hr\docs --auto --run-id demo-hr
-.venv\Scripts\python -m forgeai run --brief-file demos\procurement\brief.txt --docs demos\procurement\docs --auto --run-id demo-procurement
+.venv\Scripts\python -m forgeai run --brief-file demos\hr\brief.txt --docs demos\hr\docs --auto --run-id hr-v2 --target 0.95
+.venv\Scripts\python -m forgeai run --brief-file demos\procurement\brief.txt --docs demos\procurement\docs --auto --run-id procurement-v2 --target 0.95
 ```
+
+`--target 0.95` raises the optimizer's stop target above the 0.85 default. Procurement's baseline
+(86%) already met 0.85, so with the default the loop would have stopped without trying a fix. The
+iteration cap stays at 3, and every change is still accepted or reverted on measured results.
 
 | Demo | Documents | Planted test | Tools chosen |
 |---|---|---|---|
-| **HR, shore staff** (`demos/hr/`) | 3 markdown policies: leave, code of conduct, travel & expenses | brief asks for pension contributions and the salary review timetable, which the docs do not cover | none (no table, no date or weather need) |
-| **Ship-spares procurement** (`demos/procurement/`) | 160-row parts catalogue CSV + 2 supplier PDFs (terms & pricing; delivery, warranty, returns) | lookups by part number, order totals with volume discounts | `csv_lookup` + `calculator` (weather and current_date rejected with reasons) |
+| **HR, shore staff** (`demos/hr/`) | 3 markdown policies: leave, code of conduct, travel & expenses | brief also asks for pension contributions and the salary review timetable, which the docs do not cover | none: no table, no date or weather need; all 4 tools rejected with reasons |
+| **Ship-spares procurement** (`demos/procurement/`) | 160-row parts catalogue CSV + 2 supplier PDFs (terms & pricing; delivery, warranty, returns) | lookups by part or description; order totals with volume discounts | `csv_lookup` + `calculator`; weather and current_date rejected with reasons |
 
-**Results.** These are real, single runs with qwen2.5:3b as both agent and judge (`same_model`
-flagged).
+### Results
 
-| Demo | Eval cases (target 24) | Baseline `iter_0` | Iteration 1 | Iteration 2 | Iteration 3 |
+These are real single runs. qwen2.5:3b is both the agent and the judge, and `same_model` is
+flagged.
+
+| Demo | Eval cases (target 24) | Baseline `iter_0` | Iteration 1 | Iteration 2 | Final accepted |
 |---|---|---|---|---|---|
-| HR | **22** (12 answerable, 5 out-of-scope, 5 edge; shortfall edge 1, oos 1) | **17/22 (77%)**, mean 0.87 | strict_refusal (min_top_score 0.30→0.35 + refusal rule): 17/22, no case changed → **reverted** | relax_refusal (0.30→0.25 + "answer partial context" rule): **18/22 (82%)**, mean 0.89, fixed edge-04, 0 regressions → **accepted** | widen_retrieval (top_k 5→7, floor 0.25→0.20) on top of iter 2: config written, **eval interrupted** |
-| Procurement | **22** (12 answerable, 6 out-of-scope, 4 edge; shortfall edge 2) | **11/22 (50%)**, mean 0.69 | llm_prompt_patch ("include all relevant information and sources"): 11/22, mean 0.72, fixed oos-01, regressed ans-12 → **reverted** | strict_refusal (0.30→0.35 + rule): config written, **eval interrupted** | — |
+| HR | **22**: 12 answerable, 4 out-of-scope, 6 edge (3 ambiguous, 2 cross-document, 1 false premise); shortfall out-of-scope 2 | **17/22 (77%)**, mean 0.86 | `llm_prompt_patch` ("read all passages … avoid omissions"): 14/22, fixed 1, broke 4 → **reverted** | `question_support` (refuse below 34% question-term coverage): 17/22, fixed oos-02, broke ans-04 → **reverted** | **17/22 (77%)** = baseline config |
+| Procurement | **21**: 12 answerable, 6 out-of-scope, 3 edge (ambiguous, false premise, numeric lookup); shortfall edge 3 | **18/21 (86%)**, mean 0.94 | `widen_retrieval` (top_k 5→7, floor 0.25→0.20): 17/21, fixed 1, broke 2 → **reverted** | `keyword_query`: 18/21, no case changed → **reverted** | **18/21 (86%)** = baseline config |
 
 How to read this table:
-- **Both optimizer runs were stopped at the submission cutoff**, before the loop wrote
-  `iterations.json` / `final_agent_config.json`.
-- `demos/*/run/iterations_partial.md` is a deterministic reconstruction
-  (`scripts/summarize_interrupted_run.py`, no LLM): config diffs, per-case fixed/regressions, and
-  the loop's accept/revert decision inferred from the next iteration's config version.
-- `final_report.md` is the pipeline's own PARTIAL report. It scores the baseline `iter_0`.
-- **Latest accepted state:**
-  - HR: `demos/hr/run/iter_2/agent_config.json` (18/22).
-  - Procurement: the baseline, `demos/procurement/run/agent_config.json` (11/22).
+- **Both loops stopped after two consecutive reverts**, which is the designed stop rule. Neither
+  reached a third iteration.
+- No proposed change was a net improvement, so each final config (`final_agent_config.json`) is the
+  generated agent, unchanged.
+- The loop did its job: it measured each fix case by case and refused to keep changes that traded
+  passing cases for failing ones.
+- `iterations.md` lists every change: what, why, failures addressed, config diff, pass rate and
+  mean before/after, cases fixed and regressed, and the decision.
+- Procurement's 86% is above the report's 85% inflation threshold, so its `final_report.md`
+  explains why the number may be inflated.
 
-What fails, and why:
-- **Procurement:**
-  - The 3B model never called `csv_lookup`. It read prices and lead times from retrieved CSV row
-    chunks, sometimes from the wrong row.
-  - It "soft-refused" out-of-scope questions ("the contexts do not contain…") without setting
-    `refused` (4 missed refusals).
-  - It answered generic questions from loosely related passages.
-- **HR:**
-  - The remaining failures are 1 cross-document case, 1 missed refusal, 1 wrongful refusal and
-    partial facts.
-  - The HR intake ran before guard fixes 1 and 3 in `stress_test_report.md`, so "social media" and
-    "purchase orders" were refused although the code of conduct mentions both.
-  - "Salary review timetable" was not kept as a separate topic; "pension contributions" was
-    flagged and refused as intended.
+### What still fails, and why
 
-Read these for the full story:
-- `demos/<name>/run/final_report.md`: groundability flags, tool decisions, and remaining failures
-  by category with examples.
-- `iterations_partial.md`: every optimizer change with its before/after score.
-- `logs/`: console output and events. HR's eval stage was re-run through the pipeline's resume
-  after the runtime citation fix (`console_part1_*` / `console_part2_*`).
+The full evidence for each failure is in `final_report.md`.
+
+**HR (5):**
+- 2 incomplete answers with the right passage in context (`prompt_defect`). For example, it gave
+  only one of the two leave-notice rules.
+- 1 cross-document question answered with an unsupported "30 days" (`hallucination`).
+- 2 weak generated cases:
+  - edge-03, "How long can I keep stuff before I gotta give it back?", expects unrelated
+    disciplinary facts.
+  - oos-02, "employee benefits not covered in the documents", invites a list of what the documents
+    lack, which the agent half-answered.
+
+**Procurement (3):**
+- ans-11: the right passage was in context, but the answer gave the wrong approval tier
+  (`prompt_defect`).
+- edge-01: "How long does it take to get a part from Kestrel?" is ambiguous, because lead time
+  varies by part (`retrieval_miss`).
+- edge-02: a false-premise case, answered with a stock figure that wasn't in the passages
+  (`hallucination`).
+
+**Model limits, not pipeline defects:**
+- The model still never *initiates* a tool call. Table answers come from the runtime's
+  deterministic `csv_lookup` prefetch (6/21 procurement cases), and arithmetic is done by the
+  model itself rather than the calculator.
+- Soft-refusal detection turned 3 hedged non-answers into structured refusals, all on
+  out-of-scope cases: procurement oos-01 and HR oos-03/oos-04.
+- The judge is the same 3B model. It agrees with labelled calibration answers 8 times out of 10.
+
+### Groundability in the demos
+
+- **HR:** "pension contributions" was flagged unsupported and refused, as planned. "Salary review
+  timetable" was judged *partial*, not unsupported:
+  - "basic salary" and "reviewed individually" both appear in the Sick Leave section.
+  - The guard's scattered-word limitation is described in `stress_test_report.md`.
+  - At runtime, "When is the annual salary review?" is still refused (checked live, as
+    `soft_refusal`).
+- **Procurement:** all 11 requested topics were kept. Lead time, stock level and payment terms were
+  kept through the table-column / exact-phrase rescue, and nothing was refused wrongly.
+
+### Run history
+
+- **v1** (commit `e3609f1`): the original submission. Its optimizer runs were cut short by
+  the submission deadline.
+- **v2** (these artifacts): fresh runs after the v2 hardening (fixes 6–10 in
+  `stress_test_report.md`).
+  - Intake, generation and eval generation ran once.
+  - The eval, optimize and report stages were re-run once, through the pipeline's own resume,
+    after the soft-refusal fix (fix 7). This keeps the committed scores consistent with the
+    committed runtime.
+  - `logs/console_part1_*` and `logs/console_part2_*` cover the two parts.
+- **No results were hand-edited.** The only change was rewriting absolute machine paths in a few
+  files written before the path fix (fix 10) to repo-relative ones.
 
 ## Judge: bias defenses
 
@@ -256,8 +296,8 @@ Read these for the full story:
 ## Known limitations
 
 - **Small local model.**
-  - `qwen2.5:3b` writes some contrived ambiguous or cross-document eval questions.
-  - It sometimes does arithmetic itself instead of calling the calculator.
+  - `qwen2.5:3b` writes some contrived ambiguous or cross-document eval questions (two of HR's
+    five remaining failures are such cases).
   - It is a strict judge of paraphrases ("five days" vs "5 days").
   - A bigger or cloud model is one `.env` change away.
 - **Judge = agent model** with a single local model. Self-preference is flagged, not eliminated.
@@ -272,12 +312,15 @@ Read these for the full story:
 - **The API worker is an in-process thread.** A server restart loses running jobs; resume with
   `python -m forgeai run --run-id <id>`. The API has no authentication.
 - **Scanned PDFs are skipped** (no OCR). Unsupported or broken files are listed in the inventory.
-- **Demo optimizer runs were interrupted** at the submission cutoff. The per-iteration evidence is
-  complete up to the last evaluated iteration, but no `final_agent_config.json` was written.
-- **Committed run artifacts were path-normalised.** The runs recorded the generating machine's
-  absolute paths (`docs_dir`, inventory folder). Before submission, these were rewritten to
-  repo-relative paths (`demos/hr/docs`, `samples/coastal_ferry`). Only those path strings changed;
-  no scores or results did.
+- **The model never initiates tool calls.** Table rows reach it through the runtime prefetch, and
+  it does arithmetic (order totals, discounts) itself instead of calling the calculator. The judge
+  flags any resulting number that isn't in the passages or tool outputs.
+- **Scattered-word false positives in the guard.** A topic whose words appear in unrelated
+  sentences can be judged partial instead of unsupported (HR "salary review timetable"). Runtime
+  refusal still catches the questions.
+- **The question-support check is off by default.** It separates most out-of-scope questions but
+  would also refuse loosely paraphrased ones, so only the optimizer turns it on, when measured to
+  help. In both demos it didn't, and it was reverted.
 - Stress-test findings and fixes are in `stress_test_report.md`.
 
 ## How to run at the review (cheat sheet)

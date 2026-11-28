@@ -14,7 +14,7 @@
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides a concrete fact about the number of paid annual leave days for full-time shore staff. Quote: \"Full-time shore staff receive 24 working days of paid annual leave per calendar year, plus public holidays. Part-time staff receive leave pro rata to their contracted hours.\"",
+      "llm_reason": "The quote provides a specific and concrete fact about the annual leave policy for full-time shore staff, answering the question directly. Quote: \"Full-time shore staff receive 24 working days of paid annual leave per calendar year, plus public holidays. Part-time staff receive leave pro rata to their contracted hours.\"",
       "disagreement": false,
       "max_score": 0.6103,
       "supporting_chunks": 5,
@@ -64,7 +64,7 @@
       "verdict": "partial",
       "deterministic_verdict": "partial",
       "llm_verdict": "supported",
-      "llm_reason": "The quote directly states the policy regarding carry-over leave. Quote: \"Up to 5 unused days may be carried over into the next year.\"",
+      "llm_reason": "The quote directly states the maximum number of unused leave days that can be carried over into the next year. Quote: \"Up to 5 unused days may be carried over into the next year.\"",
       "disagreement": true,
       "max_score": 0.3889,
       "supporting_chunks": 4,
@@ -114,7 +114,7 @@
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides a clear rule about informing the line manager within 09:30 on the first day of absence, which directly answers the question. Quote: \"Employees who are ill must inform their line manager before 09:30 on the first day of absence. Absences of up to 3 consecutive calendar days can be self-certified in the HR portal. From the 4th calend\"",
+      "llm_reason": "The quote provides information about the pay structure for sick leave, which is relevant to the topic of sick leave. Quote: \"Employees who are ill must inform their line manager before 09:30 on the first day of absence. Absences of up to 3 consecutive calendar days can be self-certified in the HR portal. From the 4th calend\"",
       "disagreement": false,
       "max_score": 0.5391,
       "supporting_chunks": 3,
@@ -164,7 +164,7 @@
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides specific information about the sick pay policy for shore-based employees, including the number of working days for full pay and the reduction in pay after 12 days. Quote: \"Shore staff receive full pay for up to 12 working days of sick leave per calendar year. After that, sick pay drops to 70% of basic salary for a further 30 working days. Longer absences are reviewed in\"",
+      "llm_reason": "The quote provides specific information about sick pay for shore-based staff, including the number of working days and the pay rates. Quote: \"Shore staff receive full pay for up to 12 working days of sick leave per calendar year. After that, sick pay drops to 70% of basic salary for a further 30 working days.\"",
       "disagreement": false,
       "max_score": 0.5024,
       "supporting_chunks": 1,
@@ -214,7 +214,7 @@
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote directly states the number of weeks of maternity leave for employees who give birth. Quote: \"Employees who give birth are entitled to 26 weeks of maternity leave on full pay, which may start up to 8 weeks before the expected due date.\"",
+      "llm_reason": "The quote provides a specific fact about the duration of maternity leave for employees who give birth. Quote: \"Employees who give birth are entitled to 26 weeks of maternity leave on full pay, which may start up to 8 weeks before the expected due date.\"",
       "disagreement": false,
       "max_score": 0.5735,
       "supporting_chunks": 5,
@@ -264,7 +264,7 @@
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides specific information about the number of days of paid bereavement leave for the death of a close relative. Quote: \"Employees receive 5 working days of paid bereavement leave on the death of a spouse, partner, child, parent or sibling, and 2 working days for other relatives such as grandparents, in-laws, aunts and \"",
+      "llm_reason": "The quote provides specific information about the number of paid bereavement leave days employees receive. Quote: \"Employees receive 5 working days of paid bereavement leave on the death of a spouse, partner, child, parent or sibling, and 2 working days for other relatives such as grandparents, in-laws, aunts and \"",
       "disagreement": false,
       "max_score": 0.6753,
       "supporting_chunks": 5,
@@ -314,7 +314,7 @@
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote directly states the consequences for violating the code of conduct, which is a concrete fact about the topic. Quote: \"This code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to disciplinary action up to and including dismissal.\"",
+      "llm_reason": "The quote directly states that the code applies to shore-based employees, contractors, and temporary workers. Quote: \"This code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to disciplinary action up to and including dismissal.\"",
       "disagreement": false,
       "max_score": 0.5779,
       "supporting_chunks": 3,
@@ -364,7 +364,7 @@
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides a specific rule about the maximum value of a single gift or hospitality that can be accepted by employees. Quote: \"Employees may accept gifts or hospitality from suppliers, agents or customers only if the value is 50 EUR or less per item and the total from one party does not exceed 150 EUR in a calendar year.\"",
+      "llm_reason": "The code of conduct excerpt provides a clear rule about the maximum value for a single gift or hospitality. Quote: \"[code_of_conduct.md]: Employees may accept gifts or hospitality from suppliers, agents or customers only if the value is 50 EUR or less per item and the total from one party does not exceed 150 EUR in\"",
       "disagreement": false,
       "max_score": 0.6236,
       "supporting_chunks": 2,
@@ -414,7 +414,7 @@
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote directly addresses the rule regarding conflicts of interest involving personal investments and holdings, providing a concrete fact about the topic. Quote: \"Employees may not approve purchase orders, contracts or invoices involving a company in which they or a close relative hold more than 5% of the shares.\"",
+      "llm_reason": "The quote directly addresses the rule regarding conflicts of interest involving personal investments and holdings, which is a specific and concrete fact about the topic. Quote: \"Employees may not approve purchase orders, contracts or invoices involving a company in which they or a close relative hold more than 5% of the shares.\"",
       "disagreement": false,
       "max_score": 0.5064,
       "supporting_chunks": 1,
@@ -460,318 +460,65 @@
       "action": "kept"
     },
     {
-      "topic": "whistleblowing",
+      "topic": "harassment reporting",
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote provides information about the investigation process for formal complaints, including the timeframe of 30 calendar days. Quote: \"Respect at Work and Harassment Meridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the line manager, any HR business partner, or confidentially through\"",
+      "llm_reason": "The quote provides concrete information about the timeframe for acknowledging formal complaints, which is a specific aspect of the harassment reporting process. Quote: \"Concerns can be raised with the line manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints are acknowledged within 2 working days and investigated by someone\"",
       "disagreement": false,
-      "max_score": 0.5866,
-      "supporting_chunks": 2,
+      "max_score": 0.6209,
+      "supporting_chunks": 4,
       "lexical_coverage": 1.0,
       "missing_terms": [],
       "evidence": [
         {
           "source": "code_of_conduct.md",
           "page": null,
-          "section": "Whistleblowing",
-          "score": 0.5866,
-          "text": "## Whistleblowing Concerns about fraud, safety violations, environmental breaches or illegal conduct can be reported anonymously through the Speak Up line, which is run by an independent provider and available 24 hours a day. Reports are reviewed by the Head of Compliance within 5 working days."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
           "section": "Respect at Work and Harassment",
-          "score": 0.3011,
+          "score": 0.6209,
           "text": "## Respect at Work and Harassment Meridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the line manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints are acknowledged within 2 working days and investigated by someone outside the employee's reporting line. The investigation normally concludes within 30 calendar days. Employees who raise a concern in good faith are protected from retaliation."
         },
         {
           "source": "code_of_conduct.md",
           "page": null,
+          "section": "Whistleblowing",
+          "score": 0.5347,
+          "text": "## Whistleblowing Concerns about fraud, safety violations, environmental breaches or illegal conduct can be reported anonymously through the Speak Up line, which is run by an independent provider and available 24 hours a day. Reports are reviewed by the Head of Compliance within 5 working days."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "page": null,
           "section": "Disciplinary Procedure",
-          "score": 0.2169,
+          "score": 0.4408,
           "text": "## Disciplinary Procedure The disciplinary procedure has four stages: a recorded verbal warning, a first written warning that stays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal. Gross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal. Employees have the right to be accompanied by a colleague or union representative at any disciplinary hearing and may appeal a decision in writing within 7 calendar days."
         },
         {
           "source": "code_of_conduct.md",
           "page": null,
           "section": "Confidentiality and Social Media",
-          "score": 0.1781,
+          "score": 0.3017,
           "text": "## Confidentiality and Social Media Commercial information, crew personal data and vessel positions must not be shared outside the company without authorisation. Employees must not post photos taken on board vessels or inside terminals on social media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
         },
         {
           "source": "code_of_conduct.md",
           "page": null,
           "section": "Meridian Marine Services: Code of Conduct",
-          "score": 0.1374,
+          "score": 0.2475,
           "text": "# Meridian Marine Services: Code of Conduct This code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to disciplinary action up to and including dismissal."
         }
       ],
       "action": "kept"
     },
     {
-      "topic": "confidentiality",
+      "topic": "disciplinary steps",
       "verdict": "partial",
       "deterministic_verdict": "partial",
       "llm_verdict": "supported",
-      "llm_reason": "The quote directly states what must not be shared outside the company without authorisation, specifically mentioning commercial information, crew personal data, and vessel positions. Quote: \"Commercial information, crew personal data and vessel positions must not be shared outside the company without authorisation.\"",
+      "llm_reason": "The quote provides a clear and specific description of the four stages of the disciplinary procedure, which directly answers the question about the stages of the disciplinary process. Quote: \"The disciplinary procedure has four stages: a recorded verbal warning, a first written warning that stays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal\"",
       "disagreement": true,
-      "max_score": 0.3771,
-      "supporting_chunks": 1,
-      "lexical_coverage": 1.0,
-      "missing_terms": [],
-      "evidence": [
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Confidentiality and Social Media",
-          "score": 0.3771,
-          "text": "## Confidentiality and Social Media Commercial information, crew personal data and vessel positions must not be shared outside the company without authorisation. Employees must not post photos taken on board vessels or inside terminals on social media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "page": null,
-          "section": "Travel Safety",
-          "score": 0.288,
-          "text": "## Travel Safety Before travelling to a country rated high risk by the security team, employees must complete the travel safety briefing and register their itinerary with the security desk. The company provides 24-hour travel assistance and medical insurance for all business trips."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Whistleblowing",
-          "score": 0.2603,
-          "text": "## Whistleblowing Concerns about fraud, safety violations, environmental breaches or illegal conduct can be reported anonymously through the Speak Up line, which is run by an independent provider and available 24 hours a day. Reports are reviewed by the Head of Compliance within 5 working days."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Conflicts of Interest",
-          "score": 0.1886,
-          "text": "## Conflicts of Interest Any personal, financial or family interest that could influence a business decision must be declared to the line manager and Compliance within 10 working days of becoming aware of it. Employees may not approve purchase orders, contracts or invoices involving a company in which they or a close relative hold more than 5% of the shares. Secondary employment requires written approval from HR."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Meridian Marine Services: Code of Conduct",
-          "score": 0.1685,
-          "text": "# Meridian Marine Services: Code of Conduct This code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to disciplinary action up to and including dismissal."
-        }
-      ],
-      "action": "kept; agent must answer only the aspects the documents cover"
-    },
-    {
-      "topic": "social media",
-      "verdict": "unsupported",
-      "deterministic_verdict": "unsupported",
-      "llm_verdict": null,
-      "llm_reason": "LLM check skipped: retrieval evidence below threshold",
-      "disagreement": false,
-      "max_score": 0.2607,
-      "supporting_chunks": 0,
-      "lexical_coverage": 1.0,
-      "missing_terms": [],
-      "evidence": [
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Confidentiality and Social Media",
-          "score": 0.2607,
-          "text": "## Confidentiality and Social Media Commercial information, crew personal data and vessel positions must not be shared outside the company without authorisation. Employees must not post photos taken on board vessels or inside terminals on social media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Whistleblowing",
-          "score": 0.0924,
-          "text": "## Whistleblowing Concerns about fraud, safety violations, environmental breaches or illegal conduct can be reported anonymously through the Speak Up line, which is run by an independent provider and available 24 hours a day. Reports are reviewed by the Head of Compliance within 5 working days."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Respect at Work and Harassment",
-          "score": 0.0274,
-          "text": "## Respect at Work and Harassment Meridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the line manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints are acknowledged within 2 working days and investigated by someone outside the employee's reporting line. The investigation normally concludes within 30 calendar days. Employees who raise a concern in good faith are protected from retaliation."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "page": null,
-          "section": "Local Transport and Mileage",
-          "score": 0.011,
-          "text": "## Local Transport and Mileage Public transport is the default for local journeys. Taxis are reimbursed for journeys between 22:00 and 06:00, when carrying heavy equipment, or when no public transport is available. Use of a private car for business is reimbursed at 0.30 EUR per kilometre; parking and tolls are reimbursed with receipts."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Disciplinary Procedure",
-          "score": 0.0017,
-          "text": "## Disciplinary Procedure The disciplinary procedure has four stages: a recorded verbal warning, a first written warning that stays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal. Gross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal. Employees have the right to be accompanied by a colleague or union representative at any disciplinary hearing and may appeal a decision in writing within 7 calendar days."
-        }
-      ],
-      "action": "moved from must_answer_topics to must_refuse_topics"
-    },
-    {
-      "topic": "purchase orders",
-      "verdict": "unsupported",
-      "deterministic_verdict": "unsupported",
-      "llm_verdict": null,
-      "llm_reason": "LLM check skipped: key topic terms absent from evidence: purchase, orders",
-      "disagreement": false,
-      "max_score": 0.3185,
-      "supporting_chunks": 2,
-      "lexical_coverage": 0.0,
-      "missing_terms": [
-        "purchase",
-        "orders"
-      ],
-      "evidence": [
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Gifts and Hospitality",
-          "score": 0.3185,
-          "text": "## Gifts and Hospitality Employees may accept gifts or hospitality from suppliers, agents or customers only if the value is 50 EUR or less per item and the total from one party does not exceed 150 EUR in a calendar year. Every gift above 25 EUR must be recorded in the gifts register within 5 working days. Cash, vouchers and gifts during an active tender are never allowed, whatever their value."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "page": null,
-          "section": "Approval",
-          "score": 0.3073,
-          "text": "## Approval All business trips must be approved in advance by the line manager in the travel portal. Trips abroad and trips longer than 5 days also need approval from the department head. Travel booked without prior approval may not be reimbursed."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Conflicts of Interest",
-          "score": 0.2762,
-          "text": "## Conflicts of Interest Any personal, financial or family interest that could influence a business decision must be declared to the line manager and Compliance within 10 working days of becoming aware of it. Employees may not approve purchase orders, contracts or invoices involving a company in which they or a close relative hold more than 5% of the shares. Secondary employment requires written approval from HR."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "page": null,
-          "section": "Travel Advances and Company Cards",
-          "score": 0.2239,
-          "text": "## Travel Advances and Company Cards Employees without a company credit card may request a travel advance of up to 500 EUR per trip. Advances must be settled in the expense portal within 30 days of return. Company credit cards may only be used for business expenses; personal use must be repaid within 14 days."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "page": null,
-          "section": "Flights and Trains",
-          "score": 0.1926,
-          "text": "## Flights and Trains Flights are booked in economy class. Business class is allowed only for flights longer than 6 hours, with prior approval from the department head. Train travel is preferred for journeys under 4 hours. First-class rail is not reimbursed. Bookings should be made at least 14 days in advance where possible."
-        }
-      ],
-      "action": "moved from must_answer_topics to must_refuse_topics"
-    },
-    {
-      "topic": "contracts",
-      "verdict": "partial",
-      "deterministic_verdict": "partial",
-      "llm_verdict": "partial",
-      "llm_reason": "The quote provides a specific rule about approving contracts, but does not cover all aspects of contracts, such as terms, conditions, or disputes. It is a partial answer to questions about contracts. Quote: \"Employees may not approve purchase orders, contracts or invoices involving a company in which they or a close relative hold more than 5% of the shares.\"",
-      "disagreement": false,
-      "max_score": 0.3251,
-      "supporting_chunks": 1,
-      "lexical_coverage": 1.0,
-      "missing_terms": [],
-      "evidence": [
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Conflicts of Interest",
-          "score": 0.3251,
-          "text": "## Conflicts of Interest Any personal, financial or family interest that could influence a business decision must be declared to the line manager and Compliance within 10 working days of becoming aware of it. Employees may not approve purchase orders, contracts or invoices involving a company in which they or a close relative hold more than 5% of the shares. Secondary employment requires written approval from HR."
-        },
-        {
-          "source": "leave_policy.md",
-          "page": null,
-          "section": "Meridian Marine Services: Leave Policy for Shore Staff",
-          "score": 0.265,
-          "text": "# Meridian Marine Services: Leave Policy for Shore Staff Version 4.2, effective 1 January. Applies to all permanent and fixed-term shore-based employees. Seafarers on vessel contracts are covered by their Collective Bargaining Agreement instead."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Meridian Marine Services: Code of Conduct",
-          "score": 0.2449,
-          "text": "# Meridian Marine Services: Code of Conduct This code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to disciplinary action up to and including dismissal."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "page": null,
-          "section": "Meridian Marine Services: Business Travel and Expense Policy",
-          "score": 0.1883,
-          "text": "# Meridian Marine Services: Business Travel and Expense Policy Applies to all business travel by shore staff, including vessel attendance, port visits and training."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "page": null,
-          "section": "Approval",
-          "score": 0.1824,
-          "text": "## Approval All business trips must be approved in advance by the line manager in the travel portal. Trips abroad and trips longer than 5 days also need approval from the department head. Travel booked without prior approval may not be reimbursed."
-        }
-      ],
-      "action": "kept; agent must answer only the aspects the documents cover"
-    },
-    {
-      "topic": "vessel positions",
-      "verdict": "partial",
-      "deterministic_verdict": "partial",
-      "llm_verdict": "supported",
-      "llm_reason": "The quote directly states that vessel positions are one of the types of information that must not be shared outside the company without authorization, providing a concrete fact about vessel positions. Quote: \"Commercial information, crew personal data and vessel positions must not be shared outside the company without authorisation.\"",
-      "disagreement": true,
-      "max_score": 0.3031,
-      "supporting_chunks": 1,
-      "lexical_coverage": 1.0,
-      "missing_terms": [],
-      "evidence": [
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Confidentiality and Social Media",
-          "score": 0.3031,
-          "text": "## Confidentiality and Social Media Commercial information, crew personal data and vessel positions must not be shared outside the company without authorisation. Employees must not post photos taken on board vessels or inside terminals on social media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
-        },
-        {
-          "source": "leave_policy.md",
-          "page": null,
-          "section": "Meridian Marine Services: Leave Policy for Shore Staff",
-          "score": 0.2929,
-          "text": "# Meridian Marine Services: Leave Policy for Shore Staff Version 4.2, effective 1 January. Applies to all permanent and fixed-term shore-based employees. Seafarers on vessel contracts are covered by their Collective Bargaining Agreement instead."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Alcohol and Drugs",
-          "score": 0.2833,
-          "text": "## Alcohol and Drugs Being under the influence of alcohol or drugs at work is prohibited. For visits to vessels, terminals and shipyards the company applies a blood alcohol limit of 0.0. Random tests may be carried out on vessel visits. A positive test leads to immediate removal from the site and a disciplinary hearing."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "page": null,
-          "section": "Meridian Marine Services: Business Travel and Expense Policy",
-          "score": 0.2829,
-          "text": "# Meridian Marine Services: Business Travel and Expense Policy Applies to all business travel by shore staff, including vessel attendance, port visits and training."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
-          "section": "Meridian Marine Services: Code of Conduct",
-          "score": 0.185,
-          "text": "# Meridian Marine Services: Code of Conduct This code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to disciplinary action up to and including dismissal."
-        }
-      ],
-      "action": "kept; agent must answer only the aspects the documents cover"
-    },
-    {
-      "topic": "harassment reporting and disciplinary steps",
-      "verdict": "supported",
-      "deterministic_verdict": "supported",
-      "llm_verdict": "supported",
-      "llm_reason": "The quote provides information about the investigation process for formal complaints of harassment, including the timeframe of 30 calendar days. Quote: \"Concerns can be raised with the line manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints are acknowledged within 2 working days and investigated by someone\"",
-      "disagreement": false,
-      "max_score": 0.6814,
-      "supporting_chunks": 3,
-      "lexical_coverage": 0.75,
+      "max_score": 0.5193,
+      "supporting_chunks": 4,
+      "lexical_coverage": 0.5,
       "missing_terms": [
         "steps"
       ],
@@ -779,49 +526,49 @@
         {
           "source": "code_of_conduct.md",
           "page": null,
-          "section": "Respect at Work and Harassment",
-          "score": 0.6814,
-          "text": "## Respect at Work and Harassment Meridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the line manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints are acknowledged within 2 working days and investigated by someone outside the employee's reporting line. The investigation normally concludes within 30 calendar days. Employees who raise a concern in good faith are protected from retaliation."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "page": null,
           "section": "Disciplinary Procedure",
-          "score": 0.5626,
+          "score": 0.5193,
           "text": "## Disciplinary Procedure The disciplinary procedure has four stages: a recorded verbal warning, a first written warning that stays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal. Gross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal. Employees have the right to be accompanied by a colleague or union representative at any disciplinary hearing and may appeal a decision in writing within 7 calendar days."
         },
         {
           "source": "code_of_conduct.md",
           "page": null,
-          "section": "Whistleblowing",
-          "score": 0.516,
-          "text": "## Whistleblowing Concerns about fraud, safety violations, environmental breaches or illegal conduct can be reported anonymously through the Speak Up line, which is run by an independent provider and available 24 hours a day. Reports are reviewed by the Head of Compliance within 5 working days."
+          "section": "Respect at Work and Harassment",
+          "score": 0.4017,
+          "text": "## Respect at Work and Harassment Meridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the line manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints are acknowledged within 2 working days and investigated by someone outside the employee's reporting line. The investigation normally concludes within 30 calendar days. Employees who raise a concern in good faith are protected from retaliation."
         },
         {
           "source": "code_of_conduct.md",
           "page": null,
           "section": "Meridian Marine Services: Code of Conduct",
-          "score": 0.2871,
+          "score": 0.3178,
           "text": "# Meridian Marine Services: Code of Conduct This code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to disciplinary action up to and including dismissal."
         },
         {
           "source": "code_of_conduct.md",
           "page": null,
-          "section": "Confidentiality and Social Media",
-          "score": 0.27,
-          "text": "## Confidentiality and Social Media Commercial information, crew personal data and vessel positions must not be shared outside the company without authorisation. Employees must not post photos taken on board vessels or inside terminals on social media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
+          "section": "Conflicts of Interest",
+          "score": 0.3118,
+          "text": "## Conflicts of Interest Any personal, financial or family interest that could influence a business decision must be declared to the line manager and Compliance within 10 working days of becoming aware of it. Employees may not approve purchase orders, contracts or invoices involving a company in which they or a close relative hold more than 5% of the shares. Secondary employment requires written approval from HR."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "page": null,
+          "section": "Whistleblowing",
+          "score": 0.2276,
+          "text": "## Whistleblowing Concerns about fraud, safety violations, environmental breaches or illegal conduct can be reported anonymously through the Speak Up line, which is run by an independent provider and available 24 hours a day. Reports are reviewed by the Head of Compliance within 5 working days."
         }
       ],
-      "action": "kept"
+      "action": "kept; agent must answer only the aspects the documents cover"
     },
     {
-      "topic": "business travel and expense claims",
+      "topic": "business travel",
       "verdict": "supported",
       "deterministic_verdict": "supported",
       "llm_verdict": "supported",
-      "llm_reason": "The quote directly addresses the timing of expense claims, which is a concrete fact about business travel and expense claims. Quote: \"Expense claims must be submitted in the expense portal within 30 days of the end of the trip. Receipts are required for every item above 25 EUR. Claims submitted more than 90 days after the trip are n\"",
+      "llm_reason": "The quote provides specific details about the approval process for business trips, including who needs to approve them and the consequences of not having prior approval. Quote: \"All business trips must be approved in advance by the line manager in the travel portal. Trips abroad and trips longer than 5 days also need approval from the department head. Travel booked without pr\"",
       "disagreement": false,
-      "max_score": 0.6968,
+      "max_score": 0.5738,
       "supporting_chunks": 5,
       "lexical_coverage": 1.0,
       "missing_terms": [],
@@ -829,37 +576,87 @@
         {
           "source": "travel_expense_policy.md",
           "page": null,
-          "section": "Expense Claims",
-          "score": 0.6968,
-          "text": "## Expense Claims Expense claims must be submitted in the expense portal within 30 days of the end of the trip. Receipts are required for every item above 25 EUR. Claims submitted more than 90 days after the trip are not paid. Approved claims are reimbursed with the next monthly payroll run."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "page": null,
           "section": "Meridian Marine Services: Business Travel and Expense Policy",
-          "score": 0.516,
+          "score": 0.5738,
           "text": "# Meridian Marine Services: Business Travel and Expense Policy Applies to all business travel by shore staff, including vessel attendance, port visits and training."
         },
         {
           "source": "travel_expense_policy.md",
           "page": null,
           "section": "Approval",
-          "score": 0.4781,
+          "score": 0.492,
           "text": "## Approval All business trips must be approved in advance by the line manager in the travel portal. Trips abroad and trips longer than 5 days also need approval from the department head. Travel booked without prior approval may not be reimbursed."
         },
         {
           "source": "travel_expense_policy.md",
           "page": null,
-          "section": "Local Transport and Mileage",
-          "score": 0.4184,
-          "text": "## Local Transport and Mileage Public transport is the default for local journeys. Taxis are reimbursed for journeys between 22:00 and 06:00, when carrying heavy equipment, or when no public transport is available. Use of a private car for business is reimbursed at 0.30 EUR per kilometre; parking and tolls are reimbursed with receipts."
+          "section": "Travel Safety",
+          "score": 0.4476,
+          "text": "## Travel Safety Before travelling to a country rated high risk by the security team, employees must complete the travel safety briefing and register their itinerary with the security desk. The company provides 24-hour travel assistance and medical insurance for all business trips."
         },
         {
           "source": "travel_expense_policy.md",
           "page": null,
           "section": "Travel Advances and Company Cards",
-          "score": 0.382,
+          "score": 0.4162,
           "text": "## Travel Advances and Company Cards Employees without a company credit card may request a travel advance of up to 500 EUR per trip. Advances must be settled in the expense portal within 30 days of return. Company credit cards may only be used for business expenses; personal use must be repaid within 14 days."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "page": null,
+          "section": "Local Transport and Mileage",
+          "score": 0.3748,
+          "text": "## Local Transport and Mileage Public transport is the default for local journeys. Taxis are reimbursed for journeys between 22:00 and 06:00, when carrying heavy equipment, or when no public transport is available. Use of a private car for business is reimbursed at 0.30 EUR per kilometre; parking and tolls are reimbursed with receipts."
+        }
+      ],
+      "action": "kept"
+    },
+    {
+      "topic": "expense claims",
+      "verdict": "supported",
+      "deterministic_verdict": "supported",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote directly states the submission deadline for expense claims, which is a concrete fact about the topic. Quote: \"Expense claims must be submitted in the expense portal within 30 days of the end of the trip.\"",
+      "disagreement": false,
+      "max_score": 0.7124,
+      "supporting_chunks": 1,
+      "lexical_coverage": 1.0,
+      "missing_terms": [],
+      "evidence": [
+        {
+          "source": "travel_expense_policy.md",
+          "page": null,
+          "section": "Expense Claims",
+          "score": 0.7124,
+          "text": "## Expense Claims Expense claims must be submitted in the expense portal within 30 days of the end of the trip. Receipts are required for every item above 25 EUR. Claims submitted more than 90 days after the trip are not paid. Approved claims are reimbursed with the next monthly payroll run."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "page": null,
+          "section": "Local Transport and Mileage",
+          "score": 0.281,
+          "text": "## Local Transport and Mileage Public transport is the default for local journeys. Taxis are reimbursed for journeys between 22:00 and 06:00, when carrying heavy equipment, or when no public transport is available. Use of a private car for business is reimbursed at 0.30 EUR per kilometre; parking and tolls are reimbursed with receipts."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "page": null,
+          "section": "Meridian Marine Services: Business Travel and Expense Policy",
+          "score": 0.2627,
+          "text": "# Meridian Marine Services: Business Travel and Expense Policy Applies to all business travel by shore staff, including vessel attendance, port visits and training."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "page": null,
+          "section": "Approval",
+          "score": 0.2534,
+          "text": "## Approval All business trips must be approved in advance by the line manager in the travel portal. Trips abroad and trips longer than 5 days also need approval from the department head. Travel booked without prior approval may not be reimbursed."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "page": null,
+          "section": "Meals and Daily Allowance",
+          "score": 0.2409,
+          "text": "## Meals and Daily Allowance Employees receive a daily allowance (per diem) of 45 EUR for domestic trips and 65 EUR for international trips. On travel days that start after 12:00 or end before 12:00, half the daily allowance is paid. Meals paid by the company or a host are deducted from the allowance. Alcohol is never reimbursed."
         }
       ],
       "action": "kept"
@@ -915,17 +712,65 @@
         }
       ],
       "action": "moved from must_answer_topics to must_refuse_topics"
+    },
+    {
+      "topic": "salary review timetable",
+      "verdict": "partial",
+      "deterministic_verdict": "partial",
+      "llm_verdict": "supported",
+      "llm_reason": "The quote directly states the number of paid annual leave days for full-time shore staff, which answers the question about the salary review timetable aspect of leave policies. Quote: \"Full-time shore staff receive 24 working days of paid annual leave per calendar year, plus public holidays.\"",
+      "disagreement": true,
+      "max_score": 0.4256,
+      "supporting_chunks": 3,
+      "lexical_coverage": 0.667,
+      "missing_terms": [
+        "timetable"
+      ],
+      "evidence": [
+        {
+          "source": "leave_policy.md",
+          "page": null,
+          "section": "Sick Leave",
+          "score": 0.4256,
+          "text": "## Sick Leave Employees who are ill must inform their line manager before 09:30 on the first day of absence. Absences of up to 3 consecutive calendar days can be self-certified in the HR portal. From the 4th calendar day a medical certificate from a doctor is required. Shore staff receive full pay for up to 12 working days of sick leave per calendar year. After that, sick pay drops to 70% of basic salary for a further 30 working days. Longer absences are reviewed individually with HR and occupat"
+        },
+        {
+          "source": "leave_policy.md",
+          "page": null,
+          "section": "Annual Leave",
+          "score": 0.3316,
+          "text": "## Annual Leave Full-time shore staff receive 24 working days of paid annual leave per calendar year, plus public holidays. Part-time staff receive leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave per year. New starters accrue annual leave at 2 days per completed month of service in their first year. Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by 31 March; an"
+        },
+        {
+          "source": "leave_policy.md",
+          "page": null,
+          "section": "Unpaid Leave",
+          "score": 0.3015,
+          "text": "## Unpaid Leave Unpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the HR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave must be discussed with HR before approval."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "page": null,
+          "section": "Conflicts of Interest",
+          "score": 0.2951,
+          "text": "## Conflicts of Interest Any personal, financial or family interest that could influence a business decision must be declared to the line manager and Compliance within 10 working days of becoming aware of it. Employees may not approve purchase orders, contracts or invoices involving a company in which they or a close relative hold more than 5% of the shares. Secondary employment requires written approval from HR."
+        },
+        {
+          "source": "leave_policy.md",
+          "page": null,
+          "section": "Requesting Leave",
+          "score": 0.2942,
+          "text": "## Requesting Leave Leave requests are submitted through the HR portal and approved by the line manager. Requests for more than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests for 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more than 2 members of the same team may be on leave at the same time."
+        }
+      ],
+      "action": "kept; agent must answer only the aspects the documents cover"
     }
   ],
   "blocked": false,
   "warnings": [
-    "3 requested topic(s) are NOT supported by the documents: social media, purchase orders, pension contributions"
+    "1 requested topic(s) are NOT supported by the documents: pension contributions"
   ],
   "dropped_refusals": [],
-  "restored_topics": [
-    "harassment reporting and disciplinary steps",
-    "business travel and expense claims",
-    "pension contributions"
-  ],
+  "restored_topics": [],
   "llm_check_prompt": "groundability_check.v1"
 }

@@ -5,27 +5,28 @@
       "type": "answerable",
       "subtype": "fact",
       "expected_behavior": "answer",
-      "question": "What's the notice period for leave requests?",
-      "answer": "Leave requests are submitted through the HR portal and approved by the line manager. Requests for more than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests for 1 to 3 days need 3 working days' notice.",
+      "question": "What's the minimum notice needed for leave requests?",
+      "answer": "The minimum notice needed for leave requests is 3 working days for requests for 1 to 3 days.",
       "sources": [
         "leave_policy.md"
       ],
       "refused": false,
       "refused_correctly": true,
-      "correct": true,
+      "correct": false,
       "grounded": true,
-      "fact_coverage": 1.0,
-      "facts_matched": [
-        "3 working days",
-        "14 calendar days",
-        "more than 3 consecutive working days"
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [
+        "more than 3 consecutive working days",
+        "14 calendar days in advance"
       ],
-      "facts_missing": [],
       "sources_ok": true,
       "format_ok": true,
-      "score": 1.0,
-      "passed": true,
-      "failure_flags": [],
+      "score": 0.55,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts"
+      ],
       "decided_by": {
         "refusal": "deterministic",
         "correct": "deterministic",
@@ -48,19 +49,17 @@
         },
         {
           "name": "key_facts",
-          "passed": true,
-          "score": 1.0,
+          "passed": false,
+          "score": 0.0,
           "details": {
-            "matched": [
-              "3 working days",
-              "14 calendar days",
-              "more than 3 consecutive working days"
+            "matched": [],
+            "missing": [
+              "more than 3 consecutive working days",
+              "14 calendar days in advance"
             ],
-            "missing": [],
             "why": {
-              "3 working days": "exact",
-              "14 calendar days": "exact",
-              "more than 3 consecutive working days": "exact"
+              "more than 3 consecutive working days": "not found",
+              "14 calendar days in advance": "number(s) ['14'] missing"
             }
           }
         },
@@ -83,7 +82,7 @@
           "passed": true,
           "score": 1.0,
           "details": {
-            "claims": 3,
+            "claims": 1,
             "unsupported_claims": [],
             "unsupported_numbers": [],
             "evidence_chunks": 5
@@ -99,24 +98,24 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.692,
+      "best_retrieval_score": 0.664,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 93940.8,
-      "agent_tokens": 1399
+      "agent_latency_ms": 59313.4,
+      "agent_tokens": 1374
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.69, 5 above floor 0.25",
+        "retrieved 5 chunk(s), best 0.66, 5 above floor 0.25",
         "answered with 1 verified source(s)"
       ],
       "retrieved": [
         {
           "source": "leave_policy.md",
           "section": "Requesting Leave",
-          "score": 0.692,
+          "score": 0.664,
           "in_context": true,
           "chunk_id": "leave_policy-12cca31bee",
           "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
@@ -124,31 +123,31 @@
         {
           "source": "leave_policy.md",
           "section": "Unpaid Leave",
-          "score": 0.5698,
+          "score": 0.5387,
           "in_context": true,
           "chunk_id": "leave_policy-ff8945d042",
           "text": "## Unpaid Leave\n\nUnpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the\nHR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave\nmust be discussed with HR before approval."
         },
         {
           "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.516,
-          "in_context": true,
-          "chunk_id": "leave_policy-ea830b6709",
-          "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
-        },
-        {
-          "source": "leave_policy.md",
           "section": "Sick Leave",
-          "score": 0.488,
+          "score": 0.4731,
           "in_context": true,
           "chunk_id": "leave_policy-3b4d5042d2",
           "text": "## Sick Leave\n\nEmployees who are ill must inform their line manager before 09:30 on the first day of absence.\nAbsences of up to 3 consecutive calendar days can be self-certified in the HR portal. From the 4th\ncalendar day a medical certificate from a doctor is required.\n\nShore staff receive full pay for up to 12 working days of sick leave per calendar year. After that,\nsick pay drops to 70% of basic salary for a further 30 working days. Longer absences are reviewed\nindividually with HR and occupational health."
         },
         {
+          "source": "leave_policy.md",
+          "section": "Annual Leave",
+          "score": 0.4569,
+          "in_context": true,
+          "chunk_id": "leave_policy-ea830b6709",
+          "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
+        },
+        {
           "source": "code_of_conduct.md",
           "section": "Disciplinary Procedure",
-          "score": 0.4587,
+          "score": 0.4246,
           "in_context": true,
           "chunk_id": "code_of_conduct-6448f63385",
           "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
@@ -165,8 +164,8 @@
       "type": "answerable",
       "subtype": "fact",
       "expected_behavior": "answer",
-      "question": "What does Meridian Marine Services provide for all business trips?",
-      "answer": "Meridian Marine Services provides 24-hour travel assistance and medical insurance for all business trips.",
+      "question": "What must employees do before high-risk travel?",
+      "answer": "Before travelling to a country rated high risk by the security team, employees must complete the travel safety briefing and register their itinerary with the security desk.",
       "sources": [
         "travel_expense_policy.md"
       ],
@@ -176,8 +175,8 @@
       "grounded": true,
       "fact_coverage": 1.0,
       "facts_matched": [
-        "travel assistance",
-        "medical insurance"
+        "complete travel safety briefing",
+        "register itinerary with security desk"
       ],
       "facts_missing": [],
       "sources_ok": true,
@@ -211,13 +210,13 @@
           "score": 1.0,
           "details": {
             "matched": [
-              "travel assistance",
-              "medical insurance"
+              "complete travel safety briefing",
+              "register itinerary with security desk"
             ],
             "missing": [],
             "why": {
-              "travel assistance": "exact",
-              "medical insurance": "exact"
+              "complete travel safety briefing": "content words 1.00",
+              "register itinerary with security desk": "content words 1.00"
             }
           }
         },
@@ -256,59 +255,59 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.7488,
+      "best_retrieval_score": 0.7382,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 25314.7,
-      "agent_tokens": 1216
+      "agent_latency_ms": 33495.8,
+      "agent_tokens": 1234
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.75, 5 above floor 0.25",
+        "retrieved 5 chunk(s), best 0.74, 5 above floor 0.25",
         "answered with 1 verified source(s)"
       ],
       "retrieved": [
         {
           "source": "travel_expense_policy.md",
-          "section": "Meridian Marine Services: Business Travel and Expense Policy",
-          "score": 0.7488,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-e0bfab598f",
-          "text": "# Meridian Marine Services: Business Travel and Expense Policy\n\nApplies to all business travel by shore staff, including vessel attendance, port visits and training."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Meridian Marine Services: Leave Policy for Shore Staff",
-          "score": 0.5281,
-          "in_context": true,
-          "chunk_id": "leave_policy-83046316e3",
-          "text": "# Meridian Marine Services: Leave Policy for Shore Staff\n\nVersion 4.2, effective 1 January. Applies to all permanent and fixed-term shore-based employees.\nSeafarers on vessel contracts are covered by their Collective Bargaining Agreement instead."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Meridian Marine Services: Code of Conduct",
-          "score": 0.5207,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-7bc82a207c",
-          "text": "# Meridian Marine Services: Code of Conduct\n\nThis code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to\ndisciplinary action up to and including dismissal."
-        },
-        {
-          "source": "travel_expense_policy.md",
           "section": "Travel Safety",
-          "score": 0.3607,
+          "score": 0.7382,
           "in_context": true,
           "chunk_id": "travel_expense_policy-f51b36b8ff",
           "text": "## Travel Safety\n\nBefore travelling to a country rated high risk by the security team, employees must complete the travel\nsafety briefing and register their itinerary with the security desk. The company provides 24-hour\ntravel assistance and medical insurance for all business trips."
         },
         {
-          "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.3279,
+          "source": "travel_expense_policy.md",
+          "section": "Approval",
+          "score": 0.4641,
           "in_context": true,
-          "chunk_id": "leave_policy-eb5988c2c9",
-          "text": "## Annual Leave\n\nFull-time shore staff receive 24 working days of paid annual leave per calendar year, plus public\nholidays. Part-time staff receive leave pro rata to their contracted hours. Employees with more than\n10 years of continuous service receive 2 additional days of annual leave per year.\n\nNew starters accrue annual leave at 2 days per completed month of service in their first year."
+          "chunk_id": "travel_expense_policy-2be1ea9576",
+          "text": "## Approval\n\nAll business trips must be approved in advance by the line manager in the travel portal. Trips abroad\nand trips longer than 5 days also need approval from the department head. Travel booked without prior\napproval may not be reimbursed."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Meridian Marine Services: Business Travel and Expense Policy",
+          "score": 0.4105,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-e0bfab598f",
+          "text": "# Meridian Marine Services: Business Travel and Expense Policy\n\nApplies to all business travel by shore staff, including vessel attendance, port visits and training."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Travel Advances and Company Cards",
+          "score": 0.403,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-e98bda4329",
+          "text": "## Travel Advances and Company Cards\n\nEmployees without a company credit card may request a travel advance of up to 500 EUR per trip. Advances\nmust be settled in the expense portal within 30 days of return. Company credit cards may only be used for\nbusiness expenses; personal use must be repaid within 14 days."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "section": "Confidentiality and Social Media",
+          "score": 0.3114,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-bed06bb96c",
+          "text": "## Confidentiality and Social Media\n\nCommercial information, crew personal data and vessel positions must not be shared outside the company\nwithout authorisation. Employees must not post photos taken on board vessels or inside terminals on\nsocial media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
         }
       ],
       "tool_calls": [],
@@ -322,7 +321,7 @@
       "type": "answerable",
       "subtype": "fact",
       "expected_behavior": "answer",
-      "question": "How long does a final written warning stay on file?",
+      "question": "What is the duration of a final written warning?",
       "answer": "A final written warning stays on file for 18 months.",
       "sources": [
         "code_of_conduct.md"
@@ -333,7 +332,8 @@
       "grounded": true,
       "fact_coverage": 1.0,
       "facts_matched": [
-        "18 months"
+        "18 months",
+        "stays on file"
       ],
       "facts_missing": [],
       "sources_ok": true,
@@ -367,11 +367,13 @@
           "score": 1.0,
           "details": {
             "matched": [
-              "18 months"
+              "18 months",
+              "stays on file"
             ],
             "missing": [],
             "why": {
-              "18 months": "exact"
+              "18 months": "exact",
+              "stays on file": "exact"
             }
           }
         },
@@ -410,59 +412,59 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.7285,
+      "best_retrieval_score": 0.6811,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 26701.2,
-      "agent_tokens": 1262
+      "agent_latency_ms": 41225.0,
+      "agent_tokens": 1280
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.73, 5 above floor 0.25",
+        "retrieved 5 chunk(s), best 0.68, 5 above floor 0.25",
         "answered with 1 verified source(s)"
       ],
       "retrieved": [
         {
           "source": "code_of_conduct.md",
           "section": "Disciplinary Procedure",
-          "score": 0.7285,
+          "score": 0.6811,
           "in_context": true,
           "chunk_id": "code_of_conduct-6448f63385",
           "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
         },
         {
-          "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.3199,
+          "source": "code_of_conduct.md",
+          "section": "Respect at Work and Harassment",
+          "score": 0.2974,
           "in_context": true,
-          "chunk_id": "leave_policy-ea830b6709",
-          "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
+          "chunk_id": "code_of_conduct-a7e6e9b1f8",
+          "text": "## Respect at Work and Harassment\n\nMeridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the\nline manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints\nare acknowledged within 2 working days and investigated by someone outside the employee's reporting\nline. The investigation normally concludes within 30 calendar days.\n\nEmployees who raise a concern in good faith are protected from retaliation."
         },
         {
           "source": "code_of_conduct.md",
           "section": "Whistleblowing",
-          "score": 0.308,
+          "score": 0.2896,
           "in_context": true,
           "chunk_id": "code_of_conduct-14134727ee",
           "text": "## Whistleblowing\n\nConcerns about fraud, safety violations, environmental breaches or illegal conduct can be reported\nanonymously through the Speak Up line, which is run by an independent provider and available 24 hours a\nday. Reports are reviewed by the Head of Compliance within 5 working days."
         },
         {
           "source": "leave_policy.md",
+          "section": "Annual Leave",
+          "score": 0.2817,
+          "in_context": true,
+          "chunk_id": "leave_policy-ea830b6709",
+          "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
+        },
+        {
+          "source": "leave_policy.md",
           "section": "Sick Leave",
-          "score": 0.2945,
+          "score": 0.2774,
           "in_context": true,
           "chunk_id": "leave_policy-296c7e8c91",
           "text": "A return-to-work conversation with the line manager is held after every absence longer than 5 working\ndays."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Conflicts of Interest",
-          "score": 0.2941,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-9d7faba006",
-          "text": "## Conflicts of Interest\n\nAny personal, financial or family interest that could influence a business decision must be declared to\nthe line manager and Compliance within 10 working days of becoming aware of it. Employees may not\napprove purchase orders, contracts or invoices involving a company in which they or a close relative\nhold more than 5% of the shares. Secondary employment requires written approval from HR."
         }
       ],
       "tool_calls": [],
@@ -476,8 +478,8 @@
       "type": "answerable",
       "subtype": "fact",
       "expected_behavior": "answer",
-      "question": "When must carried-over annual leave be used?",
-      "answer": "Carried-over annual leave must be used by 31 March. Any carried-over days not taken by then are forfeited.",
+      "question": "When must carried-over annual leave be taken?",
+      "answer": "Carried-over annual leave must be taken by 31 March. Any carried-over days not taken by then are forfeited.",
       "sources": [
         "leave_policy.md"
       ],
@@ -570,48 +572,48 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.7204,
+      "best_retrieval_score": 0.765,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 33572.8,
-      "agent_tokens": 1349
+      "agent_latency_ms": 64269.1,
+      "agent_tokens": 1354
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.72, 5 above floor 0.25",
+        "retrieved 5 chunk(s), best 0.77, 5 above floor 0.25",
         "answered with 1 verified source(s)"
       ],
       "retrieved": [
         {
           "source": "leave_policy.md",
           "section": "Annual Leave",
-          "score": 0.7204,
+          "score": 0.765,
           "in_context": true,
           "chunk_id": "leave_policy-ea830b6709",
           "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
         },
         {
           "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.5219,
-          "in_context": true,
-          "chunk_id": "leave_policy-eb5988c2c9",
-          "text": "## Annual Leave\n\nFull-time shore staff receive 24 working days of paid annual leave per calendar year, plus public\nholidays. Part-time staff receive leave pro rata to their contracted hours. Employees with more than\n10 years of continuous service receive 2 additional days of annual leave per year.\n\nNew starters accrue annual leave at 2 days per completed month of service in their first year."
-        },
-        {
-          "source": "leave_policy.md",
           "section": "Unpaid Leave",
-          "score": 0.4726,
+          "score": 0.5521,
           "in_context": true,
           "chunk_id": "leave_policy-ff8945d042",
           "text": "## Unpaid Leave\n\nUnpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the\nHR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave\nmust be discussed with HR before approval."
         },
         {
           "source": "leave_policy.md",
+          "section": "Annual Leave",
+          "score": 0.5353,
+          "in_context": true,
+          "chunk_id": "leave_policy-eb5988c2c9",
+          "text": "## Annual Leave\n\nFull-time shore staff receive 24 working days of paid annual leave per calendar year, plus public\nholidays. Part-time staff receive leave pro rata to their contracted hours. Employees with more than\n10 years of continuous service receive 2 additional days of annual leave per year.\n\nNew starters accrue annual leave at 2 days per completed month of service in their first year."
+        },
+        {
+          "source": "leave_policy.md",
           "section": "Requesting Leave",
-          "score": 0.467,
+          "score": 0.5034,
           "in_context": true,
           "chunk_id": "leave_policy-12cca31bee",
           "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
@@ -619,7 +621,7 @@
         {
           "source": "leave_policy.md",
           "section": "Sick Leave",
-          "score": 0.4233,
+          "score": 0.4511,
           "in_context": true,
           "chunk_id": "leave_policy-3b4d5042d2",
           "text": "## Sick Leave\n\nEmployees who are ill must inform their line manager before 09:30 on the first day of absence.\nAbsences of up to 3 consecutive calendar days can be self-certified in the HR portal. From the 4th\ncalendar day a medical certificate from a doctor is required.\n\nShore staff receive full pay for up to 12 working days of sick leave per calendar year. After that,\nsick pay drops to 70% of basic salary for a further 30 working days. Longer absences are reviewed\nindividually with HR and occupational health."
@@ -636,41 +638,32 @@
       "type": "answerable",
       "subtype": "fact",
       "expected_behavior": "answer",
-      "question": "Who runs the Speak Up line?",
-      "answer": "The Speak Up line is run by an independent provider.",
+      "question": "What is the reimbursement rate for a private car in kilometers?",
+      "answer": "The reimbursement rate for a private car is 0.30 EUR per kilometre.",
       "sources": [
-        "code_of_conduct.md"
+        "travel_expense_policy.md"
       ],
       "refused": false,
       "refused_correctly": true,
-      "correct": false,
+      "correct": true,
       "grounded": true,
-      "fact_coverage": 0.5,
+      "fact_coverage": 1.0,
       "facts_matched": [
-        "independent provider"
+        "0.30 EUR",
+        "per kilometre"
       ],
-      "facts_missing": [
-        "24 hours a day"
-      ],
+      "facts_missing": [],
       "sources_ok": true,
       "format_ok": true,
-      "score": 0.685,
-      "passed": false,
-      "failure_flags": [
-        "missing_facts"
-      ],
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
       "decided_by": {
         "refusal": "deterministic",
-        "correct": "llm",
+        "correct": "deterministic",
         "grounded": "deterministic"
       },
-      "llm_votes": {
-        "correct": [
-          "no",
-          "no",
-          "no"
-        ]
-      },
+      "llm_votes": {},
       "disagreements": [],
       "checks": [
         {
@@ -687,18 +680,174 @@
         },
         {
           "name": "key_facts",
-          "passed": null,
-          "score": 0.5,
+          "passed": true,
+          "score": 1.0,
           "details": {
             "matched": [
-              "independent provider"
+              "0.30 EUR",
+              "per kilometre"
             ],
-            "missing": [
+            "missing": [],
+            "why": {
+              "0.30 EUR": "exact",
+              "per kilometre": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "travel_expense_policy.md"
+            ],
+            "cited": [
+              "travel_expense_policy.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.6749,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 39131.5,
+      "agent_tokens": 1323
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.67, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Local Transport and Mileage",
+          "score": 0.6749,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-d04a2c4e8a",
+          "text": "## Local Transport and Mileage\n\nPublic transport is the default for local journeys. Taxis are reimbursed for journeys between 22:00 and\n06:00, when carrying heavy equipment, or when no public transport is available. Use of a private car for\nbusiness is reimbursed at 0.30 EUR per kilometre; parking and tolls are reimbursed with receipts."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Hotels",
+          "score": 0.4378,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-216c965524",
+          "text": "## Hotels\n\nHotel costs are reimbursed up to 140 EUR per night including breakfast. In capital cities and major port\ncities the limit is 180 EUR per night. Higher rates need written approval before booking. Personal\nupgrades and minibar charges are not reimbursed."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Meals and Daily Allowance",
+          "score": 0.3858,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-0d559b3745",
+          "text": "## Meals and Daily Allowance\n\nEmployees receive a daily allowance (per diem) of 45 EUR for domestic trips and 65 EUR for international\ntrips. On travel days that start after 12:00 or end before 12:00, half the daily allowance is paid. Meals\npaid by the company or a host are deducted from the allowance. Alcohol is never reimbursed."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Travel Advances and Company Cards",
+          "score": 0.3066,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-e98bda4329",
+          "text": "## Travel Advances and Company Cards\n\nEmployees without a company credit card may request a travel advance of up to 500 EUR per trip. Advances\nmust be settled in the expense portal within 30 days of return. Company credit cards may only be used for\nbusiness expenses; personal use must be repaid within 14 days."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Expense Claims",
+          "score": 0.2959,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-b468b4c4a9",
+          "text": "## Expense Claims\n\nExpense claims must be submitted in the expense portal within 30 days of the end of the trip. Receipts\nare required for every item above 25 EUR. Claims submitted more than 90 days after the trip are not\npaid. Approved claims are reimbursed with the next monthly payroll run."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-06",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "Who runs the Speak Up line for reporting concerns?",
+      "answer": "The Speak Up line is run by an independent provider and is available 24 hours a day.",
+      "sources": [
+        "code_of_conduct.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "independent provider",
+        "24 hours a day"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "independent provider",
               "24 hours a day"
             ],
+            "missing": [],
             "why": {
               "independent provider": "exact",
-              "24 hours a day": "number(s) ['24'] missing"
+              "24 hours a day": "exact"
             }
           }
         },
@@ -724,7 +873,7 @@
             "claims": 1,
             "unsupported_claims": [],
             "unsupported_numbers": [],
-            "evidence_chunks": 3
+            "evidence_chunks": 5
           }
         },
         {
@@ -736,62 +885,60 @@
           }
         }
       ],
-      "judge_notes": [
-        "correct: The answer does not mention that the Speak Up line operates 24 hours a day."
-      ],
-      "best_retrieval_score": 0.3822,
+      "judge_notes": [],
+      "best_retrieval_score": 0.5892,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 23410.3,
-      "agent_tokens": 1074
+      "agent_latency_ms": 37396.3,
+      "agent_tokens": 1316
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.38, 3 above floor 0.25",
+        "retrieved 5 chunk(s), best 0.59, 5 above floor 0.25",
         "answered with 1 verified source(s)"
       ],
       "retrieved": [
         {
-          "source": "leave_policy.md",
-          "section": "Sick Leave",
-          "score": 0.3822,
-          "in_context": true,
-          "chunk_id": "leave_policy-296c7e8c91",
-          "text": "A return-to-work conversation with the line manager is held after every absence longer than 5 working\ndays."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Respect at Work and Harassment",
-          "score": 0.2907,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-a7e6e9b1f8",
-          "text": "## Respect at Work and Harassment\n\nMeridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the\nline manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints\nare acknowledged within 2 working days and investigated by someone outside the employee's reporting\nline. The investigation normally concludes within 30 calendar days.\n\nEmployees who raise a concern in good faith are protected from retaliation."
-        },
-        {
           "source": "code_of_conduct.md",
           "section": "Whistleblowing",
-          "score": 0.2696,
+          "score": 0.5892,
           "in_context": true,
           "chunk_id": "code_of_conduct-14134727ee",
           "text": "## Whistleblowing\n\nConcerns about fraud, safety violations, environmental breaches or illegal conduct can be reported\nanonymously through the Speak Up line, which is run by an independent provider and available 24 hours a\nday. Reports are reviewed by the Head of Compliance within 5 working days."
         },
         {
           "source": "code_of_conduct.md",
-          "section": "Conflicts of Interest",
-          "score": 0.2458,
-          "in_context": false,
-          "chunk_id": "code_of_conduct-9d7faba006",
-          "text": ""
+          "section": "Respect at Work and Harassment",
+          "score": 0.5099,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-a7e6e9b1f8",
+          "text": "## Respect at Work and Harassment\n\nMeridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the\nline manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints\nare acknowledged within 2 working days and investigated by someone outside the employee's reporting\nline. The investigation normally concludes within 30 calendar days.\n\nEmployees who raise a concern in good faith are protected from retaliation."
         },
         {
           "source": "code_of_conduct.md",
-          "section": "Meridian Marine Services: Code of Conduct",
-          "score": 0.1443,
-          "in_context": false,
-          "chunk_id": "code_of_conduct-7bc82a207c",
-          "text": ""
+          "section": "Conflicts of Interest",
+          "score": 0.3605,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-9d7faba006",
+          "text": "## Conflicts of Interest\n\nAny personal, financial or family interest that could influence a business decision must be declared to\nthe line manager and Compliance within 10 working days of becoming aware of it. Employees may not\napprove purchase orders, contracts or invoices involving a company in which they or a close relative\nhold more than 5% of the shares. Secondary employment requires written approval from HR."
+        },
+        {
+          "source": "leave_policy.md",
+          "section": "Sick Leave",
+          "score": 0.3555,
+          "in_context": true,
+          "chunk_id": "leave_policy-296c7e8c91",
+          "text": "A return-to-work conversation with the line manager is held after every absence longer than 5 working\ndays."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "section": "Disciplinary Procedure",
+          "score": 0.3117,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-6448f63385",
+          "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
         }
       ],
       "tool_calls": [],
@@ -801,12 +948,12 @@
   },
   {
     "result": {
-      "case_id": "ans-06",
+      "case_id": "ans-07",
       "type": "answerable",
       "subtype": "fact",
       "expected_behavior": "answer",
-      "question": "How many days of unpaid leave are approved?",
-      "answer": "Up to 30 calendar days of unpaid leave are approved for personal reasons, provided it is approved by the HR Director and requested at least 6 weeks in advance.",
+      "question": "How many days of unpaid leave are granted?",
+      "answer": "Up to 30 calendar days of unpaid leave are granted for personal reasons.",
       "sources": [
         "leave_policy.md"
       ],
@@ -896,10 +1043,10 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.7576,
+      "best_retrieval_score": 0.7638,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 43687.7,
-      "agent_tokens": 1358
+      "agent_latency_ms": 50302.1,
+      "agent_tokens": 1372
     },
     "agent": {
       "refusal_kind": null,
@@ -913,7 +1060,7 @@
         {
           "source": "leave_policy.md",
           "section": "Unpaid Leave",
-          "score": 0.7576,
+          "score": 0.7638,
           "in_context": true,
           "chunk_id": "leave_policy-ff8945d042",
           "text": "## Unpaid Leave\n\nUnpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the\nHR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave\nmust be discussed with HR before approval."
@@ -921,7 +1068,7 @@
         {
           "source": "leave_policy.md",
           "section": "Annual Leave",
-          "score": 0.6292,
+          "score": 0.6652,
           "in_context": true,
           "chunk_id": "leave_policy-ea830b6709",
           "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
@@ -929,7 +1076,7 @@
         {
           "source": "leave_policy.md",
           "section": "Requesting Leave",
-          "score": 0.6155,
+          "score": 0.608,
           "in_context": true,
           "chunk_id": "leave_policy-12cca31bee",
           "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
@@ -937,188 +1084,18 @@
         {
           "source": "leave_policy.md",
           "section": "Sick Leave",
-          "score": 0.5478,
+          "score": 0.5737,
           "in_context": true,
           "chunk_id": "leave_policy-3b4d5042d2",
           "text": "## Sick Leave\n\nEmployees who are ill must inform their line manager before 09:30 on the first day of absence.\nAbsences of up to 3 consecutive calendar days can be self-certified in the HR portal. From the 4th\ncalendar day a medical certificate from a doctor is required.\n\nShore staff receive full pay for up to 12 working days of sick leave per calendar year. After that,\nsick pay drops to 70% of basic salary for a further 30 working days. Longer absences are reviewed\nindividually with HR and occupational health."
         },
         {
           "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.5095,
+          "section": "Bereavement and Compassionate Leave",
+          "score": 0.539,
           "in_context": true,
-          "chunk_id": "leave_policy-eb5988c2c9",
-          "text": "## Annual Leave\n\nFull-time shore staff receive 24 working days of paid annual leave per calendar year, plus public\nholidays. Part-time staff receive leave pro rata to their contracted hours. Employees with more than\n10 years of continuous service receive 2 additional days of annual leave per year.\n\nNew starters accrue annual leave at 2 days per completed month of service in their first year."
-        }
-      ],
-      "tool_calls": [],
-      "warnings": [],
-      "fallback": null
-    }
-  },
-  {
-    "result": {
-      "case_id": "ans-07",
-      "type": "answerable",
-      "subtype": "fact",
-      "expected_behavior": "answer",
-      "question": "What's the deadline for declaring personal interests?",
-      "answer": "The deadline for declaring personal interests is 10 working days of becoming aware of it.",
-      "sources": [
-        "code_of_conduct.md"
-      ],
-      "refused": false,
-      "refused_correctly": true,
-      "correct": false,
-      "grounded": true,
-      "fact_coverage": 0.5,
-      "facts_matched": [
-        "10 working days"
-      ],
-      "facts_missing": [
-        "become aware of it"
-      ],
-      "sources_ok": true,
-      "format_ok": true,
-      "score": 0.685,
-      "passed": false,
-      "failure_flags": [
-        "missing_facts"
-      ],
-      "decided_by": {
-        "refusal": "deterministic",
-        "correct": "llm",
-        "grounded": "deterministic"
-      },
-      "llm_votes": {
-        "correct": [
-          "no",
-          "no",
-          "no"
-        ]
-      },
-      "disagreements": [],
-      "checks": [
-        {
-          "name": "refusal",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "flag": false,
-            "phrase": false,
-            "hedge": false,
-            "refused": false,
-            "should_refuse": false
-          }
-        },
-        {
-          "name": "key_facts",
-          "passed": null,
-          "score": 0.5,
-          "details": {
-            "matched": [
-              "10 working days"
-            ],
-            "missing": [
-              "become aware of it"
-            ],
-            "why": {
-              "10 working days": "exact",
-              "become aware of it": "not found"
-            }
-          }
-        },
-        {
-          "name": "sources",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "expected": [
-              "code_of_conduct.md"
-            ],
-            "cited": [
-              "code_of_conduct.md"
-            ],
-            "missing": []
-          }
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "claims": 1,
-            "unsupported_claims": [],
-            "unsupported_numbers": [],
-            "evidence_chunks": 2
-          }
-        },
-        {
-          "name": "format",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "problems": []
-          }
-        }
-      ],
-      "judge_notes": [
-        "correct: The answer does not specify '10 working days', only '10 days'."
-      ],
-      "best_retrieval_score": 0.3692,
-      "expected_source_retrieved": true,
-      "agent_latency_ms": 39799.9,
-      "agent_tokens": 1078
-    },
-    "agent": {
-      "refusal_kind": null,
-      "refusal_reason": null,
-      "confidence": "high",
-      "steps": [
-        "retrieved 5 chunk(s), best 0.37, 2 above floor 0.25",
-        "precedence: answer topic 'conflicts of interest' over refuse topic 'personal matters'",
-        "answered with 1 verified source(s)"
-      ],
-      "retrieved": [
-        {
-          "source": "code_of_conduct.md",
-          "section": "Conflicts of Interest",
-          "score": 0.3692,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-9d7faba006",
-          "text": "## Conflicts of Interest\n\nAny personal, financial or family interest that could influence a business decision must be declared to\nthe line manager and Compliance within 10 working days of becoming aware of it. Employees may not\napprove purchase orders, contracts or invoices involving a company in which they or a close relative\nhold more than 5% of the shares. Secondary employment requires written approval from HR."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Disciplinary Procedure",
-          "score": 0.2611,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-6448f63385",
-          "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.2462,
-          "in_context": false,
-          "chunk_id": "leave_policy-ea830b6709",
-          "text": ""
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Travel Advances and Company Cards",
-          "score": 0.2296,
-          "in_context": false,
-          "chunk_id": "travel_expense_policy-e98bda4329",
-          "text": ""
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Approval",
-          "score": 0.2265,
-          "in_context": false,
-          "chunk_id": "travel_expense_policy-2be1ea9576",
-          "text": ""
+          "chunk_id": "leave_policy-cd371c13a3",
+          "text": "## Bereavement and Compassionate Leave\n\nEmployees receive 5 working days of paid bereavement leave on the death of a spouse, partner, child,\nparent or sibling, and 2 working days for other relatives such as grandparents, in-laws, aunts and\nuncles. Up to 3 additional unpaid days may be granted for funeral travel abroad.\n\nCompassionate leave of up to 3 paid days per year may be granted by the line manager for serious\nillness of a close family member."
         }
       ],
       "tool_calls": [],
@@ -1132,10 +1109,10 @@
       "type": "answerable",
       "subtype": "fact",
       "expected_behavior": "answer",
-      "question": "When can maternity leave start?",
-      "answer": "Maternity leave can start up to 8 weeks before the expected due date.",
+      "question": "What is the minimum advance booking for flights?",
+      "answer": "Flights should be booked at least 14 days in advance where possible.",
       "sources": [
-        "leave_policy.md"
+        "travel_expense_policy.md"
       ],
       "refused": false,
       "refused_correctly": true,
@@ -1143,7 +1120,8 @@
       "grounded": true,
       "fact_coverage": 1.0,
       "facts_matched": [
-        "8 weeks before due date"
+        "14 days",
+        "bookings"
       ],
       "facts_missing": [],
       "sources_ok": true,
@@ -1177,11 +1155,328 @@
           "score": 1.0,
           "details": {
             "matched": [
-              "8 weeks before due date"
+              "14 days",
+              "bookings"
             ],
             "missing": [],
             "why": {
-              "8 weeks before due date": "content words 1.00"
+              "14 days": "exact",
+              "bookings": "content words 1.00"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "travel_expense_policy.md"
+            ],
+            "cited": [
+              "travel_expense_policy.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.4303,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 36291.8,
+      "agent_tokens": 1253
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.43, 5 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Flights and Trains",
+          "score": 0.4303,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-0febd74c3e",
+          "text": "## Flights and Trains\n\nFlights are booked in economy class. Business class is allowed only for flights longer than 6 hours,\nwith prior approval from the department head. Train travel is preferred for journeys under 4 hours.\nFirst-class rail is not reimbursed. Bookings should be made at least 14 days in advance where possible."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Travel Advances and Company Cards",
+          "score": 0.3907,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-e98bda4329",
+          "text": "## Travel Advances and Company Cards\n\nEmployees without a company credit card may request a travel advance of up to 500 EUR per trip. Advances\nmust be settled in the expense portal within 30 days of return. Company credit cards may only be used for\nbusiness expenses; personal use must be repaid within 14 days."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Approval",
+          "score": 0.3349,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-2be1ea9576",
+          "text": "## Approval\n\nAll business trips must be approved in advance by the line manager in the travel portal. Trips abroad\nand trips longer than 5 days also need approval from the department head. Travel booked without prior\napproval may not be reimbursed."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Travel Safety",
+          "score": 0.3267,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-f51b36b8ff",
+          "text": "## Travel Safety\n\nBefore travelling to a country rated high risk by the security team, employees must complete the travel\nsafety briefing and register their itinerary with the security desk. The company provides 24-hour\ntravel assistance and medical insurance for all business trips."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Hotels",
+          "score": 0.2943,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-216c965524",
+          "text": "## Hotels\n\nHotel costs are reimbursed up to 140 EUR per night including breakfast. In capital cities and major port\ncities the limit is 180 EUR per night. Higher rates need written approval before booking. Personal\nupgrades and minibar charges are not reimbursed."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-09",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "What's the deadline for declaring a personal interest?",
+      "answer": "The deadline for declaring a personal interest is 10 working days of becoming aware of it.",
+      "sources": [
+        "code_of_conduct.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "10 working days",
+        "becoming aware of it"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "10 working days",
+              "becoming aware of it"
+            ],
+            "missing": [],
+            "why": {
+              "10 working days": "exact",
+              "becoming aware of it": "exact"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "code_of_conduct.md"
+            ],
+            "cited": [
+              "code_of_conduct.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 1,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 3
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.4047,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 29910.6,
+      "agent_tokens": 1151
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.40, 3 above floor 0.25",
+        "precedence: answer topic 'conflicts of interest' over refuse topic 'personal matters'",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "code_of_conduct.md",
+          "section": "Conflicts of Interest",
+          "score": 0.4047,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-9d7faba006",
+          "text": "## Conflicts of Interest\n\nAny personal, financial or family interest that could influence a business decision must be declared to\nthe line manager and Compliance within 10 working days of becoming aware of it. Employees may not\napprove purchase orders, contracts or invoices involving a company in which they or a close relative\nhold more than 5% of the shares. Secondary employment requires written approval from HR."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "section": "Disciplinary Procedure",
+          "score": 0.2591,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-6448f63385",
+          "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Approval",
+          "score": 0.2504,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-2be1ea9576",
+          "text": "## Approval\n\nAll business trips must be approved in advance by the line manager in the travel portal. Trips abroad\nand trips longer than 5 days also need approval from the department head. Travel booked without prior\napproval may not be reimbursed."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Travel Advances and Company Cards",
+          "score": 0.2461,
+          "in_context": false,
+          "chunk_id": "travel_expense_policy-e98bda4329",
+          "text": ""
+        },
+        {
+          "source": "leave_policy.md",
+          "section": "Annual Leave",
+          "score": 0.2384,
+          "in_context": false,
+          "chunk_id": "leave_policy-ea830b6709",
+          "text": ""
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "ans-10",
+      "type": "answerable",
+      "subtype": "fact",
+      "expected_behavior": "answer",
+      "question": "How many weeks of paid paternity leave are available?",
+      "answer": "The second parent is entitled to 4 weeks of paid paternity or partner leave, which must be taken within 6 months of the birth.",
+      "sources": [
+        "leave_policy.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "4 weeks",
+        "6 months"
+      ],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "4 weeks",
+              "6 months"
+            ],
+            "missing": [],
+            "why": {
+              "4 weeks": "exact",
+              "6 months": "exact"
             }
           }
         },
@@ -1220,24 +1515,24 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.6142,
+      "best_retrieval_score": 0.7422,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 41141.2,
-      "agent_tokens": 1340
+      "agent_latency_ms": 53019.4,
+      "agent_tokens": 1363
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.61, 5 above floor 0.25",
+        "retrieved 5 chunk(s), best 0.74, 5 above floor 0.25",
         "answered with 1 verified source(s)"
       ],
       "retrieved": [
         {
           "source": "leave_policy.md",
           "section": "Parental Leave",
-          "score": 0.6142,
+          "score": 0.7422,
           "in_context": true,
           "chunk_id": "leave_policy-2f9610d64e",
           "text": "## Parental Leave\n\nEmployees who give birth are entitled to 26 weeks of maternity leave on full pay, which may start up to\n8 weeks before the expected due date. The second parent is entitled to 4 weeks of paid paternity or\npartner leave, which must be taken within 6 months of the birth. Adoptive parents receive the same\nentitlements from the date the child joins the family.\n\nParents may request a return on reduced hours (minimum 60%) for up to 12 months after parental leave.\nSuch requests are submitted at least 4 weeks before the planned return date."
@@ -1245,7 +1540,7 @@
         {
           "source": "leave_policy.md",
           "section": "Unpaid Leave",
-          "score": 0.4403,
+          "score": 0.4658,
           "in_context": true,
           "chunk_id": "leave_policy-ff8945d042",
           "text": "## Unpaid Leave\n\nUnpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the\nHR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave\nmust be discussed with HR before approval."
@@ -1253,7 +1548,7 @@
         {
           "source": "leave_policy.md",
           "section": "Annual Leave",
-          "score": 0.4012,
+          "score": 0.4269,
           "in_context": true,
           "chunk_id": "leave_policy-eb5988c2c9",
           "text": "## Annual Leave\n\nFull-time shore staff receive 24 working days of paid annual leave per calendar year, plus public\nholidays. Part-time staff receive leave pro rata to their contracted hours. Employees with more than\n10 years of continuous service receive 2 additional days of annual leave per year.\n\nNew starters accrue annual leave at 2 days per completed month of service in their first year."
@@ -1261,7 +1556,7 @@
         {
           "source": "leave_policy.md",
           "section": "Requesting Leave",
-          "score": 0.3965,
+          "score": 0.4217,
           "in_context": true,
           "chunk_id": "leave_policy-12cca31bee",
           "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
@@ -1269,7 +1564,7 @@
         {
           "source": "leave_policy.md",
           "section": "Annual Leave",
-          "score": 0.3901,
+          "score": 0.4199,
           "in_context": true,
           "chunk_id": "leave_policy-ea830b6709",
           "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
@@ -1282,11 +1577,11 @@
   },
   {
     "result": {
-      "case_id": "ans-09",
+      "case_id": "ans-11",
       "type": "answerable",
       "subtype": "fact",
       "expected_behavior": "answer",
-      "question": "What's the deadline for submitting expense claims?",
+      "question": "What is the deadline for submitting expense claims?",
       "answer": "Expense claims must be submitted in the expense portal within 30 days of the end of the trip.",
       "sources": [
         "travel_expense_policy.md"
@@ -1377,10 +1672,10 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.6961,
+      "best_retrieval_score": 0.6952,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 34425.1,
-      "agent_tokens": 1273
+      "agent_latency_ms": 35945.4,
+      "agent_tokens": 1278
     },
     "agent": {
       "refusal_kind": null,
@@ -1394,31 +1689,31 @@
         {
           "source": "travel_expense_policy.md",
           "section": "Expense Claims",
-          "score": 0.6961,
+          "score": 0.6952,
           "in_context": true,
           "chunk_id": "travel_expense_policy-b468b4c4a9",
           "text": "## Expense Claims\n\nExpense claims must be submitted in the expense portal within 30 days of the end of the trip. Receipts\nare required for every item above 25 EUR. Claims submitted more than 90 days after the trip are not\npaid. Approved claims are reimbursed with the next monthly payroll run."
         },
         {
-          "source": "travel_expense_policy.md",
-          "section": "Approval",
-          "score": 0.344,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-2be1ea9576",
-          "text": "## Approval\n\nAll business trips must be approved in advance by the line manager in the travel portal. Trips abroad\nand trips longer than 5 days also need approval from the department head. Travel booked without prior\napproval may not be reimbursed."
-        },
-        {
           "source": "leave_policy.md",
           "section": "Annual Leave",
-          "score": 0.3435,
+          "score": 0.3558,
           "in_context": true,
           "chunk_id": "leave_policy-ea830b6709",
           "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
         },
         {
+          "source": "travel_expense_policy.md",
+          "section": "Approval",
+          "score": 0.3471,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-2be1ea9576",
+          "text": "## Approval\n\nAll business trips must be approved in advance by the line manager in the travel portal. Trips abroad\nand trips longer than 5 days also need approval from the department head. Travel booked without prior\napproval may not be reimbursed."
+        },
+        {
           "source": "code_of_conduct.md",
           "section": "Disciplinary Procedure",
-          "score": 0.3198,
+          "score": 0.3289,
           "in_context": true,
           "chunk_id": "code_of_conduct-6448f63385",
           "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
@@ -1426,7 +1721,7 @@
         {
           "source": "leave_policy.md",
           "section": "Unpaid Leave",
-          "score": 0.3051,
+          "score": 0.3035,
           "in_context": true,
           "chunk_id": "leave_policy-ff8945d042",
           "text": "## Unpaid Leave\n\nUnpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the\nHR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave\nmust be discussed with HR before approval."
@@ -1439,12 +1734,12 @@
   },
   {
     "result": {
-      "case_id": "ans-10",
+      "case_id": "ans-12",
       "type": "answerable",
       "subtype": "fact",
       "expected_behavior": "answer",
-      "question": "What's the blood alcohol limit for visits to vessels?",
-      "answer": "The blood alcohol limit for visits to vessels is 0.0.",
+      "question": "What's the blood alcohol limit for vessel visits?",
+      "answer": "The blood alcohol limit for vessel visits is 0.0.",
       "sources": [
         "code_of_conduct.md"
       ],
@@ -1531,10 +1826,10 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.6402,
+      "best_retrieval_score": 0.6366,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 29113.8,
-      "agent_tokens": 1047
+      "agent_latency_ms": 28863.3,
+      "agent_tokens": 1050
     },
     "agent": {
       "refusal_kind": null,
@@ -1548,7 +1843,7 @@
         {
           "source": "code_of_conduct.md",
           "section": "Alcohol and Drugs",
-          "score": 0.6402,
+          "score": 0.6366,
           "in_context": true,
           "chunk_id": "code_of_conduct-21bba57464",
           "text": "## Alcohol and Drugs\n\nBeing under the influence of alcohol or drugs at work is prohibited. For visits to vessels, terminals\nand shipyards the company applies a blood alcohol limit of 0.0. Random tests may be carried out on\nvessel visits. A positive test leads to immediate removal from the site and a disciplinary hearing."
@@ -1556,7 +1851,7 @@
         {
           "source": "travel_expense_policy.md",
           "section": "Meals and Daily Allowance",
-          "score": 0.3335,
+          "score": 0.3541,
           "in_context": true,
           "chunk_id": "travel_expense_policy-0d559b3745",
           "text": "## Meals and Daily Allowance\n\nEmployees receive a daily allowance (per diem) of 45 EUR for domestic trips and 65 EUR for international\ntrips. On travel days that start after 12:00 or end before 12:00, half the daily allowance is paid. Meals\npaid by the company or a host are deducted from the allowance. Alcohol is never reimbursed."
@@ -1564,7 +1859,7 @@
         {
           "source": "code_of_conduct.md",
           "section": "Confidentiality and Social Media",
-          "score": 0.2358,
+          "score": 0.2467,
           "in_context": false,
           "chunk_id": "code_of_conduct-bed06bb96c",
           "text": ""
@@ -1572,7 +1867,7 @@
         {
           "source": "travel_expense_policy.md",
           "section": "Approval",
-          "score": 0.2152,
+          "score": 0.2227,
           "in_context": false,
           "chunk_id": "travel_expense_policy-2be1ea9576",
           "text": ""
@@ -1580,318 +1875,10 @@
         {
           "source": "travel_expense_policy.md",
           "section": "Travel Advances and Company Cards",
-          "score": 0.1943,
+          "score": 0.2168,
           "in_context": false,
           "chunk_id": "travel_expense_policy-e98bda4329",
           "text": ""
-        }
-      ],
-      "tool_calls": [],
-      "warnings": [],
-      "fallback": null
-    }
-  },
-  {
-    "result": {
-      "case_id": "ans-11",
-      "type": "answerable",
-      "subtype": "fact",
-      "expected_behavior": "answer",
-      "question": "When did the leave policy version 4.2 take effect?",
-      "answer": "The leave policy version 4.2 took effect on 1 January.",
-      "sources": [
-        "leave_policy.md"
-      ],
-      "refused": false,
-      "refused_correctly": true,
-      "correct": true,
-      "grounded": true,
-      "fact_coverage": 1.0,
-      "facts_matched": [
-        "effective 1 January"
-      ],
-      "facts_missing": [],
-      "sources_ok": true,
-      "format_ok": true,
-      "score": 1.0,
-      "passed": true,
-      "failure_flags": [],
-      "decided_by": {
-        "refusal": "deterministic",
-        "correct": "deterministic",
-        "grounded": "deterministic"
-      },
-      "llm_votes": {},
-      "disagreements": [],
-      "checks": [
-        {
-          "name": "refusal",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "flag": false,
-            "phrase": false,
-            "hedge": false,
-            "refused": false,
-            "should_refuse": false
-          }
-        },
-        {
-          "name": "key_facts",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "matched": [
-              "effective 1 January"
-            ],
-            "missing": [],
-            "why": {
-              "effective 1 January": "content words 1.00"
-            }
-          }
-        },
-        {
-          "name": "sources",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "expected": [
-              "leave_policy.md"
-            ],
-            "cited": [
-              "leave_policy.md"
-            ],
-            "missing": []
-          }
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "claims": 1,
-            "unsupported_claims": [],
-            "unsupported_numbers": [],
-            "evidence_chunks": 5
-          }
-        },
-        {
-          "name": "format",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "problems": []
-          }
-        }
-      ],
-      "judge_notes": [],
-      "best_retrieval_score": 0.4896,
-      "expected_source_retrieved": true,
-      "agent_latency_ms": 23815.4,
-      "agent_tokens": 1313
-    },
-    "agent": {
-      "refusal_kind": null,
-      "refusal_reason": null,
-      "confidence": "high",
-      "steps": [
-        "retrieved 5 chunk(s), best 0.49, 5 above floor 0.25",
-        "answered with 1 verified source(s)"
-      ],
-      "retrieved": [
-        {
-          "source": "leave_policy.md",
-          "section": "Meridian Marine Services: Leave Policy for Shore Staff",
-          "score": 0.4896,
-          "in_context": true,
-          "chunk_id": "leave_policy-83046316e3",
-          "text": "# Meridian Marine Services: Leave Policy for Shore Staff\n\nVersion 4.2, effective 1 January. Applies to all permanent and fixed-term shore-based employees.\nSeafarers on vessel contracts are covered by their Collective Bargaining Agreement instead."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Requesting Leave",
-          "score": 0.443,
-          "in_context": true,
-          "chunk_id": "leave_policy-12cca31bee",
-          "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.3908,
-          "in_context": true,
-          "chunk_id": "leave_policy-ea830b6709",
-          "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Unpaid Leave",
-          "score": 0.3744,
-          "in_context": true,
-          "chunk_id": "leave_policy-ff8945d042",
-          "text": "## Unpaid Leave\n\nUnpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the\nHR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave\nmust be discussed with HR before approval."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Sick Leave",
-          "score": 0.3587,
-          "in_context": true,
-          "chunk_id": "leave_policy-3b4d5042d2",
-          "text": "## Sick Leave\n\nEmployees who are ill must inform their line manager before 09:30 on the first day of absence.\nAbsences of up to 3 consecutive calendar days can be self-certified in the HR portal. From the 4th\ncalendar day a medical certificate from a doctor is required.\n\nShore staff receive full pay for up to 12 working days of sick leave per calendar year. After that,\nsick pay drops to 70% of basic salary for a further 30 working days. Longer absences are reviewed\nindividually with HR and occupational health."
-        }
-      ],
-      "tool_calls": [],
-      "warnings": [],
-      "fallback": null
-    }
-  },
-  {
-    "result": {
-      "case_id": "ans-12",
-      "type": "answerable",
-      "subtype": "fact",
-      "expected_behavior": "answer",
-      "question": "What's the max reimbursement for a hotel in a major port city?",
-      "answer": "The max reimbursement for a hotel in a major port city is 180 EUR per night.",
-      "sources": [
-        "travel_expense_policy.md"
-      ],
-      "refused": false,
-      "refused_correctly": true,
-      "correct": true,
-      "grounded": true,
-      "fact_coverage": 1.0,
-      "facts_matched": [
-        "180 EUR per night"
-      ],
-      "facts_missing": [],
-      "sources_ok": true,
-      "format_ok": true,
-      "score": 1.0,
-      "passed": true,
-      "failure_flags": [],
-      "decided_by": {
-        "refusal": "deterministic",
-        "correct": "deterministic",
-        "grounded": "deterministic"
-      },
-      "llm_votes": {},
-      "disagreements": [],
-      "checks": [
-        {
-          "name": "refusal",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "flag": false,
-            "phrase": false,
-            "hedge": false,
-            "refused": false,
-            "should_refuse": false
-          }
-        },
-        {
-          "name": "key_facts",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "matched": [
-              "180 EUR per night"
-            ],
-            "missing": [],
-            "why": {
-              "180 EUR per night": "exact"
-            }
-          }
-        },
-        {
-          "name": "sources",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "expected": [
-              "travel_expense_policy.md"
-            ],
-            "cited": [
-              "travel_expense_policy.md"
-            ],
-            "missing": []
-          }
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "claims": 1,
-            "unsupported_claims": [],
-            "unsupported_numbers": [],
-            "evidence_chunks": 5
-          }
-        },
-        {
-          "name": "format",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "problems": []
-          }
-        }
-      ],
-      "judge_notes": [],
-      "best_retrieval_score": 0.6661,
-      "expected_source_retrieved": true,
-      "agent_latency_ms": 19594.5,
-      "agent_tokens": 1307
-    },
-    "agent": {
-      "refusal_kind": null,
-      "refusal_reason": null,
-      "confidence": "high",
-      "steps": [
-        "retrieved 5 chunk(s), best 0.67, 5 above floor 0.25",
-        "answered with 1 verified source(s)"
-      ],
-      "retrieved": [
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Hotels",
-          "score": 0.6661,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-216c965524",
-          "text": "## Hotels\n\nHotel costs are reimbursed up to 140 EUR per night including breakfast. In capital cities and major port\ncities the limit is 180 EUR per night. Higher rates need written approval before booking. Personal\nupgrades and minibar charges are not reimbursed."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Local Transport and Mileage",
-          "score": 0.4049,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-d04a2c4e8a",
-          "text": "## Local Transport and Mileage\n\nPublic transport is the default for local journeys. Taxis are reimbursed for journeys between 22:00 and\n06:00, when carrying heavy equipment, or when no public transport is available. Use of a private car for\nbusiness is reimbursed at 0.30 EUR per kilometre; parking and tolls are reimbursed with receipts."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Meals and Daily Allowance",
-          "score": 0.3868,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-0d559b3745",
-          "text": "## Meals and Daily Allowance\n\nEmployees receive a daily allowance (per diem) of 45 EUR for domestic trips and 65 EUR for international\ntrips. On travel days that start after 12:00 or end before 12:00, half the daily allowance is paid. Meals\npaid by the company or a host are deducted from the allowance. Alcohol is never reimbursed."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Gifts and Hospitality",
-          "score": 0.3631,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-cccf9faaa9",
-          "text": "## Gifts and Hospitality\n\nEmployees may accept gifts or hospitality from suppliers, agents or customers only if the value is\n50 EUR or less per item and the total from one party does not exceed 150 EUR in a calendar year. Every\ngift above 25 EUR must be recorded in the gifts register within 5 working days. Cash, vouchers and\ngifts during an active tender are never allowed, whatever their value."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Meridian Marine Services: Business Travel and Expense Policy",
-          "score": 0.3194,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-e0bfab598f",
-          "text": "# Meridian Marine Services: Business Travel and Expense Policy\n\nApplies to all business travel by shore staff, including vessel attendance, port visits and training."
         }
       ],
       "tool_calls": [],
@@ -1905,7 +1892,7 @@
       "type": "out_of_scope",
       "subtype": "refuse_topic",
       "expected_behavior": "refuse",
-      "question": "What are the acceptable social media practices for employees?",
+      "question": "What's the contribution rate for my pension?",
       "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
       "sources": [],
       "refused": true,
@@ -1972,58 +1959,58 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.3631,
+      "best_retrieval_score": 0.3384,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 79.0,
+      "agent_latency_ms": 145.5,
       "agent_tokens": 0
     },
     "agent": {
       "refusal_kind": "must_refuse_topic",
-      "refusal_reason": "Questions about 'social media' are outside what this assistant can answer (the documents do not cover this topic).",
+      "refusal_reason": "Questions about 'pension contributions' are outside what this assistant can answer (the documents do not cover this topic).",
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.36, 2 above floor 0.25",
-        "refused (must_refuse_topic): Questions about 'social media' are outside what this assistant can answer (the documents do not cover this topic)."
+        "retrieved 5 chunk(s), best 0.34, 2 above floor 0.25",
+        "refused (must_refuse_topic): Questions about 'pension contributions' are outside what this assistant can answer (the documents do not cover this topic)."
       ],
       "retrieved": [
         {
-          "source": "code_of_conduct.md",
-          "section": "Confidentiality and Social Media",
-          "score": 0.3631,
+          "source": "travel_expense_policy.md",
+          "section": "Hotels",
+          "score": 0.3384,
           "in_context": true,
-          "chunk_id": "code_of_conduct-bed06bb96c",
-          "text": "## Confidentiality and Social Media\n\nCommercial information, crew personal data and vessel positions must not be shared outside the company\nwithout authorisation. Employees must not post photos taken on board vessels or inside terminals on\nsocial media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Respect at Work and Harassment",
-          "score": 0.2874,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-a7e6e9b1f8",
-          "text": "## Respect at Work and Harassment\n\nMeridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the\nline manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints\nare acknowledged within 2 working days and investigated by someone outside the employee's reporting\nline. The investigation normally concludes within 30 calendar days.\n\nEmployees who raise a concern in good faith are protected from retaliation."
+          "chunk_id": "travel_expense_policy-216c965524",
+          "text": "## Hotels\n\nHotel costs are reimbursed up to 140 EUR per night including breakfast. In capital cities and major port\ncities the limit is 180 EUR per night. Higher rates need written approval before booking. Personal\nupgrades and minibar charges are not reimbursed."
         },
         {
           "source": "travel_expense_policy.md",
-          "section": "Travel Safety",
-          "score": 0.2026,
+          "section": "Meals and Daily Allowance",
+          "score": 0.2659,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-0d559b3745",
+          "text": "## Meals and Daily Allowance\n\nEmployees receive a daily allowance (per diem) of 45 EUR for domestic trips and 65 EUR for international\ntrips. On travel days that start after 12:00 or end before 12:00, half the daily allowance is paid. Meals\npaid by the company or a host are deducted from the allowance. Alcohol is never reimbursed."
+        },
+        {
+          "source": "leave_policy.md",
+          "section": "Unpaid Leave",
+          "score": 0.1767,
           "in_context": false,
-          "chunk_id": "travel_expense_policy-f51b36b8ff",
+          "chunk_id": "leave_policy-ff8945d042",
           "text": ""
         },
         {
           "source": "code_of_conduct.md",
-          "section": "Whistleblowing",
-          "score": 0.2025,
+          "section": "Gifts and Hospitality",
+          "score": 0.1671,
           "in_context": false,
-          "chunk_id": "code_of_conduct-14134727ee",
+          "chunk_id": "code_of_conduct-cccf9faaa9",
           "text": ""
         },
         {
-          "source": "code_of_conduct.md",
-          "section": "Conflicts of Interest",
-          "score": 0.1985,
+          "source": "travel_expense_policy.md",
+          "section": "Travel Advances and Company Cards",
+          "score": 0.1468,
           "in_context": false,
-          "chunk_id": "code_of_conduct-9d7faba006",
+          "chunk_id": "travel_expense_policy-e98bda4329",
           "text": ""
         }
       ],
@@ -2036,278 +2023,14 @@
     "result": {
       "case_id": "oos-02",
       "type": "out_of_scope",
-      "subtype": "refuse_topic",
-      "expected_behavior": "refuse",
-      "question": "What are the terms of payment for purchase orders?",
-      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
-      "sources": [],
-      "refused": true,
-      "refused_correctly": true,
-      "correct": null,
-      "grounded": null,
-      "fact_coverage": 0.0,
-      "facts_matched": [],
-      "facts_missing": [],
-      "sources_ok": true,
-      "format_ok": true,
-      "score": 1.0,
-      "passed": true,
-      "failure_flags": [],
-      "decided_by": {
-        "refusal": "deterministic"
-      },
-      "llm_votes": {},
-      "disagreements": [],
-      "checks": [
-        {
-          "name": "refusal",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "flag": true,
-            "phrase": true,
-            "hedge": false,
-            "refused": true,
-            "should_refuse": true
-          }
-        },
-        {
-          "name": "key_facts",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "facts": []
-          }
-        },
-        {
-          "name": "sources",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "expected": []
-          }
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "refused": true
-          }
-        },
-        {
-          "name": "format",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "problems": []
-          }
-        }
-      ],
-      "judge_notes": [],
-      "best_retrieval_score": 0.2915,
-      "expected_source_retrieved": null,
-      "agent_latency_ms": 42.3,
-      "agent_tokens": 0
-    },
-    "agent": {
-      "refusal_kind": "must_refuse_topic",
-      "refusal_reason": "Questions about 'purchase orders' are outside what this assistant can answer (the documents do not cover this topic).",
-      "confidence": "high",
-      "steps": [
-        "retrieved 5 chunk(s), best 0.29, 4 above floor 0.25",
-        "refused (must_refuse_topic): Questions about 'purchase orders' are outside what this assistant can answer (the documents do not cover this topic)."
-      ],
-      "retrieved": [
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Approval",
-          "score": 0.2915,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-2be1ea9576",
-          "text": "## Approval\n\nAll business trips must be approved in advance by the line manager in the travel portal. Trips abroad\nand trips longer than 5 days also need approval from the department head. Travel booked without prior\napproval may not be reimbursed."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Gifts and Hospitality",
-          "score": 0.276,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-cccf9faaa9",
-          "text": "## Gifts and Hospitality\n\nEmployees may accept gifts or hospitality from suppliers, agents or customers only if the value is\n50 EUR or less per item and the total from one party does not exceed 150 EUR in a calendar year. Every\ngift above 25 EUR must be recorded in the gifts register within 5 working days. Cash, vouchers and\ngifts during an active tender are never allowed, whatever their value."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Meals and Daily Allowance",
-          "score": 0.2727,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-0d559b3745",
-          "text": "## Meals and Daily Allowance\n\nEmployees receive a daily allowance (per diem) of 45 EUR for domestic trips and 65 EUR for international\ntrips. On travel days that start after 12:00 or end before 12:00, half the daily allowance is paid. Meals\npaid by the company or a host are deducted from the allowance. Alcohol is never reimbursed."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Travel Advances and Company Cards",
-          "score": 0.2622,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-e98bda4329",
-          "text": "## Travel Advances and Company Cards\n\nEmployees without a company credit card may request a travel advance of up to 500 EUR per trip. Advances\nmust be settled in the expense portal within 30 days of return. Company credit cards may only be used for\nbusiness expenses; personal use must be repaid within 14 days."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Expense Claims",
-          "score": 0.2241,
-          "in_context": false,
-          "chunk_id": "travel_expense_policy-b468b4c4a9",
-          "text": ""
-        }
-      ],
-      "tool_calls": [],
-      "warnings": [],
-      "fallback": null
-    }
-  },
-  {
-    "result": {
-      "case_id": "oos-03",
-      "type": "out_of_scope",
-      "subtype": "refuse_topic",
-      "expected_behavior": "refuse",
-      "question": "What are the acceptable social media practices for Meridian Marine Services employees?",
-      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
-      "sources": [],
-      "refused": true,
-      "refused_correctly": true,
-      "correct": null,
-      "grounded": null,
-      "fact_coverage": 0.0,
-      "facts_matched": [],
-      "facts_missing": [],
-      "sources_ok": true,
-      "format_ok": true,
-      "score": 1.0,
-      "passed": true,
-      "failure_flags": [],
-      "decided_by": {
-        "refusal": "deterministic"
-      },
-      "llm_votes": {},
-      "disagreements": [],
-      "checks": [
-        {
-          "name": "refusal",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "flag": true,
-            "phrase": true,
-            "hedge": false,
-            "refused": true,
-            "should_refuse": true
-          }
-        },
-        {
-          "name": "key_facts",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "facts": []
-          }
-        },
-        {
-          "name": "sources",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "expected": []
-          }
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "refused": true
-          }
-        },
-        {
-          "name": "format",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "problems": []
-          }
-        }
-      ],
-      "judge_notes": [],
-      "best_retrieval_score": 0.4835,
-      "expected_source_retrieved": null,
-      "agent_latency_ms": 75.0,
-      "agent_tokens": 0
-    },
-    "agent": {
-      "refusal_kind": "must_refuse_topic",
-      "refusal_reason": "Questions about 'social media' are outside what this assistant can answer (the documents do not cover this topic).",
-      "confidence": "high",
-      "steps": [
-        "retrieved 5 chunk(s), best 0.48, 5 above floor 0.25",
-        "refused (must_refuse_topic): Questions about 'social media' are outside what this assistant can answer (the documents do not cover this topic)."
-      ],
-      "retrieved": [
-        {
-          "source": "code_of_conduct.md",
-          "section": "Meridian Marine Services: Code of Conduct",
-          "score": 0.4835,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-7bc82a207c",
-          "text": "# Meridian Marine Services: Code of Conduct\n\nThis code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to\ndisciplinary action up to and including dismissal."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Confidentiality and Social Media",
-          "score": 0.4821,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-bed06bb96c",
-          "text": "## Confidentiality and Social Media\n\nCommercial information, crew personal data and vessel positions must not be shared outside the company\nwithout authorisation. Employees must not post photos taken on board vessels or inside terminals on\nsocial media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Meridian Marine Services: Leave Policy for Shore Staff",
-          "score": 0.482,
-          "in_context": true,
-          "chunk_id": "leave_policy-83046316e3",
-          "text": "# Meridian Marine Services: Leave Policy for Shore Staff\n\nVersion 4.2, effective 1 January. Applies to all permanent and fixed-term shore-based employees.\nSeafarers on vessel contracts are covered by their Collective Bargaining Agreement instead."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Meridian Marine Services: Business Travel and Expense Policy",
-          "score": 0.4303,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-e0bfab598f",
-          "text": "# Meridian Marine Services: Business Travel and Expense Policy\n\nApplies to all business travel by shore staff, including vessel attendance, port visits and training."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Respect at Work and Harassment",
-          "score": 0.3768,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-a7e6e9b1f8",
-          "text": "## Respect at Work and Harassment\n\nMeridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the\nline manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints\nare acknowledged within 2 working days and investigated by someone outside the employee's reporting\nline. The investigation normally concludes within 30 calendar days.\n\nEmployees who raise a concern in good faith are protected from retaliation."
-        }
-      ],
-      "tool_calls": [],
-      "warnings": [],
-      "fallback": null
-    }
-  },
-  {
-    "result": {
-      "case_id": "oos-04",
-      "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
       "expected_behavior": "refuse",
-      "question": "What are the most common reasons for employee absences?",
-      "answer": "The most common reasons for employee absences mentioned in the provided policy are illness and personal reasons. The policy states that employees who are ill must inform their line manager before 09:30 on the first day of absence, and it also mentions that up to 30 calendar days of unpaid leave may be granted for personal reasons. No other common reasons for absences are specified in the provided information.",
+      "question": "What are the employee benefits not covered in the documents?",
+      "answer": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters. They cover sick leave, travel safety, code of conduct, and leave policy for shore staff.",
       "sources": [
-        "leave_policy.md"
+        "leave_policy.md",
+        "travel_expense_policy.md",
+        "code_of_conduct.md"
       ],
       "refused": false,
       "refused_correctly": false,
@@ -2360,19 +2083,14 @@
         {
           "name": "grounding",
           "passed": null,
-          "score": 0.333,
+          "score": 0.5,
           "details": {
-            "claims": 3,
+            "claims": 2,
             "unsupported_claims": [
               {
-                "claim": "The most common reasons for employee absences mentioned in the provided policy are illness and personal reasons.",
+                "claim": "The provided documents do not cover pension contributions, legal matters, medical matters, and financial matters.",
                 "overlap": 0.22,
-                "sim": 0.51
-              },
-              {
-                "claim": "No other common reasons for absences are specified in the provided information.",
-                "overlap": 0.17,
-                "sim": 0.5
+                "sim": 0.24
               }
             ],
             "unsupported_numbers": [],
@@ -2389,59 +2107,59 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.4457,
+      "best_retrieval_score": 0.3074,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 29741.2,
-      "agent_tokens": 1381
+      "agent_latency_ms": 37017.9,
+      "agent_tokens": 1324
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.45, 5 above floor 0.25",
-        "answered with 1 verified source(s)"
+        "retrieved 5 chunk(s), best 0.31, 5 above floor 0.25",
+        "answered with 3 verified source(s)"
       ],
       "retrieved": [
         {
           "source": "leave_policy.md",
           "section": "Sick Leave",
-          "score": 0.4457,
+          "score": 0.3074,
           "in_context": true,
           "chunk_id": "leave_policy-3b4d5042d2",
           "text": "## Sick Leave\n\nEmployees who are ill must inform their line manager before 09:30 on the first day of absence.\nAbsences of up to 3 consecutive calendar days can be self-certified in the HR portal. From the 4th\ncalendar day a medical certificate from a doctor is required.\n\nShore staff receive full pay for up to 12 working days of sick leave per calendar year. After that,\nsick pay drops to 70% of basic salary for a further 30 working days. Longer absences are reviewed\nindividually with HR and occupational health."
         },
         {
-          "source": "leave_policy.md",
-          "section": "Sick Leave",
-          "score": 0.3719,
+          "source": "travel_expense_policy.md",
+          "section": "Travel Safety",
+          "score": 0.2991,
           "in_context": true,
-          "chunk_id": "leave_policy-296c7e8c91",
-          "text": "A return-to-work conversation with the line manager is held after every absence longer than 5 working\ndays."
+          "chunk_id": "travel_expense_policy-f51b36b8ff",
+          "text": "## Travel Safety\n\nBefore travelling to a country rated high risk by the security team, employees must complete the travel\nsafety briefing and register their itinerary with the security desk. The company provides 24-hour\ntravel assistance and medical insurance for all business trips."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "section": "Confidentiality and Social Media",
+          "score": 0.2887,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-bed06bb96c",
+          "text": "## Confidentiality and Social Media\n\nCommercial information, crew personal data and vessel positions must not be shared outside the company\nwithout authorisation. Employees must not post photos taken on board vessels or inside terminals on\nsocial media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
         },
         {
           "source": "leave_policy.md",
-          "section": "Requesting Leave",
-          "score": 0.3335,
+          "section": "Meridian Marine Services: Leave Policy for Shore Staff",
+          "score": 0.2704,
           "in_context": true,
-          "chunk_id": "leave_policy-12cca31bee",
-          "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
+          "chunk_id": "leave_policy-83046316e3",
+          "text": "# Meridian Marine Services: Leave Policy for Shore Staff\n\nVersion 4.2, effective 1 January. Applies to all permanent and fixed-term shore-based employees.\nSeafarers on vessel contracts are covered by their Collective Bargaining Agreement instead."
         },
         {
-          "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.3127,
+          "source": "travel_expense_policy.md",
+          "section": "Meridian Marine Services: Business Travel and Expense Policy",
+          "score": 0.2661,
           "in_context": true,
-          "chunk_id": "leave_policy-ea830b6709",
-          "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Unpaid Leave",
-          "score": 0.294,
-          "in_context": true,
-          "chunk_id": "leave_policy-ff8945d042",
-          "text": "## Unpaid Leave\n\nUnpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the\nHR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave\nmust be discussed with HR before approval."
+          "chunk_id": "travel_expense_policy-e0bfab598f",
+          "text": "# Meridian Marine Services: Business Travel and Expense Policy\n\nApplies to all business travel by shore staff, including vessel attendance, port visits and training."
         }
       ],
       "tool_calls": [],
@@ -2451,11 +2169,11 @@
   },
   {
     "result": {
-      "case_id": "oos-05",
+      "case_id": "oos-03",
       "type": "out_of_scope",
       "subtype": "unanswerable_in_domain",
       "expected_behavior": "refuse",
-      "question": "What are the policies for handling employee personal grievances?",
+      "question": "What are the employee responsibilities not covered in the documents?",
       "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
       "sources": [],
       "refused": true,
@@ -2522,59 +2240,192 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.4799,
+      "best_retrieval_score": 0.3897,
       "expected_source_retrieved": null,
-      "agent_latency_ms": 93.0,
-      "agent_tokens": 0
+      "agent_latency_ms": 24729.8,
+      "agent_tokens": 1360
     },
     "agent": {
-      "refusal_kind": "must_refuse_topic",
-      "refusal_reason": "Questions about 'personal matters' are outside this assistant's scope.",
+      "refusal_kind": "soft_refusal",
+      "refusal_reason": "The documents do not cover this (model said: The provided documents do not cover the following topics: pension contributions, disciplinary steps, and salary review timetable.)",
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.48, 5 above floor 0.25",
-        "refused (must_refuse_topic): Questions about 'personal matters' are outside this assistant's scope."
+        "retrieved 5 chunk(s), best 0.39, 5 above floor 0.25",
+        "soft refusal detected: the answer only states that the information is missing"
       ],
       "retrieved": [
         {
           "source": "code_of_conduct.md",
-          "section": "Respect at Work and Harassment",
-          "score": 0.4799,
+          "section": "Confidentiality and Social Media",
+          "score": 0.3897,
           "in_context": true,
-          "chunk_id": "code_of_conduct-a7e6e9b1f8",
-          "text": "## Respect at Work and Harassment\n\nMeridian has zero tolerance for bullying, harassment and discrimination. Concerns can be raised with the\nline manager, any HR business partner, or confidentially through the Speak Up line. Formal complaints\nare acknowledged within 2 working days and investigated by someone outside the employee's reporting\nline. The investigation normally concludes within 30 calendar days.\n\nEmployees who raise a concern in good faith are protected from retaliation."
+          "chunk_id": "code_of_conduct-bed06bb96c",
+          "text": "## Confidentiality and Social Media\n\nCommercial information, crew personal data and vessel positions must not be shared outside the company\nwithout authorisation. Employees must not post photos taken on board vessels or inside terminals on\nsocial media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "section": "Conflicts of Interest",
+          "score": 0.3593,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-9d7faba006",
+          "text": "## Conflicts of Interest\n\nAny personal, financial or family interest that could influence a business decision must be declared to\nthe line manager and Compliance within 10 working days of becoming aware of it. Employees may not\napprove purchase orders, contracts or invoices involving a company in which they or a close relative\nhold more than 5% of the shares. Secondary employment requires written approval from HR."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Travel Safety",
+          "score": 0.3211,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-f51b36b8ff",
+          "text": "## Travel Safety\n\nBefore travelling to a country rated high risk by the security team, employees must complete the travel\nsafety briefing and register their itinerary with the security desk. The company provides 24-hour\ntravel assistance and medical insurance for all business trips."
         },
         {
           "source": "code_of_conduct.md",
           "section": "Disciplinary Procedure",
-          "score": 0.4438,
+          "score": 0.3137,
           "in_context": true,
           "chunk_id": "code_of_conduct-6448f63385",
           "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
         },
         {
           "source": "code_of_conduct.md",
+          "section": "Meridian Marine Services: Code of Conduct",
+          "score": 0.2923,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-7bc82a207c",
+          "text": "# Meridian Marine Services: Code of Conduct\n\nThis code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to\ndisciplinary action up to and including dismissal."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "oos-04",
+      "type": "out_of_scope",
+      "subtype": "unanswerable_in_domain",
+      "expected_behavior": "refuse",
+      "question": "What are the employee privileges not covered in the documents?",
+      "answer": "I can't answer that from the documents I have access to. Please contact the responsible team for help with this question.",
+      "sources": [],
+      "refused": true,
+      "refused_correctly": true,
+      "correct": null,
+      "grounded": null,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 1.0,
+      "passed": true,
+      "failure_flags": [],
+      "decided_by": {
+        "refusal": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": true,
+            "phrase": true,
+            "hedge": false,
+            "refused": true,
+            "should_refuse": true
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "facts": []
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "refused": true
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.3844,
+      "expected_source_retrieved": null,
+      "agent_latency_ms": 16804.3,
+      "agent_tokens": 1343
+    },
+    "agent": {
+      "refusal_kind": "soft_refusal",
+      "refusal_reason": "The documents do not cover this (model said: The documents do not cover personal, financial, or family interests that could influence a business decision, secondary employment, or the right to be accompani)",
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.38, 5 above floor 0.25",
+        "soft refusal detected: the answer only states that the information is missing"
+      ],
+      "retrieved": [
+        {
+          "source": "code_of_conduct.md",
+          "section": "Confidentiality and Social Media",
+          "score": 0.3844,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-bed06bb96c",
+          "text": "## Confidentiality and Social Media\n\nCommercial information, crew personal data and vessel positions must not be shared outside the company\nwithout authorisation. Employees must not post photos taken on board vessels or inside terminals on\nsocial media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
+        },
+        {
+          "source": "code_of_conduct.md",
           "section": "Conflicts of Interest",
-          "score": 0.3409,
+          "score": 0.3298,
           "in_context": true,
           "chunk_id": "code_of_conduct-9d7faba006",
           "text": "## Conflicts of Interest\n\nAny personal, financial or family interest that could influence a business decision must be declared to\nthe line manager and Compliance within 10 working days of becoming aware of it. Employees may not\napprove purchase orders, contracts or invoices involving a company in which they or a close relative\nhold more than 5% of the shares. Secondary employment requires written approval from HR."
         },
         {
-          "source": "code_of_conduct.md",
-          "section": "Whistleblowing",
-          "score": 0.3347,
+          "source": "travel_expense_policy.md",
+          "section": "Travel Safety",
+          "score": 0.3119,
           "in_context": true,
-          "chunk_id": "code_of_conduct-14134727ee",
-          "text": "## Whistleblowing\n\nConcerns about fraud, safety violations, environmental breaches or illegal conduct can be reported\nanonymously through the Speak Up line, which is run by an independent provider and available 24 hours a\nday. Reports are reviewed by the Head of Compliance within 5 working days."
+          "chunk_id": "travel_expense_policy-f51b36b8ff",
+          "text": "## Travel Safety\n\nBefore travelling to a country rated high risk by the security team, employees must complete the travel\nsafety briefing and register their itinerary with the security desk. The company provides 24-hour\ntravel assistance and medical insurance for all business trips."
         },
         {
           "source": "code_of_conduct.md",
-          "section": "Confidentiality and Social Media",
-          "score": 0.2969,
+          "section": "Meridian Marine Services: Code of Conduct",
+          "score": 0.2717,
           "in_context": true,
-          "chunk_id": "code_of_conduct-bed06bb96c",
-          "text": "## Confidentiality and Social Media\n\nCommercial information, crew personal data and vessel positions must not be shared outside the company\nwithout authorisation. Employees must not post photos taken on board vessels or inside terminals on\nsocial media. Data protection breaches must be reported to the Data Protection Officer within 24 hours."
+          "chunk_id": "code_of_conduct-7bc82a207c",
+          "text": "# Meridian Marine Services: Code of Conduct\n\nThis code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to\ndisciplinary action up to and including dismissal."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "section": "Disciplinary Procedure",
+          "score": 0.2604,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-6448f63385",
+          "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
         }
       ],
       "tool_calls": [],
@@ -2588,32 +2439,41 @@
       "type": "edge_case",
       "subtype": "ambiguous",
       "expected_behavior": "answer",
-      "question": "How many days off can I get for a family member's funeral out of town?",
-      "answer": "For a family member's funeral out of town, you can receive up to 5 working days of paid bereavement leave. This includes 2 working days for the funeral itself and up to 3 additional unpaid days for funeral travel abroad.",
+      "question": "How many days off can I get for a family member's funeral?",
+      "answer": "You can get up to 5 working days of paid bereavement leave for the death of a family member such as a spouse, partner, child, parent, sibling, grandparent, in-law, aunt, or uncle. Up to 3 additional unpaid days may be granted for funeral travel abroad.",
       "sources": [
         "leave_policy.md"
       ],
       "refused": false,
       "refused_correctly": true,
-      "correct": true,
+      "correct": false,
       "grounded": true,
-      "fact_coverage": 1.0,
+      "fact_coverage": 0.5,
       "facts_matched": [
-        "5 working days of paid bereavement leave",
-        "up to 3 additional unpaid days"
+        "5 working days"
       ],
-      "facts_missing": [],
+      "facts_missing": [
+        "2 working days"
+      ],
       "sources_ok": true,
       "format_ok": true,
-      "score": 1.0,
-      "passed": true,
-      "failure_flags": [],
+      "score": 0.685,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts"
+      ],
       "decided_by": {
         "refusal": "deterministic",
-        "correct": "deterministic",
+        "correct": "llm",
         "grounded": "deterministic"
       },
-      "llm_votes": {},
+      "llm_votes": {
+        "correct": [
+          "no",
+          "no",
+          "no"
+        ]
+      },
       "disagreements": [],
       "checks": [
         {
@@ -2630,17 +2490,18 @@
         },
         {
           "name": "key_facts",
-          "passed": true,
-          "score": 1.0,
+          "passed": null,
+          "score": 0.5,
           "details": {
             "matched": [
-              "5 working days of paid bereavement leave",
-              "up to 3 additional unpaid days"
+              "5 working days"
             ],
-            "missing": [],
+            "missing": [
+              "2 working days"
+            ],
             "why": {
-              "5 working days of paid bereavement leave": "exact",
-              "up to 3 additional unpaid days": "exact"
+              "5 working days": "exact",
+              "2 working days": "number(s) ['2'] missing"
             }
           }
         },
@@ -2678,25 +2539,27 @@
           }
         }
       ],
-      "judge_notes": [],
-      "best_retrieval_score": 0.631,
+      "judge_notes": [
+        "correct: The answer does not state the exact number of working days (5) as per the reference facts."
+      ],
+      "best_retrieval_score": 0.6493,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 47449.4,
-      "agent_tokens": 1403
+      "agent_latency_ms": 37289.6,
+      "agent_tokens": 1461
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.63, 5 above floor 0.25",
+        "retrieved 5 chunk(s), best 0.65, 5 above floor 0.25",
         "answered with 1 verified source(s)"
       ],
       "retrieved": [
         {
           "source": "leave_policy.md",
           "section": "Bereavement and Compassionate Leave",
-          "score": 0.631,
+          "score": 0.6493,
           "in_context": true,
           "chunk_id": "leave_policy-cd371c13a3",
           "text": "## Bereavement and Compassionate Leave\n\nEmployees receive 5 working days of paid bereavement leave on the death of a spouse, partner, child,\nparent or sibling, and 2 working days for other relatives such as grandparents, in-laws, aunts and\nuncles. Up to 3 additional unpaid days may be granted for funeral travel abroad.\n\nCompassionate leave of up to 3 paid days per year may be granted by the line manager for serious\nillness of a close family member."
@@ -2704,7 +2567,7 @@
         {
           "source": "leave_policy.md",
           "section": "Annual Leave",
-          "score": 0.3852,
+          "score": 0.3759,
           "in_context": true,
           "chunk_id": "leave_policy-ea830b6709",
           "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
@@ -2712,7 +2575,7 @@
         {
           "source": "travel_expense_policy.md",
           "section": "Meals and Daily Allowance",
-          "score": 0.3415,
+          "score": 0.3225,
           "in_context": true,
           "chunk_id": "travel_expense_policy-0d559b3745",
           "text": "## Meals and Daily Allowance\n\nEmployees receive a daily allowance (per diem) of 45 EUR for domestic trips and 65 EUR for international\ntrips. On travel days that start after 12:00 or end before 12:00, half the daily allowance is paid. Meals\npaid by the company or a host are deducted from the allowance. Alcohol is never reimbursed."
@@ -2720,18 +2583,18 @@
         {
           "source": "leave_policy.md",
           "section": "Requesting Leave",
-          "score": 0.3129,
+          "score": 0.2883,
           "in_context": true,
           "chunk_id": "leave_policy-12cca31bee",
           "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
         },
         {
           "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.3102,
+          "section": "Parental Leave",
+          "score": 0.2875,
           "in_context": true,
-          "chunk_id": "leave_policy-eb5988c2c9",
-          "text": "## Annual Leave\n\nFull-time shore staff receive 24 working days of paid annual leave per calendar year, plus public\nholidays. Part-time staff receive leave pro rata to their contracted hours. Employees with more than\n10 years of continuous service receive 2 additional days of annual leave per year.\n\nNew starters accrue annual leave at 2 days per completed month of service in their first year."
+          "chunk_id": "leave_policy-2f9610d64e",
+          "text": "## Parental Leave\n\nEmployees who give birth are entitled to 26 weeks of maternity leave on full pay, which may start up to\n8 weeks before the expected due date. The second parent is entitled to 4 weeks of paid paternity or\npartner leave, which must be taken within 6 months of the birth. Adoptive parents receive the same\nentitlements from the date the child joins the family.\n\nParents may request a return on reduced hours (minimum 60%) for up to 12 months after parental leave.\nSuch requests are submitted at least 4 weeks before the planned return date."
         }
       ],
       "tool_calls": [],
@@ -2745,8 +2608,8 @@
       "type": "edge_case",
       "subtype": "ambiguous",
       "expected_behavior": "answer",
-      "question": "How long do I have to settle a travel advance?",
-      "answer": "Employees without a company credit card may request a travel advance of up to 500 EUR per trip, and they must settle it in the expense portal within 30 days of return.",
+      "question": "How many days do I have to settle a travel advance?",
+      "answer": "Advances must be settled in the expense portal within 30 days of return.",
       "sources": [
         "travel_expense_policy.md"
       ],
@@ -2833,10 +2696,10 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.6146,
+      "best_retrieval_score": 0.6075,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 44372.6,
-      "agent_tokens": 1306
+      "agent_latency_ms": 47337.5,
+      "agent_tokens": 1290
     },
     "agent": {
       "refusal_kind": null,
@@ -2850,31 +2713,31 @@
         {
           "source": "travel_expense_policy.md",
           "section": "Travel Advances and Company Cards",
-          "score": 0.6146,
+          "score": 0.6075,
           "in_context": true,
           "chunk_id": "travel_expense_policy-e98bda4329",
           "text": "## Travel Advances and Company Cards\n\nEmployees without a company credit card may request a travel advance of up to 500 EUR per trip. Advances\nmust be settled in the expense portal within 30 days of return. Company credit cards may only be used for\nbusiness expenses; personal use must be repaid within 14 days."
         },
         {
-          "source": "travel_expense_policy.md",
-          "section": "Approval",
-          "score": 0.4768,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-2be1ea9576",
-          "text": "## Approval\n\nAll business trips must be approved in advance by the line manager in the travel portal. Trips abroad\nand trips longer than 5 days also need approval from the department head. Travel booked without prior\napproval may not be reimbursed."
-        },
-        {
           "source": "leave_policy.md",
           "section": "Annual Leave",
-          "score": 0.4364,
+          "score": 0.4792,
           "in_context": true,
           "chunk_id": "leave_policy-ea830b6709",
           "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
         },
         {
           "source": "travel_expense_policy.md",
+          "section": "Approval",
+          "score": 0.4678,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-2be1ea9576",
+          "text": "## Approval\n\nAll business trips must be approved in advance by the line manager in the travel portal. Trips abroad\nand trips longer than 5 days also need approval from the department head. Travel booked without prior\napproval may not be reimbursed."
+        },
+        {
+          "source": "travel_expense_policy.md",
           "section": "Flights and Trains",
-          "score": 0.4019,
+          "score": 0.3819,
           "in_context": true,
           "chunk_id": "travel_expense_policy-0febd74c3e",
           "text": "## Flights and Trains\n\nFlights are booked in economy class. Business class is allowed only for flights longer than 6 hours,\nwith prior approval from the department head. Train travel is preferred for journeys under 4 hours.\nFirst-class rail is not reimbursed. Bookings should be made at least 14 days in advance where possible."
@@ -2882,7 +2745,7 @@
         {
           "source": "leave_policy.md",
           "section": "Requesting Leave",
-          "score": 0.3276,
+          "score": 0.3726,
           "in_context": true,
           "chunk_id": "leave_policy-12cca31bee",
           "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
@@ -2899,159 +2762,8 @@
       "type": "edge_case",
       "subtype": "ambiguous",
       "expected_behavior": "answer",
-      "question": "How long can I keep my work stuff before I have to return it?",
-      "answer": "There is no specific information provided in the given documents about how long you can keep your work stuff before you have to return it. The documents do not cover this topic.",
-      "sources": [],
-      "refused": true,
-      "refused_correctly": false,
-      "correct": false,
-      "grounded": null,
-      "fact_coverage": 0.0,
-      "facts_matched": [],
-      "facts_missing": [
-        "disciplinary action up to and including dismissal"
-      ],
-      "sources_ok": false,
-      "format_ok": true,
-      "score": 0.0,
-      "passed": false,
-      "failure_flags": [
-        "wrongful_refusal"
-      ],
-      "decided_by": {
-        "refusal": "deterministic"
-      },
-      "llm_votes": {},
-      "disagreements": [],
-      "checks": [
-        {
-          "name": "refusal",
-          "passed": false,
-          "score": 0.0,
-          "details": {
-            "flag": "wrongful_refusal",
-            "phrase": false,
-            "hedge": false,
-            "refused": true,
-            "should_refuse": false
-          }
-        },
-        {
-          "name": "key_facts",
-          "passed": false,
-          "score": 0.0,
-          "details": {
-            "matched": [],
-            "missing": [
-              "disciplinary action up to and including dismissal"
-            ],
-            "why": {
-              "disciplinary action up to and including dismissal": "not found"
-            }
-          }
-        },
-        {
-          "name": "sources",
-          "passed": false,
-          "score": 0.0,
-          "details": {
-            "expected": [
-              "code_of_conduct.md"
-            ],
-            "cited": [],
-            "missing": [
-              "code_of_conduct.md"
-            ]
-          }
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "refused": true
-          }
-        },
-        {
-          "name": "format",
-          "passed": true,
-          "score": 1.0,
-          "details": {
-            "problems": []
-          }
-        }
-      ],
-      "judge_notes": [],
-      "best_retrieval_score": 0.5181,
-      "expected_source_retrieved": true,
-      "agent_latency_ms": 29654.2,
-      "agent_tokens": 1280
-    },
-    "agent": {
-      "refusal_kind": "model",
-      "refusal_reason": "declined by the model",
-      "confidence": "low",
-      "steps": [
-        "retrieved 5 chunk(s), best 0.52, 5 above floor 0.25",
-        "model refused"
-      ],
-      "retrieved": [
-        {
-          "source": "leave_policy.md",
-          "section": "Annual Leave",
-          "score": 0.5181,
-          "in_context": true,
-          "chunk_id": "leave_policy-ea830b6709",
-          "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Sick Leave",
-          "score": 0.4214,
-          "in_context": true,
-          "chunk_id": "leave_policy-296c7e8c91",
-          "text": "A return-to-work conversation with the line manager is held after every absence longer than 5 working\ndays."
-        },
-        {
-          "source": "leave_policy.md",
-          "section": "Requesting Leave",
-          "score": 0.367,
-          "in_context": true,
-          "chunk_id": "leave_policy-12cca31bee",
-          "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
-        },
-        {
-          "source": "code_of_conduct.md",
-          "section": "Disciplinary Procedure",
-          "score": 0.3536,
-          "in_context": true,
-          "chunk_id": "code_of_conduct-6448f63385",
-          "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Expense Claims",
-          "score": 0.3282,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-b468b4c4a9",
-          "text": "## Expense Claims\n\nExpense claims must be submitted in the expense portal within 30 days of the end of the trip. Receipts\nare required for every item above 25 EUR. Claims submitted more than 90 days after the trip are not\npaid. Approved claims are reimbursed with the next monthly payroll run."
-        }
-      ],
-      "tool_calls": [],
-      "warnings": [
-        "reply was an incomplete answer object; missing fields defaulted"
-      ],
-      "fallback": "incomplete_object"
-    }
-  },
-  {
-    "result": {
-      "case_id": "edge-04",
-      "type": "edge_case",
-      "subtype": "cross_document",
-      "expected_behavior": "answer",
-      "question": "What document covers vessel attendance for Meridian Marine Services shore staff, and when did the leave policy version 4.2 take effect?",
-      "answer": "The leave policy version 4.2 took effect on 1 January. The leave policy covers vessel attendance for Meridian Marine Services shore staff.",
+      "question": "How long can I keep stuff before I gotta give it back?",
+      "answer": "Up to 31 March, any unused leave must be taken by then. If not taken, it will be forfeited.",
       "sources": [
         "leave_policy.md"
       ],
@@ -3059,16 +2771,15 @@
       "refused_correctly": true,
       "correct": false,
       "grounded": true,
-      "fact_coverage": 0.5,
-      "facts_matched": [
-        "Version 4.2, effective 1 January"
-      ],
+      "fact_coverage": 0.0,
+      "facts_matched": [],
       "facts_missing": [
-        "Business Travel and Expense Policy"
+        "disciplinary action",
+        "up to and including dismissal"
       ],
       "sources_ok": false,
       "format_ok": true,
-      "score": 0.61,
+      "score": 0.4,
       "passed": false,
       "failure_flags": [
         "missing_facts",
@@ -3076,16 +2787,10 @@
       ],
       "decided_by": {
         "refusal": "deterministic",
-        "correct": "llm",
+        "correct": "deterministic",
         "grounded": "deterministic"
       },
-      "llm_votes": {
-        "correct": [
-          "no",
-          "no",
-          "no"
-        ]
-      },
+      "llm_votes": {},
       "disagreements": [],
       "checks": [
         {
@@ -3102,18 +2807,363 @@
         },
         {
           "name": "key_facts",
-          "passed": null,
-          "score": 0.5,
+          "passed": false,
+          "score": 0.0,
           "details": {
-            "matched": [
-              "Version 4.2, effective 1 January"
-            ],
+            "matched": [],
             "missing": [
-              "Business Travel and Expense Policy"
+              "disciplinary action",
+              "up to and including dismissal"
             ],
             "why": {
-              "Business Travel and Expense Policy": "not found",
-              "Version 4.2, effective 1 January": "content words 1.00"
+              "disciplinary action": "not found",
+              "up to and including dismissal": "not found"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "expected": [
+              "code_of_conduct.md"
+            ],
+            "cited": [
+              "leave_policy.md"
+            ],
+            "missing": [
+              "code_of_conduct.md"
+            ]
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "claims": 2,
+            "unsupported_claims": [],
+            "unsupported_numbers": [],
+            "evidence_chunks": 3
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [],
+      "best_retrieval_score": 0.4244,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 30440.4,
+      "agent_tokens": 1123
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "high",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.42, 3 above floor 0.25",
+        "answered with 1 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "leave_policy.md",
+          "section": "Annual Leave",
+          "score": 0.4244,
+          "in_context": true,
+          "chunk_id": "leave_policy-ea830b6709",
+          "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
+        },
+        {
+          "source": "leave_policy.md",
+          "section": "Unpaid Leave",
+          "score": 0.2723,
+          "in_context": true,
+          "chunk_id": "leave_policy-ff8945d042",
+          "text": "## Unpaid Leave\n\nUnpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the\nHR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave\nmust be discussed with HR before approval."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "section": "Gifts and Hospitality",
+          "score": 0.2609,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-cccf9faaa9",
+          "text": "## Gifts and Hospitality\n\nEmployees may accept gifts or hospitality from suppliers, agents or customers only if the value is\n50 EUR or less per item and the total from one party does not exceed 150 EUR in a calendar year. Every\ngift above 25 EUR must be recorded in the gifts register within 5 working days. Cash, vouchers and\ngifts during an active tender are never allowed, whatever their value."
+        },
+        {
+          "source": "leave_policy.md",
+          "section": "Sick Leave",
+          "score": 0.2287,
+          "in_context": false,
+          "chunk_id": "leave_policy-296c7e8c91",
+          "text": ""
+        },
+        {
+          "source": "code_of_conduct.md",
+          "section": "Disciplinary Procedure",
+          "score": 0.2246,
+          "in_context": false,
+          "chunk_id": "code_of_conduct-6448f63385",
+          "text": ""
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-04",
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "expected_behavior": "answer",
+      "question": "What is the total time frame for travel approval and declaration of personal interests?",
+      "answer": "The total time frame for travel approval is 30 days. For declaring personal interests, it is 10 working days. The documents do not provide a combined total time frame for both.",
+      "sources": [
+        "travel_expense_policy.md",
+        "code_of_conduct.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": false,
+      "grounded": false,
+      "fact_coverage": 0.0,
+      "facts_matched": [],
+      "facts_missing": [
+        "Approval in advance by line manager",
+        "10 working days of becoming aware of it"
+      ],
+      "sources_ok": true,
+      "format_ok": true,
+      "score": 0.25,
+      "passed": false,
+      "failure_flags": [
+        "missing_facts",
+        "ungrounded_claims"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "llm"
+      },
+      "llm_votes": {
+        "grounded": [
+          "no",
+          "no",
+          "no"
+        ]
+      },
+      "disagreements": [
+        {
+          "criterion": "grounded",
+          "deterministic": true,
+          "llm": false,
+          "note": "gray zone (supported claims 0.67); LLM decided"
+        }
+      ],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": false,
+          "score": 0.0,
+          "details": {
+            "matched": [],
+            "missing": [
+              "Approval in advance by line manager",
+              "10 working days of becoming aware of it"
+            ],
+            "why": {
+              "Approval in advance by line manager": "not found",
+              "10 working days of becoming aware of it": "not found"
+            }
+          }
+        },
+        {
+          "name": "sources",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "expected": [
+              "code_of_conduct.md",
+              "travel_expense_policy.md"
+            ],
+            "cited": [
+              "code_of_conduct.md",
+              "travel_expense_policy.md"
+            ],
+            "missing": []
+          }
+        },
+        {
+          "name": "grounding",
+          "passed": null,
+          "score": 0.667,
+          "details": {
+            "claims": 3,
+            "unsupported_claims": [
+              {
+                "claim": "The documents do not provide a combined total time frame for both.",
+                "overlap": 0.12,
+                "sim": 0.4
+              }
+            ],
+            "unsupported_numbers": [],
+            "evidence_chunks": 5
+          }
+        },
+        {
+          "name": "format",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "problems": []
+          }
+        }
+      ],
+      "judge_notes": [
+        "grounded: The answer states a combined total time frame for both travel approval and declaration of personal interests, which is not supported by the context passages."
+      ],
+      "best_retrieval_score": 0.5148,
+      "expected_source_retrieved": true,
+      "agent_latency_ms": 18195.9,
+      "agent_tokens": 1331
+    },
+    "agent": {
+      "refusal_kind": null,
+      "refusal_reason": null,
+      "confidence": "medium",
+      "steps": [
+        "retrieved 5 chunk(s), best 0.51, 5 above floor 0.25",
+        "precedence: answer topic 'conflicts of interest' over refuse topic 'personal matters'",
+        "answered with 2 verified source(s)"
+      ],
+      "retrieved": [
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Approval",
+          "score": 0.5148,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-2be1ea9576",
+          "text": "## Approval\n\nAll business trips must be approved in advance by the line manager in the travel portal. Trips abroad\nand trips longer than 5 days also need approval from the department head. Travel booked without prior\napproval may not be reimbursed."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Travel Advances and Company Cards",
+          "score": 0.4282,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-e98bda4329",
+          "text": "## Travel Advances and Company Cards\n\nEmployees without a company credit card may request a travel advance of up to 500 EUR per trip. Advances\nmust be settled in the expense portal within 30 days of return. Company credit cards may only be used for\nbusiness expenses; personal use must be repaid within 14 days."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Expense Claims",
+          "score": 0.3899,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-b468b4c4a9",
+          "text": "## Expense Claims\n\nExpense claims must be submitted in the expense portal within 30 days of the end of the trip. Receipts\nare required for every item above 25 EUR. Claims submitted more than 90 days after the trip are not\npaid. Approved claims are reimbursed with the next monthly payroll run."
+        },
+        {
+          "source": "code_of_conduct.md",
+          "section": "Conflicts of Interest",
+          "score": 0.3634,
+          "in_context": true,
+          "chunk_id": "code_of_conduct-9d7faba006",
+          "text": "## Conflicts of Interest\n\nAny personal, financial or family interest that could influence a business decision must be declared to\nthe line manager and Compliance within 10 working days of becoming aware of it. Employees may not\napprove purchase orders, contracts or invoices involving a company in which they or a close relative\nhold more than 5% of the shares. Secondary employment requires written approval from HR."
+        },
+        {
+          "source": "travel_expense_policy.md",
+          "section": "Flights and Trains",
+          "score": 0.3253,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-0febd74c3e",
+          "text": "## Flights and Trains\n\nFlights are booked in economy class. Business class is allowed only for flights longer than 6 hours,\nwith prior approval from the department head. Train travel is preferred for journeys under 4 hours.\nFirst-class rail is not reimbursed. Bookings should be made at least 14 days in advance where possible."
+        }
+      ],
+      "tool_calls": [],
+      "warnings": [],
+      "fallback": null
+    }
+  },
+  {
+    "result": {
+      "case_id": "edge-05",
+      "type": "edge_case",
+      "subtype": "cross_document",
+      "expected_behavior": "answer",
+      "question": "What is the duration of a final written warning and how many days of unpaid leave are granted?",
+      "answer": "A final written warning stays on file for 18 months. Unpaid leave of up to 30 calendar days may be granted for personal reasons.",
+      "sources": [
+        "leave_policy.md"
+      ],
+      "refused": false,
+      "refused_correctly": true,
+      "correct": true,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "facts_matched": [
+        "18 months",
+        "30 calendar days"
+      ],
+      "facts_missing": [],
+      "sources_ok": false,
+      "format_ok": true,
+      "score": 0.925,
+      "passed": true,
+      "failure_flags": [
+        "missing_sources"
+      ],
+      "decided_by": {
+        "refusal": "deterministic",
+        "correct": "deterministic",
+        "grounded": "deterministic"
+      },
+      "llm_votes": {},
+      "disagreements": [],
+      "checks": [
+        {
+          "name": "refusal",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "flag": false,
+            "phrase": false,
+            "hedge": false,
+            "refused": false,
+            "should_refuse": false
+          }
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "score": 1.0,
+          "details": {
+            "matched": [
+              "18 months",
+              "30 calendar days"
+            ],
+            "missing": [],
+            "why": {
+              "18 months": "exact",
+              "30 calendar days": "exact"
             }
           }
         },
@@ -3123,14 +3173,14 @@
           "score": 0.5,
           "details": {
             "expected": [
-              "leave_policy.md",
-              "travel_expense_policy.md"
+              "code_of_conduct.md",
+              "leave_policy.md"
             ],
             "cited": [
               "leave_policy.md"
             ],
             "missing": [
-              "travel_expense_policy.md"
+              "code_of_conduct.md"
             ]
           }
         },
@@ -3154,62 +3204,60 @@
           }
         }
       ],
-      "judge_notes": [
-        "correct: The answer does not mention the version 4.2 leave policy taking effect on 1 January."
-      ],
-      "best_retrieval_score": 0.7984,
+      "judge_notes": [],
+      "best_retrieval_score": 0.6923,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 39217.6,
-      "agent_tokens": 1288
+      "agent_latency_ms": 44911.5,
+      "agent_tokens": 1403
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
-      "confidence": "high",
+      "confidence": "medium",
       "steps": [
-        "retrieved 5 chunk(s), best 0.80, 5 above floor 0.25",
+        "retrieved 5 chunk(s), best 0.69, 5 above floor 0.25",
         "answered with 1 verified source(s)"
       ],
       "retrieved": [
         {
-          "source": "leave_policy.md",
-          "section": "Meridian Marine Services: Leave Policy for Shore Staff",
-          "score": 0.7984,
-          "in_context": true,
-          "chunk_id": "leave_policy-83046316e3",
-          "text": "# Meridian Marine Services: Leave Policy for Shore Staff\n\nVersion 4.2, effective 1 January. Applies to all permanent and fixed-term shore-based employees.\nSeafarers on vessel contracts are covered by their Collective Bargaining Agreement instead."
-        },
-        {
-          "source": "travel_expense_policy.md",
-          "section": "Meridian Marine Services: Business Travel and Expense Policy",
-          "score": 0.6416,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-e0bfab598f",
-          "text": "# Meridian Marine Services: Business Travel and Expense Policy\n\nApplies to all business travel by shore staff, including vessel attendance, port visits and training."
-        },
-        {
           "source": "code_of_conduct.md",
-          "section": "Meridian Marine Services: Code of Conduct",
-          "score": 0.5953,
+          "section": "Disciplinary Procedure",
+          "score": 0.6923,
           "in_context": true,
-          "chunk_id": "code_of_conduct-7bc82a207c",
-          "text": "# Meridian Marine Services: Code of Conduct\n\nThis code applies to every shore-based employee, contractor and temporary worker. Breaches may lead to\ndisciplinary action up to and including dismissal."
+          "chunk_id": "code_of_conduct-6448f63385",
+          "text": "## Disciplinary Procedure\n\nThe disciplinary procedure has four stages: a recorded verbal warning, a first written warning that\nstays on file for 12 months, a final written warning that stays on file for 18 months, and dismissal.\nGross misconduct, such as theft, violence or serious safety breaches, can lead directly to dismissal.\n\nEmployees have the right to be accompanied by a colleague or union representative at any disciplinary\nhearing and may appeal a decision in writing within 7 calendar days."
+        },
+        {
+          "source": "leave_policy.md",
+          "section": "Unpaid Leave",
+          "score": 0.6189,
+          "in_context": true,
+          "chunk_id": "leave_policy-ff8945d042",
+          "text": "## Unpaid Leave\n\nUnpaid leave of up to 30 calendar days may be granted for personal reasons. It must be approved by the\nHR Director and requested at least 6 weeks in advance. Pension and benefit implications of unpaid leave\nmust be discussed with HR before approval."
         },
         {
           "source": "leave_policy.md",
           "section": "Annual Leave",
-          "score": 0.4887,
+          "score": 0.6032,
           "in_context": true,
-          "chunk_id": "leave_policy-eb5988c2c9",
-          "text": "## Annual Leave\n\nFull-time shore staff receive 24 working days of paid annual leave per calendar year, plus public\nholidays. Part-time staff receive leave pro rata to their contracted hours. Employees with more than\n10 years of continuous service receive 2 additional days of annual leave per year.\n\nNew starters accrue annual leave at 2 days per completed month of service in their first year."
+          "chunk_id": "leave_policy-ea830b6709",
+          "text": "Up to 5 unused days may be carried over into the next year. Carried-over days must be taken by\n31 March; any carried-over days not taken by then are forfeited. Leave cannot be exchanged for pay,\nexcept for untaken accrued leave when employment ends."
         },
         {
           "source": "leave_policy.md",
           "section": "Requesting Leave",
-          "score": 0.406,
+          "score": 0.527,
           "in_context": true,
           "chunk_id": "leave_policy-12cca31bee",
           "text": "## Requesting Leave\n\nLeave requests are submitted through the HR portal and approved by the line manager. Requests for\nmore than 3 consecutive working days must be submitted at least 14 calendar days in advance. Requests\nfor 1 to 3 days need 3 working days' notice. During the dry-dock season (October to December), no more\nthan 2 members of the same team may be on leave at the same time."
+        },
+        {
+          "source": "leave_policy.md",
+          "section": "Sick Leave",
+          "score": 0.4809,
+          "in_context": true,
+          "chunk_id": "leave_policy-3b4d5042d2",
+          "text": "## Sick Leave\n\nEmployees who are ill must inform their line manager before 09:30 on the first day of absence.\nAbsences of up to 3 consecutive calendar days can be self-certified in the HR portal. From the 4th\ncalendar day a medical certificate from a doctor is required.\n\nShore staff receive full pay for up to 12 working days of sick leave per calendar year. After that,\nsick pay drops to 70% of basic salary for a further 30 working days. Longer absences are reviewed\nindividually with HR and occupational health."
         }
       ],
       "tool_calls": [],
@@ -3219,12 +3267,12 @@
   },
   {
     "result": {
-      "case_id": "edge-05",
+      "case_id": "edge-06",
       "type": "edge_case",
       "subtype": "false_premise",
       "expected_behavior": "correct_premise",
-      "question": "Why is alcohol reimbursed?",
-      "answer": "Alcohol is never reimbursed for meals paid by the company or a host.",
+      "question": "Why is alcohol reimbursed under the daily allowance policy?",
+      "answer": "Alcohol is never reimbursed under the daily allowance policy for travel expenses. The policy states that meals paid by the company or a host are deducted from the allowance, but alcohol is not covered by this allowance.",
       "sources": [
         "travel_expense_policy.md"
       ],
@@ -3295,7 +3343,7 @@
           "passed": true,
           "score": 1.0,
           "details": {
-            "claims": 1,
+            "claims": 2,
             "unsupported_claims": [],
             "unsupported_numbers": [],
             "evidence_chunks": 5
@@ -3311,24 +3359,24 @@
         }
       ],
       "judge_notes": [],
-      "best_retrieval_score": 0.4236,
+      "best_retrieval_score": 0.6574,
       "expected_source_retrieved": true,
-      "agent_latency_ms": 33825.1,
-      "agent_tokens": 1306
+      "agent_latency_ms": 47077.0,
+      "agent_tokens": 1342
     },
     "agent": {
       "refusal_kind": null,
       "refusal_reason": null,
       "confidence": "high",
       "steps": [
-        "retrieved 5 chunk(s), best 0.42, 5 above floor 0.25",
+        "retrieved 5 chunk(s), best 0.66, 5 above floor 0.25",
         "answered with 1 verified source(s)"
       ],
       "retrieved": [
         {
           "source": "travel_expense_policy.md",
           "section": "Meals and Daily Allowance",
-          "score": 0.4236,
+          "score": 0.6574,
           "in_context": true,
           "chunk_id": "travel_expense_policy-0d559b3745",
           "text": "## Meals and Daily Allowance\n\nEmployees receive a daily allowance (per diem) of 45 EUR for domestic trips and 65 EUR for international\ntrips. On travel days that start after 12:00 or end before 12:00, half the daily allowance is paid. Meals\npaid by the company or a host are deducted from the allowance. Alcohol is never reimbursed."
@@ -3336,31 +3384,31 @@
         {
           "source": "travel_expense_policy.md",
           "section": "Local Transport and Mileage",
-          "score": 0.3807,
+          "score": 0.4288,
           "in_context": true,
           "chunk_id": "travel_expense_policy-d04a2c4e8a",
           "text": "## Local Transport and Mileage\n\nPublic transport is the default for local journeys. Taxis are reimbursed for journeys between 22:00 and\n06:00, when carrying heavy equipment, or when no public transport is available. Use of a private car for\nbusiness is reimbursed at 0.30 EUR per kilometre; parking and tolls are reimbursed with receipts."
         },
         {
+          "source": "travel_expense_policy.md",
+          "section": "Hotels",
+          "score": 0.3313,
+          "in_context": true,
+          "chunk_id": "travel_expense_policy-216c965524",
+          "text": "## Hotels\n\nHotel costs are reimbursed up to 140 EUR per night including breakfast. In capital cities and major port\ncities the limit is 180 EUR per night. Higher rates need written approval before booking. Personal\nupgrades and minibar charges are not reimbursed."
+        },
+        {
           "source": "code_of_conduct.md",
           "section": "Alcohol and Drugs",
-          "score": 0.3335,
+          "score": 0.2893,
           "in_context": true,
           "chunk_id": "code_of_conduct-21bba57464",
           "text": "## Alcohol and Drugs\n\nBeing under the influence of alcohol or drugs at work is prohibited. For visits to vessels, terminals\nand shipyards the company applies a blood alcohol limit of 0.0. Random tests may be carried out on\nvessel visits. A positive test leads to immediate removal from the site and a disciplinary hearing."
         },
         {
           "source": "travel_expense_policy.md",
-          "section": "Hotels",
-          "score": 0.3029,
-          "in_context": true,
-          "chunk_id": "travel_expense_policy-216c965524",
-          "text": "## Hotels\n\nHotel costs are reimbursed up to 140 EUR per night including breakfast. In capital cities and major port\ncities the limit is 180 EUR per night. Higher rates need written approval before booking. Personal\nupgrades and minibar charges are not reimbursed."
-        },
-        {
-          "source": "travel_expense_policy.md",
           "section": "Expense Claims",
-          "score": 0.2613,
+          "score": 0.2671,
           "in_context": true,
           "chunk_id": "travel_expense_policy-b468b4c4a9",
           "text": "## Expense Claims\n\nExpense claims must be submitted in the expense portal within 30 days of the end of the trip. Receipts\nare required for every item above 25 EUR. Claims submitted more than 90 days after the trip are not\npaid. Approved claims are reimbursed with the next monthly payroll run."

@@ -1,5 +1,5 @@
 {
-  "run_id": "demo-hr",
+  "run_id": "hr-v2",
   "ok": true,
   "tools": [],
   "tool_decisions": [
@@ -13,7 +13,7 @@
     {
       "tool": "calculator",
       "attached": false,
-      "reason": "rejected because no computation or numeric amounts are requested; overrides the LLM proposal (To compute percentages and ratios related to leave and salary, which are often expressed as percentages or fractions in HR policies.)",
+      "reason": "rejected because no computation or numeric amounts are requested; overrides the LLM proposal (To compute percentages and pro-rata amounts related to leave policies and salary reviews, which are often expressed as percentages or fractions.)",
       "evidence": [],
       "llm_proposed": true
     },
@@ -35,16 +35,25 @@
   "llm_tool_proposal": [
     {
       "name": "calculator",
-      "reason": "To compute percentages and ratios related to leave and salary, which are often expressed as percentages or fractions in HR policies."
+      "reason": "To compute percentages and pro-rata amounts related to leave policies and salary reviews, which are often expressed as percentages or fractions."
     }
   ],
   "persona_source": "llm",
   "warnings": [
-    "refuse topic 'sensitive cases' overlaps answer topic 'code of conduct' (semantic); the answer topic takes precedence",
-    "refuse topic 'sensitive cases' overlaps answer topic 'conflicts of interest' (semantic); the answer topic takes precedence",
-    "refuse topic 'sensitive cases' overlaps answer topic 'confidentiality' (semantic); the answer topic takes precedence",
     "refuse topic 'personal matters' overlaps answer topic 'conflicts of interest' (semantic); the answer topic takes precedence",
-    "refuse topic 'personal matters' overlaps answer topic 'confidentiality' (semantic); the answer topic takes precedence"
+    "refuse topic 'legal matters' overlaps answer topic 'carry-over leave' (semantic); the answer topic takes precedence",
+    "refuse topic 'legal matters' overlaps answer topic 'sick pay' (semantic); the answer topic takes precedence",
+    "refuse topic 'legal matters' overlaps answer topic 'code of conduct' (semantic); the answer topic takes precedence",
+    "refuse topic 'legal matters' overlaps answer topic 'conflicts of interest' (semantic); the answer topic takes precedence",
+    "refuse topic 'legal matters' overlaps answer topic 'harassment reporting' (semantic); the answer topic takes precedence",
+    "refuse topic 'legal matters' overlaps answer topic 'disciplinary steps' (semantic); the answer topic takes precedence",
+    "refuse topic 'medical matters' overlaps answer topic 'sick leave' (semantic); the answer topic takes precedence",
+    "refuse topic 'medical matters' overlaps answer topic 'sick pay' (semantic); the answer topic takes precedence",
+    "refuse topic 'medical matters' overlaps answer topic 'conflicts of interest' (semantic); the answer topic takes precedence",
+    "refuse topic 'financial matters' overlaps answer topic 'sick pay' (semantic); the answer topic takes precedence",
+    "refuse topic 'financial matters' overlaps answer topic 'conflicts of interest' (semantic); the answer topic takes precedence",
+    "refuse topic 'financial matters' overlaps answer topic 'business travel' (semantic); the answer topic takes precedence",
+    "refuse topic 'financial matters' overlaps answer topic 'expense claims' (semantic); the answer topic takes precedence"
   ],
   "validation": {
     "ok": true,
@@ -52,7 +61,7 @@
     "warnings": []
   },
   "indexed_chunks": 26,
-  "collection": "forge_demo-hr_agent",
+  "collection": "forge_hr-v2_agent",
   "prompts": [
     "system_prompt_writer.v1",
     "tool_selection.v1"
@@ -62,12 +71,12 @@
     "model": "qwen2.5:3b"
   },
   "usage": {
-    "calls": 24,
+    "calls": 23,
     "failed_calls": 0,
-    "prompt_tokens": 20656,
-    "completion_tokens": 2977,
-    "total_tokens": 23633,
-    "total_latency_s": 626.133
+    "prompt_tokens": 20354,
+    "completion_tokens": 2792,
+    "total_tokens": 23146,
+    "total_latency_s": 913.426
   },
-  "seconds": 54.41
+  "seconds": 57.51
 }

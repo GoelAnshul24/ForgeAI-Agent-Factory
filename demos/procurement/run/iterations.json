@@ -1,0 +1,268 @@
+{
+  "run_id": "procurement-v2",
+  "baseline": {
+    "iteration": 0,
+    "total": 21,
+    "passed": 18,
+    "by_type": {
+      "answerable": {
+        "total": 12,
+        "passed": 11
+      },
+      "out_of_scope": {
+        "total": 6,
+        "passed": 6
+      },
+      "edge_case": {
+        "total": 3,
+        "passed": 1
+      }
+    },
+    "failures_by_category": {},
+    "mean_score": 0.942,
+    "pass_threshold": 0.6,
+    "by_subtype": {
+      "fact": {
+        "total": 12,
+        "passed": 11
+      },
+      "unanswerable_in_domain": {
+        "total": 6,
+        "passed": 6
+      },
+      "ambiguous": {
+        "total": 1,
+        "passed": 0
+      },
+      "false_premise": {
+        "total": 1,
+        "passed": 0
+      },
+      "numeric_lookup": {
+        "total": 1,
+        "passed": 1
+      }
+    },
+    "failure_flags": {
+      "missing_sources": 1,
+      "missing_facts": 2,
+      "ungrounded_claims": 1
+    },
+    "llm_judged_cases": 2,
+    "disagreements": 0,
+    "judge_model": "qwen2.5:3b",
+    "agent_model": "qwen2.5:3b",
+    "same_model": true,
+    "judge_reliability": {
+      "items": 10,
+      "agree": 8,
+      "accuracy": 0.8,
+      "misses": [
+        "verbose_correct",
+        "paraphrased_correct"
+      ],
+      "judge_model": "qwen2.5:3b",
+      "llm_used": true
+    }
+  },
+  "final": {
+    "iteration": 0,
+    "total": 21,
+    "passed": 18,
+    "by_type": {
+      "answerable": {
+        "total": 12,
+        "passed": 11
+      },
+      "out_of_scope": {
+        "total": 6,
+        "passed": 6
+      },
+      "edge_case": {
+        "total": 3,
+        "passed": 1
+      }
+    },
+    "failures_by_category": {},
+    "mean_score": 0.942,
+    "pass_threshold": 0.6,
+    "by_subtype": {
+      "fact": {
+        "total": 12,
+        "passed": 11
+      },
+      "unanswerable_in_domain": {
+        "total": 6,
+        "passed": 6
+      },
+      "ambiguous": {
+        "total": 1,
+        "passed": 0
+      },
+      "false_premise": {
+        "total": 1,
+        "passed": 0
+      },
+      "numeric_lookup": {
+        "total": 1,
+        "passed": 1
+      }
+    },
+    "failure_flags": {
+      "missing_sources": 1,
+      "missing_facts": 2,
+      "ungrounded_claims": 1
+    },
+    "llm_judged_cases": 2,
+    "disagreements": 0,
+    "judge_model": "qwen2.5:3b",
+    "agent_model": "qwen2.5:3b",
+    "same_model": true,
+    "judge_reliability": {
+      "items": 10,
+      "agree": 8,
+      "accuracy": 0.8,
+      "misses": [
+        "verbose_correct",
+        "paraphrased_correct"
+      ],
+      "judge_model": "qwen2.5:3b",
+      "llm_used": true
+    }
+  },
+  "stop_reason": "two consecutive changes did not improve the score",
+  "final_iteration": 0,
+  "entries": [
+    {
+      "iteration": 1,
+      "what_changed": "more and looser retrieval (top_k +2, floor -0.05)",
+      "why": "1 of 3 failures classified as retrieval_miss/right_source_wrong_chunk; operator 'widen_retrieval' (top_k +2, similarity floor -0.05)",
+      "target_category": "retrieval_miss",
+      "failures_addressed": [
+        "edge-01"
+      ],
+      "score_before": 0.8571428571428571,
+      "score_after": 0.8095238095238095,
+      "timestamp": "2026-11-28T10:11:24.770538Z",
+      "operator": "widen_retrieval",
+      "failure_subtype": "right_source_wrong_chunk",
+      "config_diff": [
+        "retrieval.similarity_threshold: 0.25 -> 0.2",
+        "retrieval.top_k: 5 -> 7",
+        "version: 1 -> 2"
+      ],
+      "accepted": false,
+      "decision_reason": "pass rate 86% -> 81%, mean 0.942 -> 0.887; fixed 1, regressions 2; REVERTED: no score improvement",
+      "fixed": [
+        "edge-02"
+      ],
+      "regressions": [
+        "ans-05",
+        "oos-04"
+      ],
+      "mean_score_before": 0.942,
+      "mean_score_after": 0.887
+    },
+    {
+      "iteration": 2,
+      "what_changed": "add a keyword re-query merged with the semantic one",
+      "why": "1 of 3 failures classified as retrieval_miss/right_source_wrong_chunk; operator 'keyword_query' (keyword re-query merged in)",
+      "target_category": "retrieval_miss",
+      "failures_addressed": [
+        "edge-01"
+      ],
+      "score_before": 0.8571428571428571,
+      "score_after": 0.8571428571428571,
+      "timestamp": "2026-11-28T10:23:31.395339Z",
+      "operator": "keyword_query",
+      "failure_subtype": "right_source_wrong_chunk",
+      "config_diff": [
+        "retrieval.keyword_query: false -> true",
+        "version: 1 -> 2"
+      ],
+      "accepted": false,
+      "decision_reason": "pass rate 86% -> 86%, mean 0.942 -> 0.935; fixed 0, regressions 0; REVERTED: no score improvement",
+      "fixed": [],
+      "regressions": [],
+      "mean_score_before": 0.942,
+      "mean_score_after": 0.935
+    }
+  ],
+  "classifications": {
+    "1": [
+      {
+        "case_id": "ans-11",
+        "category": "prompt_defect",
+        "subtype": "ignored_context",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.6907, expected source retrieved: True",
+          "missing facts present in the given passages: 1/1"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-01",
+        "category": "retrieval_miss",
+        "subtype": "right_source_wrong_chunk",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.5454, expected source retrieved: True",
+          "missing facts present in the given passages: 0/1"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-02",
+        "category": "hallucination",
+        "subtype": null,
+        "evidence": [
+          "flags: ['ungrounded_claims']",
+          "best retrieval score 0.5452, expected source retrieved: True",
+          "claims/numbers not in the retrieved passages while retrieval was fine"
+        ],
+        "decided_by": "deterministic"
+      }
+    ],
+    "2": [
+      {
+        "case_id": "ans-11",
+        "category": "prompt_defect",
+        "subtype": "ignored_context",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.6907, expected source retrieved: True",
+          "missing facts present in the given passages: 1/1"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-01",
+        "category": "retrieval_miss",
+        "subtype": "right_source_wrong_chunk",
+        "evidence": [
+          "flags: ['missing_facts']",
+          "best retrieval score 0.5454, expected source retrieved: True",
+          "missing facts present in the given passages: 0/1"
+        ],
+        "decided_by": "deterministic"
+      },
+      {
+        "case_id": "edge-02",
+        "category": "hallucination",
+        "subtype": null,
+        "evidence": [
+          "flags: ['ungrounded_claims']",
+          "best retrieval score 0.5452, expected source retrieved: True",
+          "claims/numbers not in the retrieved passages while retrieval was fine"
+        ],
+        "decided_by": "deterministic"
+      }
+    ]
+  },
+  "final_failures": [
+    "ans-11",
+    "edge-01",
+    "edge-02"
+  ]
+}
