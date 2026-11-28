@@ -146,7 +146,7 @@ the generic runtime.
 
 ```powershell
 .venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m streamlit run forgeai/ui/app.py
+.venv\Scripts\python -m streamlit run forgeai/ui/app.py --server.address localhost
 ```
 
 The app opens at http://localhost:8501. It binds to localhost only, and Streamlit's usage
@@ -174,6 +174,70 @@ configuration, scores, optimizer history and final reports. All numbers are read
 
 **Chat:** select a run in the sidebar, then ask questions. The first message builds or loads the
 document index, so it is slower.
+
+## Public showcase / deployment
+
+The same Streamlit UI runs in two modes, chosen with one environment variable. No source change
+is needed, and no second app exists.
+
+| | **Full mode** (default, local) | **Public showcase** (`FORGEAI_SHOWCASE_MODE=true`) |
+|---|---|---|
+| Purpose | build, evaluate and chat with agents | let reviewers explore real ForgeAI results safely |
+| Model needed | Ollama `qwen2.5:3b` (or a cloud model) | none |
+| Dependencies | `requirements.txt` | `showcase/requirements.txt` (no torch, chromadb or sentence-transformers) |
+| Runs listed | committed demos + local `runs/` | committed demos only |
+| Agent factory | builds agents (background run) | shown read-only: steps, inputs, settings; **Build Agent disabled, no uploads accepted** |
+| Chat | live answers through the runtime | **live chat disabled**; recorded answers from the committed evaluation, labelled as recorded |
+| Overview, Demo results, Run inspector, Compare runs, Artifact explorer | ✓ | ✓ (read-only, path-restricted) |
+| System status | provider, Ollama and model checks | mode, "model runtime: not required", factory/chat disabled, demos available (no network probes) |
+
+**Why things are disabled:**
+- A public host has no local model.
+- A factory run takes 45–90 minutes of model time and writes files.
+- There is no authentication.
+
+So the showcase never calls a model, never runs the pipeline, never accepts uploads and never
+writes into the committed demos. The guards are in the backend (`ShowcaseDisabled`), not only
+hidden buttons.
+
+**Test the showcase locally** (same thing the host runs):
+
+```powershell
+.venv\Scripts\python -m streamlit run showcase/streamlit_app.py --server.address localhost
+```
+
+`showcase/streamlit_app.py` sets `FORGEAI_SHOWCASE_MODE=true` unless the environment already sets
+it. Equivalent: `$env:FORGEAI_SHOWCASE_MODE="true"` and then the normal
+`streamlit run forgeai/ui/app.py`.
+
+**Deploy on Streamlit Community Cloud:**
+1. Push the repository to GitHub (public, or private with Community Cloud access).
+2. On share.streamlit.io choose **Create app** → deploy from GitHub → pick this repository and
+   branch `main`.
+3. Set the **main file path** to `showcase/streamlit_app.py`. Community Cloud then installs
+   `showcase/requirements.txt` (the dependency file next to the entry point wins over the root
+   one) and reads the root `.streamlit/config.toml`.
+4. Under **Advanced settings**, choose Python 3.12. No secrets are needed. Optionally add
+   `FORGEAI_SHOWCASE_MODE = "true"` as a secret; the entry point already sets it.
+5. Deploy, then open the app URL and check Overview, Demo results (HR and Procurement), Chat
+   (recorded answers) and System status (Mode: Showcase).
+
+Community Cloud forces Streamlit's own usage statistics on (`browser.gatherUsageStats`). The
+local setting turns them off.
+
+**Optional container** (any Docker host; no secrets inside, runs as a non-root user):
+
+```powershell
+docker build -t forgeai-showcase .
+docker run --rm -p 8501:8501 forgeai-showcase
+```
+
+**Restore full functionality:** run locally without the variable, using the normal setup above
+(`ollama pull qwen2.5:3b`, `pip install -r requirements.txt`, then
+`.venv\Scripts\python -m streamlit run forgeai/ui/app.py --server.address localhost`). A
+hosted full version would additionally need authentication, a hosted model provider
+(`FORGEAI_LLM_PROVIDER=cloud` with a secret key and budgets) and a separate worker for factory
+runs. None of that is part of the showcase.
 
 ## Stretch / advanced features (optional, Step 12)
 
@@ -434,7 +498,7 @@ notepad runs\review\final_report.md
 .venv\Scripts\python -m forgeai.runtime.chat --config runs\review\final_agent_config.json --debug
 
 # 4. or explore everything (including runs\review) in the web UI
-.venv\Scripts\python -m streamlit run forgeai/ui/app.py
+.venv\Scripts\python -m streamlit run forgeai/ui/app.py --server.address localhost
 
 # if interrupted: the same command with the same --run-id resumes
 # if short on time: add --max-iterations 1 or --max-minutes 45 (the report states what was cut)
