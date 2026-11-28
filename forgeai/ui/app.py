@@ -19,12 +19,13 @@ if str(_ROOT) not in sys.path:  # `streamlit run` puts only this file's folder o
 
 import streamlit as st  # noqa: E402
 
-from forgeai.ui import views  # noqa: E402
+from forgeai.ui import theme, views  # noqa: E402
 
 
 def main() -> None:
     """Configure the page and route to the selected view."""
     st.set_page_config(page_title="ForgeAI", layout="wide", initial_sidebar_state="expanded")
+    theme.apply()
     pages = {
         "Home": [
             st.Page(views.overview_page, title="Overview", url_path="overview", default=True),

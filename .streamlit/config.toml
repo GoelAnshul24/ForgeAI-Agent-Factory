@@ -8,3 +8,6 @@ maxUploadSize = 20  # matches FORGEAI_API_MAX_UPLOAD_MB
 
 [client]
 toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#5b6bd8"

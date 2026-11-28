@@ -635,3 +635,92 @@ def system_status(timeout_s: float = 2.0) -> dict[str, Any]:
     except Exception as exc:  # noqa: BLE001 - status only
         out["error"] = f"{type(exc).__name__}"
     return out
+
+
+# --- presentation data (read from committed files, never hard-coded) -------------------------
+
+CHECKLIST = PROJECT_ROOT / "REQUIREMENTS_CHECKLIST.md"
+_CHECK_ROW = re.compile(r"^\|\s*(\d+)\s*\|[^|]*\|\s*([A-Z]+)")
+_TESTS = re.compile(r"\*\*(\d+)\s+passed\*\*")
+
+
+def checklist_status(path: Path | None = None) -> dict[str, Any]:
+    """Core-requirement verdicts and the documented test count from REQUIREMENTS_CHECKLIST.md.
+
+    Returns `{"passed": n, "total": n, "tests_passed": n | None}`; zeros when the file is absent.
+    """
+    p = Path(path or CHECKLIST)
+    out: dict[str, Any] = {"passed": 0, "total": 0, "tests_passed": None}
+    if not p.is_file():
+        return out
+    for line in p.read_text("utf-8").splitlines():
+        m = _CHECK_ROW.match(line)
+        if m:
+            out["total"] += 1
+            out["passed"] += m.group(2) == "PASS"
+    m = _TESTS.search(p.read_text("utf-8"))
+    out["tests_passed"] = int(m.group(1)) if m else None
+    return out
+
+
+def suggested_questions(run_dir: Path, n: int = 4) -> list[str]:
+    """Questions the selected agent is known to answer: answerable eval cases that PASSED in the
+    final iteration, one per source document first (so suggestions cover the agent's scope).
+    Falls back to the must-answer topics when no judged results exist."""
+    run_dir = Path(run_dir)
+    evals = _json(run_dir, "evals.json") or {}
+    its = _json(run_dir, "iterations.json") or {}
+    rows = _json(run_dir, f"iter_{its.get('final_iteration', 0) or 0}/results.json") or []
+    passed = {r["result"]["case_id"] for r in rows if r.get("result", {}).get("passed")}
+    cands = [c for c in evals.get("cases", []) if c.get("type") == "answerable"
+             and c.get("subtype", "fact") == "fact" and c["id"] in passed
+             and len(c.get("question", "")) <= 110]
+    picked: list[str] = []
+    seen_src: set[str] = set()
+    for c in cands:                      # one per source document first
+        src = (c.get("expected_sources") or ["?"])[0]
+        if src not in seen_src:
+            seen_src.add(src)
+            picked.append(c["question"])
+    for c in cands:
+        if c["question"] not in picked:
+            picked.append(c["question"])
+    if not picked:
+        topics = ((_json(run_dir, "requirements.json") or {}).get("must_answer_topics") or [])
+        picked = [f"What do the documents say about {t}?" for t in topics]
+    return picked[:n]
+
+
+ARTIFACT_CATEGORIES = ["Final report", "Requirements", "Groundability", "Agent config",
+                       "Evaluations", "Scorecards", "Iterations", "Logs", "Other"]
+
+
+def artifact_category(rel: str) -> str:
+    """The UI group of an artifact path (relative, POSIX)."""
+    name = rel.rsplit("/", 1)[-1]
+    if rel.startswith("logs/"):
+        return "Logs"
+    if name == "final_report.md":
+        return "Final report"
+    if name.startswith(("requirements.", "clarifying_questions", "brief.", "inventory.",
+                        "intake_log")):
+        return "Requirements"
+    if name.startswith("groundability"):
+        return "Groundability"
+    if "agent_config" in name or name.startswith("generation_log"):
+        return "Agent config"
+    if name.startswith("scorecard"):
+        return "Scorecards"
+    if name.startswith(("evals.", "eval_generation_log", "results.", "failures.")):
+        return "Evaluations"
+    if name.startswith("iterations"):
+        return "Iterations"
+    return "Other"
+
+
+def grouped_artifacts(run_dir: Path) -> dict[str, list[str]]:
+    """`list_artifacts` grouped by `artifact_category`, in ARTIFACT_CATEGORIES order."""
+    groups: dict[str, list[str]] = {c: [] for c in ARTIFACT_CATEGORIES}
+    for rel in list_artifacts(run_dir):
+        groups[artifact_category(rel)].append(rel)
+    return {k: v for k, v in groups.items() if v}

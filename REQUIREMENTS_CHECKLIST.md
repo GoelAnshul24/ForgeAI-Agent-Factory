@@ -38,4 +38,4 @@ prefetch's own contribution is not isolated.
 
 ## Tests
 
-`.venv\Scripts\python -m pytest -q` → **461 passed** (mocked LLM, no network; includes `tests/stress/`, `tests/test_runtime_hardening.py`, `tests/test_audit_fixes.py` and `tests/test_ui.py`).
+`.venv\Scripts\python -m pytest -q` → **466 passed** (mocked LLM, no network; includes `tests/stress/`, `tests/test_runtime_hardening.py`, `tests/test_audit_fixes.py` and `tests/test_ui.py`).

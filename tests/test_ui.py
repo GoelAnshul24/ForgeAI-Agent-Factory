@@ -235,7 +235,10 @@ def test_app_overview_renders() -> None:
     at = _app().run()
     assert not at.exception
     assert at.title[0].value == "ForgeAI"
-    assert any("present in all demos" in str(df.value.values) for df in at.dataframe)
+    metrics = {m.label: m.value for m in at.metric}
+    chk = B.checklist_status()
+    assert metrics["Core requirements"] == f"{chk['passed']}/{chk['total']} PASS"
+    assert metrics["Real demo runs"].endswith("done")
 
 
 def _page_script(page_fn: str) -> None:
@@ -263,14 +266,73 @@ def test_app_pages_render(page_fn: str, title: str) -> None:
     assert at.title[0].value == title
 
 
-def test_demo_results_show_artifact_numbers() -> None:
+def _summary_script(name: str) -> None:
+    from forgeai.ui import backend, views
+
+    ref = next(r for r in backend.list_demos() if r.key == f"demo:{name}")
+    views.render_summary(backend.load_summary(ref.path), key=ref.key)
+
+
+@pytest.mark.parametrize("name", ["hr", "procurement"])
+def test_demo_results_show_artifact_numbers(name: str) -> None:
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_function(_summary_script, args=(name,), default_timeout=120).run()
+    assert not at.exception, at.exception
+    m = {x.label: x.value for x in at.metric}
+    its = _iterations(name)
+    evals = json.loads((DEMOS / name / "run" / "evals.json").read_text("utf-8"))
+    assert m["Passed"] == f"{its['final']['passed']}/{its['final']['total']}"
+    assert m["Eval cases"] == str(len(evals["cases"]))
+    assert m["Iterations"] == str(len(its["entries"]))
+    words = " ".join(str(x.value) for x in at.markdown)
+    for e in its["entries"]:
+        assert e["operator"] in words
+
+
+def test_demo_page_has_a_demo_selector() -> None:
     at = _page("demo_results_page").run()
     assert not at.exception
-    values = [m.value for m in at.metric]
+    assert at.title[0].value == "Demo results"
+
+
+def test_chat_page_offers_grounded_suggestions() -> None:
+    at = _page("chat_page").run()                 # default selection: the first demo (HR)
+    assert not at.exception, at.exception
+    expected = B.suggested_questions(DEMOS / "hr" / "run")
+    labels = [b.label for b in at.button]
+    assert expected and all(q in labels for q in expected)
+
+
+def test_suggested_questions_are_passing_answerable_eval_questions() -> None:
     for name in ("hr", "procurement"):
-        fin = _iterations(name)["final"]
-        assert f"{fin['passed']}/{fin['total']}" in values
-    assert any(m.label == "Eval cases" for m in at.metric)
+        run = DEMOS / name / "run"
+        qs = B.suggested_questions(run)
+        evals = json.loads((run / "evals.json").read_text("utf-8"))["cases"]
+        its = _iterations(name)
+        rows = json.loads((run / f"iter_{its['final_iteration']}" / "results.json")
+                          .read_text("utf-8"))
+        passed = {r["result"]["case_id"] for r in rows if r["result"]["passed"]}
+        by_q = {c["question"]: c for c in evals}
+        assert 1 <= len(qs) <= 4
+        assert all(by_q[q]["type"] == "answerable" and by_q[q]["id"] in passed for q in qs)
+
+
+def test_checklist_status_and_artifact_categories(tmp_path: Path) -> None:
+    chk = B.checklist_status()
+    assert chk["total"] == 9 and chk["passed"] <= 9 and chk["tests_passed"]
+    assert B.checklist_status(tmp_path / "missing.md") == {"passed": 0, "total": 0,
+                                                           "tests_passed": None}
+    cases = {"final_report.md": "Final report", "requirements.md": "Requirements",
+             "groundability_report.json": "Groundability", "final_agent_config.json":
+             "Agent config", "iter_1/agent_config.json": "Agent config", "evals.md":
+             "Evaluations", "iter_0/results.json": "Evaluations", "iter_2/scorecard.md":
+             "Scorecards", "iterations.md": "Iterations", "logs/events.jsonl": "Logs"}
+    for rel, cat in cases.items():
+        assert B.artifact_category(rel) == cat, rel
+    groups = B.grouped_artifacts(DEMOS / "hr" / "run")
+    assert list(groups)[0] == "Final report" and "Scorecards" in groups
+    assert sum(map(len, groups.values())) == len(B.list_artifacts(DEMOS / "hr" / "run"))
 
 
 def test_factory_form_rejects_a_bad_submission() -> None:
