@@ -3,7 +3,9 @@
 gatherUsageStats = false
 
 [server]
-address = "localhost"
+# No fixed address here: hosted platforms (Streamlit Community Cloud, Docker) must be able
+# to bind it. Local runs stay private through the documented launch command
+# (--server.address localhost).
 maxUploadSize = 20  # matches FORGEAI_API_MAX_UPLOAD_MB
 
 [client]

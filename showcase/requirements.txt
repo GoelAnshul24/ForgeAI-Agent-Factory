@@ -1,0 +1,10 @@
+# Public showcase (read-only UI over committed demo artifacts). Lightweight on purpose:
+# no torch / sentence-transformers / chromadb / Ollama are needed, because the showcase never
+# indexes documents, answers questions or runs the factory.
+# Streamlit Community Cloud uses this file because it sits next to the entry point
+# showcase/streamlit_app.py. The full local application uses the root requirements.txt.
+streamlit>=1.50,<2
+pydantic>=2.7,<3
+pydantic-settings>=2.3,<3
+httpx>=0.27,<1
+tzdata>=2024.1

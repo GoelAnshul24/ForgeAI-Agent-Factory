@@ -23,6 +23,8 @@ STATUS_COLORS = {
     "RUNNING": "blue", "IN PROGRESS": "blue", "BASELINE": "gray", "REFUSED": "orange",
     "FAILED": "red", "FAIL": "red", "NOT STARTED": "gray", "UNAVAILABLE": "red",
     "NOT REACHABLE": "red", "MISSING": "red",
+    "DISABLED": "gray", "NOT REQUIRED": "gray", "LIVE CHAT DISABLED": "gray",
+    "PUBLIC SHOWCASE": "violet",
 }
 
 _CSS = """

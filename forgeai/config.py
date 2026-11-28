@@ -87,6 +87,10 @@ class Settings(BaseSettings):
     # API
     api_max_upload_mb: float = Field(default=20.0, gt=0)
     api_max_files: int = Field(default=50, ge=1)
+
+    # Public showcase (read-only web UI: committed demo artifacts only, no factory runs, no
+    # live chat, no model required). Default False = the full local application.
+    showcase_mode: bool = Field(default=False, description="FORGEAI_SHOWCASE_MODE")
     api_cors_origins: list[str] = Field(default_factory=lambda: ["*"])
 
 

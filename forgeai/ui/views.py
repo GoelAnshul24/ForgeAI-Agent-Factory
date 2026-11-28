@@ -88,6 +88,10 @@ def _bullets(items: list[str]) -> None:
 def sidebar() -> None:
     """The run selector shared by Inspector, Chat and Artifacts (logo comes from theme)."""
     with st.sidebar:
+        if B.showcase_mode():
+            with st.container(horizontal=True, gap="small", vertical_alignment="center"):
+                st.badge("PUBLIC SHOWCASE", color="violet")
+                st.caption("Read-only demo")
         runs = _runs()
         pending = st.session_state.pop("pending_run_key", None)
         if pending and pending in {r.key for r in runs}:
@@ -112,7 +116,9 @@ def overview_page() -> None:
     demos = B.list_demos()
     done = sum(1 for d in demos if _summary_for(d).status == "completed")
     sysinfo = _system()
-    runtime = "Ollama" if sysinfo["provider"] == "ollama" else "Cloud"
+    showcase = sysinfo.get("mode") == "showcase"
+    runtime = "Not needed" if showcase else (
+        "Ollama" if sysinfo["provider"] == "ollama" else "Cloud")
     T.metrics([
         ("Core requirements", f"{chk['passed']}/{chk['total']} PASS" if chk["total"] else "–",
          "Verdicts from REQUIREMENTS_CHECKLIST.md"),
@@ -122,6 +128,8 @@ def overview_page() -> None:
         ("Real demo runs", f"{done}/{len(demos)} done",
          "Committed, unattended end-to-end runs in demos/<name>/run/"),
         ("Local model runtime" if runtime == "Ollama" else "Model runtime", runtime,
+         "Public showcase: everything shown is read from committed run artifacts; running "
+         f"ForgeAI locally uses {sysinfo['ollama_model']} via Ollama" if showcase else
          f"Model: {sysinfo['ollama_model']} (open weights" + (", local)" if runtime == "Ollama"
                                                              else "; cloud with local fallback)")),
     ], card_width=180)
@@ -181,7 +189,8 @@ def overview_page() -> None:
     l1, l2, l3 = st.columns(3)
     _link(l1, "demos", "Explore the demo results →")
     _link(l2, "factory", "Build a new agent →")
-    _link(l3, "chat", "Chat with a generated agent →")
+    _link(l3, "chat", "See recorded agent answers →" if showcase else
+          "Chat with a generated agent →")
 
 
 # --- Results rendering (shared by Demo results and Run inspector) ----------------------------
@@ -520,6 +529,9 @@ def factory_page() -> None:
     """Brief + documents -> the existing pipeline, in a background thread, with live progress."""
     T.header("Agent factory", "Describe the agent, add its documents, and ForgeAI builds, tests "
              "and optimizes it unattended.", eyebrow="Build")
+    if B.showcase_mode():
+        _factory_showcase()
+        return
     st.info("A full run with a local 3B model on CPU takes roughly 45–90 minutes. It runs in "
             "the background; progress appears below and in the Run inspector. Clarifying "
             "questions are answered with recorded assumptions (unattended mode).")
@@ -572,6 +584,36 @@ def factory_page() -> None:
         _factory_progress(rid)
 
 
+def _factory_showcase() -> None:
+    """Read-only presentation of the factory: what it takes and does, no execution, no
+    uploads accepted (nothing is stored on the public host)."""
+    st.info(B.SHOWCASE_FACTORY_MSG + " This public showcase is read-only, so the Build action "
+            "is disabled and no documents are accepted.", icon=":material/lock:")
+    T.pipeline_strip()
+    exts = B.supported_extensions()
+    with st.container(border=True):
+        st.markdown("##### 1 · Describe the agent")
+        st.text_area("Agent brief", height=90, disabled=True, label_visibility="collapsed",
+                     placeholder="One paragraph: who the agent serves, what it must answer from "
+                                 "the documents, and anything it must refuse.")
+        st.markdown("##### 2 · Add documents")
+        st.caption("Accepted when run locally: " + ", ".join(exts)
+                   + " (up to 20 MB per file). Tables (CSV) enable the lookup tool. Uploads are "
+                     "disabled in the public showcase.")
+        st.markdown("##### 3 · Configure the run")
+        st.caption("Eval target (24), optimizer iterations (max 3), stop target (85%), LLM-call /"
+                   " time / token budgets, opt-in human checkpoints.")
+        st.markdown("##### 4 · Build")
+        st.button("Build Agent", type="primary", disabled=True,
+                  help="Disabled in the public showcase")
+    st.markdown("**Run it locally**")
+    st.code("ollama pull qwen2.5:3b\n"
+            ".venv\\Scripts\\python -m forgeai run --brief-file brief.txt --docs docs --auto\n"
+            ".venv\\Scripts\\python -m streamlit run forgeai/ui/app.py --server.address localhost",
+            language="powershell")
+    st.caption("The two committed demos on the Demo results page were produced exactly this way.")
+
+
 @st.fragment(run_every=3)
 def _factory_progress(rid: str) -> None:
     run_dir = Path(B.get_settings().runs_dir) / rid
@@ -614,8 +656,11 @@ def _agent(config_path: str, mtime: float) -> Any:  # mtime busts the cache on c
 
 def chat_page() -> None:
     """Chat with the selected run's agent through the generic runtime."""
-    T.header("Chat with an agent", "Ask the generated agent questions. Answers come from its "
-             "documents through the same runtime the evals used.", eyebrow="Inspect")
+    T.header("Chat with an agent",
+             "What the generated agent answered during its committed evaluation (read-only)."
+             if B.showcase_mode() else
+             "Ask the generated agent questions. Answers come from its documents through the "
+             "same runtime the evals used.", eyebrow="Inspect")
     ref = _selected_run()
     if ref is None:
         T.empty_state("No runs yet", "Select a demo in the sidebar or build an agent first.")
@@ -626,6 +671,9 @@ def chat_page() -> None:
                       "The agent appears when the generation stage finishes.")
         return
     cfg = json.loads(cfg_path.read_text("utf-8"))
+    if B.showcase_mode():
+        _chat_showcase(ref, cfg, cfg_path)
+        return
     info = _system()
     ready = info["ollama_reachable"] and info["model_available"]
     with st.container(border=True):
@@ -677,6 +725,45 @@ def chat_page() -> None:
     history.append(turn)
     history.append({"role": "assistant", "content": r["answer"], "result": r})
     st.rerun()
+
+
+def _chat_showcase(ref: B.RunRef, cfg: dict[str, Any], cfg_path: Path) -> None:
+    """No model call: the agent's header plus answers it really gave in the committed
+    evaluation, clearly labelled as recorded."""
+    with st.container(border=True):
+        top = st.columns([5, 2])
+        top[0].markdown(f"**{cfg.get('name')}** — {cfg.get('description', '')}")
+        with top[1]:
+            T.badge("LIVE CHAT DISABLED")
+        m = st.columns(2)
+        m[0].caption(f"Source: committed demo **{ref.label}** · `{cfg_path.name}`")
+        m[1].caption("Tools: " + (", ".join(f"`{t}`" for t in cfg.get("tools") or []) or "none"))
+    st.info(B.SHOWCASE_CHAT_MSG, icon=":material/info:")
+    examples = B.recorded_examples(ref.path)
+    if not examples:
+        return
+    st.markdown("##### Recorded answers from the committed evaluation")
+    st.caption("Real answers this agent gave during its evaluation run (final iteration), with "
+               "the judge's verdict. They are replayed from results.json, not generated now.")
+    for e in examples:
+        with st.chat_message("user", avatar=":material/person:"):
+            st.markdown(_safe_md(e["question"]))
+        with st.chat_message("assistant", avatar=":material/smart_toy:"):
+            if e["refused"]:
+                st.warning(_safe_md(e["answer"]), icon=":material/block:")
+            else:
+                st.markdown(_safe_md(e["answer"]))
+            with st.container(horizontal=True, gap="small", vertical_alignment="center"):
+                st.badge("RECORDED", color="gray")
+                st.badge("JUDGE: PASS" if e["passed"] else "JUDGE: FAIL",
+                         color="green" if e["passed"] else "red")
+                if e.get("confidence"):
+                    st.badge(f"confidence {e['confidence']}",
+                             color=CONF_COLOR.get(str(e["confidence"]), "gray"))
+                for src in e["sources"]:
+                    st.badge(src, icon=":material/description:", color="gray")
+            st.caption(f"Eval case `{e['case_id']}` ({e['subtype'] or e['type']}), iteration "
+                       f"{e['iteration']}")
 
 
 def _chat_welcome(ref: B.RunRef, cfg: dict[str, Any]) -> None:
@@ -852,12 +939,49 @@ def artifacts_page() -> None:
             st.code(text[:200_000], language=None, wrap_lines=True)
 
 
+# --- System (showcase) -----------------------------------------------------------------------
+
+def _system_showcase() -> None:
+    demos = B.list_demos()
+    chk = B.checklist_status()
+    done = all(_summary_for(d).status == "completed" for d in demos) and bool(demos)
+    T.metrics([
+        ("Mode", "Showcase", "FORGEAI_SHOWCASE_MODE=true: read-only public demo"),
+        ("Model runtime", "Not needed", "Pages read committed artifacts; no model is called"),
+        ("Factory", "Disabled", B.SHOWCASE_FACTORY_MSG),
+        ("Live chat", "Disabled", B.SHOWCASE_CHAT_MSG),
+    ], card_width=180)
+    rows = [
+        ("Mode", "PUBLIC SHOWCASE", "read-only demo of committed ForgeAI runs"),
+        ("Model runtime", "NOT REQUIRED", "nothing on these pages calls a model"),
+        ("Factory execution", "DISABLED", B.SHOWCASE_FACTORY_MSG),
+        ("Live chat", "DISABLED", "requires a configured model provider; recorded evaluation "
+                                  "answers are shown instead"),
+        ("Committed demos", "AVAILABLE" if done else "PARTIAL",
+         ", ".join(d.label for d in demos) or "none"),
+        ("Documented tests", "", f"{chk['tests_passed']} passing (REQUIREMENTS_CHECKLIST.md)"
+         if chk["tests_passed"] else "–"),
+        ("Full mode", "", "run locally without FORGEAI_SHOWCASE_MODE (see README)"),
+    ]
+    with st.container(border=True):
+        for name, status, detail in rows:
+            c = st.columns([2, 2, 5])
+            c[0].markdown(f"**{name}**")
+            with c[1]:
+                if status:
+                    T.badge(status)
+            c[2].markdown(detail)
+
+
 # --- System -----------------------------------------------------------------------------------
 
 def system_page() -> None:
     """Model/provider configuration and local model availability (no secrets)."""
     T.header("System status", "Runtime configuration and availability. No credential values "
              "are shown.", eyebrow="Inspect")
+    if B.showcase_mode():
+        _system_showcase()
+        return
     info = B.system_status()
     _system.clear()
     demos, local = B.list_demos(), B.list_local_runs()

@@ -2,7 +2,9 @@
 
 Launch from the repository root:
 
-    .venv\\Scripts\\python -m streamlit run forgeai/ui/app.py
+    .venv\\Scripts\\python -m streamlit run forgeai/ui/app.py --server.address localhost
+
+Public showcase (read-only): `showcase/streamlit_app.py` or `FORGEAI_SHOWCASE_MODE=true`.
 
 The UI is a thin layer over the existing factory: results come from run artifacts, the Factory
 page starts `pipeline.run_factory`, and Chat uses the generic `runtime.Agent`.
@@ -50,4 +52,5 @@ def main() -> None:
     nav.run()
 
 
-main()
+if __name__ == "__main__":  # `streamlit run` executes this file as __main__
+    main()

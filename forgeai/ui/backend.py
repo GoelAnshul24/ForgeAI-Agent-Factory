@@ -52,6 +52,28 @@ VIEWABLE_SUFFIXES = {".md", ".json", ".txt", ".jsonl", ".log", ".csv"}
 MAX_VIEW_BYTES = 2_000_000
 
 
+SHOWCASE_FACTORY_MSG = ("Full agent generation is available when ForgeAI is run locally or with "
+                        "a configured hosted worker/model.")
+SHOWCASE_CHAT_MSG = ("Live agent chat requires a configured model provider. Clone/run ForgeAI "
+                     "locally to use the full agent runtime.")
+
+
+class ShowcaseDisabled(RuntimeError):
+    """An action that needs a model or writes runs was requested in the public showcase."""
+
+
+def showcase_mode() -> bool:
+    """True in the read-only public showcase (`FORGEAI_SHOWCASE_MODE=true`)."""
+    return bool(get_settings().showcase_mode)
+
+
+def _guard(action: str) -> None:
+    if showcase_mode():
+        raise ShowcaseDisabled(f"{action} is disabled in the public showcase. "
+                               + (SHOWCASE_CHAT_MSG if "chat" in action else
+                                  SHOWCASE_FACTORY_MSG))
+
+
 class ArtifactError(ValueError):
     """A requested artifact is outside the run folder, missing, or not viewable."""
 
@@ -97,7 +119,9 @@ def list_local_runs(runs_dir: Path | None = None) -> list[RunRef]:
 
 
 def list_all_runs(demos_dir: Path | None = None, runs_dir: Path | None = None) -> list[RunRef]:
-    """Demos first, then local runs."""
+    """Demos first, then local runs. The public showcase lists the committed demos only."""
+    if showcase_mode():
+        return list_demos(demos_dir)
     return list_demos(demos_dir) + list_local_runs(runs_dir)
 
 
@@ -479,6 +503,7 @@ def prepare_run(brief: str, files: list[tuple[str, bytes]], run_id: str | None =
     """
     from forgeai import db
 
+    _guard("Factory execution")
     s = get_settings()
     brief = (brief or "").strip()
     if len(brief) < 20:
@@ -528,6 +553,7 @@ def start_factory(
     """
     from forgeai.pipeline import FactoryOptions, run_factory
 
+    _guard("Factory execution")
     run_dir = Path(run_dir)
     rid = run_dir.name
     cfg = settings or FactorySettings()
@@ -580,11 +606,13 @@ def load_agent(config_path: Path, llm: Any = None, **kwargs: Any) -> Any:
     """Load the EXISTING generic runtime agent for a config (raises `AgentLoadError`)."""
     from forgeai.runtime import Agent
 
+    _guard("Live chat")
     return Agent.from_config(config_path, llm=llm, **kwargs)
 
 
 def chat_turn(agent: Any, question: str, history: list[dict[str, str]]) -> dict[str, Any]:
     """Ask the agent one question. Returns the contract fields plus a small debug view."""
+    _guard("Live chat")
     resp = agent.answer(question, history=history)
     tr = resp.trace
     return {
@@ -612,13 +640,21 @@ def chat_turn(agent: Any, question: str, history: list[dict[str, str]]) -> dict[
 def system_status(timeout_s: float = 2.0) -> dict[str, Any]:
     """Provider/model configuration and whether the local Ollama model answers /api/tags.
 
-    Never returns credential values: only whether a cloud key is configured.
+    Never returns credential values: only whether a cloud key is configured. In the public
+    showcase no model is needed, so nothing is probed (no network call).
     """
     import httpx
 
     s = get_settings()
+    if s.showcase_mode:
+        return {"mode": "showcase", "provider": s.llm_provider, "ollama_model": s.ollama_model,
+                "ollama_url": None, "cloud_model": None,
+                "cloud_key_configured": bool(s.cloud_api_key), "judge": s.judge_model or
+                "(same as agent)", "eval_decoding": {"temperature": s.eval_temperature,
+                                                     "seed": s.eval_seed},
+                "ollama_reachable": None, "model_available": None, "error": None}
     out: dict[str, Any] = {
-        "provider": s.llm_provider, "ollama_model": s.ollama_model,
+        "mode": "full", "provider": s.llm_provider, "ollama_model": s.ollama_model,
         "ollama_url": s.ollama_base_url,
         "cloud_model": s.cloud_model if s.llm_provider == "cloud" else None,
         "cloud_key_configured": bool(s.cloud_api_key),
@@ -805,3 +841,40 @@ def checkpoint_decisions(run_dir: Path) -> list[dict[str, Any]]:
 def budget_info(run_dir: Path) -> dict[str, Any] | None:
     """budget.json of the run, if any."""
     return _json(Path(run_dir), "budget.json")
+
+
+# --- public showcase: recorded (not live) agent answers ---------------------------------------
+
+def recorded_examples(run_dir: Path, n: int = 4) -> list[dict[str, Any]]:
+    """Answers the agent actually gave during the committed evaluation (final iteration):
+    up to `n - 1` passed answerable cases (one per source first) plus one out-of-scope case,
+    so the showcase can show real behaviour, including a refusal, without calling a model."""
+    run_dir = Path(run_dir)
+    its = _json(run_dir, "iterations.json") or {}
+    rows = _json(run_dir, f"iter_{its.get('final_iteration', 0) or 0}/results.json") or []
+    evals = {c["id"]: c for c in (_json(run_dir, "evals.json") or {}).get("cases", [])}
+    picks: list[dict[str, Any]] = []
+    seen_src: set[str] = set()
+    answerable = [r for r in rows if r["result"].get("passed")
+                  and r["result"].get("type") == "answerable"]
+    for r in answerable:
+        src = ((evals.get(r["result"]["case_id"]) or {}).get("expected_sources") or ["?"])[0]
+        if src not in seen_src and len(picks) < max(1, n - 1):
+            seen_src.add(src)
+            picks.append(r)
+    refusal = next((r for r in rows if r["result"].get("type") == "out_of_scope"
+                    and r["result"].get("passed")), None)
+    if refusal is not None:
+        picks.append(refusal)
+    out = []
+    for r in picks[:n]:
+        res, ag = r["result"], r.get("agent", {})
+        out.append({"case_id": res["case_id"], "type": res.get("type"),
+                    "subtype": res.get("subtype"), "question": res.get("question", ""),
+                    "answer": res.get("answer", ""), "sources": res.get("sources", []),
+                    "refused": bool(res.get("refused")),
+                    "refusal_kind": ag.get("refusal_kind"),
+                    "confidence": ag.get("confidence"), "passed": bool(res.get("passed")),
+                    "score": res.get("score"),
+                    "iteration": its.get("final_iteration", 0) or 0})
+    return out
