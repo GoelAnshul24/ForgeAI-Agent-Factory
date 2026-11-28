@@ -78,6 +78,15 @@ def default_recheck_fn(run_dir: Path, llm: LLMClient | None) -> RecheckFn:
     return _fn
 
 
+def default_subset_eval_fn(run_dir: Path, llm: LLMClient | None) -> Callable[..., Any]:
+    """Real subset evaluation (prompt tournament): judged results for the given cases."""
+    from forgeai.judge.runner import eval_cases
+
+    def _fn(config_path: Path, case_ids: list[str]) -> dict[str, CaseResult]:
+        return eval_cases(run_dir, config_path, case_ids, llm=llm)
+    return _fn
+
+
 def compare_runs(
     before: list[CaseResult], after: list[CaseResult],
     base_cfg: Path, cand_cfg: Path, recheck_fn: RecheckFn | None,
@@ -190,6 +199,8 @@ def run_optimization(
     fresh_baseline: bool = False,
     db_path: str | Path | None = None,
     recheck_fn: RecheckFn | None = None,
+    approve_fn: Callable[..., tuple[str, dict[str, Any]]] | None = None,
+    subset_eval_fn: Callable[[Path, list[str]], dict[str, Any]] | None = None,
 ) -> LoopOutcome:
     """Run the critic–optimizer loop on a run folder (needs agent_config.json + evals.json).
 
@@ -207,6 +218,8 @@ def run_optimization(
         eval_fn = default_eval_fn(run_dir, llm)
         if recheck_fn is None and get_settings().optimizer_recheck:
             recheck_fn = default_recheck_fn(run_dir, llm)
+        if subset_eval_fn is None:
+            subset_eval_fn = default_subset_eval_fn(run_dir, llm)
     evalset = GeneratedEvalSet.model_validate_json((run_dir / "evals.json").read_text("utf-8"))
     cases = {c.id: c for c in evalset.cases}
     base_path = run_dir / "agent_config.json"
@@ -238,14 +251,30 @@ def run_optimization(
         classified = classify_all(results, cases, row_by_id, cfg.refusal_policy.min_top_score,
                                   llm_for_fix)
         classifications[it] = classified
-        ctx = FixContext(iteration=it, failures=failed, cases=cases, llm=llm_for_fix)
-        choice = pick_fix(classified, cfg, ctx, tried)
+        ctx = FixContext(iteration=it, failures=failed, cases=cases, llm=llm_for_fix,
+                         run_dir=run_dir, results=results, subset_eval=subset_eval_fn,
+                         tried=tried)
+        while True:
+            choice = pick_fix(classified, cfg, ctx, tried)
+            if choice is None:
+                break
+            cat, sub, op, (new_cfg, desc) = choice
+            tried.add(op.name)
+            if approve_fn is None:
+                break
+            action, final = approve_fn(it, op.name, desc, config_diff(cfg, new_cfg),
+                                       new_cfg.model_dump(mode="json"))
+            if action == "reject":       # human rejected this proposal: try the next operator
+                ctx.notes.append(f"proposal '{op.name}' rejected at checkpoint")
+                continue
+            if action == "edit":
+                new_cfg = AgentConfig.model_validate(final)
+                desc += " (edited at checkpoint)"
+            break
         if choice is None:
             stop = "no untried fix operator applies to the remaining failures"
             classifications.pop(it, None)
             break
-        cat, sub, op, (new_cfg, desc) = choice
-        tried.add(op.name)
         addressed = [c.case_id for c in classified if c.category == cat]
         new_cfg = new_cfg.model_copy(update={"version": cfg.version + 1})
         it_dir = run_dir / f"iter_{it}"

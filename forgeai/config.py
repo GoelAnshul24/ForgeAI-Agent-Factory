@@ -82,6 +82,7 @@ class Settings(BaseSettings):
     # Pipeline safety budget (0 = unlimited)
     budget_max_llm_calls: int = Field(default=600, ge=0)
     budget_max_minutes: float = Field(default=180.0, ge=0)
+    budget_max_tokens: int = Field(default=0, ge=0, description="0 = no token limit")
 
     # API
     api_max_upload_mb: float = Field(default=20.0, gt=0)

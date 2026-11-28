@@ -97,6 +97,9 @@ def test_every_category_has_an_operator_and_patches_stay_valid() -> None:
     ctx = FixContext(iteration=2, failures=[], cases={})
     for op in OPERATORS:
         res = op.apply(cfg, ctx)
+        if op.needs_subset_eval:          # e.g. prompt_tournament: no evaluator -> no proposal
+            assert res is None, op.name
+            continue
         assert res is not None, op.name
         new, desc = res
         AgentConfig.model_validate(new.model_dump())

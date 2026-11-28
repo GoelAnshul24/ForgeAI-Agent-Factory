@@ -46,6 +46,52 @@ def _pct(x: float | None) -> str:
     return "-" if x is None else f"{x:.0%}"
 
 
+def budget_section(run_dir: str | Path) -> list[str]:
+    """'Execution budget' section from budget.json (empty when the run has none)."""
+    p = Path(run_dir) / "budget.json"
+    if not p.is_file():
+        return []
+    b = json.loads(p.read_text("utf-8"))
+    c, u = b.get("configured", {}), b.get("used", {})
+
+    def lim(v: Any, unit: str = "") -> str:
+        return "no limit" if v in (None, 0) else f"{v}{unit}"
+
+    status = b.get("status")
+    verdict = ("**The run stopped because the budget was exhausted**"
+               + (f" ({b.get('reason')})" if b.get("reason") else "") + "."
+               if b.get("stopped_by_budget") else
+               "The run completed within its budget." if status == "completed" else
+               f"Run status: {status} (not caused by the budget).")
+    return ["## Execution budget", "", verdict, "",
+            "| Limit | Configured | Used |", "|---|---|---|",
+            f"| LLM calls | {lim(c.get('max_llm_calls'))} | {u.get('llm_calls')} "
+            f"({u.get('failed_llm_calls', 0)} failed) |",
+            f"| Wall time | {lim(c.get('max_minutes'), ' min')} | {u.get('elapsed_minutes')} min |",
+            f"| Tokens | {lim(c.get('max_tokens'))} | {u.get('total_tokens')} "
+            f"({u.get('prompt_tokens')} prompt + {u.get('completion_tokens')} completion) |",
+            f"| Optimizer iterations | max {c.get('max_optimizer_iterations')} | see the "
+            "per-iteration table |", "",
+            f"Token accounting: {b.get('token_accounting')}.", ""]
+
+
+def checkpoint_section(run_dir: str | Path) -> list[str]:
+    """'Human checkpoints' section from checkpoints.json (empty when none were used)."""
+    p = Path(run_dir) / "checkpoints.json"
+    if not p.is_file():
+        return []
+    decisions = json.loads(p.read_text("utf-8")).get("decisions", [])
+    if not decisions:
+        return []
+    L = ["## Human checkpoints", "", "| Checkpoint | Key | Decision | By | Changed fields | Note |",
+         "|---|---|---|---|---|---|"]
+    for d in decisions:
+        L.append(f"| {d['name']} | {d['key']} | {d['action']} | {d['decided_by']} | "
+                 f"{', '.join(d.get('changed_fields') or []) or '-'} | "
+                 f"{(d.get('note') or '-').replace('|', '/')} |")
+    return L + [""]
+
+
 def build_report(run_dir: str | Path) -> str:
     """Assemble final_report.md from a run folder's artifacts."""
     run_dir = Path(run_dir)
@@ -175,6 +221,8 @@ def build_report(run_dir: str | Path) -> str:
             L.append(f"- … and {len(items) - 2} more ({', '.join(i.case_id for i in items[2:])})")
         L.append("")
     # judge
+    L += budget_section(run_dir)
+    L += checkpoint_section(run_dir)
     L += ["## How reliable is the judge?", ""]
     if calib:
         L.append(f"- Calibration: the judge agreed with the known verdict on {calib['agree']}/"

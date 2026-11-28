@@ -21,6 +21,7 @@ from forgeai.judge.llm_judge import LLMJudge, get_judge_llm
 from forgeai.judge.scoring import build_scorecard, judge_case
 from forgeai.llm import LLMClient, get_llm
 from forgeai.llm.base import set_decoding_seed
+from forgeai.llm.budget import BudgetedClient
 from forgeai.runtime.agent import Agent, Retriever
 from forgeai.schemas.evals import EvalCase, GeneratedEvalSet, Scorecard
 from forgeai.schemas.judge import CaseResult
@@ -88,14 +89,20 @@ def eval_cases(
     retriever: Retriever | None = None,
     embed: Embed | None = None,
     use_llm_judge: bool = True,
+    evals_path: str | Path | None = None,
+    rows_out: list[dict[str, Any]] | None = None,
 ) -> dict[str, CaseResult]:
     """Answer and judge only `case_ids` with the config at `config_path`, writing nothing.
+
+    `evals_path` overrides `<run_dir>/evals.json`; `rows_out` (if given) receives the same
+    per-case rows `run_eval` stores in results.json (judge result + agent trace summary).
 
     Used by the optimizer to re-check cases whose verdict flipped between two configs.
     """
     s = get_settings()
     run_dir = Path(run_dir)
-    evalset = GeneratedEvalSet.model_validate_json((run_dir / "evals.json").read_text("utf-8"))
+    ev_path = Path(evals_path) if evals_path else run_dir / "evals.json"
+    evalset = GeneratedEvalSet.model_validate_json(ev_path.read_text("utf-8"))
     wanted = set(case_ids)
     cases: list[EvalCase] = [c for c in evalset.cases if c.id in wanted]
     llm = llm or get_llm()
@@ -103,6 +110,8 @@ def eval_cases(
     decoding = eval_decoding(s)
     prepare_eval_agent(agent, decoding)
     jllm = judge_llm or get_judge_llm(llm)
+    if isinstance(llm, BudgetedClient):
+        jllm = llm.share(jllm)  # a separately configured judge draws from the same budget
     judge = LLMJudge(jllm) if use_llm_judge else None
     emb = embed if embed is not None else _default_embed()
     previous = llm.seed
@@ -114,6 +123,8 @@ def eval_cases(
             out[case.id] = judge_case(case, resp, agent.config.output_contract,
                                       agent.config.refusal_policy.refusal_message, judge=judge,
                                       embed=emb, pass_threshold=s.judge_pass_threshold)
+            if rows_out is not None:
+                rows_out.append(_row(out[case.id], resp))
         return out
     finally:
         set_decoding_seed(llm, previous)
@@ -188,6 +199,8 @@ def run_eval(
     previous_seed = llm.seed
     set_decoding_seed(llm, decoding["seed"])
     jllm = judge_llm or get_judge_llm(llm)
+    if isinstance(llm, BudgetedClient):
+        jllm = llm.share(jllm)  # a separately configured judge draws from the same budget
     judge = LLMJudge(jllm) if use_llm_judge else None
     emb = embed if embed is not None else _default_embed()
     cfg = agent.config

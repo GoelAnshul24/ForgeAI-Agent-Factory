@@ -35,3 +35,9 @@ runs/_demo_logs/
 CLAUDE.md
 .claude/
 runs/_archive_v2/
+
+# Step 12 outputs (regression reports, review packages, standalone tournaments)
+runs/_regressions/
+runs/_review/
+runs/*/review/
+runs/*/tournament/

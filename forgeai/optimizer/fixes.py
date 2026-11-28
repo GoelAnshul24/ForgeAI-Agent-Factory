@@ -40,6 +40,10 @@ class FixContext:
     cases: dict[str, EvalCase]
     llm: LLMClient | None = None
     notes: list[str] = field(default_factory=list)
+    run_dir: Any = None                    # Path of the run (tournament artifacts)
+    results: list[CaseResult] = field(default_factory=list)   # all results of the current config
+    subset_eval: Callable[..., dict[str, Any]] | None = None  # (config path, case ids) -> results
+    tried: set[str] = field(default_factory=set)  # operators already tried (shared)
 
 
 @dataclass
@@ -50,6 +54,7 @@ class FixOperator:
     addresses: tuple[str, ...]
     apply: Callable[[AgentConfig, FixContext], tuple[AgentConfig, str] | None]
     description: str
+    needs_subset_eval: bool = False  # applies only when the loop can evaluate case subsets
 
 
 def append_rule(cfg: AgentConfig, rule: str) -> AgentConfig:
@@ -222,9 +227,19 @@ OPERATORS: tuple[FixOperator, ...] = (
                 "higher refusal threshold + 'refuse unless explicit' rule"),
     FixOperator("strict_grounding", ("hallucination",), _strict_grounding,
                 "copy-from-context rule + temperature 0"),
+    FixOperator("prompt_tournament", ("prompt_defect",),
+                lambda cfg, ctx: _tournament(cfg, ctx),
+                "2-3 prompt candidates compared on a small fixed case subset (budget-aware)",
+                needs_subset_eval=True),
     FixOperator("llm_prompt_patch", ("prompt_defect",), _llm_patch,
                 "one LLM-proposed general prompt rule (leak-guarded)"),
 )
+
+
+def _tournament(cfg: AgentConfig, ctx: FixContext) -> tuple[AgentConfig, str] | None:
+    from forgeai.optimizer.tournament import tournament_operator
+
+    return tournament_operator(cfg, ctx)
 
 
 def operators_for(category: F, subtype: str | None) -> list[FixOperator]:
