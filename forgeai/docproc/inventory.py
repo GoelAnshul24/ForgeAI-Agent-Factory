@@ -12,6 +12,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from forgeai.paths import portable_path
 from forgeai.config import get_settings
 from forgeai.docproc.chunking import chunk_documents
 from forgeai.docproc.loaders import load_folder
@@ -161,7 +162,7 @@ def build_inventory(
     for f in files:
         by_type[f.file_type] = by_type.get(f.file_type, 0) + 1
     return DocumentInventory(
-        folder=res.folder,
+        folder=portable_path(res.folder),
         files=files,
         skipped=res.skipped,
         by_type=by_type,

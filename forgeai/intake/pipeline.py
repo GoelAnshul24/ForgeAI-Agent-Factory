@@ -28,6 +28,7 @@ from forgeai.intake.artifacts import (
 from forgeai.intake.groundability import CorpusSignals, Retriever, check_groundability
 from forgeai.intake.interviewer import AnswerMode, IntakeError, InterviewResult, run_interview
 from forgeai.llm import LLMClient, get_llm
+from forgeai.paths import portable_path
 from forgeai.prompts import prompt_id
 from forgeai.schemas.agent_config import ChunkingParams
 from forgeai.schemas.groundability import GroundabilityPolicy, GroundabilityReport
@@ -144,7 +145,7 @@ def run_intake(
                                                    groundability_markdown(report))
         warnings = [*interview.warnings, *report.warnings]
         artifacts["log"] = write_json(run_dir / "intake_log.json", {
-            "run_id": run_id, "mode": mode, "policy": pol, "folder": str(folder),
+            "run_id": run_id, "mode": mode, "policy": pol, "folder": portable_path(folder),
             "collection": collection, "prompts": [prompt_id(p) for p in INTAKE_PROMPTS],
             "llm": {"provider": llm.provider_name, "model": llm.model},
             "usage": llm.usage.summary(), "timings_s": timings, "warnings": warnings,

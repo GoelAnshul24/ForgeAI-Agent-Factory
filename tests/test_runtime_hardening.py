@@ -73,6 +73,12 @@ def test_soft_refusal_detection_only_for_answers_that_say_nothing() -> None:
     assert not is_soft_refusal("The travel policy does not cover first-class rail.")
     assert not is_soft_refusal("No, receipts are not required for items below 25 EUR.")
     assert not is_soft_refusal("")
+    # a sentence that only describes the documents is still a non-answer ...
+    assert is_soft_refusal("The legal requirements are not directly covered in the provided "
+                           "documents. The documents focus on supplier terms and conditions.")
+    # ... unless it carries facts
+    assert not is_soft_refusal("This is not covered in the documents. The documents mention "
+                               "a 12-month warranty.")
 
 
 def test_question_coverage_counts_content_words_in_context() -> None:
@@ -145,3 +151,14 @@ def test_one_shared_word_does_not_count_as_subject_coverage() -> None:
     got = uncovered_subjects(["annual salary review timetable", "sick pay",
                               "harassment reporting procedure", "shore staff"], req)
     assert got == ["annual salary review timetable"]
+
+
+def test_portable_path_strips_machine_prefix(tmp_path, monkeypatch) -> None:
+    from forgeai.paths import portable_path
+
+    (tmp_path / "demos" / "hr").mkdir(parents=True)
+    monkeypatch.chdir(tmp_path)
+    assert portable_path(tmp_path / "demos" / "hr") == "demos/hr"
+    assert portable_path("demos/hr") == "demos/hr"
+    outside = tmp_path.parent / "elsewhere"
+    assert portable_path(outside) == str(outside)            # outside the cwd: unchanged

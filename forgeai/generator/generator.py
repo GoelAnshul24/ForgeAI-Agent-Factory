@@ -8,6 +8,7 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field
 
 from forgeai.docproc.inventory import DocumentInventory
+from forgeai.paths import portable_path  # noqa: F401 (re-exported)
 from forgeai.docproc.models import TableData
 from forgeai.generator.conflicts import (
     Similarity,
@@ -64,16 +65,6 @@ class GenerationResult(BaseModel):
 
 REASON_NOT_IN_DOCS = "the documents do not cover this topic"
 REASON_OUT_OF_SCOPE = "outside this assistant's scope"
-
-
-def portable_path(folder: str) -> str:
-    """`folder` relative to the working directory when it lies inside it (portable configs);
-    otherwise unchanged. The runtime resolves relative paths against the config file, then the
-    working directory."""
-    try:
-        return Path(folder).resolve().relative_to(Path.cwd().resolve()).as_posix()
-    except (ValueError, OSError):
-        return folder
 
 
 def build_refusal_policy(

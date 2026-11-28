@@ -86,6 +86,13 @@ _REDIRECT = re.compile(
     r"\b(?:contact|consult|refer to|check with|reach out|ask (?:your|the)|speak (?:to|with)|"
     r"recommend (?:contacting|checking|consulting))\b", re.IGNORECASE)
 _SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
+# a sentence that only describes the documents ("The documents focus on supplier terms ...")
+_META = re.compile(
+    r"^(?:however,?\s+)?(?:the|these|those|this|my)\s+(?:provided\s+|available\s+|retrieved\s+)?"
+    r"(?:documents?|contexts?|passages?|sources?|texts?|information)\s+(?:only\s+|mainly\s+|"
+    r"primarily\s+|instead\s+)?(?:focus|focuses|discuss|discusses|describe|describes|cover|covers|"
+    r"concern|concerns|relate|relates|deal|deals|talk|talks|are about|is about|mention|mentions)\b",
+    re.IGNORECASE)
 Retriever = Callable[[str, int], list[RetrievedChunk]]
 
 
@@ -110,7 +117,8 @@ def is_soft_refusal(text: str) -> bool:
     sents = [x.strip() for x in _SENTENCES.split(text.strip()) if x.strip()]
     if not sents or not _no_info(sents[0]):
         return False
-    return all(_no_info(x) or _REDIRECT.search(x) for x in sents)
+    return all(_no_info(x) or _REDIRECT.search(x) or (_META.search(x) and not re.search(r"\d", x))
+               for x in sents)
 
 
 def question_coverage(question: str, passages: list[str]) -> float:

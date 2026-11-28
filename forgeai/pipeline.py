@@ -29,6 +29,7 @@ from pydantic import BaseModel, ConfigDict
 from forgeai import db
 from forgeai.config import get_settings
 from forgeai.llm import LLMClient, get_llm
+from forgeai.paths import portable_path
 from forgeai.llm.budget import BudgetedClient
 
 logger = logging.getLogger(__name__)
@@ -292,7 +293,7 @@ def run_factory(
         db.update_run_status(conn, run_id, "completed" if status == "completed" else
                              ("partial" if status in ("budget_exhausted", "blocked") else "failed"))
         _emit(run_dir, on_event, type="run_finished", status=status, error=error,
-              budget=budget.summary(), report=str(report) if report else None)
+              budget=budget.summary(), report=portable_path(report) if report else None)
         conn.close()
         if log_handler:
             logging.getLogger("forgeai").removeHandler(log_handler)

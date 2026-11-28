@@ -27,6 +27,8 @@ runs/adhoc*/
 
 # Step 11: demo runs are committed under demos/<name>/run/ (copies); working copies + console logs here
 runs/demo-*/
+runs/hr-v*/
+runs/procurement-v*/
 runs/_demo_logs/
 
 # Development notes (kept locally, not part of the submission)
