@@ -155,22 +155,55 @@ def test_live_chat_never_calls_a_model(showcase, monkeypatch) -> None:
     at = _page("chat_page").run()
     assert not at.exception, at.exception
     assert not at.get("chat_input")
-    assert any("requires a configured model provider" in i.value for i in at.info)
+    assert at.title[0].value == "Recorded Agent Examples"
+    notice = " ".join(i.value for i in at.info)
+    assert "not live model responses" in notice
+    assert "Live Chat is available in local/full mode with a configured model provider" in notice
     examples = B.recorded_examples(DEMOS / "hr" / "run")
     text = " ".join(m.value for m in at.markdown)
-    assert examples and all(e["question"] in text or e["refused"] for e in examples)
+    assert examples and all(e["question"] in text for e in examples)
+    assert any(e["refused"] for e in examples)
+    assert any(e["answer"][:40] in w.value for w in at.warning for e in examples if e["refused"])
+
+
+def test_showcase_examples_switch_to_procurement_and_show_tool_calls(showcase) -> None:
+    at = _page("chat_page")
+    at.session_state["examples_demo"] = "Procurement demo"
+    at.run()
+    assert not at.exception, at.exception
+    text = " ".join(m.value for m in at.markdown)
+    ex = B.recorded_examples(DEMOS / "procurement" / "run")
+    assert all(e["question"] in text for e in ex)
+    captions = " ".join(c.value for c in at.caption)
+    assert "Tool calls:" in captions and "csv_lookup" in captions
+    assert "runtime prefetch" in captions
 
 
 def test_recorded_examples_are_real_committed_answers() -> None:
+    from forgeai.evals.gates import trivially_bad
+
     for name in ("hr", "procurement"):
         run = DEMOS / name / "run"
         its = _iterations(name)
-        rows = {r["result"]["case_id"]: r["result"] for r in json.loads(
+        rows = {r["result"]["case_id"]: r for r in json.loads(
             (run / f"iter_{its['final_iteration']}" / "results.json").read_text("utf-8"))}
         ex = B.recorded_examples(run)
-        assert 1 <= len(ex) <= 4 and any(e["refused"] for e in ex)
-        for e in ex:
-            assert rows[e["case_id"]]["answer"] == e["answer"] and e["passed"]
+        answers = [e for e in ex if not e["refused"]]
+        refusals = [e for e in ex if e["refused"]]
+        assert 1 <= len(answers) <= 4 and 1 <= len(refusals) <= 2
+        assert len({e["refusal_kind"] for e in refusals}) == len(refusals)
+        for e in ex:                                  # every field copied, nothing generated
+            row = rows[e["case_id"]]
+            res, ag = row["result"], row["agent"]
+            assert e["answer"] == res["answer"] and e["question"] == res["question"]
+            assert e["sources"] == res["sources"] and e["passed"] is True
+            assert e["confidence"] == ag.get("confidence")
+            assert e["refusal_kind"] == ag.get("refusal_kind")
+            assert len(e["tools"]) == len(ag.get("tool_calls", []))
+            assert trivially_bad(e["question"]) is None
+        assert ex[0]["artifact"] == f"iter_{its['final_iteration']}/results.json"
+    proc = B.recorded_examples(DEMOS / "procurement" / "run")
+    assert any(t["tool"] == "csv_lookup" for e in proc for t in e["tools"])
 
 
 # --- full mode unchanged ----------------------------------------------------------------------

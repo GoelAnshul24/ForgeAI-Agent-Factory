@@ -845,36 +845,94 @@ def budget_info(run_dir: Path) -> dict[str, Any] | None:
 
 # --- public showcase: recorded (not live) agent answers ---------------------------------------
 
-def recorded_examples(run_dir: Path, n: int = 4) -> list[dict[str, Any]]:
-    """Answers the agent actually gave during the committed evaluation (final iteration):
-    up to `n - 1` passed answerable cases (one per source first) plus one out-of-scope case,
-    so the showcase can show real behaviour, including a refusal, without calling a model."""
+def _tool_summary(calls: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Recorded tool calls in a readable form (tool, arguments, who called it, rows returned)."""
+    out = []
+    for t in calls:
+        args = t.get("args") or {}
+        if t.get("tool") == "csv_lookup" and args.get("key_column"):
+            what = f"{args.get('key_column')} = {args.get('key_value')!r}"
+        elif args.get("expression"):
+            what = str(args["expression"])
+        else:
+            what = ", ".join(f"{k}={v}" for k, v in args.items() if k != "table")
+        output = t.get("output") if isinstance(t.get("output"), dict) else {}
+        out.append({"tool": t.get("tool", "?"), "call": what, "ok": bool(t.get("ok", True)),
+                    "by": "runtime prefetch" if t.get("prefetched") else "model",
+                    "rows": output.get("returned"), "table": output.get("table")})
+    return out
+
+
+def recorded_examples(run_dir: Path, n_answers: int = 4, n_refusals: int = 2
+                      ) -> list[dict[str, Any]]:
+    """Real answers the agent gave during the committed evaluation (final iteration).
+
+    Answered cases that passed: one per expected source first, then cases that used a tool
+    (if the agent has tools), up to `n_answers`. Then up to `n_refusals` passed out-of-scope
+    cases with different refusal kinds. Everything is copied from results.json / evals.json;
+    nothing is generated.
+    """
     run_dir = Path(run_dir)
     its = _json(run_dir, "iterations.json") or {}
-    rows = _json(run_dir, f"iter_{its.get('final_iteration', 0) or 0}/results.json") or []
+    it = its.get("final_iteration", 0) or 0
+    rows = _json(run_dir, f"iter_{it}/results.json") or []
     evals = {c["id"]: c for c in (_json(run_dir, "evals.json") or {}).get("cases", [])}
+    from forgeai.evals.gates import trivially_bad
+
+    # weak generated questions (e.g. "what is not covered in the documents?") make poor
+    # examples: skip what the eval generator's own quality gate would reject today
+    passed = [r for r in rows if r.get("result", {}).get("passed")
+              and trivially_bad(r["result"].get("question", "")) is None]
+    answers = [r for r in passed if not r["result"].get("refused")
+               and r["result"].get("type") in ("answerable", "edge_case")]
     picks: list[dict[str, Any]] = []
     seen_src: set[str] = set()
-    answerable = [r for r in rows if r["result"].get("passed")
-                  and r["result"].get("type") == "answerable"]
-    for r in answerable:
+    for r in answers:
+        if r["result"].get("type") != "answerable":
+            continue
         src = ((evals.get(r["result"]["case_id"]) or {}).get("expected_sources") or ["?"])[0]
-        if src not in seen_src and len(picks) < max(1, n - 1):
+        if src not in seen_src:
             seen_src.add(src)
             picks.append(r)
-    refusal = next((r for r in rows if r["result"].get("type") == "out_of_scope"
-                    and r["result"].get("passed")), None)
-    if refusal is not None:
-        picks.append(refusal)
+    tool_rows = [r for r in answers if (r.get("agent") or {}).get("tool_calls")]
+    if tool_rows and not any(r in tool_rows for r in picks):
+        picks = picks[: max(0, n_answers - 1)]
+    for r in tool_rows:
+        if len(picks) >= n_answers:
+            break
+        if r not in picks:
+            picks.append(r)
+    for r in answers:
+        if len(picks) >= n_answers:
+            break
+        if r not in picks:
+            picks.append(r)
+    picks = picks[:n_answers]
+    kinds: set[str] = set()
+    refusals = [r for r in passed if r["result"].get("type") == "out_of_scope"
+                and r["result"].get("refused")]
+    refusals.sort(key=lambda r: (r.get("agent") or {}).get("refusal_kind") is None)
+    for r in refusals:
+        kind = (r.get("agent") or {}).get("refusal_kind") or "model"
+        if kind in kinds:
+            continue
+        kinds.add(kind)
+        picks.append(r)
+        if len(kinds) >= n_refusals:
+            break
     out = []
-    for r in picks[:n]:
-        res, ag = r["result"], r.get("agent", {})
+    for r in picks:
+        res, ag = r["result"], r.get("agent") or {}
+        case = evals.get(res["case_id"]) or {}
         out.append({"case_id": res["case_id"], "type": res.get("type"),
                     "subtype": res.get("subtype"), "question": res.get("question", ""),
                     "answer": res.get("answer", ""), "sources": res.get("sources", []),
+                    "expected_sources": case.get("expected_sources", []),
                     "refused": bool(res.get("refused")),
                     "refusal_kind": ag.get("refusal_kind"),
+                    "refusal_reason": ag.get("refusal_reason"),
                     "confidence": ag.get("confidence"), "passed": bool(res.get("passed")),
-                    "score": res.get("score"),
-                    "iteration": its.get("final_iteration", 0) or 0})
+                    "score": res.get("score"), "tools": _tool_summary(ag.get("tool_calls", [])),
+                    "iteration": it,
+                    "artifact": f"iter_{it}/results.json"})
     return out

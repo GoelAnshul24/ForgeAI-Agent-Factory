@@ -38,7 +38,8 @@ def main() -> None:
         ],
         "Inspect": [
             st.Page(views.inspector_page, title="Run inspector", url_path="inspector"),
-            st.Page(views.chat_page, title="Chat with an agent", url_path="chat"),
+            st.Page(views.chat_page, url_path="chat",
+                    title="Agent examples" if views.B.showcase_mode() else "Chat with an agent"),
             st.Page(views.compare_page, title="Compare runs", url_path="compare"),
             st.Page(views.artifacts_page, title="Artifact explorer", url_path="artifacts"),
             st.Page(views.system_page, title="System status", url_path="system"),

@@ -656,11 +656,11 @@ def _agent(config_path: str, mtime: float) -> Any:  # mtime busts the cache on c
 
 def chat_page() -> None:
     """Chat with the selected run's agent through the generic runtime."""
-    T.header("Chat with an agent",
-             "What the generated agent answered during its committed evaluation (read-only)."
-             if B.showcase_mode() else
-             "Ask the generated agent questions. Answers come from its documents through the "
-             "same runtime the evals used.", eyebrow="Inspect")
+    if B.showcase_mode():
+        _chat_showcase()
+        return
+    T.header("Chat with an agent", "Ask the generated agent questions. Answers come from its "
+             "documents through the same runtime the evals used.", eyebrow="Inspect")
     ref = _selected_run()
     if ref is None:
         T.empty_state("No runs yet", "Select a demo in the sidebar or build an agent first.")
@@ -671,9 +671,6 @@ def chat_page() -> None:
                       "The agent appears when the generation stage finishes.")
         return
     cfg = json.loads(cfg_path.read_text("utf-8"))
-    if B.showcase_mode():
-        _chat_showcase(ref, cfg, cfg_path)
-        return
     info = _system()
     ready = info["ollama_reachable"] and info["model_available"]
     with st.container(border=True):
@@ -727,43 +724,99 @@ def chat_page() -> None:
     st.rerun()
 
 
-def _chat_showcase(ref: B.RunRef, cfg: dict[str, Any], cfg_path: Path) -> None:
-    """No model call: the agent's header plus answers it really gave in the committed
-    evaluation, clearly labelled as recorded."""
+REFUSAL_KIND_TEXT = {
+    "must_refuse_topic": "refused before any model call: the topic is on the agent's refuse "
+                         "list (set by the groundability guard)",
+    "soft_refusal": "the model said the documents do not cover it; the runtime turned that "
+                    "into a structured refusal",
+    "low_retrieval_score": "refused before any model call: no retrieved passage was relevant "
+                           "enough",
+    "low_question_support": "refused: too few of the question's terms appear in the retrieved "
+                            "passages",
+    "model": "the model itself refused, as instructed by its grounding rules",
+}
+
+
+def _chat_showcase() -> None:
+    """Public showcase: recorded agent examples from the committed demo runs. No model call,
+    nothing generated: every question, answer, verdict, source and tool call is read from the
+    committed final-iteration results."""
+    T.header("Recorded Agent Examples", "Real questions and answers from the completed, "
+             "committed demo runs, with the judge's verdict, citations and tool calls.",
+             eyebrow="Agent behaviour")
+    st.info("These are recorded answers the generated agents gave during their committed "
+            "evaluation runs, not live model responses. Live Chat is available in local/full "
+            "mode with a configured model provider.", icon=":material/info:")
+    demos = B.list_demos()
+    if not demos:
+        T.empty_state("No committed demos found", "Expected demos/<name>/run/ folders.")
+        return
+    by_label = {d.label: d for d in demos}
+    sel = _selected_run()
+    default = sel.label if sel is not None and sel.label in by_label else list(by_label)[0]
+    choice = st.segmented_control("Demo", list(by_label), default=default, required=True,
+                                  key="examples_demo")
+    ref = by_label[choice or default]
+    cfg_path = B.agent_config_path(ref.path)
+    cfg = json.loads(cfg_path.read_text("utf-8")) if cfg_path else {}
+    examples = B.recorded_examples(ref.path)
+    answers = [e for e in examples if not e["refused"]]
+    refusals = [e for e in examples if e["refused"]]
     with st.container(border=True):
         top = st.columns([5, 2])
-        top[0].markdown(f"**{cfg.get('name')}** — {cfg.get('description', '')}")
+        top[0].markdown(f"**{cfg.get('name', ref.label)}** — {cfg.get('description', '')}")
         with top[1]:
-            T.badge("LIVE CHAT DISABLED")
-        m = st.columns(2)
-        m[0].caption(f"Source: committed demo **{ref.label}** · `{cfg_path.name}`")
+            T.badge("RECORDED")
+        m = st.columns(3)
+        m[0].caption(f"Source: committed **{ref.label}** run")
         m[1].caption("Tools: " + (", ".join(f"`{t}`" for t in cfg.get("tools") or []) or "none"))
-    st.info(B.SHOWCASE_CHAT_MSG, icon=":material/info:")
-    examples = B.recorded_examples(ref.path)
+        m[2].caption(f"Artifact: `{examples[0]['artifact'] if examples else '-'}`")
     if not examples:
+        T.empty_state("No recorded examples", "This run has no judged results to show.")
         return
-    st.markdown("##### Recorded answers from the committed evaluation")
-    st.caption("Real answers this agent gave during its evaluation run (final iteration), with "
-               "the judge's verdict. They are replayed from results.json, not generated now.")
-    for e in examples:
-        with st.chat_message("user", avatar=":material/person:"):
-            st.markdown(_safe_md(e["question"]))
-        with st.chat_message("assistant", avatar=":material/smart_toy:"):
-            if e["refused"]:
-                st.warning(_safe_md(e["answer"]), icon=":material/block:")
-            else:
-                st.markdown(_safe_md(e["answer"]))
-            with st.container(horizontal=True, gap="small", vertical_alignment="center"):
-                st.badge("RECORDED", color="gray")
-                st.badge("JUDGE: PASS" if e["passed"] else "JUDGE: FAIL",
-                         color="green" if e["passed"] else "red")
-                if e.get("confidence"):
-                    st.badge(f"confidence {e['confidence']}",
-                             color=CONF_COLOR.get(str(e["confidence"]), "gray"))
-                for src in e["sources"]:
-                    st.badge(src, icon=":material/description:", color="gray")
-            st.caption(f"Eval case `{e['case_id']}` ({e['subtype'] or e['type']}), iteration "
-                       f"{e['iteration']}")
+    st.markdown(f"##### Answered questions ({len(answers)})")
+    st.caption("Cases the agent answered and the judge passed, one per source document where "
+               "possible, including table lookups when the agent has tools.")
+    for e in answers:
+        _recorded_turn(e)
+    if refusals:
+        st.markdown(f"##### Refusals ({len(refusals)})")
+        st.caption("Out-of-scope questions the agent correctly refused, showing the grounding "
+                   "and refusal behaviour.")
+        for e in refusals:
+            _recorded_turn(e)
+    st.caption("Selection: passed cases from the final evaluation iteration. Failed cases and "
+               "their explanations are on the Demo results page (Evaluation tab).")
+
+
+def _recorded_turn(e: dict[str, Any]) -> None:
+    """One recorded question/answer pair with its verdict, confidence, citations and tools."""
+    with st.chat_message("user", avatar=":material/person:"):
+        st.markdown(_safe_md(e["question"]))
+    with st.chat_message("assistant", avatar=":material/smart_toy:"):
+        if e["refused"]:
+            st.warning(_safe_md(e["answer"]), icon=":material/block:")
+            kind = e.get("refusal_kind") or "model"
+            st.caption(f"Refusal ({kind}): {REFUSAL_KIND_TEXT.get(kind, kind)}"
+                       + (f" — reason: {e['refusal_reason']}" if e.get("refusal_reason") else ""))
+        else:
+            st.markdown(_safe_md(e["answer"]))
+        with st.container(horizontal=True, gap="small", vertical_alignment="center"):
+            st.badge("JUDGE: PASS" if e["passed"] else "JUDGE: FAIL",
+                     color="green" if e["passed"] else "red")
+            if e.get("confidence"):
+                st.badge(f"confidence {e['confidence']}",
+                         color=CONF_COLOR.get(str(e["confidence"]), "gray"))
+            for src in e["sources"]:
+                st.badge(src, icon=":material/description:", color="gray")
+        if e.get("tools"):
+            st.caption("Tool calls: " + "; ".join(
+                f"`{t['tool']}` {t['call']} ({t['by']}"
+                + (f", {t['rows']} row{'s' if t['rows'] != 1 else ''}" if t.get("rows") is not None
+                   else "") + ("" if t["ok"] else ", failed") + ")" for t in e["tools"]))
+        st.caption(f"Eval case `{e['case_id']}` ({e['subtype'] or e['type']}) · iteration "
+                   f"{e['iteration']} · score {e['score']:.2f}"
+                   if e.get("score") is not None else f"Eval case `{e['case_id']}`")
 
 
 def _chat_welcome(ref: B.RunRef, cfg: dict[str, Any]) -> None:

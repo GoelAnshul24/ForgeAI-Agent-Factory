@@ -17,7 +17,7 @@ an honest report of what still fails.
 | | |
 |---|---|
 | Core requirements | **9/9 PASS** ([checklist with evidence](REQUIREMENTS_CHECKLIST.md)) |
-| Automated tests | **524 passing** (`pytest`, mocked LLM, no network) |
+| Automated tests | **525 passing** (`pytest`, mocked LLM, no network) |
 | Real demos | **2 completed** unattended end-to-end runs: HR and ship-spares procurement |
 | Public showcase | **Live**, read-only: [forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app) |
 | Local full runtime | Ollama (`qwen2.5:3b`), or an OpenAI-compatible cloud model |
@@ -159,7 +159,7 @@ forgeai/            the factory: intake, generator, evals, judge, optimizer, run
   prompts/          every LLM prompt as a versioned file
 demos/              the two committed demos: brief, documents, complete run artifacts
 showcase/           public showcase entry point + lightweight requirements
-tests/              524 tests (mocked LLM), incl. stress, UI and showcase tests
+tests/              525 tests (mocked LLM), incl. stress, UI and showcase tests
 scripts/            stage-by-stage utilities (setup check, eval, optimize, report, ...)
 docs/               assignment PDF and design overview
 runs/               local runs (gitignored), plus the judge calibration and early sample runs
