@@ -5,9 +5,10 @@ and builds a grounded retrieval agent, unattended. It then generates the agent's
 set, judges every answer, improves the agent with a regression-safe critic–optimizer, and writes
 an honest report of what still fails.
 
-### [▶ Live demo: forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app)
+### 🌐 [Live demo: forgeai-anshul.streamlit.app](https://forgeai-anshul.streamlit.app)
+### 🎥 [Watch the 4–5 minute project walkthrough](https://drive.google.com/file/d/1_NUhCcO8w51ljDQrV8TX0-KSdJAeHa3V/view?usp=sharing)
 
-[Quick start](#quick-start) · [How it works](#how-it-works) ·
+📖 [Quick start](#quick-start) · [How it works](#how-it-works) ·
 [Demo results](#demos-core-requirement-9) · [Requirements checklist](docs/REQUIREMENTS_CHECKLIST.md) ·
 [Advanced features](docs/STEP12_STRETCH.md) ·
 [Source on GitHub](https://github.com/GoelAnshul24/ForgeAI-Agent-Factory)
@@ -102,6 +103,16 @@ model. Reviewers can explore:
 - So in the showcase they're shown but disabled, enforced in code.
 - Both are fully available when you run ForgeAI locally with a configured model. See
   [Public showcase / deployment](#public-showcase--deployment).
+
+### Video walkthrough
+
+**[Watch the 4–5 minute walkthrough](https://drive.google.com/file/d/1_NUhCcO8w51ljDQrV8TX0-KSdJAeHa3V/view?usp=sharing)** (Google Drive). It covers:
+- the ForgeAI architecture and pipeline;
+- the HR and Procurement demo results;
+- the Agent factory;
+- the recorded, grounded agent examples;
+- run comparison and the evaluation capabilities;
+- the public showcase.
 
 ## Quick start
 
